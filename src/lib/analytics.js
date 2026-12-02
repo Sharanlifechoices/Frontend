@@ -9,7 +9,7 @@
 // - Page views come from GA itself (initial load and route changes). The admin panel is never tracked.
 // - Never pass names, emails, phone numbers or dates of birth to track().
 
-const DEFAULT_GA_ID = ''
+const DEFAULT_GA_ID = 'G-FHEZTZTMKN'
 export const GA_ID = (import.meta.env.VITE_GA_ID || DEFAULT_GA_ID).trim()
 
 const CHOICE_KEY = 'lc_analytics_consent' // 'granted' | 'denied'
