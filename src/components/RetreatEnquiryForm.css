@@ -1,0 +1,19 @@
+.retreat-enquiry { padding: 32px 28px; text-align: left; }
+.retreat-enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.retreat-enquiry .form-group { margin-bottom: 16px; }
+.retreat-enquiry-check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; cursor: pointer; }
+.retreat-enquiry-check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--accent-gold); }
+.retreat-enquiry-small { color: var(--text-secondary); font-size: 0.8rem; margin: 8px 0 18px; }
+.retreat-enquiry-error { color: #fca5a5; font-size: 0.82rem; margin: 6px 0 0; }
+.retreat-enquiry-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.retreat-enquiry--done { text-align: center; }
+.retreat-enquiry--done h3 { font-size: 1.6rem; margin-bottom: 8px; }
+.retreat-enquiry--done p { color: var(--text-secondary); line-height: 1.7; }
+.retreat-enquiry-tick {
+  width: 60px; height: 60px; margin: 0 auto 18px; border-radius: 50%; background: var(--gradient-accent);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff;
+}
+@media (max-width: 640px) {
+  .retreat-enquiry { padding: 24px 18px; }
+  .retreat-enquiry-grid { grid-template-columns: 1fr; }
+}

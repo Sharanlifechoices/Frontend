@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { api } from '../lib/api'
+import RetreatEnquiryForm from '../components/RetreatEnquiryForm'
 import './ServicePage.css'
 import './Gallery.css'
 
@@ -91,11 +92,31 @@ export default function Retreats() {
                 </div>
               </div>
               <div style={{ marginTop: 12 }}>
-                <a href="/Retreat.pdf" download className="btn-primary" style={{ textDecoration: 'none' }}>
-                  <span>Download Brochure</span>
-                </a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                  <a href="/Retreat.pdf" download className="btn-primary" style={{ textDecoration: 'none' }}>
+                    <span>Download Brochure</span>
+                  </a>
+                  <a href="#enquire" className="btn-outline" style={{ textDecoration: 'none' }}>
+                    <span>Send an Enquiry</span>
+                  </a>
+                </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="enquire" style={{ padding: '80px 0', background: 'rgba(8,8,24,0.60)', scrollMarginTop: 80 }}>
+        <div className="container">
+          <div style={{ maxWidth: 760, margin: '0 auto' }}>
+            <p className="section-label" style={{ textAlign: 'left' }}>Enquire</p>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', marginBottom: 12, fontWeight: 700, textAlign: 'left' }}>
+              Ask About the <span className="gradient-text">Retreat</span>
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 28 }}>
+              Tell us a little about yourself and when you would like to come. We will reply to you personally.
+            </p>
+            <RetreatEnquiryForm />
           </div>
         </div>
       </section>
