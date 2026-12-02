@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { FaWhatsapp, FaTimes, FaCommentDots } from 'react-icons/fa'
 import { WHATSAPP_NUMBER } from '../whatsapp'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { track } from '../lib/analytics'
 import './ContactUs.css'
 
 export default function ContactUs() {
@@ -22,6 +23,7 @@ export default function ContactUs() {
   const handleSubmit = (e) => {
     e.preventDefault()
     const text = `*New Enquiry — My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}`
+    track('generate_lead', { form: 'contact_whatsapp' })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank')
     setSent(true)
     setTimeout(() => {

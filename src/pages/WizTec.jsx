@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from 'react-icons/fi'
 import './WizTec.css'
+import { track } from '../lib/analytics'
 
 const team = [
   {
@@ -120,6 +121,7 @@ export default function WizTec() {
               target="_blank"
               rel="noopener noreferrer"
               className="wiztec-cta-btn"
+              onClick={() => track('whatsapp_click', { location: 'wiztec' })}
             >
               DM us · +65 8922 0656 <FiArrowUpRight />
             </a>

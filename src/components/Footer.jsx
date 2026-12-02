@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FaWhatsapp, FaEnvelope, FaInstagram, FaFacebookF, FaYoutube, FaGlobe } from 'react-icons/fa'
+import { GA_ID, reopenCookieChoice, track } from '../lib/analytics'
 import './Footer.css'
 
 const logo = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_300,c_limit/v1781609743/site/brand/logo.png'
@@ -29,7 +30,7 @@ export default function Footer() {
 
           <div className="footer-contact">
             <h4>Get In Touch</h4>
-            <a href="https://wa.me/6589220656" target="_blank" rel="noopener noreferrer" className="footer-contact-item">
+            <a href="https://wa.me/6589220656" target="_blank" rel="noopener noreferrer" className="footer-contact-item" onClick={() => track('whatsapp_click', { location: 'footer' })}>
               <FaWhatsapp /> +65 8922 0656
             </a>
             <a href="mailto:support@my-lifechoices.com" className="footer-contact-item">
@@ -48,6 +49,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>&copy; 2026 My LifeChoices by Sharan. All rights reserved. Your order will be processed in accordance with Singapore law.</p>
+          {GA_ID && <button type="button" className="footer-cookie-link" onClick={reopenCookieChoice}>Cookie settings</button>}
         </div>
       </div>
       <img src="https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_300,c_limit/v1781609742/site/brand/badal.png" alt="" className="footer-badal" aria-hidden="true" />

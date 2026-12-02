@@ -6,6 +6,7 @@ import { useCart } from '../context/cart-context'
 import { checkoutCart } from '../lib/checkout'
 import { niceDate } from '../lib/dates'
 import { formatMoney } from '../lib/money'
+import { trackBeginCheckout, trackPurchase } from '../lib/analytics'
 import AddToCartButton from '../components/commerce/AddToCartButton'
 import ScheduleModal from '../components/commerce/ScheduleModal'
 import '../components/commerce/Commerce.css'
@@ -151,11 +152,13 @@ export default function Cart() {
     }
     setBusy(true)
     setError('')
+    trackBeginCheckout(items, total, currency)
     try {
       const outcome = await checkoutCart()
       if (outcome.status === 'dismissed') {
         setError(outcome.error ? `Payment was not completed: ${outcome.error}` : 'Payment was not completed. Your cart is unchanged.')
       } else {
+        trackPurchase({ order: outcome.order, items, totalMinor: total, currency })
         setResult(outcome)
         refresh().catch(() => {})
       }

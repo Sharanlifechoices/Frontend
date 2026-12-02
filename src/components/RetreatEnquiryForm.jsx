@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../context/auth-context'
+import { track } from '../lib/analytics'
 import './RetreatEnquiryForm.css'
 
 // Retreat enquiry form. Saves to the CRM (POST /retreat-enquiries); the server emails the guest a thank-you
@@ -45,6 +46,8 @@ export default function RetreatEnquiryForm() {
     setBusy(true)
     try {
       await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null }, { auth: false })
+      track('generate_lead', { form: 'retreat_enquiry' })
+      if (form.marketing_consent) track('newsletter_signup', { method: 'retreat_enquiry' })
       setDone(true)
     } catch (err) {
       setErrors(err.fieldErrors || {})
