@@ -9,6 +9,7 @@ import './admin/AdminTabs.css'
 // Reached only via the /secretadmin pathname check in App.jsx (no navbar/footer chrome).
 const AvailabilityTab = lazy(() => import('./admin/AvailabilityTab'))
 const BookingsTab = lazy(() => import('./admin/BookingsTab'))
+const EnquiriesTab = lazy(() => import('./admin/EnquiriesTab'))
 const PurchasesTab = lazy(() => import('./admin/PurchasesTab'))
 const UsersTab = lazy(() => import('./admin/UsersTab'))
 const GalleryTab = lazy(() => import('./admin/GalleryTab'))
@@ -18,10 +19,11 @@ const TeamTab = lazy(() => import('./admin/TeamTab'))
 const TABS = [
   { id: 'availability', label: '📅 Availability' },
   { id: 'bookings', label: '📋 Bookings' },
+  { id: 'enquiries', label: '📨 Retreat enquiries' },
   { id: 'purchases', label: '🧾 Purchases' },
   { id: 'users', label: '👥 Users' },
   { id: 'gallery', label: '🖼️ Gallery' },
-  { id: 'retreats', label: '🏔️ Retreats' },
+  { id: 'retreats', label: '🏔️ Retreat photos' },
   { id: 'newsletter', label: '✉️ Newsletter' },
   { id: 'team', label: '🔑 Team' },
 ]
@@ -141,7 +143,11 @@ function Login({ onSuccess }) {
 
 export default function Admin() {
   const [authed, setAuthed] = useState(() => adminSession.has())
-  const [tab, setTab] = useState('availability')
+  // ?tab=enquiries (used by the "new retreat enquiry" email) opens that tab after sign-in.
+  const [tab, setTab] = useState(() => {
+    const wanted = new URLSearchParams(window.location.search).get('tab')
+    return TABS.some((t) => t.id === wanted) ? wanted : 'availability'
+  })
   const [me, setMe] = useState(null)
 
   useEffect(() => {
@@ -191,6 +197,7 @@ export default function Admin() {
         <Suspense fallback={<p className="ad-muted ad-center">Loading…</p>}>
           {tab === 'availability' && <AvailabilityTab />}
           {tab === 'bookings' && <BookingsTab />}
+          {tab === 'enquiries' && <EnquiriesTab />}
           {tab === 'purchases' && <PurchasesTab />}
           {tab === 'users' && <UsersTab />}
           {tab === 'gallery' && <GalleryTab key="gallery" kind="gallery" />}
