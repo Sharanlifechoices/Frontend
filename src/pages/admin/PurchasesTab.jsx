@@ -2,6 +2,7 @@ import { Fragment, useCallback, useState } from 'react'
 import { admin } from '../../lib/adminApi'
 import { niceDate } from '../../lib/dates'
 import { formatMoney } from '../../lib/money'
+import DownloadsSecurity from './DownloadsSecurity'
 import { Badge, Status } from './shared'
 import { STATUS_TONE, useAdminLoad, when } from './utils'
 
@@ -40,6 +41,7 @@ export default function PurchasesTab() {
 
   return (
     <div className="ad-section">
+      <DownloadsSecurity />
       <form className="ad-toolbar" onSubmit={(e) => { e.preventDefault(); setQuery(q.trim()); setPages(1) }}>
         <select className="ad-input" value={status} onChange={reset(setStatus)}>
           <option value="paid">Paid</option>
