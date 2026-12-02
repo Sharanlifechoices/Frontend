@@ -16,7 +16,7 @@ There is no frontend test suite. Backend tests live in the backend repo.
 
 - API base URL: `VITE_API_URL` (see `.env.example`; defaults to `http://localhost:8000` in dev; set it on Vercel).
 - `src/lib/api.js` is the only HTTP client. Access token lives **in memory**, refresh token in `localStorage` (`lc_refresh_token`); cross-site Vercel↔Render means no cookies. A 401 triggers one silent refresh (single-flight) and a retry. In dev every call is logged to the console (secrets redacted). Errors are `ApiError` (`.status`, `.detail`, `.fieldErrors`, `.requestId`, which matches the backend's `X-Request-ID` log field).
-- `src/lib/adminApi.js` wraps it for admin calls (adds `X-Admin-Secret` from `sessionStorage`; any 403 logs out).
+- `src/lib/adminApi.js` wraps it for admin calls (adds `X-Admin-Token`, or the legacy `X-Admin-Secret`, from `sessionStorage`; a 403 `Forbidden` logs out).
 
 ### Routing (`src/App.jsx`)
 Lazy-loaded `<Routes>`, **except** `/secretadmin`, checked by pathname *before* `<Routes>` so it bypasses navbar/footer/FABs. The same pathname convention hides chrome elsewhere: `/retreats` swaps the Contact FAB for `RetreatsContact`; `/cart`, `/profile` and the sign-in pages (login, signup, verify-email, forgot/reset password) hide the floating Contact Us and Book Your Session buttons (`hideFabs`). Extend this convention rather than teaching shared components about routes.
@@ -37,7 +37,7 @@ The Gallery's YouTube Shorts row reads `src/data/shorts.js` (add a video id ther
 - Components: `components/commerce/` (`AddToCartButton`, `ScheduleModal`, `AuthPrompt`, `BooksGrid`), `pages/Cart.jsx` (recommendations: "People also liked" / "exploring with Sharan Babaji"), `components/BookSession.jsx` (the floating button; signed-out visitors are sent to `/login`).
 
 ### Admin (`src/pages/Admin.jsx`, tabs in `src/pages/admin/`)
-Gated by the shared admin secret, which the **backend** checks on every request (`X-Admin-Secret`). Tabs: Availability, Bookings, Purchases, Users (set password / delete), Gallery, Retreats, Newsletter. Images are uploaded to Cloudinary from the browser (`src/lib/cloudinary.js`, unsigned preset) and only the URL is stored in the backend.
+Personal sign-in: website email + password, then a 6-digit code emailed to that address (`/admin-login/start`, `/verify`) returns an admin token kept in `sessionStorage` and sent as `X-Admin-Token`; the **backend** checks the person's role (owner/admin, stored in Supabase `app_metadata`) on every call. The old shared secret (`X-Admin-Secret`) is offered only while `/admin-login/status` says it is still active (until an owner has signed in personally). Only a 403 with detail `Forbidden` logs the admin out. Tabs: Availability, Bookings, Purchases, Users (set password / delete), Gallery, Retreats, Newsletter, Team (owners add/remove admins). Images are uploaded to Cloudinary from the browser (`src/lib/cloudinary.js`, unsigned preset) and only the URL is stored in the backend.
 
 ### Other
 Static marketing pages, Cloudinary-hosted images and backgrounds are unchanged. The public Gallery and Retreats pages read `GET /gallery`. `server/send-whatsapp-thankyou.php` is a leftover WhatsApp thank-you script that is no longer called by the site (porting it into the backend is optional); the old birthday PHP script was replaced by the backend's daily job.
@@ -45,7 +45,7 @@ Static marketing pages, Cloudinary-hosted images and backgrounds are unchanged. 
 ## Gotchas
 - Backend contract changes must be made in both repos. The cart/orders/admin response shapes are consumed directly by `src/pages/Cart.jsx`, `src/pages/auth/Profile.jsx` and `src/pages/admin/*`.
 - `/checkout/verify` returns `confirmation_email` (`sent_to`, `search_for`, `from`) for orders with a book; `Cart.jsx` shows it so buyers can find the book mail if Gmail files it under Spam/Promotions. The book email subject must keep containing `search_for` (backend `BOOK_SUBJECT_SEARCH`).
-- Do not store tokens or the admin secret anywhere except where described above.
+- Do not store tokens, the admin token or the admin secret anywhere except where described above.
 - Never put a book or course file address (PDF/ZIP URL) in the frontend: the bundle is public. Buyers get expiring `/downloads/...` links from the backend (`pdf_url` in `/orders` and `/checkout/verify`).
 - The OTP email is mocked (`EMAIL_MODE=mock`) until Resend is configured on the backend; in mock mode read the code from the backend log.
 - Deployment: Vercel serves `dist/` with the SPA rewrite in `vercel.json`. The old cPanel/`dist.zip` path is retired.
