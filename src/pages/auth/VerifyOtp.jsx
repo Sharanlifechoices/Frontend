@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { AuthCard, Field, FormError, FormNotice } from '../../components/auth/AuthParts'
+import { track } from '../../lib/analytics'
 import './Auth.css'
 
 export default function VerifyOtp() {
@@ -31,6 +32,7 @@ export default function VerifyOtp() {
     setBusy(true)
     try {
       const { loggedIn } = await verifyOtp(email, code)
+      track('sign_up', { method: 'email' })
       if (loggedIn) navigate(from, { replace: true })
       else navigate('/login', { replace: true, state: { email, from, justVerified: true } })
     } catch (err) {

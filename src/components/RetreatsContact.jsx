@@ -1,4 +1,5 @@
 import { FaWhatsapp, FaEnvelope } from 'react-icons/fa'
+import { track } from '../lib/analytics'
 import './RetreatsContact.css'
 
 export default function RetreatsContact() {
@@ -8,6 +9,7 @@ export default function RetreatsContact() {
         href="mailto:yogisidharthrishikesh@gmail.com?cc=support@my-lifechoices.com"
         className="mail-us-fab"
         aria-label="Mail us"
+        onClick={() => track('email_click', { location: 'retreats' })}
       >
         <FaEnvelope className="mail-us-fab-icon" />
         <span>Mail Us</span>
@@ -18,6 +20,7 @@ export default function RetreatsContact() {
         rel="noopener noreferrer"
         className="contact-fab"
         aria-label="Contact us on WhatsApp"
+        onClick={() => track('whatsapp_click', { location: 'retreats' })}
       >
         <FaWhatsapp className="contact-fab-icon" />
         <span>Contact Us</span>

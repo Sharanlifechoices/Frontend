@@ -6,6 +6,8 @@ import BookSession from './components/BookSession'
 import ContactUs from './components/ContactUs'
 import RetreatsContact from './components/RetreatsContact'
 import RequireAuth from './components/auth/RequireAuth'
+import CookieBanner from './components/CookieBanner'
+import { startAnalytics, pauseAnalytics } from './lib/analytics'
 
 const Home = lazy(() => import('./pages/Home'))
 const Numerology = lazy(() => import('./pages/Numerology'))
@@ -45,6 +47,10 @@ export default function App() {
   const isRetreats = pathname === '/retreats'
   // account pages: no floating Contact Us / Book Your Session buttons
   const hideFabs = ['/cart', '/profile', '/login', '/signup', '/verify-email', '/forgot-password', '/reset-password'].includes(pathname)
+
+  // Visitor tracking: never on the admin panel (paused before anything is sent), otherwise start once.
+  pauseAnalytics(isAdmin)
+  useEffect(() => { if (!isAdmin) startAnalytics() }, [isAdmin])
 
   if (isAdmin) {
     return (
@@ -90,6 +96,7 @@ export default function App() {
       <Footer />
       {!hideFabs && (isRetreats ? <RetreatsContact /> : <ContactUs />)}
       {!hideFabs && <BookSession />}
+      <CookieBanner />
     </>
   )
 }

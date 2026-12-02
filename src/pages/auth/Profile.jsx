@@ -5,6 +5,7 @@ import { api } from '../../lib/api'
 import { formatMoney } from '../../lib/money'
 import { DateInput, Field, FormError, FormNotice } from '../../components/auth/AuthParts'
 import './Auth.css'
+import { track } from '../../lib/analytics'
 
 const PHONE_RE = /^\+?[0-9][0-9 ()-]{6,19}$/
 const today = () => new Date().toISOString().slice(0, 10)
@@ -85,6 +86,7 @@ export default function Profile() {
     setFormError('')
     try {
       await setSubscribed(e.target.checked)
+      if (e.target.checked) track('newsletter_signup', { method: 'profile' })
     } catch (err) {
       setFormError(err.message)
     }
