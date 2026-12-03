@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 // Shown on /retreats only (see App.jsx), bottom-left so the Mail Us / Contact Us / Book Session
 // buttons on the right stay where they are. The agent id is public (it is visible in the page),
 // not a secret. ElevenLabs only accepts it from the domains on the agent's allowlist.
-const MIRA_AGENT_ID = import.meta.env.VITE_MIRA_AGENT_ID || 'agent_9601m8x7e4j3fvfvqenm81gg1p0'
+const MIRA_AGENT_ID = import.meta.env.VITE_MIRA_AGENT_ID || 'agent_9601m8x7e4j3fvfvvqenm81gg1p0'
 // Pinned so a new ElevenLabs release can't change the site without us noticing.
 const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.28.1/dist/index.js'
 
