@@ -144,7 +144,7 @@ export default function NewsletterTab() {
                     <td><strong>{n.subject}</strong></td>
                     <td><Badge tone={STATUS_TONE[n.status]}>{n.status}</Badge></td>
                     <td>{n.sent_count}{n.audience_count != null ? ` / ${n.audience_count}` : ''}</td>
-                    <td>{n.failed_count || '—'}</td>
+                    <td>{n.failed_count || '-'}</td>
                     <td>{when(n.created_at)}</td>
                     <td onClick={(e) => e.stopPropagation()}>{n.status === 'draft' && <button className="ad-link" onClick={() => remove(n)}>Delete</button>}</td>
                   </tr>

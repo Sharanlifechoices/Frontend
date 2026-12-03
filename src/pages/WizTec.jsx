@@ -8,21 +8,21 @@ const team = [
     name: 'Sharan',
     initials: 'S',
     img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609732/site/team/sharan.jpg',
-    desc: 'The visionary architect behind WizTec. A spiritual idealist with an engineer\'s precision, Sharan blends ancient wisdom with digital strategy — channelling numerical science, healing frequencies and internet mastery to transform how individuals and businesses present themselves to the world.',
+    desc: 'The visionary architect behind WizTec. A spiritual idealist with an engineer\'s precision, Sharan blends ancient wisdom with digital strategy - channelling numerical science, healing frequencies and internet mastery to transform how individuals and businesses present themselves to the world.',
   },
   {
     role: 'COO',
     name: 'Ms Tanvi',
     initials: 'T',
     img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609734/site/team/tanvi.jpg',
-    desc: 'Production Head and creative force of WizTec. An ambidextrous multitasker who bridges vision with execution — from Facebook to Instagram projections, Tanvi ensures every concept is brought to life with precision, flair and systematic clarity.',
+    desc: 'Production Head and creative force of WizTec. An ambidextrous multitasker who bridges vision with execution - from Facebook to Instagram projections, Tanvi ensures every concept is brought to life with precision, flair and systematic clarity.',
   },
   {
     role: 'CTO',
     name: 'Tushar Choudary',
     initials: 'TC',
     img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609735/site/team/tushar.jpg',
-    desc: 'Our lens master and visual strategist. A drone pilot, video director and cover designer rolled into one — Tushar captures the world with cinematic precision. From breathtaking aerials to polished brand visuals, his kinaesthetic eye for detail turns every frame into a statement.',
+    desc: 'Our lens master and visual strategist. A drone pilot, video director and cover designer rolled into one - Tushar captures the world with cinematic precision. From breathtaking aerials to polished brand visuals, his kinaesthetic eye for detail turns every frame into a statement.',
   },
   {
     role: 'Web Builder Extraordinaire',
@@ -30,7 +30,7 @@ const team = [
     initials: 'V',
     img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609738/site/team/vidit.png',
     objectPosition: 'center center',
-    desc: 'The digital architect of WizTec. Certified Claude architect and leading GenAI developer — Vidit builds fast, clean and to last, fusing AI into every layer to raise an entire web presence in a day. Meticulous in code, relentless in direction and perpetually in demand. This guy is busy.',
+    desc: 'The digital architect of WizTec. Certified Claude architect and leading GenAI developer - Vidit builds fast, clean and to last, fusing AI into every layer to raise an entire web presence in a day. Meticulous in code, relentless in direction and perpetually in demand. This guy is busy.',
   },
   {
     role: 'AI Robotics & Outreach',
@@ -44,7 +44,7 @@ const team = [
     name: 'Ms Nikita',
     initials: 'N',
     img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609741/site/team/nikita.jpg',
-    desc: 'The voice behind your brand. Nikita crafts content that doesn\'t just inform — it resonates. With a flair for scripts, site management and strategic marketing, she gives your story the articulate, mindful presence it deserves across every digital platform.',
+    desc: 'The voice behind your brand. Nikita crafts content that doesn\'t just inform - it resonates. With a flair for scripts, site management and strategic marketing, she gives your story the articulate, mindful presence it deserves across every digital platform.',
   },
 ]
 
@@ -64,7 +64,7 @@ export default function WizTec() {
           </h1>
           <p className="wiztec-tagline">We Re-Incarnate You on the Web.</p>
           <p className="wiztec-sub">
-            Your authentic digital self — built with colour, strategy and purpose.<br />
+            Your authentic digital self - built with colour, strategy and purpose.<br />
             A website that earns for you while you sleep isn't a luxury. It's a necessity.
           </p>
           <a href="#team" className="wiztec-hero-cta">
@@ -103,18 +103,18 @@ export default function WizTec() {
         <div className="container wiztec-mission-inner">
           <div className="wiztec-mission-divider" />
           <p className="wiztec-mission-text">
-            Creating an authentic digital version of yourself — connecting, banking, broadcasting
-            and converting — is a complex undertaking. The skills required are simply too vast
+            Creating an authentic digital version of yourself - connecting, banking, broadcasting
+            and converting - is a complex undertaking. The skills required are simply too vast
             for any one entrepreneur to master alone.
           </p>
           <p className="wiztec-mission-text">
-            That's why WizTec exists. We are committed to re-incarnating you on the web —
+            That's why WizTec exists. We are committed to re-incarnating you on the web -
             building your digital identity from the ground up, on your own terms and within
             a real budget.
           </p>
           <div className="wiztec-cta-block">
             <p className="wiztec-cta-text">
-              Download our template &amp; questionnaire — then let's talk.
+              Download our template &amp; questionnaire - then let's talk.
             </p>
             <a
               href="https://wa.me/6589220656"
@@ -127,7 +127,7 @@ export default function WizTec() {
             </a>
           </div>
           <p className="wiztec-closing">
-            We Re-Incarnate You on the Web — <em>get jiggy with it.</em>
+            We Re-Incarnate You on the Web - <em>get jiggy with it.</em>
           </p>
         </div>
       </section>

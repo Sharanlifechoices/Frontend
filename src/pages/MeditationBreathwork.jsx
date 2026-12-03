@@ -14,9 +14,9 @@ const whyJoin = [
 ]
 
 const faqItems = [
-  { q: 'Do I need prior meditation or yoga experience?', a: 'Not at all. Sessions are designed to meet you where you are — whether you\'re a complete beginner or have an existing practice. I guide you through every step.' },
-  { q: 'What techniques do you teach?', a: 'I draw from classical practices including Pranayama, Yoga Nidra, Bhastrika, Kapalabhati, Anuloma Viloma and Vedic Mantra Meditation — tailored to what your body and mind need.' },
-  { q: 'How quickly will I feel results?', a: 'Many clients feel a noticeable shift after the very first session — calmer mind deeper breathing and reduced tension. Lasting transformation builds with consistent practice.' },
+  { q: 'Do I need prior meditation or yoga experience?', a: 'Not at all. Sessions are designed to meet you where you are - whether you\'re a complete beginner or have an existing practice. I guide you through every step.' },
+  { q: 'What techniques do you teach?', a: 'I draw from classical practices including Pranayama, Yoga Nidra, Bhastrika, Kapalabhati, Anuloma Viloma and Vedic Mantra Meditation - tailored to what your body and mind need.' },
+  { q: 'How quickly will I feel results?', a: 'Many clients feel a noticeable shift after the very first session - calmer mind deeper breathing and reduced tension. Lasting transformation builds with consistent practice.' },
   { q: 'Is this available as a group session?', a: 'Yes, both private one-on-one sessions and small group sessions are available. Group sessions are great for couples, families or small teams.' },
   { q: 'Can breathwork help with sleep issues?', a: 'Absolutely. Specific pranayama and yoga nidra techniques are highly effective for insomnia, restless sleep and difficulty winding down at night.' },
   { q: 'Are online sessions as effective as in-person?', a: 'Yes. The guided nature of these practices translates very well to video calls. Many of my regular clients attend exclusively online.' },
@@ -31,7 +31,7 @@ export default function MeditationBreathwork() {
             Meditation & Yogic <span className="gradient-text">Breathwork</span>
           </h1>
           <p className="fade-in fade-in-delay-1">
-            Your breath isn't just for surviving — it's your shortcut to thriving.
+            Your breath isn't just for surviving - it's your shortcut to thriving.
           </p>
           <img src={tarcLogo} alt="Maharishi Yoga Peeth" className="hero-logo fade-in fade-in-delay-2" />
           <CertLogos />
@@ -46,13 +46,13 @@ export default function MeditationBreathwork() {
           <div style={{ maxWidth: 800, margin: '0 auto' }}>
             <p className="section-label" style={{ textAlign: 'left' }}>Breathwork</p>
             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', marginBottom: 40, fontWeight: 700, textAlign: 'left', lineHeight: 1.3 }}>
-              Your Breath Isn't Just for Surviving —{' '}
+              Your Breath Isn't Just for Surviving -{' '}
               <span className="gradient-text">It's Your Shortcut to Thriving.</span>
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
                 In a fast-paced world that never stops, your breath is the one tool that can bring
-                you back to balance — instantly.
+                you back to balance - instantly.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
                 Through his Meditation & Yogic Breathwork sessions, Sharan guides you into a deeper
@@ -63,13 +63,13 @@ export default function MeditationBreathwork() {
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
                 Whether you're managing stress, recovering from burnout or simply feeling emotionally
-                stuck — these techniques are proven to calm the nervous system, increase oxygen flow
+                stuck - these techniques are proven to calm the nervous system, increase oxygen flow
                 to the brain and enhance mental clarity.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
                 Each session includes breath-led grounding, subtle body awareness and guided
                 meditation with sound (including mantra and vibration-based practices) to awaken
-                your energy centers — especially the Muladhara (root) Chakra, which governs
+                your energy centers - especially the Muladhara (root) Chakra, which governs
                 stability and vitality.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
@@ -117,11 +117,11 @@ export default function MeditationBreathwork() {
         <div className="container">
           <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', marginBottom: 20 }}>
-              Sharan's approach is gentle, grounded and accessible — whether you're seated in
+              Sharan's approach is gentle, grounded and accessible - whether you're seated in
               Padmasana or on a chair. It's not about perfection. It's about presence.
             </p>
             <p style={{ fontStyle: 'italic', color: 'var(--accent-gold)', fontSize: '1.15rem', lineHeight: 1.8, margin: 0 }}>
-              "Let your breath become your medicine."
+              Let your breath become your medicine.
             </p>
           </div>
         </div>

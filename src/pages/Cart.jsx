@@ -83,7 +83,7 @@ function Receipt({ result }) {
               <ul className="cart-receipt-items">
                 {order.items.map((i, n) => (
                   <li key={`${i.item_id}-${n}`}>
-                    <span>{i.title}{i.subtitle ? ` — ${i.subtitle}` : ''}
+                    <span>{i.title}{i.subtitle ? ` - ${i.subtitle}` : ''}
                       {i.preferred_date && <em> · {niceDate(i.preferred_date)}, {i.preferred_time} SGT (to be confirmed)</em>}
                     </span>
                     {i.pdf_url && <a href={i.pdf_url} target="_blank" rel="noopener noreferrer">Download PDF</a>}

@@ -32,14 +32,14 @@ export default function BookDetail() {
 
         <div className={`bd-hero${wide ? ' bd-hero--wide' : ''}`}>
           <div className="bd-cover-wrap">
-            <img src={book.cover} alt={`${book.title} — ${book.subtitle}`} className={`bd-cover${wide ? ' bd-cover--wide' : ''}`} />
+            <img src={book.cover} alt={`${book.title} - ${book.subtitle}`} className={`bd-cover${wide ? ' bd-cover--wide' : ''}`} />
           </div>
 
           <div className="bd-info">
             <span className="section-label">{book.numberLabel}</span>
             <p className="bd-welcome">{book.welcome}</p>
             <h1 className="bd-title">
-              {book.title} — <span className="gradient-text">{book.subtitle}</span>
+              {book.title} - <span className="gradient-text">{book.subtitle}</span>
             </h1>
             <p className="bd-description">{book.description}</p>
 

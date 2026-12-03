@@ -46,7 +46,7 @@ export default function ChakraReading() {
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
                 This isn't just symbolic theory. It's a practical exploration of how your body,
-                emotions and spirit are energetically wired — and how understanding that wiring
+                emotions and spirit are energetically wired - and how understanding that wiring
                 can bring clarity, calm and strength into your daily life.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
@@ -94,14 +94,14 @@ export default function ChakraReading() {
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
               His work is rooted in over 1000 hours of certified Hatha-Vinyasa Yoga training in
               the Himalayas and decades of dedicated pilgrimages to sacred temples across India and
-              Kathmandu — including the transformative experience of attending the Maha Kumbh, a
+              Kathmandu - including the transformative experience of attending the Maha Kumbh, a
               powerful convergence of spiritual energies. It draws from a living lineage of ancient
               traditions, blending disciplined spiritual practice with research into ancient sciences
               and insights into energetic healing.
             </p>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
               Whether you're navigating emotional stress, repeating life patterns or seeking a
-              deeper connection to self, this reading reveals what's already within you — and how
+              deeper connection to self, this reading reveals what's already within you - and how
               to bring it into harmony.
             </p>
           </div>
@@ -141,8 +141,8 @@ export default function ChakraReading() {
         <div className="container">
           <div className="intro-content">
             <p style={{ fontStyle: 'italic', color: 'var(--accent-gold)', fontSize: '1.15rem', marginBottom: 28, lineHeight: 1.8 }}>
-              "In a world that pulls us outward, your Chakras are the path back inward — to clarity,
-              vitality, and true presence."
+              In a world that pulls us outward, your Chakras are the path back inward - to clarity,
+              vitality, and true presence.
             </p>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('open-contact'))}

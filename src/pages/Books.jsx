@@ -34,7 +34,7 @@ function MyKarmicBox({ user }) {
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 24, lineHeight: 1.65 }}>
         Born {niceDate(user.dob)}. This book was written for you.
       </p>
-      <Link to={`/books/${mine}`} style={goldButton}>View your book — Book {mine} <FaArrowRight /></Link>
+      <Link to={`/books/${mine}`} style={goldButton}>View your book - Book {mine} <FaArrowRight /></Link>
     </div>
   )
 }
@@ -75,7 +75,7 @@ function KarmicCalculator() {
             Discover Your <span className="gradient-text">Karmic Number</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginBottom: 36, lineHeight: 1.7 }}>
-            Enter your date of birth — we'll reveal which of Sharan's books was written for you.
+            Enter your date of birth - we'll reveal which of Sharan's books was written for you.
           </p>
 
           {ready && user && <MyKarmicBox user={user} />}
@@ -129,7 +129,7 @@ function KarmicCalculator() {
                   The universe has a book written just for you. Explore the blueprint of your life path.
                 </p>
                 <Link to={`/books/${karmic}`} style={goldButton}>
-                  View Book {karmic} — Your Karmic Book <FaArrowRight />
+                  View Book {karmic} - Your Karmic Book <FaArrowRight />
                 </Link>
               </div>
             )}

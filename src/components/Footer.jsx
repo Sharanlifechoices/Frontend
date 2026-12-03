@@ -37,7 +37,7 @@ export default function Footer() {
               <FaEnvelope /> support@my-lifechoices.com
             </a>
             <Link to="/wiztec" className="footer-contact-item footer-wiztec-link">
-              <FaGlobe /> <span><strong>WizTec</strong> — We Re-Incarnate You on the Web</span>
+              <FaGlobe /> <span><strong>WizTec</strong> - We Re-Incarnate You on the Web</span>
             </Link>
             <div className="footer-socials">
               <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>

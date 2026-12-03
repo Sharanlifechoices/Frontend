@@ -69,7 +69,7 @@ function UserDetail({ id, onClose, onChanged }) {
         {data && (
           <>
             <h3>{data.user.full_name || data.user.email}</h3>
-            <p className="ad-muted">{data.user.email} · {data.user.phone || 'no phone'} · born {data.user.dob ? niceDate(data.user.dob) : '—'} · joined {when(data.user.created_at)}</p>
+            <p className="ad-muted">{data.user.email} · {data.user.phone || 'no phone'} · born {data.user.dob ? niceDate(data.user.dob) : '-'} · joined {when(data.user.created_at)}</p>
             <p><Badge tone={data.user.email_verified ? 'ok' : 'warn'}>{data.user.email_verified ? 'verified' : 'unverified'}</Badge> <Badge tone={data.user.is_unsubscribed ? 'bad' : 'ok'}>{data.user.is_unsubscribed ? 'unsubscribed' : 'subscribed'}</Badge></p>
 
             <h4>Set a new password</h4>
@@ -138,9 +138,9 @@ export default function UsersTab() {
                 <tbody>
                   {data.users.map((u) => (
                     <tr key={u.user_id} className={`ad-clickable ${selected === u.user_id ? 'ad-row-edited' : ''}`} onClick={() => setSelected(u.user_id)}>
-                      <td><strong>{u.full_name || '—'}</strong></td>
+                      <td><strong>{u.full_name || '-'}</strong></td>
                       <td>{u.email}</td>
-                      <td>{u.phone || '—'}</td>
+                      <td>{u.phone || '-'}</td>
                       <td>{when(u.created_at)}</td>
                       <td>{!u.email_verified && <Badge tone="warn">unverified</Badge>} {u.is_unsubscribed && <Badge tone="bad">unsub</Badge>}</td>
                     </tr>

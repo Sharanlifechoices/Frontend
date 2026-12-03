@@ -23,4 +23,4 @@ export function useAdminLoad(loader) {
 
 export const STATUS_TONE = { paid: 'ok', confirmed: 'ok', sent: 'ok', pending: 'warn', sending: 'warn', partial: 'warn', created: 'muted', draft: 'muted', failed: 'bad', cancelled: 'bad' }
 
-export const when = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')
+export const when = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-')
