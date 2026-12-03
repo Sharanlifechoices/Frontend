@@ -118,7 +118,7 @@ function Setup({ data }) {
     !s.contact_leads && 'The Contact Us leads table does not exist yet (same database update 0018).',
     !s.ga4 && (data.ga4?.error || 'Google Analytics is not connected yet, so visitor numbers are missing.'),
     !s.mira && (data.mira?.error || 'Mira (ElevenLabs) is not connected yet, so her conversations are not counted.'),
-    'WhatsApp chats are not recorded yet (needs Twilio). Clicks on the WhatsApp buttons are counted once Google Analytics is connected.',
+    !s.whatsapp && (data.whatsapp?.error || 'WhatsApp chats are not connected yet (Telnyx, keeping your number and the phone app). Clicks on the WhatsApp buttons are counted by Google Analytics.'),
   ].filter(Boolean)
   return (
     <details className="ins-setup">
@@ -163,6 +163,8 @@ function Insights({ data, openTab }) {
   const ga = data.ga4 || {}
   const mira = data.mira || {}
   const waClicks = ga.events?.whatsapp_click
+  const wa = data.whatsapp || {}
+  const waEvery = (wa.series || []).length > 8 ? Math.ceil(wa.series.length / 6) : 1
 
   return (
     <>
@@ -243,7 +245,7 @@ function Insights({ data, openTab }) {
           <Columns height={90} aria="Birthdays per month" points={b.by_month.map((v, i) => ({ label: MONTHS[i], parts: [{ value: v, cls: 'ins-c5' }] }))} />
         </Card>
 
-        <Card title="Emails and WhatsApp" note="Every email the website sends is counted from the day this update goes live. WhatsApp chats need Twilio (planned with Mira).">
+        <Card title="Emails" note="Every email the website sends, counted since 3 Dec 2026.">
           {data.emails.length === 0 ? <p className="ins-muted">No emails recorded in this period yet.</p> : (
             <div className="ad-table-wrap">
               <table className="ad-table">
@@ -253,7 +255,7 @@ function Insights({ data, openTab }) {
             </div>
           )}
           {data.newsletter.campaigns > 0 && <p className="ins-muted">Newsletters: {data.newsletter.campaigns} sent to {n(data.newsletter.sent)} people ({n(data.newsletter.failed)} failed).</p>}
-          <p className="ins-muted">WhatsApp button clicks: {waClicks !== undefined ? n(waClicks) : 'counted once Google Analytics is connected'}. Chats: not recorded yet.</p>
+          <p className="ins-muted">WhatsApp button clicks on the website: {waClicks !== undefined ? n(waClicks) : 'counted once Google Analytics is connected'}.</p>
         </Card>
 
         <Card title="Follow-ups" note="Retreat enquiries and Contact Us leads by where they stand right now.">
@@ -287,10 +289,29 @@ function Insights({ data, openTab }) {
             </>
           ) : mira.error ? <p className="ad-error">{mira.error}</p> : null}
         </Card>
+
+        <Card title="WhatsApp chats" tag={!wa.configured && <Tag tone="soon">Not connected yet</Tag>}
+          note={wa.configured ? 'One-to-one chats on your WhatsApp Business number (groups are never included). No message text or phone numbers are stored.' : 'Shows chats per day, new WhatsApp contacts, customers among them and how fast they get an answer once WhatsApp is connected.'}>
+          {wa.configured && !wa.error ? (
+            <>
+              <div className="ins-minis">
+                <div><span className="ins-kpi-label">Messages received</span><span className="ins-kpi-value">{n(wa.messages_in)}</span><Change value={wa.messages_in} previous={wa.messages_in_previous} /></div>
+                <div><span className="ins-kpi-label">People who wrote</span><span className="ins-kpi-value">{n(wa.people)}</span><span className="ins-change">{n(wa.customers)} known customers or leads</span></div>
+                <div><span className="ins-kpi-label">New WhatsApp contacts</span><span className="ins-kpi-value">{n(wa.new_contacts)}</span></div>
+                <div><span className="ins-kpi-label">Answered within 24 h</span><span className="ins-kpi-value">{wa.answered_24h_pct ?? '-'}{wa.answered_24h_pct != null && '%'}</span>
+                  <span className={`ins-change ${wa.waiting_over_24h ? 'ins-down' : ''}`}>{wa.median_reply_minutes != null ? `usual reply ${wa.median_reply_minutes < 60 ? `${Math.round(wa.median_reply_minutes)} min` : `${(wa.median_reply_minutes / 60).toFixed(1)} h`}` : 'no replies yet'}{wa.waiting_over_24h ? ` · ${wa.waiting_over_24h} waiting over 24 h` : ''}</span></div>
+              </div>
+              <Legend items={[{ label: 'Received', cls: 'ins-c4' }, { label: 'Sent', cls: 'ins-c5' }]} />
+              <Columns stacked labelEvery={waEvery} aria="WhatsApp messages over time"
+                points={(wa.series || []).map((p) => ({ label: p.label, parts: [{ value: p.in, cls: 'ins-c4' }, { value: p.out, cls: 'ins-c5' }] }))} />
+              <p className="ins-muted">Sent: {n(wa.messages_out)} ({n(wa.from_phone)} typed on your phone).</p>
+            </>
+          ) : wa.error ? <p className="ad-error">{wa.error}</p> : null}
+        </Card>
       </div>
 
       <Setup data={data} />
-      <p className="ins-muted ins-center">Updated {when(data.generated_at)}. Visitor and Mira numbers refresh every 15 to 30 minutes.</p>
+      <p className="ins-muted ins-center">Updated {when(data.generated_at)}. Visitor and Mira numbers refresh every 15 to 30 minutes; WhatsApp is live.</p>
     </>
   )
 }
