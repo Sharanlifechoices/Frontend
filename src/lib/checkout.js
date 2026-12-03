@@ -3,6 +3,7 @@
 // The server creates the order and decides the price; the browser only opens the Razorpay window and
 // then asks the server to verify the signature. The UI shows "paid" only after the server confirms it,
 // and if the confirmation call is lost the Razorpay webhook still settles the order server-side.
+import { getAttribution } from './attribution'
 import { api, ApiError } from './api'
 
 const SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js'
@@ -80,5 +81,5 @@ async function runCheckout(createOrder) {
   return verified ? { status: 'paid', order: verified } : { status: 'pending' }
 }
 
-export const checkoutCart = () => runCheckout(() => api.post('/checkout'))
-export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', body))
+export const checkoutCart = () => runCheckout(() => api.post('/checkout', { attribution: getAttribution() }))
+export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', { ...body, attribution: getAttribution() }))

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { getAttribution } from '../lib/attribution'
 import { api } from '../lib/api'
 import { useAuth } from '../context/auth-context'
 import { track } from '../lib/analytics'
@@ -45,7 +46,7 @@ export default function RetreatEnquiryForm() {
     if (Object.keys(found).length) return
     setBusy(true)
     try {
-      await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null }, { auth: false })
+      await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null, attribution: getAttribution() }, { auth: false })
       track('generate_lead', { form: 'retreat_enquiry' })
       if (form.marketing_consent) track('newsletter_signup', { method: 'retreat_enquiry' })
       setDone(true)

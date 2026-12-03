@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { getAttribution } from '../lib/attribution'
 import { api, session } from '../lib/api'
 import { AuthContext } from './auth-context'
 
@@ -41,7 +42,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   const signup = useCallback(async (form) => {
-    const res = await api.post('/auth/signup', form, { auth: false })
+    const res = await api.post('/auth/signup', { ...form, attribution: getAttribution() }, { auth: false })
     pendingRef.current = { email: form.email.trim().toLowerCase(), password: form.password }
     return res
   }, [])

@@ -142,3 +142,8 @@
     font-size: 0.95rem;
   }
 }
+
+/* Consent tick boxes (wording stored with each lead in the CRM) */
+.contact-check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0; color: var(--text-secondary, #b0adc8); font-size: 0.82rem; line-height: 1.45; cursor: pointer; text-align: left; }
+.contact-check input { margin-top: 2px; width: 18px; height: 18px; flex: none; accent-color: var(--accent-gold, #d4a853); }
+.contact-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
