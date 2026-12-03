@@ -4,8 +4,8 @@ import './CertLogos.css'
 const LOGOS = [
   { img: '/logos/rys200.png', alt: 'RYS 200 Yoga Alliance', title: '24 Day TTC200', to: '/courses/ttc200' },
   { img: '/logos/retreat500.png', alt: 'Retreats RYS 500 Yoga Alliance', title: '10 Day Retreat', to: '/courses/retreat-10-day', accent: true },
-  { img: '/logos/rys300.png', alt: 'RYS 300 Yoga Alliance', title: '24 Day TTC300', to: '/courses/ttc300' },
-  { img: '/logos/rys500.png', alt: 'RYS 500 Yoga Alliance', title: '24 Day TTC500', to: '/courses/ttc500' },
+  { img: '/logos/rys300.png', alt: 'RYS 300 Yoga Alliance', title: '28 Day TTC300', to: '/courses/ttc300' },
+  { img: '/logos/rys500.png', alt: 'RYS 500 Yoga Alliance', title: '56 Day TTC500', to: '/courses/ttc500' },
   { img: '/logos/shri-tantra.png', alt: 'Shri Tantra', title: 'Shri Tantra', to: '/courses/tantra' },
 ]
 

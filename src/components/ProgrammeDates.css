@@ -1,0 +1,93 @@
+.programme-dates {
+  padding: 80px 0;
+  background: rgba(5, 5, 20, 0.5);
+  text-align: center;
+}
+
+.programme-grid {
+  list-style: none;
+  margin: 40px auto 0;
+  padding: 0;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.programme-card {
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.programme-days {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-gold, #d4a853);
+  font-weight: 600;
+}
+
+.programme-name {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.programme-when {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #b8b8d0);
+  min-height: 2.7em;
+}
+
+.programme-prices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.programme-prices > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: rgba(212, 168, 83, 0.08);
+}
+
+.programme-room {
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary, #b8b8d0);
+}
+
+.programme-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f0cc73;
+}
+
+.programme-note {
+  margin: 24px auto 0;
+  max-width: 680px;
+  color: var(--text-secondary, #b8b8d0);
+  line-height: 1.7;
+}
+
+.programme-note a { color: #f0cc73; }
+
+@media (max-width: 960px) {
+  .programme-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .programme-grid { grid-template-columns: 1fr; }
+}
