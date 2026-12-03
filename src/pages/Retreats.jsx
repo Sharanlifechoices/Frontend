@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { api } from '../lib/api'
 import RetreatEnquiryForm from '../components/RetreatEnquiryForm'
-import MiraBanner from '../components/MiraBanner'
 import { programme, euros, PROGRAMME_CURRENCY } from '../data/programmes'
 import './ServicePage.css'
 import './Gallery.css'
@@ -33,8 +32,6 @@ export default function Retreats() {
           </p>
         </div>
       </section>
-
-      <MiraBanner />
 
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
         <div className="container">
