@@ -22,7 +22,7 @@ export default function ContactUs() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const text = `*New Enquiry — My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}`
+    const text = `*New Enquiry - My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}`
     track('generate_lead', { form: 'contact_whatsapp' })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank')
     setSent(true)

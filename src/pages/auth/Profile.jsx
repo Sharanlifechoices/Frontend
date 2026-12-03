@@ -36,7 +36,7 @@ function Orders() {
           <ul>
             {o.items.map((i, n) => (
               <li key={`${i.item_id}-${n}`}>
-                {i.title}{i.subtitle ? ` — ${i.subtitle}` : ''}
+                {i.title}{i.subtitle ? ` - ${i.subtitle}` : ''}
                 {i.preferred_date && <span className="auth-hint"> · {niceDate(i.preferred_date)}, {i.preferred_time} SGT (to be confirmed)</span>}
                 {i.pdf_url && <> · <a href={i.pdf_url} target="_blank" rel="noopener noreferrer">Download PDF</a></>}
               </li>

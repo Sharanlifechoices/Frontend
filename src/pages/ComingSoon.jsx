@@ -17,7 +17,7 @@ export default function ComingSoon({ title }) {
         <h1 className="cs-title">{displayTitle}</h1>
 
         <p className="cs-desc">
-          We're working on something special. This content will be available soon — stay tuned.
+          We're working on something special. This content will be available soon - stay tuned.
         </p>
 
         <div className="cs-divider" />

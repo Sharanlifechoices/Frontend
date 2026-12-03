@@ -117,7 +117,7 @@ const services = [
   {
     img: '/covers/books-spread.jpg',
     title: 'Books',
-    desc: 'Discover written wisdom — numerology insights and life guidance distilled into pages you can return to anytime.',
+    desc: 'Discover written wisdom - numerology insights and life guidance distilled into pages you can return to anytime.',
     link: '/books',
     accent: '#ec4899',
   },
@@ -137,7 +137,7 @@ const testimonials = [
     stars: 5,
   },
   {
-    text: 'After the BioGeometry adjustments, our home felt completely different — calmer, lighter. Even the kids noticed the change.',
+    text: 'After the BioGeometry adjustments, our home felt completely different - calmer, lighter. Even the kids noticed the change.',
     name: 'S.T.',
     context: 'Home Energy',
     stars: 5,
@@ -182,11 +182,11 @@ export default function Home() {
     return () => clearInterval(timerRef.current)
   }, [])
 
-  // Creates (or re-creates) the YT player. `muteFlag` false = attempt unmuted playback —
+  // Creates (or re-creates) the YT player. `muteFlag` false = attempt unmuted playback -
   // only succeeds if invoked from a real user gesture (see toggleMute) or if the
   // browser's autoplay policy happens to allow it; onReady always syncs isMuted to
   // whatever the player actually ended up doing, since browsers may force-mute regardless.
-  // `tryUnmuteOnReady` = attempt event.target.unMute() right after ready — used only for
+  // `tryUnmuteOnReady` = attempt event.target.unMute() right after ready - used only for
   // the initial page-load mount, where we must request mute:1 (browsers refuse to
   // autoplay at all, not just force-mute, if autoplay is requested unmuted with no prior
   // user gesture) but still want sound if the browser's per-site engagement heuristics
@@ -207,7 +207,7 @@ export default function Home() {
       },
       events: {
         onReady: (e) => {
-          if (tryUnmuteOnReady) { try { e.target.unMute() } catch { /* engagement heuristics denied it — stays muted */ } }
+          if (tryUnmuteOnReady) { try { e.target.unMute() } catch { /* engagement heuristics denied it - stays muted */ } }
           setIsMuted(e.target.isMuted())
         },
         onStateChange: (e) => {
@@ -218,14 +218,14 @@ export default function Home() {
             videoPlayingRef.current = false
             startTimerRef.current?.()
           }
-          // BUFFERING (3) — keep timer paused, do nothing
+          // BUFFERING (3) - keep timer paused, do nothing
         },
       },
     })
   }
 
   // Muted → unmuted: player.unMute() via postMessage on an already-created player is
-  // blocked by browser autoplay policy — destroying and recreating it *inside* the
+  // blocked by browser autoplay policy - destroying and recreating it *inside* the
   // click handler keeps it tied to the user gesture, which browsers do allow.
   const unmuteViaRecreate = () => {
     const t = ytPlayerRef.current?.getCurrentTime?.() || 0
@@ -249,9 +249,9 @@ export default function Home() {
     }
   }
 
-  // YouTube IFrame API — pause auto-slide while video plays, resume on pause/end
+  // YouTube IFrame API - pause auto-slide while video plays, resume on pause/end
   useEffect(() => {
-    // Must request mute:1 here — browsers refuse to autoplay at all (not just force-mute)
+    // Must request mute:1 here - browsers refuse to autoplay at all (not just force-mute)
     // if autoplay is requested unmuted with no prior user gesture. Start muted so playback
     // reliably begins, then opportunistically try to unmute right after.
     const setupPlayer = () => createPlayer(true, 0, true)
@@ -309,15 +309,15 @@ export default function Home() {
             transition: transEnabled ? 'transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none',
           }}
         >
-          <SlideBook />       {/* clone — position 0 */}
+          <SlideBook />       {/* clone - position 0 */}
           <SlideVideo
             isMuted={isMuted}
             containerRef={ytContainerRef}
             onToggleMute={toggleMute}
-          /> {/* real — position 1 */}
-          <SlideNumerology /> {/* real  — position 2 */}
-          <SlideBook />       {/* real  — position 3 */}
-          <SlideVideo playerId="yt-player-clone" /> {/* clone — position 4, no player */}
+          /> {/* real - position 1 */}
+          <SlideNumerology /> {/* real  - position 2 */}
+          <SlideBook />       {/* real  - position 3 */}
+          <SlideVideo playerId="yt-player-clone" /> {/* clone - position 4, no player */}
         </div>
 
         {/* Dots */}
@@ -340,7 +340,7 @@ export default function Home() {
           <span className="section-label">Services</span>
           <h2 className="section-title">What I <span className="gradient-text">Do</span></h2>
           <p className="section-subtitle">
-            Four transformative pathways to clarity — each rooted in ancient wisdom, refined for your modern life.
+            Four transformative pathways to clarity - each rooted in ancient wisdom, refined for your modern life.
           </p>
           <div className="services-grid">
             {services.map((s, i) => (

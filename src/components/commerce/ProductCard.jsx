@@ -11,7 +11,7 @@ import './Commerce.css'
 export default function ProductCard({ to, cover, label, title, subtitle, item, comingSoon = false, wide = false }) {
   return (
     <article className="book-card">
-      <Link to={to} className={`book-card-cover${wide ? ' book-card-cover--wide' : ''}`} aria-label={subtitle ? `${title} — ${subtitle}` : title}>
+      <Link to={to} className={`book-card-cover${wide ? ' book-card-cover--wide' : ''}`} aria-label={subtitle ? `${title} - ${subtitle}` : title}>
         <img src={cover} alt="" loading="lazy" />
         {comingSoon && <span className="book-card-badge">Coming soon</span>}
       </Link>

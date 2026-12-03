@@ -96,7 +96,7 @@ function Login({ onSuccess }) {
       <div className="admin-login-card">
         <div className="admin-lock-icon">🔐</div>
         <h2 className="admin-login-title">Admin Panel</h2>
-        <p className="admin-login-sub">My LifeChoices — Sharan</p>
+        <p className="admin-login-sub">My LifeChoices - Sharan</p>
 
         {step === 'password' && (
           <form onSubmit={sendCode}>

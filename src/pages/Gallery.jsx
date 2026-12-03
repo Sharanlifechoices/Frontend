@@ -45,7 +45,7 @@ export default function Gallery() {
             </div>
           ) : items.length === 0 ? (
             <div className="gallery-empty">
-              <p>No images yet — check back soon.</p>
+              <p>No images yet - check back soon.</p>
             </div>
           ) : (
             <div className="gallery-grid">

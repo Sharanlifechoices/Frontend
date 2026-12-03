@@ -20,7 +20,7 @@ export default function About() {
           <div className="about-img-wrap">
             <img
               src="https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_900,c_limit/v1781609493/site/about/sharan.jpg"
-              alt="Sharan — Master LifeChoice Analyst"
+              alt="Sharan - Master LifeChoice Analyst"
               className="about-portrait"
               fetchPriority="high"
             />
@@ -65,7 +65,7 @@ export default function About() {
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                I've walked a path most would never imagine — first as a military officer, an elite
+                I've walked a path most would never imagine - first as a military officer, an elite
                 operations specialist and now as a guide, helping people unlock their clarity and
                 purpose through ancient wisdom and modern energy work.
               </p>
@@ -92,7 +92,7 @@ export default function About() {
               </blockquote>
 
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                I shifted my focus inward — away from outer battlefields downrange, to the inner
+                I shifted my focus inward - away from outer battlefields downrange, to the inner
                 landscape of consciousness. What began as a self-healing journey turned into a
                 lifelong calling.
               </p>
@@ -102,7 +102,7 @@ export default function About() {
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
                 I also studied Advanced Vedic and Chinese Numerology, developing my own powerful
-                LifeChoice Analytics™ system — a Human Profiling tool to decode an individual's life
+                LifeChoice Analytics™ system - a Human Profiling tool to decode an individual's life
                 blueprint for greater insight, success, harmony and clarity.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
@@ -152,12 +152,12 @@ export default function About() {
         <div className="container">
           <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
             <p style={{ fontStyle: 'italic', color: 'var(--accent-gold)', fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', lineHeight: 1.8, marginBottom: 24 }}>
-              "Clarity isn't a luxury — it's your birthright."
+              Clarity isn't a luxury - it's your birthright.
             </p>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, fontSize: '1rem' }}>
-              Whether you're a parent, professional, student or seeker — my mission is simple:
+              Whether you're a parent, professional, student or seeker - my mission is simple:
               to guide you back to your core. Not by predicting your future but by helping you
-              create it — with precision, confidence and peace of mind.
+              create it - with precision, confidence and peace of mind.
             </p>
           </div>
         </div>

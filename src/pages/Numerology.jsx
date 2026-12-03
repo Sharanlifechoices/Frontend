@@ -11,9 +11,9 @@ const whoIHelp = [
 
 const faqItems = [
   { q: 'What type of numerology do you practice?', a: 'I combine Vedic and Chinese numerology with grid-based profiling for a comprehensive character and life-path analysis that goes deeper than traditional methods.' },
-  { q: 'Do I need to prepare anything before a session?', a: 'Just your full birthdate and the name on your birth certificate. No prior knowledge of numerology is needed — I guide you through everything.' },
+  { q: 'Do I need to prepare anything before a session?', a: 'Just your full birthdate and the name on your birth certificate. No prior knowledge of numerology is needed - I guide you through everything.' },
   { q: 'Is this about predicting the future?', a: 'Not at all. Numerology reveals patterns tendencies and timing in your life. It helps you make better-informed decisions rather than telling you what will happen.' },
-  { q: 'How long is a session?', a: 'A typical numerology session runs 60–90 minutes. It\'s thorough and personalized — not a generic reading.' },
+  { q: 'How long is a session?', a: 'A typical numerology session runs 60-90 minutes. It\'s thorough and personalized - not a generic reading.' },
   { q: 'Can numerology help with my child\'s education decisions?', a: 'Absolutely. Understanding your child\'s numerical profile can reveal their natural strengths, learning style and what kind of environment helps them thrive.' },
   { q: 'Is this available online?', a: 'Yes, sessions are available both in-person (Singapore) and via video call for clients anywhere in the world.' },
   { q: 'What is the session fee?', a: 'Sessions are priced at $96 and typically last one hour. If the conversation naturally runs longer or includes an additional person, that can be discussed and arranged during the session itself.' },
@@ -45,10 +45,10 @@ export default function Numerology() {
                 numerology with a unique grid-based profiling system to decode the blueprint of your life.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                This isn't just number crunching. It's deep character analysis — designed to reveal
+                This isn't just number crunching. It's deep character analysis - designed to reveal
                 your personality patterns natural strengths, emotional tendencies and even the timing
                 of key life events. My custom-designed grids blend numerology with character archetypes
-                and behavioural insights to map out your life cycles — giving you clarity on where you
+                and behavioural insights to map out your life cycles - giving you clarity on where you
                 are, what's influencing you and what's coming next.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
@@ -59,8 +59,8 @@ export default function Numerology() {
                 decisions.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                My sessions also dive into relationship dynamics — whether it's between partners,
-                parents and children or team members — offering practical understanding of compatibility
+                My sessions also dive into relationship dynamics - whether it's between partners,
+                parents and children or team members - offering practical understanding of compatibility
                 and communication patterns.
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
@@ -79,7 +79,7 @@ export default function Numerology() {
                 fontStyle: 'italic',
                 lineHeight: 1.7,
               }}>
-                In a world full of noise and confusion, numerology is your personal GPS — showing you
+                In a world full of noise and confusion, numerology is your personal GPS - showing you
                 not just who you are, but who you're becoming.
               </blockquote>
             </div>

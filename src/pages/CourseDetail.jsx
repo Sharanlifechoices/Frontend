@@ -31,14 +31,14 @@ export default function CourseDetail() {
 
         <div className="bd-hero bd-hero--wide">
           <div className="bd-cover-wrap">
-            <img src={course.cover} alt={`${course.title} — ${course.subtitle}`} className="bd-cover bd-cover--wide" />
+            <img src={course.cover} alt={`${course.title} - ${course.subtitle}`} className="bd-cover bd-cover--wide" />
           </div>
 
           <div className="bd-info">
             <span className="section-label">{course.label}</span>
             <p className="bd-welcome">{course.tagline}</p>
             <h1 className="bd-title">
-              {course.title} — <span className="gradient-text">{course.subtitle}</span>
+              {course.title} - <span className="gradient-text">{course.subtitle}</span>
             </h1>
             <p className="bd-description">{course.description}</p>
 

@@ -54,7 +54,7 @@ export default function AvailabilityTab() {
     <div className="ad-section">
       <div className="ad-toolbar">
         <button className="ad-btn" onClick={() => setOffset((o) => o - 1)} disabled={offset <= 0}>← Previous week</button>
-        <strong>{dayLabel(days[0])} – {dayLabel(days[6])}</strong>
+        <strong>{dayLabel(days[0])} - {dayLabel(days[6])}</strong>
         <button className="ad-btn" onClick={() => setOffset((o) => o + 1)}>Next week →</button>
       </div>
       <p className="ad-muted">Click a time to block it (red) or open it again. Booked times (confirmed bookings) are shown in gold and are always unavailable. Times are Singapore time.</p>

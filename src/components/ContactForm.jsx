@@ -46,7 +46,7 @@ export default function ContactForm({ onClose }) {
               Let's Connect
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 28 }}>
-              Reach out — it's completely free, no obligations.
+              Reach out - it's completely free, no obligations.
             </p>
 
             <form onSubmit={handleSubmit}>

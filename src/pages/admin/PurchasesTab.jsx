@@ -67,8 +67,8 @@ export default function PurchasesTab() {
                   <Fragment key={o.id}>
                     <tr className="ad-clickable" onClick={() => setOpen(open === o.id ? null : o.id)}>
                       <td>{when(o.paid_at || o.created_at)}</td>
-                      <td><strong>{o.customer_name || '—'}</strong><br /><span className="ad-muted">{o.email}</span></td>
-                      <td>{o.order_items.map((i) => i.title + (i.subtitle ? ` — ${i.subtitle}` : '')).join(', ')}</td>
+                      <td><strong>{o.customer_name || '-'}</strong><br /><span className="ad-muted">{o.email}</span></td>
+                      <td>{o.order_items.map((i) => i.title + (i.subtitle ? ` - ${i.subtitle}` : '')).join(', ')}</td>
                       <td>{formatMoney(o.total_minor, o.currency)}</td>
                       <td><Badge tone={STATUS_TONE[o.status]}>{o.status}</Badge></td>
                       <td className="ad-muted">{open === o.id ? '▲' : '▼'}</td>
@@ -78,7 +78,7 @@ export default function PurchasesTab() {
                         <td colSpan={6}>
                           <ul className="ad-list">
                             {o.order_items.map((i) => (
-                              <li key={i.id}>{i.title}{i.subtitle ? ` — ${i.subtitle}` : ''} · {formatMoney(i.price_minor, i.currency)}
+                              <li key={i.id}>{i.title}{i.subtitle ? ` - ${i.subtitle}` : ''} · {formatMoney(i.price_minor, i.currency)}
                                 {i.preferred_date && <> · {niceDate(i.preferred_date)}, {i.preferred_time} SGT</>}
                               </li>
                             ))}
