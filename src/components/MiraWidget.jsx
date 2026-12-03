@@ -11,24 +11,26 @@ const MIRA_AGENT_ID = import.meta.env.VITE_MIRA_AGENT_ID || 'agent_9601m8x7e4j3f
 const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.28.1/dist/index.js'
 
 const TEXT = JSON.stringify({
-  main_label: "Namaste, I'm Mira. How can I help?",
+  main_label: "Namaste, I'm Mira.",
   start_call: 'Speak with Mira',
 })
 
 // Navy and gold theme to match the site, plus Mira's artwork on the closed card.
 // The widget draws inside its own shadow root, so the styles are added there.
 const THEME_CSS = `
-:host {
-  --el-base: #101a45; --el-base-hover: #1a2760; --el-base-active: #22306f;
-  --el-base-border: #3a4a8a; --el-base-subtle: #c9cbe6; --el-base-primary: #f7ecd0;
-  --el-accent: #f2b93b; --el-accent-hover: #f6c85c; --el-accent-active: #e0a52a;
-  --el-accent-border: #f2b93b; --el-accent-primary: #1a1240;
+:host, * {
+  --el-base: #101a45 !important; --el-base-hover: #1a2760 !important;
+  --el-base-active: #22306f !important; --el-base-border: #3a4a8a !important;
+  --el-base-subtle: #c9cbe6 !important; --el-base-primary: #f7ecd0 !important;
+  --el-accent: #f2b93b !important; --el-accent-hover: #f6c85c !important;
+  --el-accent-active: #e0a52a !important; --el-accent-border: #f2b93b !important;
+  --el-accent-primary: #1a1240 !important;
 }
 .rounded-sheet.cursor-pointer {
-  --mira-w: min(360px, calc(100vw - 48px));
+  --mira-w: min(300px, calc(100vw - 48px));
   position: relative;
   width: var(--mira-w);
-  padding-top: calc(var(--mira-w) / 2 + 8px);
+  padding-top: calc(var(--mira-w) / 2.6 + 4px);
   background: linear-gradient(180deg, #14205a, #0b1236) !important;
   border: 1px solid rgba(246, 210, 122, 0.55);
 }
@@ -36,11 +38,11 @@ const THEME_CSS = `
   content: '';
   position: absolute;
   left: 0; right: 0; top: 0;
-  height: calc(var(--mira-w) / 2);
+  height: calc(var(--mira-w) / 2.6);
   background: url('/mira/mira-card.webp') center / cover no-repeat;
 }
 @media (max-width: 640px) {
-  .rounded-sheet.cursor-pointer { --mira-w: min(270px, calc(100vw - 48px)); }
+  .rounded-sheet.cursor-pointer { --mira-w: min(260px, calc(100vw - 48px)); }
 }
 `
 
