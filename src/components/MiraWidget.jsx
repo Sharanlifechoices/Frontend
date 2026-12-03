@@ -25,7 +25,7 @@ export default function MiraWidget() {
     <elevenlabs-convai
       agent-id={MIRA_AGENT_ID}
       placement="bottom-left"
-      avatar-image-url="/mira/mira-avatar.png"
+      avatar-image-url="/mira/mira-avatar.jpg"
     ></elevenlabs-convai>
   )
 }
