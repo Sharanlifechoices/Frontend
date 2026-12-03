@@ -41,6 +41,8 @@ const THEME_CSS = `
   height: calc(var(--mira-w) / 2.6);
   background: url('/mira/mira-card.webp') center / cover no-repeat;
 }
+/* Her artwork already shows her face, so drop the small round avatar on the closed card. */
+.rounded-sheet.cursor-pointer .min-w-60 > :first-child:not(:only-child) { display: none; }
 @media (max-width: 640px) {
   .rounded-sheet.cursor-pointer { --mira-w: min(260px, calc(100vw - 48px)); }
 }
