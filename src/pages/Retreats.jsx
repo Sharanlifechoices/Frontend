@@ -33,7 +33,6 @@ export default function Retreats() {
         </div>
       </section>
 
-
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
         <div className="container">
           <div style={{ maxWidth: 800, margin: '0 auto' }}>
