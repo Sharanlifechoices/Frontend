@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import BookSession from './components/BookSession'
 import ContactUs from './components/ContactUs'
 import RetreatsContact from './components/RetreatsContact'
+import MiraWidget from './components/MiraWidget'
 import RequireAuth from './components/auth/RequireAuth'
 import CookieBanner from './components/CookieBanner'
 import { startAnalytics, pauseAnalytics } from './lib/analytics'
@@ -96,6 +97,7 @@ export default function App() {
       <Footer />
       {!hideFabs && (isRetreats ? <RetreatsContact /> : <ContactUs />)}
       {!hideFabs && <BookSession />}
+      {isRetreats && <MiraWidget />}
       <CookieBanner />
     </>
   )
