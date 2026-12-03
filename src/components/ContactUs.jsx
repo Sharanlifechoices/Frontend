@@ -3,11 +3,19 @@ import { FaWhatsapp, FaTimes, FaCommentDots } from 'react-icons/fa'
 import { WHATSAPP_NUMBER } from '../whatsapp'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { track } from '../lib/analytics'
+import { api } from '../lib/api'
+import { getAttribution } from '../lib/attribution'
 import './ContactUs.css'
+
+// The consent wording must match CONTACT_LEAD_CONSENT_TEXT (backend leads router) and MARKETING_CONSENT_TEXT
+// (backend enquiries router): it is stored with each lead.
+const CONTACT_CONSENT = 'I agree that My LifeChoices may contact me by email, phone or WhatsApp about my message.'
+const MARKETING_CONSENT = 'Also send me occasional news about retreats, books and events. I can unsubscribe at any time.'
+const EMPTY = { name: '', email: '', dob: '', contact_consent: false, marketing_consent: false, company: '' }
 
 export default function ContactUs() {
   const [isOpen, setIsOpen] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', dob: '' })
+  const [form, setForm] = useState(EMPTY)
   const [sent, setSent] = useState(false)
 
   useScrollLock(isOpen)
@@ -18,10 +26,14 @@ export default function ContactUs() {
     return () => window.removeEventListener('open-contact', handler)
   }, [])
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    // Save the person in the CRM first (in the background, so WhatsApp still opens straight away and
+    // is never blocked as a pop-up). If saving fails, the WhatsApp message still reaches Sharan.
+    api.post('/contact-leads', { ...form, attribution: getAttribution() }, { auth: false }).catch(() => {})
+    if (form.marketing_consent) track('newsletter_signup', { method: 'contact_us' })
     const text = `*New Enquiry - My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}`
     track('generate_lead', { form: 'contact_whatsapp' })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank')
@@ -29,7 +41,7 @@ export default function ContactUs() {
     setTimeout(() => {
       setSent(false)
       setIsOpen(false)
-      setForm({ name: '', email: '', dob: '' })
+      setForm(EMPTY)
     }, 2000)
   }
 
@@ -96,6 +108,18 @@ export default function ContactUs() {
                       onChange={handleChange}
                     />
                   </div>
+
+                  {/* Hidden from people; bots fill it in and are quietly ignored. */}
+                  <input className="contact-hp" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company} onChange={handleChange} />
+
+                  <label className="contact-check">
+                    <input type="checkbox" name="contact_consent" required checked={form.contact_consent} onChange={handleChange} />
+                    <span>{CONTACT_CONSENT} *</span>
+                  </label>
+                  <label className="contact-check">
+                    <input type="checkbox" name="marketing_consent" checked={form.marketing_consent} onChange={handleChange} />
+                    <span>{MARKETING_CONSENT}</span>
+                  </label>
 
                   <button type="submit" className="contact-submit">
                     <FaWhatsapp /> Send on WhatsApp

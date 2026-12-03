@@ -1,0 +1,318 @@
+import { useCallback, useState } from 'react'
+import { admin } from '../../lib/adminApi'
+import { Status } from './shared'
+import { useAdminLoad, when } from './utils'
+import './Insights.css'
+
+// Insights: one page of totals and graphs from the website's own records (sign-ups, enquiries, Contact Us
+// leads, orders, emails), plus Google Analytics visitors and Mira's conversations once those are connected.
+// The backend sends totals only: no names, emails, phone numbers or birthdays reach this page.
+const PERIODS = [
+  { days: 7, label: '7 days' },
+  { days: 30, label: '30 days' },
+  { days: 90, label: '90 days' },
+  { days: 365, label: '12 months' },
+]
+
+const CHANNELS = {
+  instagram: 'Instagram', facebook: 'Facebook', google: 'Google', youtube: 'YouTube', whatsapp: 'WhatsApp',
+  email: 'Email', ai: 'AI assistants (ChatGPT etc.)', search: 'Other search engines', direct: 'Typed in / bookmark',
+  website: 'Our own website', mira: 'Mira', phone: 'Phone', other: 'Other websites and links', unknown: 'Not recorded (before tracking)',
+}
+const SERIES = [
+  { key: 'signups', label: 'Account sign-ups', cls: 'ins-c1' },
+  { key: 'enquiries', label: 'Retreat enquiries', cls: 'ins-c2' },
+  { key: 'contact_leads', label: 'Contact Us form', cls: 'ins-c3' },
+]
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+const n = (v) => (v ?? 0).toLocaleString('en-GB')
+const money = (minor, currency) => `${currency} ${((minor || 0) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const pct = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0)
+
+function Change({ value, previous }) {
+  if (!previous) return <span className="ins-change">{value ? 'new this period' : 'none yet'}</span>
+  const diff = value - previous
+  const p = Math.round((diff / previous) * 100)
+  const cls = diff > 0 ? 'ins-up' : diff < 0 ? 'ins-down' : ''
+  return <span className={`ins-change ${cls}`}>{diff > 0 ? '+' : ''}{p}% vs previous {diff === 0 ? '(same)' : ''}</span>
+}
+
+function Kpi({ label, value, children }) {
+  return (
+    <div className="ins-kpi">
+      <span className="ins-kpi-label">{label}</span>
+      <span className="ins-kpi-value">{value}</span>
+      {children}
+    </div>
+  )
+}
+
+function Card({ title, note, tag, children, wide }) {
+  return (
+    <section className={`ins-card ${wide ? 'ins-wide' : ''}`}>
+      <div className="ins-card-head">
+        <h3>{title}</h3>
+        {tag}
+      </div>
+      {children}
+      {note && <p className="ins-note">{note}</p>}
+    </section>
+  )
+}
+
+const Tag = ({ tone, children }) => <span className={`ins-tag ins-tag--${tone}`}>{children}</span>
+
+function Bars({ rows, valueLabel = (v) => n(v), color = 'ins-c1' }) {
+  const max = Math.max(1, ...rows.map((r) => r.value))
+  return (
+    <div className="ins-hbars">
+      {rows.map((r) => (
+        <div className="ins-hbar" key={r.label}>
+          <span className="ins-hbar-label">{r.label}</span>
+          <span className="ins-hbar-track"><span className={`ins-hbar-fill ${r.cls || color}`} style={{ width: `${Math.max(r.value ? 2 : 0, (r.value / max) * 100)}%` }} /></span>
+          <span className="ins-hbar-value">{valueLabel(r.value, r)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Columns({ points, height = 160, stacked, labelEvery = 1, aria }) {
+  // points: [{ label, parts: [{ value, cls }] }]
+  const max = Math.max(1, ...points.map((p) => p.parts.reduce((a, x) => a + x.value, 0)))
+  return (
+    <div className="ins-cols-wrap" role="img" aria-label={aria}>
+      <div className="ins-cols" style={{ height }}>
+        {points.map((p, i) => {
+          const total = p.parts.reduce((a, x) => a + x.value, 0)
+          return (
+            <div className="ins-col" key={p.label + i} title={`${p.label}: ${p.parts.map((x) => `${x.name || ''} ${x.value}`).join(', ')}`}>
+              {p.parts.map((x, k) => x.value > 0 && (
+                <span key={k} className={`ins-col-part ${x.cls}`} style={{ height: `${(x.value / max) * (height - (stacked ? 0 : 18))}px` }} />
+              ))}
+              {!stacked && total > 0 && <span className="ins-col-value">{p.valueLabel ?? total}</span>}
+            </div>
+          )
+        })}
+      </div>
+      <div className="ins-cols-axis">
+        {points.map((p, i) => <span key={p.label + i}>{i % labelEvery === 0 && (labelEvery === 1 || points.length - i > labelEvery / 2) ? p.label : ''}</span>)}
+      </div>
+    </div>
+  )
+}
+
+function Legend({ items }) {
+  return (
+    <div className="ins-legend">
+      {items.map((s) => <span key={s.label}><i className={s.cls} />{s.label}</span>)}
+    </div>
+  )
+}
+
+function Setup({ data }) {
+  const s = data.setup || {}
+  const items = [
+    !s.lead_sources && 'Database update 0018 has not been run yet, so new sign-ups, enquiries and orders do not record where people came from.',
+    !s.contact_leads && 'The Contact Us leads table does not exist yet (same database update 0018).',
+    !s.ga4 && (data.ga4?.error || 'Google Analytics is not connected yet, so visitor numbers are missing.'),
+    !s.mira && (data.mira?.error || 'Mira (ElevenLabs) is not connected yet, so her conversations are not counted.'),
+    'WhatsApp chats are not recorded yet (needs Twilio). Clicks on the WhatsApp buttons are counted once Google Analytics is connected.',
+  ].filter(Boolean)
+  return (
+    <details className="ins-setup">
+      <summary>Still to switch on ({items.length})</summary>
+      <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>
+    </details>
+  )
+}
+
+function Insights({ data, openTab }) {
+  const k = data.kpis
+  const kind = data.period.bucket
+  const series = data.contacts_series
+  const every = series.length > 8 ? Math.ceil(series.length / 6) : 1 // fits a phone screen
+
+  const sources = data.sources.map((s) => ({ label: CHANNELS[s.channel] || s.channel, value: s.count, cls: s.channel === 'unknown' ? 'ins-cmuted' : 'ins-c1' }))
+  const totalSources = data.sources.reduce((a, s) => a + s.count, 0)
+
+  const f = data.funnel
+  const funnelRows = [
+    { label: 'Website visitors', value: f.visitors, cls: 'ins-c4' },
+    { label: 'Left their details', value: f.contacts, cls: 'ins-c1' },
+    { label: 'Confirmed their email (accounts)', value: f.verified, cls: 'ins-c1' },
+    { label: 'Started a payment', value: f.checkout_started, cls: 'ins-c1' },
+    { label: 'Paid', value: f.paid, cls: 'ins-c2' },
+  ].filter((r) => r.value !== null && r.value !== undefined)
+
+  const c = data.completeness
+  const completeRows = [
+    ['Name', c.name], ['Email', c.email], ['Email confirmed', c.verified], ['Date of birth', c.dob],
+    ['Phone / WhatsApp', c.phone], ['Still accepts our emails', c.subscribed],
+  ].map(([label, v]) => ({ label, value: pct(v, c.total), cls: 'ins-c5' }))
+
+  const currencies = [...new Set(data.sales_series.flatMap((p) => Object.keys(p.by_currency)).concat(data.revenue.map((r) => r.currency)))]
+  const mainCurrency = currencies.includes('SGD') ? 'SGD' : currencies[0] || 'SGD'
+  const salesPoints = data.sales_series.map((p) => ({
+    label: p.label, valueLabel: p.by_currency[mainCurrency] ? Math.round(p.by_currency[mainCurrency] / 100).toLocaleString('en-GB') : '',
+    parts: [{ value: p.by_currency[mainCurrency] || 0, cls: 'ins-c2' }],
+  }))
+  const b = data.birthdays
+  const e = data.enquiries
+  const ga = data.ga4 || {}
+  const mira = data.mira || {}
+  const waClicks = ga.events?.whatsapp_click
+
+  return (
+    <>
+      <div className="ins-kpis">
+        <Kpi label="New contacts" value={n(k.new_contacts.value)}><Change {...k.new_contacts} /></Kpi>
+        <Kpi label="Account sign-ups" value={n(k.signups.value)}><Change {...k.signups} /></Kpi>
+        <Kpi label="Retreat enquiries" value={n(k.retreat_enquiries.value)}><Change {...k.retreat_enquiries} /></Kpi>
+        <Kpi label="Contact Us form" value={n(k.contact_leads.value)}><Change {...k.contact_leads} /></Kpi>
+        <Kpi label="Paid orders" value={n(k.paid_orders.value)}><Change {...k.paid_orders} /></Kpi>
+        {(data.revenue.length ? data.revenue : [{ currency: 'SGD', minor: 0, previous_minor: 0 }]).map((r) => (
+          <Kpi key={r.currency} label={`Sales (${r.currency})`} value={money(r.minor, r.currency).replace(`${r.currency} `, '')}>
+            <Change value={r.minor} previous={r.previous_minor} />
+          </Kpi>
+        ))}
+        <Kpi label="Website visitors" value={ga.visitors !== undefined ? n(ga.visitors) : '-'}>
+          <span className="ins-change">{ga.visitors !== undefined ? `${n(ga.new_visitors)} new` : 'Google Analytics not connected'}</span>
+        </Kpi>
+        <Kpi label="Emails sent" value={n(k.emails.sent)}>
+          <span className={`ins-change ${k.emails.failed ? 'ins-down' : ''}`}>{k.emails.failed ? `${n(k.emails.failed)} failed` : 'none failed'}</span>
+        </Kpi>
+      </div>
+
+      {(e.waiting_24h > 0 || data.contact_leads.by_status.new > 0) && (
+        <div className="ins-alert" role="status">
+          {e.waiting_24h > 0 && <span>{e.waiting_24h} retreat {e.waiting_24h === 1 ? 'enquiry has' : 'enquiries have'} waited more than 24 hours for a reply. <button type="button" className="ad-link" onClick={() => openTab('enquiries')}>Open enquiries</button></span>}
+          {data.contact_leads.by_status.new > 0 && <span>{data.contact_leads.by_status.new} Contact Us {data.contact_leads.by_status.new === 1 ? 'lead is' : 'leads are'} still marked new. <button type="button" className="ad-link" onClick={() => openTab('leads')}>Open leads</button></span>}
+        </div>
+      )}
+
+      <div className="ins-grid">
+        <Card wide title={`New contacts per ${kind}`} note="Every name, email and birthday we collect, by the form it came through.">
+          <Legend items={SERIES} />
+          <Columns stacked labelEvery={every} aria="New contacts over time"
+            points={series.map((p) => ({ label: p.label, parts: SERIES.map((s) => ({ name: s.label, value: p[s.key], cls: s.cls })) }))} />
+        </Card>
+
+        <Card title="Where they come from" tag={<span className="ins-muted">{n(totalSources)} contacts</span>}
+          note="From the first link a visitor arrived by (Instagram, Google, a campaign link). Older records say Not recorded.">
+          {sources.length ? <Bars rows={sources} valueLabel={(v) => `${n(v)} · ${pct(v, totalSources)}%`} /> : <p className="ins-muted">No contacts in this period.</p>}
+          {data.buyer_sources?.length > 0 && (
+            <p className="ins-muted">Buyers: {data.buyer_sources.map((s) => `${CHANNELS[s.channel] || s.channel} ${s.count}`).join(' · ')}</p>
+          )}
+        </Card>
+
+        <Card title="From visitor to buyer" tag={ga.visitors === undefined && <Tag tone="soon">Visitors: needs Google Analytics</Tag>}
+          note="Each bar is the number of people at that step in this period.">
+          <Bars rows={funnelRows} valueLabel={(v, r) => {
+            const i = funnelRows.indexOf(r)
+            return i > 0 && funnelRows[i - 1].value ? `${n(v)} · ${Math.round((v / funnelRows[i - 1].value) * 1000) / 10}%` : n(v)
+          }} />
+        </Card>
+
+        <Card title="How complete our details are" tag={<span className="ins-muted">{n(c.total)} accounts</span>}
+          note="Share of all website accounts with each detail. Phone is optional at sign-up.">
+          <Bars rows={completeRows} valueLabel={(v) => `${v}%`} />
+        </Card>
+
+        <Card title={`Sales per ${data.period.sales_bucket} (${mainCurrency})`} note="Paid orders only, after Razorpay confirms the payment.">
+          <Columns points={salesPoints} height={150} labelEvery={salesPoints.length > 8 ? Math.ceil(salesPoints.length / 6) : 1} aria="Sales over time" />
+          {data.products.length > 0 && (
+            <div className="ad-table-wrap">
+              <table className="ad-table">
+                <thead><tr><th>What sold</th><th>Items</th><th>Amount</th></tr></thead>
+                <tbody>{data.products.map((p) => <tr key={p.group + p.currency}><td>{p.group}</td><td>{n(p.items)}</td><td>{money(p.minor, p.currency)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+
+        <Card title="Birthdays and karmic numbers" note="From the dates of birth on accounts and the Contact Us form. Birthday emails go out by themselves.">
+          <div className="ins-minis">
+            <div><span className="ins-kpi-label">Birthdays in the next 7 days</span><span className="ins-kpi-value">{n(b.next_7_days)}</span></div>
+            <div><span className="ins-kpi-label">Dates of birth on file</span><span className="ins-kpi-value">{n(b.with_dob)}</span></div>
+          </div>
+          <span className="ins-kpi-label">People per karmic number</span>
+          <Columns height={110} aria="People per karmic number" points={b.karmic.map((v, i) => ({ label: String(i + 1), parts: [{ value: v, cls: 'ins-c2' }] }))} />
+          <span className="ins-kpi-label">Birthdays per month</span>
+          <Columns height={90} aria="Birthdays per month" points={b.by_month.map((v, i) => ({ label: MONTHS[i], parts: [{ value: v, cls: 'ins-c5' }] }))} />
+        </Card>
+
+        <Card title="Emails and WhatsApp" note="Every email the website sends is counted from the day this update goes live. WhatsApp chats need Twilio (planned with Mira).">
+          {data.emails.length === 0 ? <p className="ins-muted">No emails recorded in this period yet.</p> : (
+            <div className="ad-table-wrap">
+              <table className="ad-table">
+                <thead><tr><th>Email</th><th>Sent</th><th>Failed</th></tr></thead>
+                <tbody>{data.emails.map((m) => <tr key={m.kind}><td>{m.label}</td><td>{n(m.sent)}</td><td className={m.failed ? 'ins-bad' : ''}>{n(m.failed)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          {data.newsletter.campaigns > 0 && <p className="ins-muted">Newsletters: {data.newsletter.campaigns} sent to {n(data.newsletter.sent)} people ({n(data.newsletter.failed)} failed).</p>}
+          <p className="ins-muted">WhatsApp button clicks: {waClicks !== undefined ? n(waClicks) : 'counted once Google Analytics is connected'}. Chats: not recorded yet.</p>
+        </Card>
+
+        <Card title="Follow-ups" note="Retreat enquiries and Contact Us leads by where they stand right now.">
+          <span className="ins-kpi-label">Retreat enquiries</span>
+          <div className="ins-status">
+            {Object.entries(e.by_status).map(([s, v]) => <button type="button" key={s} className={`ins-status-box ins-s-${s}`} onClick={() => openTab('enquiries')}><span>{s}</span><strong>{n(v)}</strong></button>)}
+          </div>
+          <span className="ins-kpi-label">Contact Us leads</span>
+          <div className="ins-status">
+            {Object.entries(data.contact_leads.by_status).map(([s, v]) => <button type="button" key={s} className={`ins-status-box ins-s-${s}`} onClick={() => openTab('leads')}><span>{s}</span><strong>{n(v)}</strong></button>)}
+          </div>
+        </Card>
+
+        {ga.configured && !ga.error && (
+          <Card title="Website visitors by channel" note="From Google Analytics (only visitors who allowed cookies, where we ask).">
+            <Bars rows={(ga.channels || []).slice(0, 8).map((r) => ({ label: r.channel, value: r.sessions, cls: 'ins-c4' }))} valueLabel={(v) => `${n(v)} visits`} />
+            {ga.events && <p className="ins-muted">Clicks and actions: WhatsApp {n(ga.events.whatsapp_click)} · email {n(ga.events.email_click)} · sign-ups {n(ga.events.sign_up)} · enquiries and Contact Us {n(ga.events.generate_lead)} · added to cart {n(ga.events.add_to_cart)}</p>}
+          </Card>
+        )}
+
+        <Card title="Mira's conversations" tag={!mira.configured && <Tag tone="soon">Not connected yet</Tag>}
+          note={mira.configured ? 'From ElevenLabs: chats and calls with Mira on the retreats page.' : 'Shows her chats and calls, minutes, languages and how each ended once her ElevenLabs key is added.'}>
+          {mira.configured && !mira.error ? (
+            <>
+              <div className="ins-minis">
+                <div><span className="ins-kpi-label">Conversations</span><span className="ins-kpi-value">{n(mira.conversations)}</span></div>
+                <div><span className="ins-kpi-label">Minutes</span><span className="ins-kpi-value">{n(mira.minutes)}</span></div>
+              </div>
+              <Bars rows={Object.entries(mira.outcomes || {}).map(([o, v]) => ({ label: { success: 'Went well', failure: 'Did not go well', unknown: 'Not judged' }[o] || o, value: v, cls: o === 'failure' ? 'ins-c3' : 'ins-c5' }))} />
+              <p className="ins-muted">Languages: {Object.entries(mira.languages || {}).map(([l, v]) => `${l} ${v}`).join(' · ') || '-'}</p>
+            </>
+          ) : mira.error ? <p className="ad-error">{mira.error}</p> : null}
+        </Card>
+      </div>
+
+      <Setup data={data} />
+      <p className="ins-muted ins-center">Updated {when(data.generated_at)}. Visitor and Mira numbers refresh every 15 to 30 minutes.</p>
+    </>
+  )
+}
+
+export default function InsightsTab({ openTab = () => {} }) {
+  const [days, setDays] = useState(30)
+  const loader = useCallback(() => admin.get(`/admin/insights?days=${days}`), [days])
+  const { data, loading, error, reload } = useAdminLoad(loader)
+
+  return (
+    <div className="ad-section ins">
+      <div className="ad-toolbar">
+        <h2 className="ins-title">Leads and customers</h2>
+        <span className="ad-grow" />
+        {PERIODS.map((p) => (
+          <button key={p.days} type="button" className={`ad-btn ${days === p.days ? 'ad-btn--primary' : ''}`} onClick={() => setDays(p.days)}>{p.label}</button>
+        ))}
+        <button type="button" className="ad-btn" onClick={reload} disabled={loading}>Refresh</button>
+      </div>
+      <Status loading={loading} error={error}>
+        {data && <Insights data={data} openTab={openTab} />}
+      </Status>
+    </div>
+  )
+}

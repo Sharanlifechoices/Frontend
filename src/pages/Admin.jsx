@@ -7,6 +7,8 @@ import './admin/AdminTabs.css'
 // returns a personal admin token (sent as X-Admin-Token) and checks the person's role on every call.
 // During the switch-over the old shared secret is still offered, until the owner has signed in personally.
 // Reached only via the /secretadmin pathname check in App.jsx (no navbar/footer chrome).
+const InsightsTab = lazy(() => import('./admin/InsightsTab'))
+const ContactLeadsTab = lazy(() => import('./admin/ContactLeadsTab'))
 const AvailabilityTab = lazy(() => import('./admin/AvailabilityTab'))
 const BookingsTab = lazy(() => import('./admin/BookingsTab'))
 const EnquiriesTab = lazy(() => import('./admin/EnquiriesTab'))
@@ -17,9 +19,11 @@ const NewsletterTab = lazy(() => import('./admin/NewsletterTab'))
 const TeamTab = lazy(() => import('./admin/TeamTab'))
 
 const TABS = [
+  { id: 'insights', label: '📊 Insights' },
   { id: 'availability', label: '📅 Availability' },
   { id: 'bookings', label: '📋 Bookings' },
   { id: 'enquiries', label: '📨 Retreat enquiries' },
+  { id: 'leads', label: '💬 Contact Us leads' },
   { id: 'purchases', label: '🧾 Purchases' },
   { id: 'users', label: '👥 Users' },
   { id: 'gallery', label: '🖼️ Gallery' },
@@ -146,7 +150,7 @@ export default function Admin() {
   // ?tab=enquiries (used by the "new retreat enquiry" email) opens that tab after sign-in.
   const [tab, setTab] = useState(() => {
     const wanted = new URLSearchParams(window.location.search).get('tab')
-    return TABS.some((t) => t.id === wanted) ? wanted : 'availability'
+    return TABS.some((t) => t.id === wanted) ? wanted : 'insights'
   })
   const [me, setMe] = useState(null)
 
@@ -195,6 +199,8 @@ export default function Admin() {
 
       <div className="admin-content">
         <Suspense fallback={<p className="ad-muted ad-center">Loading…</p>}>
+          {tab === 'insights' && <InsightsTab openTab={setTab} />}
+          {tab === 'leads' && <ContactLeadsTab />}
           {tab === 'availability' && <AvailabilityTab />}
           {tab === 'bookings' && <BookingsTab />}
           {tab === 'enquiries' && <EnquiriesTab />}

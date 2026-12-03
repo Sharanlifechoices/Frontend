@@ -116,11 +116,14 @@
 .admin-tabs-bar {
   display: flex;
   gap: 4px;
+  overflow-x: auto; /* many tabs: scroll sideways on small screens instead of widening the page */
+  scrollbar-width: thin;
   padding: 16px 28px 0;
   border-bottom: 1px solid rgba(123, 47, 242, 0.12);
 }
 
 .admin-tab-btn {
+  flex: none;
   background: transparent;
   border: none;
   color: #b0adc8;
