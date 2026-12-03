@@ -1,5 +1,6 @@
 import FAQ from '../components/FAQ'
 import CertLogos from '../components/CertLogos'
+import ProgrammeDates from '../components/ProgrammeDates'
 import { TbYoga, TbWind, TbMoodSmile, TbActivity, TbSparkles, TbHeartRateMonitor } from 'react-icons/tb'
 import './ServicePage.css'
 import tarcLogo from '../assets/TARC-cropped.png'
@@ -37,6 +38,7 @@ export default function MeditationBreathwork() {
         </div>
       </section>
 
+      <ProgrammeDates />
 
       {/* Main content */}
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>

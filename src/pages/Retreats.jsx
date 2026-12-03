@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react'
 import { api } from '../lib/api'
 import RetreatEnquiryForm from '../components/RetreatEnquiryForm'
+import { programme, euros, PROGRAMME_CURRENCY } from '../data/programmes'
 import './ServicePage.css'
 import './Gallery.css'
+
+const retreat = programme('retreat-10-day')
 
 export default function Retreats() {
   const [images, setImages] = useState([])
@@ -25,7 +28,7 @@ export default function Retreats() {
             A 10-day immersive yoga and life clarity retreat in Rishikesh, India.
           </p>
           <p className="fade-in fade-in-delay-2" style={{ marginTop: '16px', color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.8 }}>
-            Call for Dates
+            {retreat.dates}
           </p>
         </div>
       </section>
@@ -81,22 +84,21 @@ export default function Retreats() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 32 }}>
                   <div className="card" style={{ padding: '28px 24px', textAlign: 'center' }}>
                     <p style={{ fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: 10 }}>Twin Share</p>
-                    <p style={{ fontSize: '2rem', fontWeight: 800, color: '#f0cc73', margin: 0, lineHeight: 1.1 }}>$1,296</p>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 6 }}>USD per person</p>
+                    <p style={{ fontSize: '2rem', fontWeight: 800, color: '#f0cc73', margin: 0, lineHeight: 1.1 }}>{euros(retreat.twin)}</p>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 6 }}>{PROGRAMME_CURRENCY} per person</p>
                   </div>
                   <div className="card" style={{ padding: '28px 24px', textAlign: 'center', border: '1px solid rgba(212,168,83,0.4)' }}>
                     <p style={{ fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: 10 }}>Private Room</p>
-                    <p style={{ fontSize: '2rem', fontWeight: 800, color: '#f0cc73', margin: 0, lineHeight: 1.1 }}>$1,496</p>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 6 }}>USD per person</p>
+                    <p style={{ fontSize: '2rem', fontWeight: 800, color: '#f0cc73', margin: 0, lineHeight: 1.1 }}>{euros(retreat.private)}</p>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 6 }}>{PROGRAMME_CURRENCY} per person</p>
                   </div>
                 </div>
               </div>
               <div style={{ marginTop: 12 }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-                  <a href="/Retreat.pdf" download className="btn-primary" style={{ textDecoration: 'none' }}>
-                    <span>Download Brochure</span>
-                  </a>
-                  <a href="#enquire" className="btn-outline" style={{ textDecoration: 'none' }}>
+                  {/* Brochure hidden: public/Retreat.pdf still shows the old USD prices and dates. Put this back
+                      (<a href="/Retreat.pdf" download className="btn-primary">Download Brochure</a>) once it is updated. */}
+                  <a href="#enquire" className="btn-primary" style={{ textDecoration: 'none' }}>
                     <span>Send an Enquiry</span>
                   </a>
                 </div>
