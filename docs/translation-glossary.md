@@ -32,3 +32,10 @@ Siddharth Ji, Maharishi Yoga Peeth, WizTec, RYS / TTC course codes, Claude.
 | Idealistic / Pragmatic / Realistic (book types) | 理想型 / 务实型 / 现实型 | |
 | Tantra | 坦特罗 | |
 | Ayurveda | 阿育吠陀 | |
+| Destiny numbers / Central number | 命运数字 / 核心数字 | free-reading app |
+| Life Matrix / blueprint | 生命矩阵 / 蓝图 | free-reading app |
+| Nakshatra | 星宿（nakshatra） | Sanskrit names such as Rohini stay as they are |
+| House (Vedic) | 宫位 | |
+| Mahadasha / Antardasha | 大运 / 小运 | |
+| Lagna (rising sign) | 上升点 / 上升星座 | |
+| Metal, Water, Fire, Wood, Earth | 金、水、火、木、土 | |

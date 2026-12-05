@@ -4,6 +4,7 @@ import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
 import { track } from '../lib/analytics'
+import { LANG, t } from '../i18n'
 import './FreeReading.css'
 
 // The NumberSaySo Guide app (Sharan's free reading) runs full screen in a frame from public/numbersayso/,
@@ -48,13 +49,13 @@ export default function FreeReading() {
     <div className="free-reading">
       <div className="free-reading-bar">
         <Link to="/" className="free-reading-back"><HiArrowLeft aria-hidden="true" /> My LifeChoices</Link>
-        <span className="free-reading-title">Free NumberSaySo Reading</span>
+        <span className="free-reading-title">{t('Free NumberSaySo Reading')}</span>
       </div>
       <iframe
         ref={frame}
         className="free-reading-frame"
-        src="/numbersayso/index.html"
-        title="NumberSaySo Guide - your free reading with SharanJi"
+        src={LANG === 'zh' ? '/numbersayso/index.zh.html' : '/numbersayso/index.html'}
+        title={t('NumberSaySo Guide - your free reading with SharanJi')}
         allow="autoplay; clipboard-write"
       />
     </div>
