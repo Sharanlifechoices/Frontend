@@ -9,6 +9,7 @@ import MiraWidget from './components/MiraWidget'
 import RequireAuth from './components/auth/RequireAuth'
 import CookieBanner from './components/CookieBanner'
 import { startAnalytics, pauseAnalytics } from './lib/analytics'
+import { LanguageHead, LanguageSuggest } from './components/language/LanguageHead'
 
 const Home = lazy(() => import('./pages/Home'))
 const Numerology = lazy(() => import('./pages/Numerology'))
@@ -70,6 +71,7 @@ export default function App() {
           <FreeReading />
         </Suspense>
         <CookieBanner />
+        <LanguageHead />
       </>
     )
   }
@@ -112,6 +114,8 @@ export default function App() {
       {!hideFabs && <BookSession />}
       {isRetreats && <MiraWidget />}
       <CookieBanner />
+      <LanguageHead />
+      <LanguageSuggest />
     </>
   )
 }

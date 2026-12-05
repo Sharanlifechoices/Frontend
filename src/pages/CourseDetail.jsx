@@ -8,6 +8,7 @@ import AddToCartButton from '../components/commerce/AddToCartButton'
 import ComingSoon from './ComingSoon'
 import './BookDetail.css'
 import '../components/commerce/Commerce.css'
+import { LANG, t } from '../i18n'
 
 export default function CourseDetail() {
   const { courseSlug } = useParams()
@@ -26,29 +27,30 @@ export default function CourseDetail() {
 
       <div className="container bd-content">
         <Link to="/shop" className="bd-back">
-          <FaArrowLeft /> Back to Shop
+          <FaArrowLeft /> {t('Back to Shop')}
         </Link>
 
         <div className="bd-hero bd-hero--wide">
           <div className="bd-cover-wrap">
-            <img src={course.cover} alt={`${course.title} - ${course.subtitle}`} className="bd-cover bd-cover--wide" />
+            <img src={course.cover} alt={`${t(course.title)} - ${t(course.subtitle)}`} className="bd-cover bd-cover--wide" />
           </div>
 
           <div className="bd-info">
-            <span className="section-label">{course.label}</span>
-            <p className="bd-welcome">{course.tagline}</p>
+            <span className="section-label">{t(course.label)}</span>
+            <p className="bd-welcome">{t(course.tagline)}</p>
             <h1 className="bd-title">
-              {course.title} - <span className="gradient-text">{course.subtitle}</span>
+              {t(course.title)} - <span className="gradient-text">{t(course.subtitle)}</span>
             </h1>
-            <p className="bd-description">{course.description}</p>
+            <p className="bd-description">{t(course.description)}</p>
+            {LANG !== 'en' && <p className="cm-muted">{t('These books are written in English.')}</p>}
 
             <div className="cd-includes">
-              <p className="cd-includes-title">What’s included: 3 books in one download</p>
+              <p className="cd-includes-title">{t('What’s included: 3 books in one download')}</p>
               <ul>
                 {course.includes.map((book) => (
                   <li key={book.title}>
                     <FaBookOpen aria-hidden="true" />
-                    <span><strong>{book.title}</strong><small>{book.note}</small></span>
+                    <span><strong>{t(book.title)}</strong><small>{t(book.note)}</small></span>
                   </li>
                 ))}
               </ul>
@@ -58,11 +60,11 @@ export default function CourseDetail() {
               <span className="bd-price">{item ? formatMoney(item.price_minor, item.currency) : ' '}</span>
               {item ? (
                 <div className="bd-buy-actions">
-                  <AddToCartButton item={item} buyNow label="Buy now" />
+                  <AddToCartButton item={item} buyNow label={t('Buy now')} />
                   <AddToCartButton item={item} variant="outline" />
                 </div>
               ) : (
-                <p className="cm-muted">Loading price…</p>
+                <p className="cm-muted">{t('Loading price…')}</p>
               )}
             </div>
           </div>

@@ -10,6 +10,7 @@ import { useAvailability } from '../lib/useAvailability'
 import { useScrollLock } from '../hooks/useScrollLock'
 import './BookSession.css'
 import './commerce/Commerce.css'
+import { t } from '../i18n'
 
 // "Book Your Session" button, present on every page. Signed-out visitors are sent to sign in first;
 // signed-in users only choose the service, date and time (their details come from the profile).
@@ -67,10 +68,10 @@ export default function BookSession() {
     setError('')
     try {
       const outcome = await checkoutSession({ item_id: service.id, preferred_date: date, preferred_time: time })
-      if (outcome.status === 'dismissed') setError(outcome.error ? `Payment was not completed: ${outcome.error}` : 'Payment was not completed. You have not been charged.')
+      if (outcome.status === 'dismissed') setError(outcome.error ? t('Payment was not completed: {error}', { error: outcome.error }) : t('Payment was not completed. You have not been charged.'))
       else setResult(outcome)
     } catch (err) {
-      setError(err.paymentId ? `We could not verify your payment (reference ${err.paymentId}). If you were charged, please contact us with this reference.` : err.message)
+      setError(err.paymentId ? t('We could not verify your payment (reference {ref}). If you were charged, please contact us with this reference.', { ref: err.paymentId }) : err.message)
     } finally {
       setBusy(false)
     }
@@ -80,55 +81,55 @@ export default function BookSession() {
 
   return (
     <>
-      <button className="book-session-fab" onClick={open} aria-label="Book your session">
+      <button className="book-session-fab" onClick={open} aria-label={t('Book your session')}>
         <span className="fab-pulse" />
         <FaCalendarCheck className="fab-icon" />
-        <span className="fab-text">Book Your Session</span>
+        <span className="fab-text">{t('Book Your Session')}</span>
       </button>
 
       {isOpen && (
         <div className="modal-overlay" onClick={close}>
-          <div className="modal-content book-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Book your session">
-            <button className="modal-close" onClick={close} aria-label="Close"><FaTimes /></button>
+          <div className="modal-content book-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t('Book your session')}>
+            <button className="modal-close" onClick={close} aria-label={t('Close')}><FaTimes /></button>
 
             {result ? (
               <div className="book-success">
                 <div className="success-icon">&#10003;</div>
-                <h3>{result.status === 'paid' ? 'Booking received!' : 'Payment received'}</h3>
+                <h3>{result.status === 'paid' ? t('Booking received!') : t('Payment received')}</h3>
                 <p>
                   {result.status === 'paid'
-                    ? `Thank you${user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}! A receipt is on its way to your email, and Sharan’s team will confirm your session time.`
-                    : 'We are finishing your booking and you will get an email shortly.'}
+                    ? t('Thank you{name}! A receipt is on its way to your email, and Sharan’s team will confirm your session time.', { name: user?.full_name ? `, ${user.full_name.split(' ')[0]}` : '' })
+                    : t('We are finishing your booking and you will get an email shortly.')}
                 </p>
                 <div className="cm-actions">
-                  <Link to="/profile" className="btn-primary" onClick={close}><span>View my bookings</span></Link>
+                  <Link to="/profile" className="btn-primary" onClick={close}><span>{t('View my bookings')}</span></Link>
                 </div>
               </div>
             ) : (
               <>
-                <h3 className="book-title">Book Your Session</h3>
-                <p className="book-subtitle">Booking as {user?.full_name || user?.email}. Choose a time that works for you.</p>
+                <h3 className="book-title">{t('Book Your Session')}</h3>
+                <p className="book-subtitle">{t('Booking as {name}. Choose a time that works for you.', { name: user?.full_name || user?.email })}</p>
 
                 <form onSubmit={pay}>
                   <div className="form-group">
-                    <label>Service</label>
+                    <label>{t('Service')}</label>
                     <select required value={serviceId} onChange={(e) => setServiceId(e.target.value)} disabled={!catalog}>
-                      <option value="">{catalog ? 'Select a service' : 'Loading…'}</option>
+                      <option value="">{catalog ? t('Select a service') : t('Loading…')}</option>
                       {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
                     </select>
                   </div>
                   <div className="form-group">
-                    <label>Preferred Date <span className="cm-muted">(within {BOOKING_WINDOW_DAYS} days)</span></label>
+                    <label>{t('Preferred Date')} <span className="cm-muted">{t('(within {n} days)', { n: BOOKING_WINDOW_DAYS })}</span></label>
                     <input type="date" required min={min} max={max} value={date} onChange={(e) => pickDate(e.target.value)} />
                   </div>
                   <div className="form-group">
                     <label>
-                      Preferred Time
-                      <span className="cm-muted cm-block">All times are in Singapore Time (SGT, UTC+8)</span>
+                      {t('Preferred Time')}
+                      <span className="cm-muted cm-block">{t('All times are in Singapore Time (SGT, UTC+8)')}</span>
                     </label>
                     <div className="time-slots">
-                      {!date ? <p className="cm-muted">Choose a date first.</p>
-                        : loading ? <p className="cm-muted">Checking availability…</p>
+                      {!date ? <p className="cm-muted">{t('Choose a date first.')}</p>
+                        : loading ? <p className="cm-muted">{t('Checking availability…')}</p>
                           : slotsError ? <p className="cm-error">{slotsError}</p>
                             : slots.map((s) => (
                               <button
@@ -143,7 +144,7 @@ export default function BookSession() {
                   </div>
                   {error && <p className="cm-error" role="alert">{error}</p>}
                   <button type="submit" className="btn-primary book-submit" disabled={!service || !time || !chosenIsOpen || busy}>
-                    <span>{busy ? 'Opening payment…' : service ? `Pay ${formatMoney(service.price_minor, service.currency)} & Confirm` : 'Choose a service'}</span>
+                    <span>{busy ? t('Opening payment…') : service ? t('Pay {amount} & Confirm', { amount: formatMoney(service.price_minor, service.currency) }) : t('Choose a service')}</span>
                   </button>
                   {date && time && <p className="cm-muted cm-center">{niceDate(date)}, {time} SGT</p>}
                 </form>

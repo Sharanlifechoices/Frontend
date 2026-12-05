@@ -8,6 +8,7 @@ import AddToCartButton from '../components/commerce/AddToCartButton'
 import ComingSoon from './ComingSoon'
 import './BookDetail.css'
 import '../components/commerce/Commerce.css'
+import { LANG, t } from '../i18n'
 
 export default function BookDetail() {
   const { bookId } = useParams()
@@ -27,31 +28,32 @@ export default function BookDetail() {
 
       <div className="container bd-content">
         <Link to="/books" className="bd-back">
-          <FaArrowLeft /> Back to Books
+          <FaArrowLeft /> {t('Back to Books')}
         </Link>
 
         <div className={`bd-hero${wide ? ' bd-hero--wide' : ''}`}>
           <div className="bd-cover-wrap">
-            <img src={book.cover} alt={`${book.title} - ${book.subtitle}`} className={`bd-cover${wide ? ' bd-cover--wide' : ''}`} />
+            <img src={book.cover} alt={`${t(book.title)} - ${t(book.subtitle)}`} className={`bd-cover${wide ? ' bd-cover--wide' : ''}`} />
           </div>
 
           <div className="bd-info">
-            <span className="section-label">{book.numberLabel}</span>
-            <p className="bd-welcome">{book.welcome}</p>
+            <span className="section-label">{t(book.numberLabel)}</span>
+            <p className="bd-welcome">{t(book.welcome)}</p>
             <h1 className="bd-title">
-              {book.title} - <span className="gradient-text">{book.subtitle}</span>
+              {t(book.title)} - <span className="gradient-text">{t(book.subtitle)}</span>
             </h1>
-            <p className="bd-description">{book.description}</p>
+            <p className="bd-description">{t(book.description)}</p>
+            {LANG !== 'en' && <p className="cm-muted">{t('This book is written in English.')}</p>}
 
             <div className="bd-buy">
               <span className="bd-price">{item ? formatMoney(item.price_minor, item.currency) : ' '}</span>
               {item ? (
                 <div className="bd-buy-actions">
-                  <AddToCartButton item={item} buyNow label="Buy now" />
+                  <AddToCartButton item={item} buyNow label={t('Buy now')} />
                   <AddToCartButton item={item} variant="outline" />
                 </div>
               ) : (
-                <p className="cm-muted">Loading price…</p>
+                <p className="cm-muted">{t('Loading price…')}</p>
               )}
             </div>
           </div>

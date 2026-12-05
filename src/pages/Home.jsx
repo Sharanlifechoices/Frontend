@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { FaArrowRight, FaStar, FaQuoteLeft, FaYoutube } from 'react-icons/fa'
 import { TbNumbers, TbGeometry, TbYoga, TbEye } from 'react-icons/tb'
 import './Home.css'
+import { t } from '../i18n'
 
 const YT_VIDEO_ID = '8kaINl2tsb4'
 const YT_WATCH_URL = `https://youtu.be/${YT_VIDEO_ID}`
@@ -18,14 +19,14 @@ function SlideVideo({ playerId = 'yt-player', isMuted = true, onToggleMute, cont
           <button
             className="yt-mute-toggle-btn"
             onClick={onToggleMute}
-            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+            aria-label={isMuted ? t('Unmute video') : t('Mute video')}
           >
             {isMuted ? '🔇' : '🔊'}
           </button>
         )}
       </div>
       <div className="yt-slide-tagline">
-        <p>Get Peace, Clarity and Direction in Your Health, Relationships, Career and Money Matters.</p>
+        <p>{t('Get Peace, Clarity and Direction in Your Health, Relationships, Career and Money Matters.')}</p>
       </div>
     </div>
   )
@@ -41,16 +42,16 @@ function SlideNumerology() {
         ))}
       </div>
       <div className="container slide-inner slide-inner--center">
-        <span className="slide-badge slide-badge--purple">Ancient Science</span>
+        <span className="slide-badge slide-badge--purple">{t('Ancient Science')}</span>
         <h1 className="slide-title">
-          Discover What Your <span className="gradient-text">Numbers Reveal</span>
+          {t('Discover What Your')} <span className="gradient-text">{t('Numbers Reveal')}</span>
         </h1>
         <p className="slide-desc slide-desc--center">
-          Your birthdate holds the blueprint of your destiny. Decode the hidden
-          patterns shaping your career, relationships and life purpose.
+          {t(`Your birthdate holds the blueprint of your destiny. Decode the hidden
+          patterns shaping your career, relationships and life purpose.`)}
         </p>
         <Link to="/numerology" className="btn-primary">
-          Explore Numerology <FaArrowRight />
+          {t('Explore Numerology')} <FaArrowRight />
         </Link>
       </div>
     </div>
@@ -63,19 +64,19 @@ function SlideBook() {
       <div className="slide-orb slide-orb--gold" />
       <div className="slide-orb slide-orb--pink-soft" />
       <div className="container slide-inner slide-inner--center">
-        <span className="slide-badge slide-badge--gold">Personal Consultation</span>
+        <span className="slide-badge slide-badge--gold">{t('Personal Consultation')}</span>
         <h1 className="slide-title">
-          Begin Your <span className="gold-text">Transformation</span>
+          {t('Begin Your')} <span className="gold-text">{t('Transformation')}</span>
         </h1>
         <p className="slide-desc slide-desc--center">
-          One session can change everything. Book a personal consultation with Sharan
-          and discover your path to clarity, purpose and peace.
+          {t(`One session can change everything. Book a personal consultation with Sharan
+          and discover your path to clarity, purpose and peace.`)}
         </p>
         <button
           className="btn-gold"
           onClick={() => document.querySelector('.book-session-fab')?.click()}
         >
-          Book a Session <FaArrowRight />
+          {t('Book a Session')} <FaArrowRight />
         </button>
       </div>
     </div>
@@ -327,7 +328,7 @@ export default function Home() {
               key={i}
               className={`carousel-dot ${i === activeDot ? 'active' : ''}`}
               onClick={() => goTo(i)}
-              aria-label={`Slide ${i + 1}`}
+              aria-label={t('Slide {n}', { n: i + 1 })}
             />
           ))}
         </div>
@@ -337,22 +338,22 @@ export default function Home() {
       <section className="what-i-do" style={{ background: 'rgba(5,5,20,0.50)' }}>
         <div className="container">
           <div className="section-divider" />
-          <span className="section-label">Services</span>
-          <h2 className="section-title">What I <span className="gradient-text">Do</span></h2>
+          <span className="section-label">{t('Services')}</span>
+          <h2 className="section-title">{t('What I')} <span className="gradient-text">{t('Do')}</span></h2>
           <p className="section-subtitle">
-            Four transformative pathways to clarity - each rooted in ancient wisdom, refined for your modern life.
+            {t('Four transformative pathways to clarity - each rooted in ancient wisdom, refined for your modern life.')}
           </p>
           <div className="services-grid">
             {services.map((s, i) => (
               <Link to={s.link} key={i} className="service-card">
                 <div className="service-card-glow" style={{ background: s.accent }} />
                 <div className="service-icon">
-                  <img src={s.img} alt={s.title} />
+                  <img src={s.img} alt={t(s.title)} />
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
+                <h3>{t(s.title)}</h3>
+                <p>{t(s.desc)}</p>
                 <span className="service-cta" style={{ color: s.accent }}>
-                  Explore <FaArrowRight />
+                  {t('Explore')} <FaArrowRight />
                 </span>
               </Link>
             ))}
@@ -364,23 +365,23 @@ export default function Home() {
       <section className="testimonials-section">
         <div className="container">
           <div className="section-divider" />
-          <span className="section-label">Client Stories</span>
-          <h2 className="section-title">Transformations That <span className="gold-text">Speak</span></h2>
-          <p className="section-subtitle">Real experiences from real people who found their clarity.</p>
+          <span className="section-label">{t('Client Stories')}</span>
+          <h2 className="section-title">{t('Transformations That')} <span className="gold-text">{t('Speak')}</span></h2>
+          <p className="section-subtitle">{t('Real experiences from real people who found their clarity.')}</p>
 
           <div className="testimonials-grid">
-            {testimonials.map((t, i) => (
+            {testimonials.map((tm, i) => (
               <div key={i} className="testimonial-card">
                 <FaQuoteLeft className="testimonial-quote-icon" />
                 <div className="testimonial-stars">
-                  {[...Array(t.stars)].map((_, j) => <FaStar key={j} />)}
+                  {[...Array(tm.stars)].map((_, j) => <FaStar key={j} />)}
                 </div>
-                <p className="testimonial-text">{t.text}</p>
+                <p className="testimonial-text">{t(tm.text)}</p>
                 <div className="testimonial-footer">
-                  <div className="testimonial-avatar">{t.name[0]}</div>
+                  <div className="testimonial-avatar">{tm.name[0]}</div>
                   <div>
-                    <div className="testimonial-name">{t.name}</div>
-                    <div className="testimonial-context">{t.context}</div>
+                    <div className="testimonial-name">{tm.name}</div>
+                    <div className="testimonial-context">{t(tm.context)}</div>
                   </div>
                 </div>
               </div>
@@ -394,15 +395,15 @@ export default function Home() {
         <div className="container">
           <div className="cta-block">
             <div className="cta-glow" />
-            <span className="section-label">Take the First Step</span>
-            <h2>Ready to Discover <span className="gradient-text">Your Path</span>?</h2>
-            <p>Book a session and begin your journey toward clarity, purpose and inner peace.</p>
+            <span className="section-label">{t('Take the First Step')}</span>
+            <h2>{t('Ready to Discover')} <span className="gradient-text">{t('Your Path')}</span>?</h2>
+            <p>{t('Book a session and begin your journey toward clarity, purpose and inner peace.')}</p>
             <div className="cta-actions">
               <Link to="/books" className="btn-gold">
-                Explore the Books <FaArrowRight />
+                {t('Explore the Books')} <FaArrowRight />
               </Link>
               <Link to="/numerology" className="btn-outline">
-                View Services
+                {t('View Services')}
               </Link>
             </div>
           </div>

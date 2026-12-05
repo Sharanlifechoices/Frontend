@@ -6,6 +6,7 @@ import { trackAddToCart } from '../../lib/analytics'
 import AuthPrompt from './AuthPrompt'
 import ScheduleModal from './ScheduleModal'
 import './Commerce.css'
+import { t } from '../../i18n'
 
 /**
  * Adds a catalog item to the cart.
@@ -13,7 +14,7 @@ import './Commerce.css'
  * - A guest is then asked to sign in or sign up; their cart is merged afterwards.
  * - `buyNow` goes straight to the cart (and checkout) after adding.
  */
-export default function AddToCartButton({ item, label = 'Add to cart', buyNow = false, variant = 'primary' }) {
+export default function AddToCartButton({ item, label, buyNow = false, variant = 'primary' }) {
   const { addItem } = useCart()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -51,16 +52,16 @@ export default function AddToCartButton({ item, label = 'Add to cart', buyNow = 
   return (
     <>
       {added ? (
-        <Link to="/cart" className={`btn-${variant} cm-btn`}><span>Added ✓ View cart</span></Link>
+        <Link to="/cart" className={`btn-${variant} cm-btn`}><span>{t('Added ✓ View cart')}</span></Link>
       ) : (
         <button type="button" className={`btn-${variant} cm-btn`} onClick={click} disabled={busy}>
-          <FaShoppingCart /> <span>{busy && !scheduling ? 'Adding…' : label}</span>
+          <FaShoppingCart /> <span>{busy && !scheduling ? t('Adding…') : (label || t('Add to cart'))}</span>
         </button>
       )}
       {error && !scheduling && <p className="cm-error" role="alert">{error}</p>}
       {scheduling && (
         <ScheduleModal
-          title={item.title} confirmLabel={buyNow ? 'Continue to cart' : 'Add to cart'} busy={busy} error={error}
+          title={item.title} confirmLabel={buyNow ? t('Continue to cart') : t('Add to cart')} busy={busy} error={error}
           onConfirm={add} onClose={() => { setScheduling(false); setError('') }}
         />
       )}

@@ -4,6 +4,7 @@ import { useCart } from '../context/cart-context'
 import ProductCard from '../components/commerce/ProductCard'
 import './ServicePage.css'
 import '../components/commerce/Commerce.css'
+import { LANG, t } from '../i18n'
 
 const shopItems = buildShopItems() // static display data, built once
 
@@ -31,15 +32,16 @@ export default function Shop() {
     <>
       <section className="page-hero" style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.55), rgba(5,5,20,0.55)), url(https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609382/site/backgrounds/bg1.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container hero-content">
-          <span className="section-label">Sharan’s Shop</span>
-          <h1 className="fade-in"><span className="gradient-text">Books &amp; Courses</span></h1>
-          <p className="fade-in fade-in-delay-1">Every book and course from Sharan Babaji, in one place.</p>
+          <span className="section-label">{t('Sharan’s Shop')}</span>
+          <h1 className="fade-in"><span className="gradient-text">{t('Books & Courses')}</span></h1>
+          <p className="fade-in fade-in-delay-1">{t('Every book and course from Sharan Babaji, in one place.')}</p>
+          {LANG !== 'en' && <p className="fade-in fade-in-delay-1">{t('The books and course sets are written in English.')}</p>}
         </div>
       </section>
 
       <section className="books-grid-section">
         <div className="container">
-          <div className="shop-filters" role="group" aria-label="Filter products">
+          <div className="shop-filters" role="group" aria-label={t('Filter products')}>
             {FILTERS.map((f) => (
               <button
                 key={f.id}
@@ -48,14 +50,14 @@ export default function Shop() {
                 aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id)}
               >
-                {f.label}
+                {t(f.label)}
               </button>
             ))}
           </div>
 
           {SHELVES.filter((g) => active.shelves.includes(g.shelf)).map(({ shelf, title, cols, wide }) => (
             <div key={shelf} className="shop-group">
-              <h2 className="shop-group-title">{title}</h2>
+              <h2 className="shop-group-title">{t(title)}</h2>
               <div className={`books-grid books-grid--${cols}`}>
                 {shopItems.filter((p) => p.shelf === shelf).map((p) => (
                   <ProductCard
@@ -63,9 +65,9 @@ export default function Shop() {
                     wide={wide}
                     to={p.to}
                     cover={p.cover}
-                    label={p.label}
-                    title={p.title}
-                    subtitle={p.subtitle}
+                    label={t(p.label)}
+                    title={t(p.title)}
+                    subtitle={t(p.subtitle)}
                     item={catalog?.byId[p.catalogId]}
                     comingSoon={p.comingSoon}
                   />

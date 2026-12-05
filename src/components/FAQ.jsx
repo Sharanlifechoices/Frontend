@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FiChevronDown } from 'react-icons/fi'
 import ContactForm from './ContactForm'
 import './FAQ.css'
+import { t } from '../i18n'
 
 export default function FAQ({ items }) {
   const [openIndex, setOpenIndex] = useState(null)
@@ -10,8 +11,8 @@ export default function FAQ({ items }) {
   return (
     <section className="faq-section">
       <div className="container">
-        <h2 className="section-title">Frequently Asked <span className="gradient-text">Questions</span></h2>
-        <p className="section-subtitle">Everything you need to know</p>
+        <h2 className="section-title">{t('Frequently Asked')} <span className="gradient-text">{t('Questions')}</span></h2>
+        <p className="section-subtitle">{t('Everything you need to know')}</p>
 
         <div className="faq-list">
           {items.map((item, index) => (
@@ -21,20 +22,20 @@ export default function FAQ({ items }) {
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
             >
               <div className="faq-question">
-                <span>{item.q}</span>
+                <span>{t(item.q)}</span>
                 <FiChevronDown className="faq-arrow" />
               </div>
               <div className="faq-answer">
-                <p>{item.a}</p>
+                <p>{t(item.a)}</p>
               </div>
             </div>
           ))}
         </div>
 
         <div className="faq-cta">
-          <p>Still confused?</p>
+          <p>{t('Still confused?')}</p>
           <button className="btn-primary" onClick={() => setShowContact(true)}>
-            <span>Contact Us</span>
+            <span>{t('Contact Us')}</span>
           </button>
         </div>
       </div>
