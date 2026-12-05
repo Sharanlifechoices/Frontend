@@ -8,7 +8,7 @@ import { LANG, t } from '../i18n'
 import './FreeReading.css'
 
 // Languages the free-reading app itself has been translated into (tools/build_numbersayso.py)
-const APP_LANGS = ['zh', 'ja']
+const APP_LANGS = ['zh', 'ja', 'es']
 
 // The NumberSaySo Guide app (Sharan's free reading) runs full screen in a frame from public/numbersayso/,
 // built by tools/build_numbersayso.py. The app tells this page what happened:

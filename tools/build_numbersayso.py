@@ -20,7 +20,8 @@ What it changes, so the app can live on www.my-lifechoices.com:
   long book passages stay English (the books are English), as Sharan chose.
 Run it again whenever Sharan updates the artifact.
 """
-import json, re, shutil, subprocess, sys
+import json
+import os, re, shutil, subprocess, sys
 from pathlib import Path
 
 SRC = Path(sys.argv[1])
@@ -213,7 +214,7 @@ function lcLead(action,slot){
     # Plain hyphens in the visible text, but leave the PDF maker's character clean-up line as it is.
     h = "\n".join(line if "const clean=" in line else plain(line) for line in h.split("\n"))
     (OUT / "index.html").write_text(h, encoding="utf-8")
-    for L in (ZH, JA):
+    for L in (ZH, JA, ES):
         (OUT / f"index.{L['code']}.html").write_text(build_lang(h, L), encoding="utf-8")
     print("built", OUT)
 
@@ -257,20 +258,30 @@ ZH_BEFORE_ALL = [
 # Code changes made after the text is swapped. The same for every CJK copy, apart from the voice, the
 # language and date codes, the PDF font, the PDF welcome line and the word "and".
 def cjk_after(L):
-    font = L["font"].replace('"', "'")
-    return [
+    font = L.get("font", "").replace('"', "'")
+    common = [
     ('const en=list.filter(v=>/^en/i.test(v.lang));const score=v=>{const n=v.name;if(/Google UK English Female/i.test(n))return 0;',
      'const en=list.filter(v=>' + L["voice_filter"] + '.test(v.lang));const score=v=>{const n=v.name;' + L["voice_score"] + 'if(/Google UK English Female/i.test(n))return 0;'),
     ('.replace(/ - English.*| Online \\(Natural\\)/,"")', '.replace(/ - (English|' + L["label"] + ').*| Online \\(Natural\\)/,"")'),
     ('const u=new SpeechSynthesisUtterance(p.trim());', 'const u=new SpeechSynthesisUtterance(p.trim());u.lang="' + L["locale"] + '";'),
     ('function speakText(text,id){', 'function speakText(text,id){text=ZT(text);'),
-    ('function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{20,}?[.!?](\\s|$)/);t=m?m[0].trim():t;return t.length>130?t.slice(0,127)',
-     'function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{8,}?([.!?](\\s|$)|[。！？])/);t=m?m[0].trim():t;return t.length>70?t.slice(0,68)'),
     ("d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})", "d.toLocaleDateString('" + L["locale"] + "',{day:'numeric',month:'short',year:'numeric'})"),
     ('const fmtD=d=>d.toLocaleDateString("en-GB",', 'const fmtD=d=>d.toLocaleDateString("' + L["locale"] + '",'),
     ("toLocaleTimeString(undefined,", "toLocaleTimeString('" + L["locale"] + "',"),
     ("toLocaleDateString(undefined,", "toLocaleDateString('" + L["locale"] + "',"),
     ('${g.S}${g.T} and ${g.U}${g.V}', '${g.S}${g.T} ' + L["and_word"] + ' ${g.U}${g.V}'),
+    ]
+    if not L.get("cjk", True):
+        # Spanish and other Latin-script languages: jsPDF's own fonts print the accents, so only the planet
+        # names and the welcome line change in the PDF.
+        return common + [
+            ('doc.splitTextToSize(clean(t),W-2*M)', 'doc.splitTextToSize(clean(ZT(t)),W-2*M)'),
+            ('doc.text("Welcome dear traveller to the abode of Cosmic Knowledge & your personal Quantum Roadmap",M,66)',
+             'doc.text("' + L["welcome"] + '",M,66)'),
+        ]
+    return common + [
+    ('function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{20,}?[.!?](\\s|$)/);t=m?m[0].trim():t;return t.length>130?t.slice(0,127)',
+     'function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{8,}?([.!?](\\s|$)|[。！？])/);t=m?m[0].trim():t;return t.length>70?t.slice(0,68)'),
     # PDF drawn on a canvas page by page, so the browser's own fonts are used (jsPDF's fonts have no Chinese or Japanese)
     ('const need=h=>{if(y+h>Hh-M){doc.addPage();y=M}};',
      'let zcv=null,zcx=null,zpg=0;const zFlush=()=>{if(!zcv)return;if(zpg++)doc.addPage();doc.addImage(zcv.toDataURL("image/jpeg",.9),"JPEG",0,0,W,Hh);zcv=null};'
@@ -293,7 +304,7 @@ CJK_JS = """<script>
 /* __NAME__ copy (added by tools/build_numbersayso.py): planet and element names stay English inside the code,
    because the code looks things up by them, so they are shown and spoken in __NAME__ here. */
 const ZT_MAP=__MAP__;
-Object.keys(ZT_MAP).forEach(k=>{ZT_MAP[k.toUpperCase()]=ZT_MAP[k]});
+Object.keys(ZT_MAP).forEach(k=>{ZT_MAP[k.toUpperCase()]=ZT_MAP[k].toUpperCase()});
 const ZT_RE=new RegExp("\\\\b("+Object.keys(ZT_MAP).join("|")+")\\\\b","g");
 function ZT(s){return String(s).replace(ZT_RE,m=>ZT_MAP[m])}
 function zChak(g){return `__CHAK__`}
@@ -355,6 +366,44 @@ JA = dict(
 )
 
 
+# ---------- Spanish copy (index.es.html) ----------
+ES_BEFORE = [
+    ('${NAME?esc(NAME)+"\'s":"Your"} blueprint</h2>', '${NAME?"El mapa de "+esc(NAME):"Tu mapa"} blueprint</h2>'),
+    ('${B?`<p class="story">${esc(firstWords(B.prologue.story,90))}</p>`:\'<p class="note">Opening your book…</p>\'}',
+     '${\'<p class="note">Por ahora este libro solo está en inglés.</p>\'}'),
+    ('${["vedic","houses","signs","nakshatras","grid","cycles","code"].map(k=>`<li>${esc(BOOKS[R][k].title)}</li>`).join("")}',
+     '${["Astrología védica","Las doce casas","Los signos","Los nakshatras","La cuadrícula de nacimiento","Los ciclos de la vida","Tu código del éxito"].map(k=>`<li>${k}</li>`).join("")}'),
+    ('t.textContent=`${m}:${String(sec).padStart(2,"0")} left`', 't.textContent=`quedan ${m}:${String(sec).padStart(2,"0")}`'),
+    ('the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")', 'the cosmic blueprint of ${a.book}. `'),
+    ('function bookSpeak(key,n=170){', 'function bookSpeak(key,n=170){return "";'),
+    ('<b>Book your ${DEEP.minutes}-minute deeper reading${', '<b>Book your ${"lectura profunda de "+DEEP.minutes+" minutos"}${'),
+    ('${b.y} at ${String(b.hh)', '${b.y} a las ${String(b.hh)'),
+    ('.padStart(2,"0")} in ${esc(b.place)} (UTC', '.padStart(2,"0")} en ${esc(b.place)} (UTC'),
+    ('${x.lord} from ${fmtD(x.start)}', '${x.lord} desde ${fmtD(x.start)}'),
+    ('${PNUM[md.lord]}, The ${NUM[PNUM[md.lord]].arch}', '${PNUM[md.lord]}, El ${NUM[PNUM[md.lord]].arch}'),
+    ('for ${now.getFullYear()} is ${py.n}.', 'for ${now.getFullYear()} es ${py.n}.'),
+    ('${tr.Jupiter.house} expands ${', '${tr.Jupiter.house} amplía ${'),
+    ('para("Chakras: "+chakLine(G)', 'para("Chakras: "+zChak(G)'),
+    ('para("Your remedy",13,"bold",[150,110,20],2);para(firstWords(BK.remedy.teach,230))', ''),
+]
+ES_BEFORE_ALL = [
+    (')} to ${fmtD(', ')} a ${fmtD('),
+    ('${g.N} and ${g.O}', '${g.N} y ${g.O}'),
+    ('${NUM[a].arch} with ${NUM[b].arch}', '${NUM[a].arch} con ${NUM[b].arch}'),
+    ('why.push(n+" present")', 'why.push(n+" presente")'),
+]
+ES = dict(
+    code="es", name="Spanish", file="numbersayso_es.json", before=ES_BEFORE, before_all=ES_BEFORE_ALL, cjk=False,
+    locale="es-ES", label="Spanish", voice_filter="/^es/i",
+    # lady first: Microsoft Elvira/Dalia/Ximena... (Edge), Google español (Chrome), Monica/Paulina (Apple), Helena/Laura/Sabina (Windows)
+    voice_score='if(/Elvira|Dalia|Ximena|Paloma|Salome|Elena|Camila|Larissa|Andrea|Vera|Abril|Irene|Triana|Lia/i.test(n)&&/Natural|Online/i.test(n))return 0;if(/Google/i.test(n))return 0.5;if(/M[oó]nica|Paulina|Marisol|Helena|Laura|Sabina|Elvira|Dalia/i.test(n))return 1;if(/[AÁ]lvaro|Jorge|Diego|Juan|Pablo|Ra[uú]l|Carlos|Gonzalo|Tom[aá]s|Alonso|Arnau|Gerardo|Emilio|Andr[eé]s/i.test(n))return 7;',
+    welcome="Bienvenido, querido viajero, a la morada del Conocimiento Cósmico y a tu Hoja de Ruta Cuántica personal", and_word="y",
+    map='{Sun:"Sol",Moon:"Luna",Jupiter:"Júpiter",Rahu:"Rahu",Mercury:"Mercurio",Venus:"Venus",Ketu:"Ketu",Saturn:"Saturno",Mars:"Marte",Metal:"Metal",Water:"Agua",Fire:"Fuego",Wood:"Madera",Earth:"Tierra"}',
+    chak="Raíz ${g.H2} · Sacro ${g.R} · Plexo solar ${g.H5} · Corazón ${g.H6} · Garganta ${g.H1} · Tercer ojo ${g.H7} · Corona ${g.SAH} · Madre ${g.H3} · Padre ${g.H4}",
+    route='[/trabajo|carrera|profesi|estudi|educaci|negocio|invers|dinero|finanz/i,"career"],[/amor|pareja|matrimonio|casad|espos|novi|relaci|amig|compatib/i,"love"],[/chakra|energ|madre|padre/i,"chakras"],[/estrella|hoy|suerte|color|elemento|direcci/i,"element"],[/futuro|destino|[eé]xito|vejez/i,"destiny"],[/desaf|fortalez/i,"outcome"],[/personalidad|car[aá]cter|qui[eé]n soy/i,"archetype"],[/reserv|cita|consulta|precio|libro|contact/i,"book"]',
+)
+
+
 def zh_literal(text, quote):
     body = text.replace("\\", "\\\\").replace("\n", "\\n").replace(quote, "\\" + quote)
     return quote + body + quote
@@ -394,6 +443,8 @@ def build_lang(h, L):
     js = CJK_JS.replace("__NAME__", L["name"]).replace("__MAP__", L["map"]).replace("__CHAK__", L["chak"]).replace("__ROUTE__", L["route"])
     h = rep(h, "</body>", js + "</body>")
     print(f"{L['name']}: {done} text pieces translated; {len(missing)} English sentences left as they are")
+    if os.environ.get("SHOW_MISSING"):
+        print("\n".join(sorted(m[:100] for m in missing)))
     return h
 
 
