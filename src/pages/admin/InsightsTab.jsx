@@ -173,6 +173,13 @@ function Insights({ data, openTab }) {
         <Kpi label="Account sign-ups" value={n(k.signups.value)}><Change {...k.signups} /></Kpi>
         <Kpi label="Retreat enquiries" value={n(k.retreat_enquiries.value)}><Change {...k.retreat_enquiries} /></Kpi>
         <Kpi label="Contact Us form" value={n(k.contact_leads.value)}><Change {...k.contact_leads} /></Kpi>
+        {k.free_reading_leads && (
+          <Kpi label="Free reading app" value={n(k.free_reading_leads.value)}>
+            <span className="ins-change">
+              {ga.events?.numbersayso_reading !== undefined ? `${n(ga.events.numbersayso_reading)} readings started` : 'people who left details'}
+            </span>
+          </Kpi>
+        )}
         <Kpi label="Paid orders" value={n(k.paid_orders.value)}><Change {...k.paid_orders} /></Kpi>
         {(data.revenue.length ? data.revenue : [{ currency: 'SGD', minor: 0, previous_minor: 0 }]).map((r) => (
           <Kpi key={r.currency} label={`Sales (${r.currency})`} value={money(r.minor, r.currency).replace(`${r.currency} `, '')}>

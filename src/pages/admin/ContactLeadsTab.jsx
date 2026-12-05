@@ -3,12 +3,15 @@ import { admin } from '../../lib/adminApi'
 import { Badge, Status } from './shared'
 import { useAdminLoad, when } from './utils'
 
-// Contact Us leads: people who used the floating Contact Us button (name, email, date of birth). The website
-// saves them here and then opens WhatsApp, so they are never lost even if the WhatsApp message is not sent.
+// Contact Us leads: people who used the floating Contact Us button (name, email, date of birth), and people who
+// used the free NumberSaySo reading app (logo, /free-reading) and ticked its consent box. The website saves them
+// here and then opens WhatsApp, so they are never lost even if the WhatsApp message is not sent.
 const PAGE = 50
 const STATUSES = ['new', 'replied', 'customer', 'closed']
 const TONE = { new: 'warn', replied: 'muted', customer: 'ok', closed: 'bad' }
 const CHANNEL = { instagram: 'Instagram', facebook: 'Facebook', google: 'Google', youtube: 'YouTube', whatsapp: 'WhatsApp', email: 'Email', ai: 'AI assistant', search: 'Search engine', direct: 'Typed in', website: 'Our website', other: 'Other link' }
+
+const FORM = { contact_us: 'Contact Us form', numbersayso_app: 'Free reading app (NumberSaySo)' }
 
 const dob = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '')
 
@@ -44,7 +47,7 @@ function LeadCard({ l, onChanged, onError }) {
       <p className="ad-muted">{l.email}{l.phone ? ` · ${l.phone}` : ''}</p>
       {l.dob && <p>Born {dob(l.dob)}</p>}
       <p className="ad-muted">
-        Contact Us form · {when(l.created_at)}
+        {FORM[l.form] || FORM.contact_us} · {when(l.created_at)}
         {l.channel ? ` · came from ${CHANNEL[l.channel] || l.channel}` : ''}
         {l.marketing_consent ? ' · wants news' : ''}
       </p>
