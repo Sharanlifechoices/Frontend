@@ -134,6 +134,31 @@ def build():
     # Sharan (2026-12-05): clients don't need the letter labels (A B C, L-Z, 9) beside the number circles.
     h = rep(h, '<text x="${x}" y="${y-r-5}" text-anchor="middle" font-size="9" fill="var(--muted)">${k}</text>', '')
     h = rep(h, '<text x="${x}" y="${y+28}" text-anchor="middle" font-size="9" fill="var(--muted)">${k==="F"?"9":k}</text>', '')
+    # Sharan (2026-12-05): no grid letters in what clients read or hear; sentences reworded to stay correct.
+    for a, b in [
+        ("The top four are your destiny numbers, L M N O. Each pair below them adds up into the next circle, until everything meets in Y, Z and the 9 at the base.",
+         "The top four are your destiny numbers. Each pair below them adds up into the next circle, until everything meets in the last two circles and the 9 at the base."),
+        ("and your central number R is <b>${R}</b>", "and your central number is <b>${R}</b>"),
+        ('pairRow("Behaviour · LM"', 'pairRow("Behaviour"'),
+        ('pairRow("Behaviour · NO"', 'pairRow("Behaviour"'),
+        ('pairRow("Personality · PQ"', 'pairRow("Personality"'),
+        ('pairRow("Outcome challenges · ST"', 'pairRow("Outcome challenges"'),
+        ('pairRow("Outcome strengths · UV"', 'pairRow("Outcome strengths"'),
+        ('pairRow("Destination · WX"', 'pairRow("Destination"'),
+        ('pairRow("Destiny success · YZ9"', 'pairRow("Destiny success"'),
+        ("P = ${g.P} is your personality's growth area; Q = ${g.Q} is your personality's strength.",
+         "Your personality's growth area is ${g.P}, and its strength is ${g.Q}."),
+        ("<b>Mother · H3 = ${g.H3}</b>", "<b>Mother's line · ${g.H3}</b>"),
+        ("<b>Father · H4 = ${g.H4}</b>", "<b>Father's line · ${g.H4}</b>"),
+        ('why.push("ST golden "+g.S+g.T)', 'why.push("golden challenge pair "+g.S+g.T)'),
+        ('why.push("UV golden "+g.U+g.V)', 'why.push("golden strength pair "+g.U+g.V)'),
+        ('why.push("YZ9 golden "+g.Y+g.Z+"9")', 'why.push("golden success code "+g.Y+g.Z+"9")'),
+        ('why.push("PQ golden "+g.P+g.Q)', 'why.push("golden personality pair "+g.P+g.Q)'),
+        ('why.push("WXCYZ holds all five elements")', 'why.push("all five elements in your destiny circles")'),
+        ("your day sits at <b>${sl} = ${td[sl]}</b>", "your day sits at <b>${td[sl]}</b>"),
+        ('para(gridLine(G),10.5,', 'para(lcGridPlain(G),10.5,'),
+    ]:
+        h = rep(h, a, b)
     if CALM:
         h = rep(h, 'document.getElementById("reading").innerHTML=c.h;',
                 'document.getElementById("reading").innerHTML=c.h;if(window.lcCalm)lcCalm(document.getElementById("reading"));')
@@ -146,6 +171,7 @@ def build():
 /* ---------- website bridge (added by tools/build_numbersayso.py) ----------
    The website page around this app (/free-reading) saves the person in the CRM, only after they tick the
    consent box, and counts readings in Google Analytics. Outside the website this does nothing. */
+function lcGridPlain(g){return `Destiny numbers ${g.L} ${g.M} ${g.N} ${g.O} · Central number ${g.R} · Personality ${g.P}${g.Q} · Outcome ${g.S}${g.T} and ${g.U}${g.V} · Destination ${g.W}${g.X} · Success code ${g.Y}${g.Z}9`}
 function lcPost(type,data){try{if(window.parent&&window.parent!==window)window.parent.postMessage(Object.assign({source:"numbersayso",type:type},data||{}),location.origin)}catch(e){}}
 function lcLead(action,slot){
   if(!LEAD||!LEAD.ok)return;
