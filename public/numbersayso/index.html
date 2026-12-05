@@ -731,10 +731,12 @@ const voiceSel=document.getElementById("voiceSel");
 function fillVoices(){
   let opts=[];
   if(TTS)opts=["buttery","airy","glassy","rounded"].map(v=>({v:"claude:"+v,l:"Guide · "+v}));
-  if(window.speechSynthesis){speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).forEach(v=>opts.push({v:"web:"+v.name,l:v.name}))}
+  if(window.speechSynthesis){lcRankVoices(speechSynthesis.getVoices()).forEach(v=>opts.push({v:"web:"+v.name,l:v.name.replace(/^Microsoft |^Google /,"").replace(/ - English.*| Online \(Natural\)/,"")}))}
   if(!opts.length)opts=[{v:"none",l:"Text only"}];
-  const keep=voiceSel.value;voiceSel.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.l)}</option>`).join("");if(keep)voiceSel.value=keep;
+  const keep=voiceSel.dataset.picked?voiceSel.value:(opts[0]&&opts[0].v);voiceSel.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.l)}</option>`).join("");if(keep)voiceSel.value=keep;
 }
+voiceSel.addEventListener("change",()=>{voiceSel.dataset.picked="1"});
+function lcRankVoices(list){const en=list.filter(v=>/^en/i.test(v.lang));const score=v=>{const n=v.name;if(/Natural|Online/i.test(n))return 0;if(/Google UK English Female/i.test(n))return 1;if(/Google UK English Male/i.test(n))return 2;if(/Google US English/i.test(n))return 3;if(/Daniel|Samantha|Serena|Karen|Moira|Tessa/i.test(n))return 4;if(/Google/i.test(n))return 5;if(/David|Zira|Mark|Hazel|George|Susan|eSpeak|Fred|Albert/i.test(n))return 9;return 6};return en.map((v,i)=>[score(v),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fillVoices}
 fillVoices();
 
@@ -759,7 +761,7 @@ function speakText(text,id){
   if(v.startsWith("claude:")&&TTS){speaking=true;return TTS.speak(text.slice(0,2000),{voice:v.slice(7)}).catch(()=>{}).then(()=>{speaking=false})}
   if(window.speechSynthesis&&v!=="none"){
     return new Promise(res=>{const parts=text.match(/[^.!?]+[.!?]*/g)||[text];
-      parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());const vv=speechSynthesis.getVoices().find(x=>"web:"+x.name===v);if(vv)u.voice=vv;u.rate=.95;
+      parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());const vv=speechSynthesis.getVoices().find(x=>"web:"+x.name===v);if(vv)u.voice=vv;u.rate=1.06;
         u.onstart=()=>{speaking=true;setCaption(p.trim())};if(i===parts.length-1){u.onend=()=>{speaking=false;res()};u.onerror=()=>{speaking=false;res()}}speechSynthesis.speak(u)})});
   }
   return (async()=>{const end=Date.now()+Math.max(5000,text.length*55);while(Date.now()<end){if(id!==NARR)return;await sleep(250);while(STATE==="paused"&&id===NARR)await sleep(250)}})();
