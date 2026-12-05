@@ -34,5 +34,5 @@
 }
 .lang-suggest-close { display: inline-flex; padding: 8px; border: 0; background: none; color: var(--text-secondary); cursor: pointer; font-size: 1.1rem; }
 
-/* Chinese text needs no extra letter spacing (the English labels use wide tracking). */
-html[lang^="zh"] body * { letter-spacing: normal !important; }
+/* Chinese and Japanese text need no extra letter spacing (the English labels use wide tracking). */
+html[lang^="zh"] body *, html[lang="ja"] body * { letter-spacing: normal !important; }
