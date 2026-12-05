@@ -1,6 +1,7 @@
 import FAQ from '../components/FAQ'
 import { TbNumbers, TbBriefcase, TbHeart, TbCompass, TbUsers } from 'react-icons/tb'
 import './ServicePage.css'
+import { t } from '../i18n'
 
 const whoIHelp = [
   { icon: <TbBriefcase />, title: 'Professionals', desc: 'At a career crossroads and needing clarity on direction, timing and next moves.' },
@@ -25,10 +26,10 @@ export default function Numerology() {
       <section className="page-hero" style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.55), rgba(5,5,20,0.55)), url(https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609386/site/backgrounds/bg3.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container hero-content">
           <h1 className="fade-in">
-            <span className="gradient-text">Numerology</span>
+            <span className="gradient-text">{t('Numerology')}</span>
           </h1>
           <p className="fade-in fade-in-delay-1">
-            What if your birthdate held the clues to your career, relationships and life purpose?
+            {t('What if your birthdate held the clues to your career, relationships and life purpose?')}
           </p>
         </div>
       </section>
@@ -37,36 +38,36 @@ export default function Numerology() {
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
         <div className="container">
           <div style={{ maxWidth: 800, margin: '0 auto' }}>
-            <p className="section-label" style={{ textAlign: 'left' }}>Numerology</p>
+            <p className="section-label" style={{ textAlign: 'left' }}>{t('Numerology')}</p>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                As a professional numerologist, I combine the precision of ancient Vedic and Chinese
-                numerology with a unique grid-based profiling system to decode the blueprint of your life.
+                {t(`As a professional numerologist, I combine the precision of ancient Vedic and Chinese
+                numerology with a unique grid-based profiling system to decode the blueprint of your life.`)}
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                This isn't just number crunching. It's deep character analysis - designed to reveal
+                {t(`This isn't just number crunching. It's deep character analysis - designed to reveal
                 your personality patterns natural strengths, emotional tendencies and even the timing
                 of key life events. My custom-designed grids blend numerology with character archetypes
                 and behavioural insights to map out your life cycles - giving you clarity on where you
-                are, what's influencing you and what's coming next.
+                are, what's influencing you and what's coming next.`)}
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                Whether you're a working professional at a career crossroads, a student unsure of your
+                {t(`Whether you're a working professional at a career crossroads, a student unsure of your
                 direction, or a business owner looking to build a strong team, numerology offers
                 something powerful insight. I help individuals understand their core energies, pinpoint
                 hidden challenges and align with their strengths to make more confident, purpose-driven
-                decisions.
+                decisions.`)}
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                My sessions also dive into relationship dynamics - whether it's between partners,
+                {t(`My sessions also dive into relationship dynamics - whether it's between partners,
                 parents and children or team members - offering practical understanding of compatibility
-                and communication patterns.
+                and communication patterns.`)}
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                This work is not abstract. It's grounded, logical and directly applicable to real life.
+                {t(`This work is not abstract. It's grounded, logical and directly applicable to real life.
                 Clients leave our sessions feeling clearer about their direction, more confident in their
-                decisions and better equipped to handle life's transitions.
+                decisions and better equipped to handle life's transitions.`)}
               </p>
 
               <blockquote style={{
@@ -79,8 +80,8 @@ export default function Numerology() {
                 fontStyle: 'italic',
                 lineHeight: 1.7,
               }}>
-                In a world full of noise and confusion, numerology is your personal GPS - showing you
-                not just who you are, but who you're becoming.
+                {t(`In a world full of noise and confusion, numerology is your personal GPS - showing you
+                not just who you are, but who you're becoming.`)}
               </blockquote>
             </div>
           </div>
@@ -90,8 +91,8 @@ export default function Numerology() {
       {/* Who I Help */}
       <section style={{ padding: '100px 0', background: 'rgba(5,5,20,0.50)' }}>
         <div className="container">
-          <h2 className="section-title">Who I <span className="gold-text">Help</span></h2>
-          <p className="section-subtitle">Sessions tailored to where you are in life</p>
+          <h2 className="section-title">{t('Who I')} <span className="gold-text">{t('Help')}</span></h2>
+          <p className="section-subtitle">{t('Sessions tailored to where you are in life')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px', marginTop: '48px' }}>
             {whoIHelp.map((item, i) => (
               <div key={i} className="card" style={{ padding: '36px 28px', textAlign: 'center' }}>
@@ -107,8 +108,8 @@ export default function Numerology() {
                 }}>
                   {item.icon}
                 </div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 10 }}>{item.title}</h3>
-                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7 }}>{item.desc}</p>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 10 }}>{t(item.title)}</h3>
+                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7 }}>{t(item.desc)}</p>
               </div>
             ))}
           </div>

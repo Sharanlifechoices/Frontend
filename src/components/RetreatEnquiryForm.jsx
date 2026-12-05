@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../context/auth-context'
 import { track } from '../lib/analytics'
 import './RetreatEnquiryForm.css'
+import { t } from '../i18n'
 
 // Retreat enquiry form. Saves to the CRM (POST /retreat-enquiries); the server emails the guest a thank-you
 // and tells the team. Wording rule: no prices, dates or policies here beyond what the page already shows.
@@ -39,9 +40,9 @@ export default function RetreatEnquiryForm() {
     e.preventDefault()
     setError('')
     const found = {}
-    if (form.name.trim().length < 2) found.name = 'Please enter your name.'
-    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) found.email = 'Please enter a valid email.'
-    if (!form.contact_consent) found.contact_consent = 'Please tick the box so we can reply to you.'
+    if (form.name.trim().length < 2) found.name = t('Please enter your name.')
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) found.email = t('Please enter a valid email.')
+    if (!form.contact_consent) found.contact_consent = t('Please tick the box so we can reply to you.')
     setErrors(found)
     if (Object.keys(found).length) return
     setBusy(true)
@@ -52,7 +53,7 @@ export default function RetreatEnquiryForm() {
       setDone(true)
     } catch (err) {
       setErrors(err.fieldErrors || {})
-      setError(err.status === 429 ? 'You have sent a few enquiries already. Please wait a little, or message us on WhatsApp.' : err.message)
+      setError(err.status === 429 ? t('You have sent a few enquiries already. Please wait a little, or message us on WhatsApp.') : err.message)
     } finally {
       setBusy(false)
     }
@@ -62,16 +63,16 @@ export default function RetreatEnquiryForm() {
     return (
       <div className="card retreat-enquiry retreat-enquiry--done" role="status">
         <div className="retreat-enquiry-tick">&#10003;</div>
-        <h3>Thank you, {form.name.trim().split(' ')[0]}</h3>
-        <p>We have received your enquiry, and Sharan Babaji or a member of our team will reply to you personally.</p>
-        <p className="retreat-enquiry-small">A copy has been sent to {form.email.trim()}. If you cannot see it, please check your Spam or Promotions folder.</p>
+        <h3>{t('Thank you, {name}', { name: form.name.trim().split(' ')[0] })}</h3>
+        <p>{t('We have received your enquiry, and Sharan Babaji or a member of our team will reply to you personally.')}</p>
+        <p className="retreat-enquiry-small">{t('A copy has been sent to {email}. If you cannot see it, please check your Spam or Promotions folder.', { email: form.email.trim() })}</p>
       </div>
     )
   }
 
   const field = (key, label, input) => (
     <div className="form-group">
-      <label htmlFor={`re-${key}`}>{label}</label>
+      <label htmlFor={`re-${key}`}>{t(label)}</label>
       {input}
       {errors[key] && <p className="retreat-enquiry-error">{errors[key]}</p>}
     </div>
@@ -84,33 +85,33 @@ export default function RetreatEnquiryForm() {
         {field('email', 'Email *', <input id="re-email" type="email" maxLength={200} autoComplete="email" value={form.email} onChange={set('email')} />)}
         {field('phone', 'Phone / WhatsApp', <input id="re-phone" type="tel" maxLength={40} autoComplete="tel" placeholder="+65 xxxx xxxx" value={form.phone} onChange={set('phone')} />)}
         {field('country', 'Country', <input id="re-country" type="text" maxLength={80} autoComplete="country-name" value={form.country} onChange={set('country')} />)}
-        {field('preferred_dates', 'When would you like to come?', <input id="re-preferred_dates" type="text" maxLength={120} placeholder="e.g. March 2027, or flexible" value={form.preferred_dates} onChange={set('preferred_dates')} />)}
+        {field('preferred_dates', 'When would you like to come?', <input id="re-preferred_dates" type="text" maxLength={120} placeholder={t('e.g. March 2027, or flexible')} value={form.preferred_dates} onChange={set('preferred_dates')} />)}
         {field('guests', 'How many people?', <input id="re-guests" type="number" min={1} max={50} inputMode="numeric" value={form.guests} onChange={set('guests')} />)}
         {field('room', 'Room preference', (
           <select id="re-room" value={form.room} onChange={set('room')}>
-            {ROOMS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+            {ROOMS.map((r) => <option key={r.value} value={r.value}>{t(r.label)}</option>)}
           </select>
         ))}
       </div>
-      {field('message', 'Your questions', <textarea id="re-message" rows={4} maxLength={3000} placeholder="Anything you would like to know" value={form.message} onChange={set('message')} />)}
+      {field('message', 'Your questions', <textarea id="re-message" rows={4} maxLength={3000} placeholder={t('Anything you would like to know')} value={form.message} onChange={set('message')} />)}
 
       {/* Hidden from people; bots fill it in and are quietly ignored. */}
       <input className="retreat-enquiry-hp" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company} onChange={set('company')} />
 
       <label className="retreat-enquiry-check">
         <input type="checkbox" checked={form.contact_consent} onChange={set('contact_consent')} />
-        <span>{CONTACT_CONSENT} *</span>
+        <span>{t(CONTACT_CONSENT)} *</span>
       </label>
       {errors.contact_consent && <p className="retreat-enquiry-error">{errors.contact_consent}</p>}
       <label className="retreat-enquiry-check">
         <input type="checkbox" checked={form.marketing_consent} onChange={set('marketing_consent')} />
-        <span>{MARKETING_CONSENT}</span>
+        <span>{t(MARKETING_CONSENT)}</span>
       </label>
-      <p className="retreat-enquiry-small">We use your details only to answer your enquiry{form.marketing_consent ? ' and to send the news you asked for' : ''}.</p>
+      <p className="retreat-enquiry-small">{form.marketing_consent ? t('We use your details only to answer your enquiry and to send the news you asked for.') : t('We use your details only to answer your enquiry.')}</p>
 
       {error && <p className="retreat-enquiry-error" role="alert">{error}</p>}
       <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
-        <span>{busy ? 'Sending…' : 'Send my enquiry'}</span>
+        <span>{busy ? t('Sending…') : t('Send my enquiry')}</span>
       </button>
     </form>
   )

@@ -8,6 +8,7 @@ import { niceDate } from '../lib/dates'
 import { calcKarmic, karmicFromDob } from '../lib/karmic'
 import './ServicePage.css'
 import './auth/Auth.css'
+import { t } from '../i18n'
 
 const goldButton = {
   display: 'inline-flex', alignItems: 'center', gap: 10,
@@ -23,18 +24,18 @@ function MyKarmicBox({ user }) {
   if (!mine) {
     return (
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 24 }}>
-        <Link to="/profile" style={{ color: 'var(--accent-gold)' }}>Add your date of birth</Link> to your profile to see your own karmic number here.
+        <Link to="/profile" style={{ color: 'var(--accent-gold)' }}>{t('Add your date of birth')}</Link> {t('to your profile to see your own karmic number here.')}
       </p>
     )
   }
   return (
     <div style={{ marginBottom: 28, padding: '32px 24px', borderRadius: 16, background: 'rgba(212,168,83,0.1)', border: '1px solid rgba(212,168,83,0.45)' }}>
-      <p style={{ fontSize: '0.72rem', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--accent-gold)', margin: '0 0 8px' }}>Your birthday karmic number</p>
+      <p style={{ fontSize: '0.72rem', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--accent-gold)', margin: '0 0 8px' }}>{t('Your birthday karmic number')}</p>
       <p style={{ fontSize: 'clamp(3.5rem, 10vw, 6rem)', fontWeight: 900, color: '#f0cc73', lineHeight: 1, margin: '0 0 12px' }}>{mine}</p>
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 24, lineHeight: 1.65 }}>
-        Born {niceDate(user.dob)}. This book was written for you.
+        {t('Born {date}. This book was written for you.', { date: niceDate(user.dob) })}
       </p>
-      <Link to={`/books/${mine}`} style={goldButton}>View your book - Book {mine} <FaArrowRight /></Link>
+      <Link to={`/books/${mine}`} style={goldButton}>{t('View your book - Book {n}', { n: mine })} <FaArrowRight /></Link>
     </div>
   )
 }
@@ -53,12 +54,12 @@ function KarmicCalculator() {
     const now = new Date()
     now.setHours(0, 0, 0, 0)
     if (chosen > now) {
-      setError('Date of birth cannot be in the future.')
+      setError(t('Date of birth cannot be in the future.'))
       setKarmic(null)
       return
     }
     if (chosen.getFullYear() < 1900) {
-      setError('Please enter a valid date of birth after 1900.')
+      setError(t('Please enter a valid date of birth after 1900.'))
       setKarmic(null)
       return
     }
@@ -70,19 +71,19 @@ function KarmicCalculator() {
     <section style={{ padding: '80px 0 60px', background: 'rgba(5,5,20,0.35)' }}>
       <div className="container">
         <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
-          <span className="section-label">Find Your Book</span>
+          <span className="section-label">{t('Find Your Book')}</span>
           <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', fontWeight: 800, marginBottom: 12, marginTop: 8 }}>
-            Discover Your <span className="gradient-text">Karmic Number</span>
+            {t('Discover Your')} <span className="gradient-text">{t('Karmic Number')}</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginBottom: 36, lineHeight: 1.7 }}>
-            Enter your date of birth - we'll reveal which of Sharan's books was written for you.
+            {t(`Enter your date of birth - we'll reveal which of Sharan's books was written for you.`)}
           </p>
 
           {ready && user && <MyKarmicBox user={user} />}
 
           <div className="card" style={{ padding: '40px 36px' }}>
             <label style={{ display: 'block', fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: 12 }}>
-              Date of Birth
+              {t('Date of Birth')}
             </label>
             <div style={{ marginBottom: 20 }}>
               <DateInput
@@ -100,7 +101,7 @@ function KarmicCalculator() {
                   fontFamily: 'var(--font-body)', colorScheme: 'dark',
                 }}
               />
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '8px 0 0' }}>Type it as DD/MM/YYYY, or tap the calendar.</p>
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '8px 0 0' }}>{t('Type it as DD/MM/YYYY, or tap the calendar.')}</p>
             </div>
             <button
               onClick={calculate}
@@ -114,7 +115,7 @@ function KarmicCalculator() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
               }}
             >
-              Calculate My Karmic Number
+              {t('Calculate My Karmic Number')}
             </button>
 
             {error && (
@@ -123,13 +124,13 @@ function KarmicCalculator() {
 
             {karmic !== null && (
               <div style={{ marginTop: 32, padding: '32px 24px', borderRadius: 16, background: 'rgba(212,168,83,0.08)', border: '1px solid rgba(212,168,83,0.35)' }}>
-                <p style={{ fontSize: '0.72rem', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--accent-gold)', margin: '0 0 8px' }}>Your Karmic Number Is</p>
+                <p style={{ fontSize: '0.72rem', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--accent-gold)', margin: '0 0 8px' }}>{t('Your Karmic Number Is')}</p>
                 <p style={{ fontSize: 'clamp(3.5rem, 10vw, 6rem)', fontWeight: 900, color: '#f0cc73', lineHeight: 1, margin: '0 0 16px' }}>{karmic}</p>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 28, lineHeight: 1.65 }}>
-                  The universe has a book written just for you. Explore the blueprint of your life path.
+                  {t('The universe has a book written just for you. Explore the blueprint of your life path.')}
                 </p>
                 <Link to={`/books/${karmic}`} style={goldButton}>
-                  View Book {karmic} - Your Karmic Book <FaArrowRight />
+                  {t('View Book {n} - Your Karmic Book', { n: karmic })} <FaArrowRight />
                 </Link>
               </div>
             )}

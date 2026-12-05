@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { HiMenuAlt3, HiX, HiOutlineUser, HiOutlineShoppingCart } from 'react-icons/hi'
 import { useAuth } from '../context/auth-context'
 import { useCart } from '../context/cart-context'
+import { t } from '../i18n'
+import LanguageSwitcher from './language/LanguageSwitcher'
 import './Navbar.css'
 
 const logo = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_300,c_limit/v1781609743/site/brand/logo.png'
@@ -57,15 +59,15 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         {/* The logo opens Sharan's NumberSaySo Guide app (free reading); "Home" in the menu goes to the home page. */}
-        <Link to="/free-reading" className="navbar-brand" title="Free NumberSaySo reading" aria-label="My LifeChoices - open your free NumberSaySo reading">
+        <Link to="/free-reading" className="navbar-brand" title={t('Free NumberSaySo reading')} aria-label={t('My LifeChoices - open your free NumberSaySo reading')}>
           <img src={logo} alt="My LifeChoices" className="navbar-logo" fetchPriority="high" />
-          <span className="navbar-brand-caption">Free Reading</span>
+          <span className="navbar-brand-caption">{t('Free Reading')}</span>
         </Link>
 
         <button
           className="navbar-toggle"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          aria-label={t('Toggle menu')}
         >
           {isOpen ? <HiX /> : <HiMenuAlt3 />}
         </button>
@@ -77,7 +79,7 @@ export default function Navbar() {
                 to={path}
                 className={location.pathname === path ? 'active' : ''}
               >
-                {label}
+                {t(label)}
               </Link>
             </li>
           ))}
@@ -85,11 +87,12 @@ export default function Navbar() {
         </ul>
 
         <div className="navbar-actions">
+          <LanguageSwitcher />
           <Link
             to={user ? '/profile' : '/login'}
             className={`nav-icon ${['/profile', '/login', '/signup'].includes(location.pathname) ? 'active' : ''}`}
-            aria-label={user ? 'My account' : 'Sign in'}
-            title={user ? 'My account' : 'Sign in'}
+            aria-label={user ? t('My account') : t('Sign in')}
+            title={user ? t('My account') : t('Sign in')}
           >
             <HiOutlineUser />
             {user && <span className="nav-dot" aria-hidden="true" />}
@@ -97,8 +100,8 @@ export default function Navbar() {
           <Link
             to="/cart"
             className={`nav-icon ${location.pathname === '/cart' ? 'active' : ''}`}
-            aria-label={count ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart'}
-            title="Cart"
+            aria-label={count ? t(count === 1 ? 'Cart, {n} item' : 'Cart, {n} items', { n: count }) : t('Cart')}
+            title={t('Cart')}
           >
             <HiOutlineShoppingCart />
             {count > 0 && <span className="nav-badge">{count}</span>}

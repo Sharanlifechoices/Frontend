@@ -5,13 +5,16 @@ import App from './App'
 import { AuthProvider } from './context/AuthProvider'
 import { CartProvider } from './context/CartProvider'
 import { captureFirstTouch } from './lib/attribution'
+import { BASENAME, CURRENT, loadLanguage } from './i18n'
 import './index.css'
 
 captureFirstTouch()
+document.documentElement.lang = CURRENT.html
 
-createRoot(document.getElementById('root')).render(
+// The page's language dictionary is loaded before the first render, so text never flickers from English.
+loadLanguage().catch(() => {}).finally(() => createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={BASENAME}>
       <AuthProvider>
         <CartProvider>
           <App />
@@ -19,4 +22,4 @@ createRoot(document.getElementById('root')).render(
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
-)
+))

@@ -6,6 +6,7 @@ import { track } from '../lib/analytics'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
 import './ContactUs.css'
+import { t } from '../i18n'
 
 // The consent wording must match CONTACT_LEAD_CONSENT_TEXT (backend leads router) and MARKETING_CONSENT_TEXT
 // (backend enquiries router): it is stored with each lead.
@@ -47,9 +48,9 @@ export default function ContactUs() {
 
   return (
     <>
-      <button className="contact-fab" onClick={() => setIsOpen(true)} aria-label="Contact us">
+      <button className="contact-fab" onClick={() => setIsOpen(true)} aria-label={t('Contact us')}>
         <FaCommentDots className="contact-fab-icon" />
-        <span>Contact Us</span>
+        <span>{t('Contact Us')}</span>
       </button>
 
       {isOpen && (
@@ -62,32 +63,32 @@ export default function ContactUs() {
             {sent ? (
               <div className="contact-success">
                 <FaWhatsapp className="success-wa-icon" />
-                <h3>Opening WhatsApp…</h3>
-                <p>Your message is ready to send to Sharan.</p>
+                <h3>{t('Opening WhatsApp…')}</h3>
+                <p>{t('Your message is ready to send to Sharan.')}</p>
               </div>
             ) : (
               <>
                 <div className="contact-modal-header">
                   <FaWhatsapp className="modal-wa-icon" />
-                  <h3 className="contact-title">Get in Touch</h3>
-                  <p className="contact-subtitle">We'll connect with you on WhatsApp</p>
+                  <h3 className="contact-title">{t('Get in Touch')}</h3>
+                  <p className="contact-subtitle">{t(`We'll connect with you on WhatsApp`)}</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="contact-form">
                   <div className="form-group">
-                    <label>Your Name</label>
+                    <label>{t('Your Name')}</label>
                     <input
                       type="text"
                       name="name"
                       required
-                      placeholder="Full name"
+                      placeholder={t('Full name')}
                       value={form.name}
                       onChange={handleChange}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label>Email ID</label>
+                    <label>{t('Email ID')}</label>
                     <input
                       type="email"
                       name="email"
@@ -99,7 +100,7 @@ export default function ContactUs() {
                   </div>
 
                   <div className="form-group">
-                    <label>Date of Birth</label>
+                    <label>{t('Date of Birth')}</label>
                     <input
                       type="date"
                       name="dob"
@@ -114,15 +115,15 @@ export default function ContactUs() {
 
                   <label className="contact-check">
                     <input type="checkbox" name="contact_consent" required checked={form.contact_consent} onChange={handleChange} />
-                    <span>{CONTACT_CONSENT} *</span>
+                    <span>{t(CONTACT_CONSENT)} *</span>
                   </label>
                   <label className="contact-check">
                     <input type="checkbox" name="marketing_consent" checked={form.marketing_consent} onChange={handleChange} />
-                    <span>{MARKETING_CONSENT}</span>
+                    <span>{t(MARKETING_CONSENT)}</span>
                   </label>
 
                   <button type="submit" className="contact-submit">
-                    <FaWhatsapp /> Send on WhatsApp
+                    <FaWhatsapp /> {t('Send on WhatsApp')}
                   </button>
                 </form>
               </>

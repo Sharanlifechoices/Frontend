@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FaTimes } from 'react-icons/fa'
+import { t } from '../i18n'
 
 export default function ContactForm({ onClose }) {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' })
@@ -30,10 +31,10 @@ export default function ContactForm({ onClose }) {
               fontSize: '1.5rem', margin: '0 auto 20px', color: 'white'
             }}>&#10003;</div>
             <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.6rem', marginBottom: 8 }}>
-              Message Sent!
+              {t('Message Sent!')}
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              We'll reach out to you shortly. No charges at all!
+              {t(`We'll reach out to you shortly. No charges at all!`)}
             </p>
           </div>
         ) : (
@@ -43,25 +44,25 @@ export default function ContactForm({ onClose }) {
               background: 'var(--gradient-accent)', WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent', backgroundClip: 'text'
             }}>
-              Let's Connect
+              {t(`Let's Connect`)}
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 28 }}>
-              Reach out - it's completely free, no obligations.
+              {t(`Reach out - it's completely free, no obligations.`)}
             </p>
 
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>Full Name</label>
+                <label>{t('Full Name')}</label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Your name"
+                  placeholder={t('Your name')}
                 />
               </div>
               <div className="form-group">
-                <label>Email</label>
+                <label>{t('Email')}</label>
                 <input
                   type="email"
                   required
@@ -71,7 +72,7 @@ export default function ContactForm({ onClose }) {
                 />
               </div>
               <div className="form-group">
-                <label>Phone / WhatsApp</label>
+                <label>{t('Phone / WhatsApp')}</label>
                 <input
                   type="tel"
                   required
@@ -81,16 +82,16 @@ export default function ContactForm({ onClose }) {
                 />
               </div>
               <div className="form-group">
-                <label>Your Question</label>
+                <label>{t('Your Question')}</label>
                 <textarea
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="What would you like to know?"
+                  placeholder={t('What would you like to know?')}
                   rows="3"
                 />
               </div>
               <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                <span>Send Message</span>
+                <span>{t('Send Message')}</span>
               </button>
             </form>
           </>
