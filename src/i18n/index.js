@@ -1,5 +1,5 @@
 // Website languages. English is the source text; every other language lives at its own address
-// (/zh/..., /ja/..., later /es, /ru) and is chosen once per page load from the first part of the path.
+// (/zh/..., /ja/..., /es/..., later /ru) and is chosen once per page load from the first part of the path.
 //
 // How text is translated: wrap the English words in t('...'). The English sentence itself is the key,
 // so anything not (yet) in a language's dictionary simply shows in English. Dictionaries are loaded
@@ -9,6 +9,7 @@ export const LANGUAGES = [
   { code: 'en', label: 'English', short: 'EN', html: 'en' },
   { code: 'zh', label: '简体中文', short: '中文', html: 'zh-Hans' },
   { code: 'ja', label: '日本語', short: '日本語', html: 'ja' },
+  { code: 'es', label: 'Español', short: 'ES', html: 'es' },
 ]
 
 const PREFIXED = LANGUAGES.filter((l) => l.code !== 'en').map((l) => l.code)
@@ -19,7 +20,7 @@ function langFromPath(pathname) {
   return PREFIXED.includes(first) ? first : 'en'
 }
 
-/** The language of this page load ('en', 'zh' or 'ja'). */
+/** The language of this page load ('en', 'zh', 'ja' or 'es'). */
 export const LANG = typeof window === 'undefined' ? 'en' : langFromPath(window.location.pathname)
 /** React Router basename: '' for English, '/zh' for Chinese. */
 export const BASENAME = LANG === 'en' ? '' : `/${LANG}`
@@ -31,6 +32,7 @@ let dict = null
 export async function loadLanguage() {
   if (LANG === 'zh') dict = (await import('./zh.js')).default
   else if (LANG === 'ja') dict = (await import('./ja.js')).default
+  else if (LANG === 'es') dict = (await import('./es.js')).default
 }
 
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim()

@@ -62,3 +62,25 @@ Polite です/ます style throughout. Brand names stay in English, with a space
 | Tantra | タントラ | |
 | Ayurveda | アーユルヴェーダ | |
 | Free Reading | 無料リーディング | logo caption |
+
+## Spanish (es, neutral Latin American)
+
+Informal, warm "tú" throughout; neutral Latin American words (agregar, costo, comunícate). Brand names stay in English.
+
+| English | Spanish | Note |
+| --- | --- | --- |
+| The Numbers Say So | The Numbers Say So (Los números lo dicen) | English title, Spanish gloss in brackets |
+| Karmic number | número kármico | |
+| Numerology | numerología | |
+| Vedic | védico / védica | |
+| Chakra / Chakra Reading | chakra / lectura de chakras | Muladhara (raíz), Sahasrara (corona) |
+| Meditation & Yogic Breathwork | Meditación y respiración yóguica | |
+| Retreat | retiro | |
+| Teacher training (TTC) | formación de profesores de yoga (TTC) | |
+| Twin share / Private room | habitación compartida / habitación individual | |
+| Session (consultation) | sesión | |
+| The Old Fart's Guide | La guía del Viejo Cascarrabias | playful, not rude |
+| Sun, Moon, Jupiter, Rahu, Mercury, Venus, Ketu, Saturn, Mars | Sol, Luna, Júpiter, Rahu, Mercurio, Venus, Ketu, Saturno, Marte | |
+| Idealistic / Pragmatic / Realistic (book types) | idealista / pragmático / realista | after the noun: Innovador idealista |
+| Blueprint (of your life) | mapa | the reading app says "plano" |
+| Free Reading | Lectura gratuita | logo caption |
