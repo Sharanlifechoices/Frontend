@@ -167,6 +167,11 @@ def build():
             'if(window.speechSynthesis){lcRankVoices(speechSynthesis.getVoices()).forEach(v=>opts.push({v:"web:"+v.name,l:v.name.replace(/^Microsoft |^Google /,"").replace(/ - English.*| Online \\(Natural\\)/,"")}))}')
     h = rep(h, 'const keep=voiceSel.value;voiceSel.innerHTML=',
             'const keep=voiceSel.dataset.picked?voiceSel.value:(opts[0]&&opts[0].v);voiceSel.innerHTML=')
+    # Sharan (2026-12-05): in the Relationships chapter give the reader about 7 seconds to type the other
+    # person's date of birth before the guide moves on, and keep waiting while they are still typing (max 1 min).
+    h = rep(h, '    await sleep(700);\n',
+            '    if(CH[k].id==="love"){const t0=Date.now();while(id===NARR&&(Date.now()-t0<7000||(["pd","pm","py"].includes((document.activeElement||{}).id)&&Date.now()-t0<60000)))await sleep(250)}\n'
+            '    await sleep(700);\n')
     h = rep(h, 'u.rate=.95;', 'u.rate=1.0;')  # Sharan: the lady's voice, a touch slower than 1.06
     h = rep(h, 'if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fillVoices}',
             'voiceSel.addEventListener("change",()=>{voiceSel.dataset.picked="1"});\n'
