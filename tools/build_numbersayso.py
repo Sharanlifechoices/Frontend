@@ -9,6 +9,10 @@ What it changes, so the app can live on www.my-lifechoices.com:
 - The details form uses the same consent wording as the backend and adds the optional news tick box.
 - A small bridge tells the surrounding page (/free-reading) what happened, so the website can save the
   person in the CRM (only after they tick the consent box) and count readings in Google Analytics.
+- Calmer screen (Sharan, 2026-12-05): the guide speaks each chapter, so the screen shows only the chapter title,
+  the hook, the number circles and pictures, up to 3 short key points and anything to tap (forms, buttons,
+  booking). The rest moves behind "Read the full text". The caption under the guide shows the sentence being
+  spoken instead of the whole chapter. Set CALM = False to show everything as in the artifact.
 Run it again whenever Sharan updates the artifact.
 """
 import json, re, shutil, sys
@@ -17,11 +21,57 @@ from pathlib import Path
 SRC = Path(sys.argv[1])
 OUT = Path(__file__).resolve().parent.parent / "public" / "numbersayso"
 PREVIEW_ONLY = False
+CALM = True
 STORY_WORDS, TEACH_WORDS = 70, 90
 
 # Must match NUMBERSAYSO_CONSENT_TEXT (backend leads router) and MARKETING_CONSENT_TEXT (backend enquiries router).
 CONSENT = "I agree to share these details with SharanJi Baba, and that My LifeChoices may contact me by email, phone or WhatsApp about my reading."
 MARKETING = "Also send me occasional news about retreats, books and events. I can unsubscribe at any time."
+
+
+CALM_CSS = """
+/* calmer screen on the website (tools/build_numbersayso.py) */
+#reading .chak>span:last-child{display:none}
+#reading .chak{grid-template-columns:22px 1fr 36px}
+#reading .bookhead .story{display:none}
+.keypts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.keypts li::marker{color:var(--gold)}
+.caption{max-height:12.5em;overflow:auto}
+details.fulltext{border-top:1px solid var(--line);padding-top:10px}
+details.fulltext>summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.9rem;list-style:none}
+details.fulltext>summary::-webkit-details-marker{display:none}
+details.fulltext>summary::before{content:"+ "}
+details.fulltext[open]>summary::before{content:"- "}
+details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+"""
+
+CALM_JS = """<script>
+/* Calmer screen (added by tools/build_numbersayso.py): keep the title, hook, circles, pictures, a few key points
+   and everything to tap; move the rest behind "Read the full text". The voice still reads the whole chapter. */
+let LC_FULL=false;
+function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{20,}?[.!?](\\s|$)/);t=m?m[0].trim():t;return t.length>130?t.slice(0,127).replace(/\\s\\S*$/,"")+"…":t}
+function lcCalm(el){
+  if(!el)return;const kids=[...el.children],keep=[],hide=[];
+  const tappable=n=>!n.matches("details")&&(n.matches("form,.card,.dob,.bookhead,.stars")||n.querySelector("a,button,input,select,textarea"));
+  kids.forEach((n,i)=>{
+    const prev=kids[i-1];
+    if(n.matches(".eyebrow,h2,p.story,.pair,.chak")||tappable(n)||(prev&&prev.matches(".dob"))||(n.matches("p.note")&&prev&&prev.matches(".stars"))||(n.matches("h3")&&kids[i+1]&&kids[i+1].matches(".stars")))keep.push(n);else hide.push(n)});
+  if(!hide.length)return;
+  const visual=keep.some(n=>n.matches(".pair,.chak,.bookhead,form,.dob"));
+  const pts=[];
+  if(!visual)hide.forEach(n=>{if(pts.length>=3||n.matches("details,p.note,h3"))return;
+    const items=n.matches("ul")?[...n.children].slice(0,2):[n];items.forEach(x=>{const t=lcFirst(x.textContent);if(t&&!/^•/.test(t)&&pts.length<3)pts.push(t)})});
+  const d=document.createElement("details");d.className="fulltext";d.open=LC_FULL;
+  d.innerHTML='<summary>Read the full text</summary><div class="ft"></div>';d.addEventListener("toggle",()=>{LC_FULL=d.open});
+  const ft=d.lastChild;hide.forEach(n=>{if(n.matches("details.book"))n.open=false;ft.appendChild(n)});
+  let anchor=[...keep].reverse().find(n=>n.matches(".eyebrow,h2,p.story,.pair,.chak,.stars,p.note"));
+  if(pts.length){const ul=document.createElement("ul");ul.className="keypts";pts.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+    if(anchor)anchor.after(ul);else el.prepend(ul);anchor=ul}
+  if(anchor&&!keep.slice(keep.indexOf(anchor)+1).length)anchor.after(d);else el.appendChild(d);
+}
+window.lcCalm=lcCalm;try{if(G)render()}catch(e){}
+</script>
+"""
 
 
 def words(t, n):
@@ -81,6 +131,14 @@ def build():
             'f("deepBtn").onclick=()=>{if(readLead()){const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value;if(dt)lcLead("deep_reading",dt+" "+tm+" (Singapore time)");sendDeep()}};')
     h = rep(h, 'start(d,m,y);startTimer();narrateFrom(0);',
             'start(d,m,y);startTimer();narrateFrom(0);lcPost("reading_start",{mode:MODE,number:G.R});')
+    if CALM:
+        h = rep(h, 'document.getElementById("reading").innerHTML=c.h;',
+                'document.getElementById("reading").innerHTML=c.h;if(window.lcCalm)lcCalm(document.getElementById("reading"));')
+        h = rep(h, 'function speakText(text,id){\n  setCaption(text);',
+                'function speakText(text,id){\n  {const v0=voiceSel.value||"";setCaption(window.speechSynthesis&&v0!=="none"&&!v0.startsWith("claude:")?((text.match(/[^.!?]+[.!?]*/)||[text])[0]).trim():text)}')
+        h = rep(h, 'u.onstart=()=>speaking=true;', 'u.onstart=()=>{speaking=true;setCaption(p.trim())};')
+        h = rep(h, "</style>", CALM_CSS + "</style>")
+        h = rep(h, "</body>", CALM_JS + "</body>")
     bridge = """<script>
 /* ---------- website bridge (added by tools/build_numbersayso.py) ----------
    The website page around this app (/free-reading) saves the person in the CRM, only after they tick the
