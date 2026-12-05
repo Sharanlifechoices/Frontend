@@ -213,12 +213,12 @@ function lcLead(action,slot){
     # Plain hyphens in the visible text, but leave the PDF maker's character clean-up line as it is.
     h = "\n".join(line if "const clean=" in line else plain(line) for line in h.split("\n"))
     (OUT / "index.html").write_text(h, encoding="utf-8")
-    (OUT / "index.zh.html").write_text(build_zh(h), encoding="utf-8")
+    for L in (ZH, JA):
+        (OUT / f"index.{L['code']}.html").write_text(build_lang(h, L), encoding="utf-8")
     print("built", OUT)
 
 
 # ---------- Simplified Chinese copy (index.zh.html) ----------
-ZH_FILE = Path(__file__).resolve().parent / "numbersayso_zh.json"
 ZH_FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif'
 
 # Code changes made before the text is swapped, so Chinese word order works (English connectors such as
@@ -254,51 +254,105 @@ ZH_BEFORE_ALL = [
     ('${g.N} and ${g.O}', '${g.N} 和 ${g.O}'),
 ]
 
-# Code changes made after the text is swapped.
-ZH_AFTER = [
-    # Chinese voices, lady first: Microsoft Xiaoxiao/Xiaoyi (Edge, Windows), Google Mandarin (Chrome), Tingting (Apple)
+# Code changes made after the text is swapped. The same for every CJK copy, apart from the voice, the
+# language and date codes, the PDF font, the PDF welcome line and the word "and".
+def cjk_after(L):
+    font = L["font"].replace('"', "'")
+    return [
     ('const en=list.filter(v=>/^en/i.test(v.lang));const score=v=>{const n=v.name;if(/Google UK English Female/i.test(n))return 0;',
-     'const en=list.filter(v=>/^(zh|cmn)/i.test(v.lang));const score=v=>{const n=v.name;if(/Xiaoxiao|Xiaoyi|Xiaochen|Xiaohan|Xiaomo|Xiaoxuan/i.test(n))return 0;if(/Google/i.test(n)&&/CN|Hans/i.test(v.lang))return 0.5;if(/Tingting|Ting-Ting|Lili|Huihui|Yaoyao/i.test(n))return 1;if(/Yunxi|Yunyang|Yunjian|Kangkang/i.test(n))return 7;if(!/CN|Hans/i.test(v.lang))return 6.5;if(/Google UK English Female/i.test(n))return 0;'),
-    ('.replace(/ - English.*| Online \\(Natural\\)/,"")', '.replace(/ - (English|Chinese).*| Online \\(Natural\\)/,"")'),
-    ('const u=new SpeechSynthesisUtterance(p.trim());', 'const u=new SpeechSynthesisUtterance(p.trim());u.lang="zh-CN";'),
+     'const en=list.filter(v=>' + L["voice_filter"] + '.test(v.lang));const score=v=>{const n=v.name;' + L["voice_score"] + 'if(/Google UK English Female/i.test(n))return 0;'),
+    ('.replace(/ - English.*| Online \\(Natural\\)/,"")', '.replace(/ - (English|' + L["label"] + ').*| Online \\(Natural\\)/,"")'),
+    ('const u=new SpeechSynthesisUtterance(p.trim());', 'const u=new SpeechSynthesisUtterance(p.trim());u.lang="' + L["locale"] + '";'),
     ('function speakText(text,id){', 'function speakText(text,id){text=ZT(text);'),
     ('function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{20,}?[.!?](\\s|$)/);t=m?m[0].trim():t;return t.length>130?t.slice(0,127)',
      'function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{8,}?([.!?](\\s|$)|[。！？])/);t=m?m[0].trim():t;return t.length>70?t.slice(0,68)'),
-    ("d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})", "d.toLocaleDateString('zh-CN',{day:'numeric',month:'short',year:'numeric'})"),
-    ('const fmtD=d=>d.toLocaleDateString("en-GB",', 'const fmtD=d=>d.toLocaleDateString("zh-CN",'),
-    ("toLocaleTimeString(undefined,", "toLocaleTimeString('zh-CN',"),
-    ("toLocaleDateString(undefined,", "toLocaleDateString('zh-CN',"),
-    ('${g.S}${g.T} and ${g.U}${g.V}', '${g.S}${g.T} 与 ${g.U}${g.V}'),
-    # PDF drawn on a canvas page by page, so the browser's Chinese fonts are used (jsPDF's own fonts have no Chinese)
+    ("d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})", "d.toLocaleDateString('" + L["locale"] + "',{day:'numeric',month:'short',year:'numeric'})"),
+    ('const fmtD=d=>d.toLocaleDateString("en-GB",', 'const fmtD=d=>d.toLocaleDateString("' + L["locale"] + '",'),
+    ("toLocaleTimeString(undefined,", "toLocaleTimeString('" + L["locale"] + "',"),
+    ("toLocaleDateString(undefined,", "toLocaleDateString('" + L["locale"] + "',"),
+    ('${g.S}${g.T} and ${g.U}${g.V}', '${g.S}${g.T} ' + L["and_word"] + ' ${g.U}${g.V}'),
+    # PDF drawn on a canvas page by page, so the browser's own fonts are used (jsPDF's fonts have no Chinese or Japanese)
     ('const need=h=>{if(y+h>Hh-M){doc.addPage();y=M}};',
      'let zcv=null,zcx=null,zpg=0;const zFlush=()=>{if(!zcv)return;if(zpg++)doc.addPage();doc.addImage(zcv.toDataURL("image/jpeg",.9),"JPEG",0,0,W,Hh);zcv=null};'
      'const zPage=()=>{zFlush();zcv=document.createElement("canvas");zcv.width=W*2;zcv.height=Hh*2;zcx=zcv.getContext("2d");zcx.scale(2,2);zcx.fillStyle="#fff";zcx.fillRect(0,0,W,Hh);zcx.textBaseline="top"};zPage();'
      'const need=h=>{if(y+h>Hh-M){zPage();y=M}};'
      'const zWrap=(t,mw)=>{const out=[];String(t).split("\\n").forEach(par=>{let line="";(par.match(/[\\u2E80-\\u9FFF\\uFF00-\\uFFEF\\u3000-\\u303F]|[^\\s\\u2E80-\\u9FFF\\uFF00-\\uFFEF\\u3000-\\u303F]+|\\s+/g)||[""]).forEach(tk=>{if(line&&zcx.measureText(line+tk).width>mw){out.push(line.trimEnd());line=/^\\s+$/.test(tk)?"":tk}else line+=tk});out.push(line)});return out};'),
     ('const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{doc.setFont("helvetica",style);doc.setFontSize(size);doc.setTextColor(...color);doc.splitTextToSize(clean(t),W-2*M).forEach(l=>{need(size*1.35);doc.text(l,M,y);y+=size*1.35});y+=gap};',
-     'const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{zcx.font=(style.includes("italic")?"italic ":"")+(style.includes("bold")?"700 ":"")+size+"px ' + ZH_FONT.replace('"', "'") + '";zcx.fillStyle=`rgb(${color.join(",")})`;zWrap(ZT(t),W-2*M).forEach(l=>{need(size*1.5);zcx.fillText(l,M,y);y+=size*1.5});y+=gap};'),
+     'const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{zcx.font=(style.includes("italic")?"italic ":"")+(style.includes("bold")?"700 ":"")+size+"px ' + font + '";zcx.fillStyle=`rgb(${color.join(",")})`;zWrap(ZT(t),W-2*M).forEach(l=>{need(size*1.5);zcx.fillText(l,M,y);y+=size*1.5});y+=gap};'),
     ('doc.setFillColor(13,15,36);doc.rect(0,0,W,86,"F");const hx=DELIV[G.R].acc;doc.setFillColor(parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16));doc.rect(0,86,W,5,"F");doc.setTextColor(232,196,106);doc.setFont("times","normal");doc.setFontSize(24);doc.text("NumberSaySo",M,46);',
      'zcx.fillStyle="#0d0f24";zcx.fillRect(0,0,W,86);const hx=DELIV[G.R].acc;zcx.fillStyle=hx;zcx.fillRect(0,86,W,5);zcx.fillStyle="rgb(232,196,106)";zcx.font="24px Marcellus,Georgia,serif";zcx.fillText("NumberSaySo",M,24);'),
     ('doc.setFontSize(10);doc.setTextColor(200,200,225);doc.text("Welcome dear traveller to the abode of Cosmic Knowledge & your personal Quantum Roadmap",M,66);y=116;',
-     'zcx.font="10px ' + ZH_FONT.replace('"', "'") + '";zcx.fillStyle="rgb(200,200,225)";zcx.fillText("欢迎您，亲爱的旅人，来到宇宙知识的殿堂，开启您个人的量子路线图",M,60);y=116;'),
+     'zcx.font="10px ' + font + '";zcx.fillStyle="rgb(200,200,225)";zcx.fillText("' + L["welcome"] + '",M,60);y=116;'),
     ('const name=(MODE==="deep"', 'zFlush();const name=(MODE==="deep"'),
 ]
 
-ZH_JS = """<script>
-/* Chinese copy (added by tools/build_numbersayso.py): planet and element names stay English inside the code,
-   because the code looks things up by them, so they are shown and spoken in Chinese here. */
-const ZT_MAP={Sun:"太阳",Moon:"月亮",Jupiter:"木星",Rahu:"罗睺",Mercury:"水星",Venus:"金星",Ketu:"计都",Saturn:"土星",Mars:"火星",Metal:"金",Water:"水",Fire:"火",Wood:"木",Earth:"土"};
+
+# Shown text for the planet and element names, which stay English inside the code (the code looks things
+# up by them), plus the chakra line for the PDF and words that send a typed question to the right topic.
+CJK_JS = """<script>
+/* __NAME__ copy (added by tools/build_numbersayso.py): planet and element names stay English inside the code,
+   because the code looks things up by them, so they are shown and spoken in __NAME__ here. */
+const ZT_MAP=__MAP__;
 Object.keys(ZT_MAP).forEach(k=>{ZT_MAP[k.toUpperCase()]=ZT_MAP[k]});
 const ZT_RE=new RegExp("\\\\b("+Object.keys(ZT_MAP).join("|")+")\\\\b","g");
 function ZT(s){return String(s).replace(ZT_RE,m=>ZT_MAP[m])}
-function zChak(g){return `海底轮 ${g.H2} · 脐轮 ${g.R} · 太阳神经丛轮 ${g.H5} · 心轮 ${g.H6} · 喉轮 ${g.H1} · 眉心轮 ${g.H7} · 顶轮 ${g.SAH} · 母亲 ${g.H3} · 父亲 ${g.H4}`}
+function zChak(g){return `__CHAK__`}
 function zWalk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while((n=w.nextNode())){const p=n.parentElement;if(!p||p.closest("details.book,script,style,option,textarea"))continue;const t=ZT(n.data);if(t!==n.data)n.data=t}}
 let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFrame(()=>{zQ=false;zWalk()})}).observe(document.body,{subtree:true,childList:true,characterData:true});
 zWalk();
-ROUTE.unshift([/事业|工作|职业|学习|教育|读书|生意|投资|钱|财/,"career"],[/爱|伴侣|婚|关系|配偶|老公|老婆|丈夫|妻子|朋友|契合/,"love"],[/脉轮|能量|母亲|父亲/,"chakras"],[/星|今天|幸运|颜色|元素|方位/,"element"],[/未来|命运|成功|晚年/,"destiny"],[/挑战|优势/,"outcome"],[/性格|个性|我是谁/,"archetype"],[/预约|咨询|价格|书|联系/,"book"]);
+ROUTE.unshift(__ROUTE__);
 </script>
 """
+
+ZH = dict(
+    code="zh", name="Chinese", file="numbersayso_zh.json", before=ZH_BEFORE, before_all=ZH_BEFORE_ALL,
+    font=ZH_FONT, locale="zh-CN", label="Chinese", voice_filter="/^(zh|cmn)/i",
+    # lady first: Microsoft Xiaoxiao/Xiaoyi (Edge, Windows), Google Mandarin (Chrome), Tingting (Apple)
+    voice_score='if(/Xiaoxiao|Xiaoyi|Xiaochen|Xiaohan|Xiaomo|Xiaoxuan/i.test(n))return 0;if(/Google/i.test(n)&&/CN|Hans/i.test(v.lang))return 0.5;if(/Tingting|Ting-Ting|Lili|Huihui|Yaoyao/i.test(n))return 1;if(/Yunxi|Yunyang|Yunjian|Kangkang/i.test(n))return 7;if(!/CN|Hans/i.test(v.lang))return 6.5;',
+    welcome="欢迎您，亲爱的旅人，来到宇宙知识的殿堂，开启您个人的量子路线图", and_word="与",
+    map='{Sun:"太阳",Moon:"月亮",Jupiter:"木星",Rahu:"罗睺",Mercury:"水星",Venus:"金星",Ketu:"计都",Saturn:"土星",Mars:"火星",Metal:"金",Water:"水",Fire:"火",Wood:"木",Earth:"土"}',
+    chak="海底轮 ${g.H2} · 脐轮 ${g.R} · 太阳神经丛轮 ${g.H5} · 心轮 ${g.H6} · 喉轮 ${g.H1} · 眉心轮 ${g.H7} · 顶轮 ${g.SAH} · 母亲 ${g.H3} · 父亲 ${g.H4}",
+    route='[/事业|工作|职业|学习|教育|读书|生意|投资|钱|财/,"career"],[/爱|伴侣|婚|关系|配偶|老公|老婆|丈夫|妻子|朋友|契合/,"love"],[/脉轮|能量|母亲|父亲/,"chakras"],[/星|今天|幸运|颜色|元素|方位/,"element"],[/未来|命运|成功|晚年/,"destiny"],[/挑战|优势/,"outcome"],[/性格|个性|我是谁/,"archetype"],[/预约|咨询|价格|书|联系/,"book"]',
+)
+
+# ---------- Japanese copy (index.ja.html) ----------
+JA_FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif'
+JA_BEFORE = [
+    ('esc(NAME)+"\'s":"Your"} blueprint</h2>', 'esc(NAME)+"の":"あなたの"} blueprint</h2>'),
+    ('${B?`<p class="story">${esc(firstWords(B.prologue.story,90))}</p>`:\'<p class="note">Opening your book…</p>\'}',
+     '${\'<p class="note">この本は現在、英語版のみです。</p>\'}'),
+    ('${["vedic","houses","signs","nakshatras","grid","cycles","code"].map(k=>`<li>${esc(BOOKS[R][k].title)}</li>`).join("")}',
+     '${["ヴェーダ占星術","12のハウス","星座","ナクシャトラ","誕生グリッド","人生のサイクル","あなたの成功コード"].map(k=>`<li>${k}</li>`).join("")}'),
+    ('t.textContent=`${m}:${String(sec).padStart(2,"0")} left`', 't.textContent=`残り ${m}:${String(sec).padStart(2,"0")}`'),
+    ('the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")', 'the cosmic blueprint of ${a.book}。`'),
+    ('function bookSpeak(key,n=170){', 'function bookSpeak(key,n=170){return "";'),
+    ('${b.y} at ${String(b.hh)', '${b.y} ${String(b.hh)'),
+    ('.padStart(2,"0")} in ${esc(b.place)} (UTC', '.padStart(2,"0")}、${esc(b.place)} (UTC'),
+    ('${k} brings ${NUM[PNUM[k]].kw} here.', '${k}は${NUM[PNUM[k]].kw} here.'),
+    ('${x.lord} from ${fmtD(x.start)}', '${x.lord}（${fmtD(x.start)}から）'),
+    ('for ${now.getFullYear()} is ${py.n}.', 'for ${now.getFullYear()}年）は ${py.n} です。'),
+    ('${tr.Jupiter.house} expands ${', '${tr.Jupiter.house} にあり、広げるのは ${'),
+    ('para("Chakras: "+chakLine(G)', 'para("Chakras: "+zChak(G)'),
+    ('para("Your remedy",13,"bold",[150,110,20],2);para(firstWords(BK.remedy.teach,230))', ''),
+]
+JA_BEFORE_ALL = [
+    (')} to ${fmtD(', ')}〜${fmtD('),
+    ('.split(",")[0]', '.split(/[,，、]/)[0]'),
+    ('d.st.split(",").slice(0,10).join(",")', 'd.st.split(/[,，、]/).slice(0,10).join("、")'),
+    ('[^.!?]+[.!?]*', '[^.!?。！？]+[.!?。！？]*'),
+    ('${g.N} and ${g.O}', '${g.N} と ${g.O}'),
+]
+JA = dict(
+    code="ja", name="Japanese", file="numbersayso_ja.json", before=JA_BEFORE, before_all=JA_BEFORE_ALL,
+    font=JA_FONT, locale="ja-JP", label="Japanese", voice_filter="/^ja/i",
+    # lady first: Microsoft Nanami/Mayu/Aoi/Shiori (Edge, Windows), Google 日本語 (Chrome), Kyoko/O-ren (Apple), Haruka/Ayumi (Windows)
+    voice_score='if(/Nanami|Mayu|Aoi|Shiori/i.test(n))return 0;if(/Google/i.test(n))return 0.5;if(/Kyoko|O-ren|Haruka|Ayumi|Sayaka/i.test(n))return 1;if(/Keita|Ichiro|Otoya|Daichi|Naoki|Hattori/i.test(n))return 7;',
+    welcome="ようこそ、旅する方へ。宇宙の知恵の住まいと、あなただけの量子ロードマップへ", and_word="と",
+    map='{Sun:"太陽",Moon:"月",Jupiter:"木星",Rahu:"ラーフ",Mercury:"水星",Venus:"金星",Ketu:"ケートゥ",Saturn:"土星",Mars:"火星",Metal:"金",Water:"水",Fire:"火",Wood:"木",Earth:"土"}',
+    chak="ルート ${g.H2} · 仙骨 ${g.R} · 太陽神経叢 ${g.H5} · ハート ${g.H6} · 喉 ${g.H1} · 第三の目 ${g.H7} · クラウン ${g.SAH} · 母 ${g.H3} · 父 ${g.H4}",
+    route='[/仕事|キャリア|職業|勉強|学び|教育|ビジネス|投資|お金|金運|財/,"career"],[/恋|愛|パートナー|結婚|夫|妻|彼氏|彼女|相性|友達|関係/,"love"],[/チャクラ|エネルギー|母|父/,"chakras"],[/星|今日|ラッキー|幸運|色|エレメント|方角/,"element"],[/未来|運命|成功|老後/,"destiny"],[/課題|強み/,"outcome"],[/性格|個性|私は誰/,"archetype"],[/予約|相談|料金|値段|本|連絡/,"book"]',
+)
 
 
 def zh_literal(text, quote):
@@ -306,22 +360,22 @@ def zh_literal(text, quote):
     return quote + body + quote
 
 
-def build_zh(h):
-    zh = json.loads(ZH_FILE.read_text(encoding="utf-8"))
-    for a, b in ZH_BEFORE:
+def build_lang(h, L):
+    tr = json.loads((Path(__file__).resolve().parent / L["file"]).read_text(encoding="utf-8"))
+    for a, b in L["before"]:
         h = rep(h, a, b)
-    for a, b in ZH_BEFORE_ALL:
+    for a, b in L["before_all"]:
         if a not in h:
-            raise SystemExit(f"Chinese build: could not find {a!r}")
+            raise SystemExit(f"{L['name']} build: could not find {a!r}")
         h = h.replace(a, b)
-    tmp = OUT / "_zh_tmp.html"
+    tmp = OUT / f"_{L['code']}_tmp.html"
     tmp.write_text(h, encoding="utf-8")
     frags = json.loads(subprocess.run(["node", str(Path(__file__).resolve().parent / "numbersayso_strings.cjs"), str(tmp)],
                                       check=True, capture_output=True, text=True).stdout)
     tmp.unlink()
     # Positions from the JavaScript parser count UTF-16 units, so swap the text in UTF-16.
     hb = h.encode("utf-16-le")
-    strings, done, missing = zh["strings"], 0, set()
+    strings, done, missing = tr["strings"], 0, set()
     for f in sorted(frags, key=lambda f: f["start"], reverse=True):
         t = strings.get(f["text"])
         if t is None:
@@ -332,13 +386,14 @@ def build_zh(h):
         hb = hb[: 2 * f["start"]] + new.encode("utf-16-le") + hb[2 * f["end"]:]
         done += 1
     h = hb.decode("utf-16-le")
-    for a, b in zh["html"]:
+    for a, b in tr["html"]:
         h = rep(h, a, b)
-    for a, b in ZH_AFTER:
+    for a, b in cjk_after(L):
         h = rep(h, a, b)
-    h = h.replace('href="/books/', 'href="/zh/books/')
-    h = rep(h, "</body>", ZH_JS + "</body>")
-    print(f"Chinese: {done} text pieces translated; {len(missing)} English sentences left as they are")
+    h = h.replace('href="/books/', f'href="/{L["code"]}/books/')
+    js = CJK_JS.replace("__NAME__", L["name"]).replace("__MAP__", L["map"]).replace("__CHAK__", L["chak"]).replace("__ROUTE__", L["route"])
+    h = rep(h, "</body>", js + "</body>")
+    print(f"{L['name']}: {done} text pieces translated; {len(missing)} English sentences left as they are")
     return h
 
 
