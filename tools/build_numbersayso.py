@@ -13,9 +13,14 @@ What it changes, so the app can live on www.my-lifechoices.com:
   the hook, the number circles and pictures, up to 3 short key points and anything to tap (forms, buttons,
   booking). The rest moves behind "Read the full text". The caption under the guide shows the sentence being
   spoken instead of the whole chapter. Set CALM = False to show everything as in the artifact.
+- Simplified Chinese copy (Sharan, 2026-12-05): index.zh.html, opened from /zh/free-reading. Every piece of text
+  in the app's scripts is looked up in tools/numbersayso_zh.json (English -> Chinese) and swapped in place, so the
+  code stays the same; anything missing there simply stays English. The guide picks a Chinese female voice, the
+  PDF is drawn as pictures so Chinese characters print, planet and element names are shown in Chinese, and the
+  long book passages stay English (the books are English), as Sharan chose.
 Run it again whenever Sharan updates the artifact.
 """
-import json, re, shutil, sys
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 SRC = Path(sys.argv[1])
@@ -59,7 +64,7 @@ function lcCalm(el){
   if(!hide.length)return;
   const visual=keep.some(n=>n.matches(".pair,.chak,.bookhead,form,.dob"));
   const pts=[];
-  if(!visual)hide.forEach(n=>{if(pts.length>=3||n.matches("details,p.note,h3"))return;
+  if(!visual)hide.forEach(n=>{if(pts.length>=3||n.matches("details,p.note,h3")||n.querySelector("svg"))return;
     const items=n.matches("ul")?[...n.children].slice(0,2):[n];items.forEach(x=>{const t=lcFirst(x.textContent);if(t&&!/^•/.test(t)&&pts.length<3)pts.push(t)})});
   const d=document.createElement("details");d.className="fulltext";d.open=LC_FULL;
   d.innerHTML='<summary>Read the full text</summary><div class="ft"></div>';d.addEventListener("toggle",()=>{LC_FULL=d.open});
@@ -208,7 +213,133 @@ function lcLead(action,slot){
     # Plain hyphens in the visible text, but leave the PDF maker's character clean-up line as it is.
     h = "\n".join(line if "const clean=" in line else plain(line) for line in h.split("\n"))
     (OUT / "index.html").write_text(h, encoding="utf-8")
+    (OUT / "index.zh.html").write_text(build_zh(h), encoding="utf-8")
     print("built", OUT)
+
+
+# ---------- Simplified Chinese copy (index.zh.html) ----------
+ZH_FILE = Path(__file__).resolve().parent / "numbersayso_zh.json"
+ZH_FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif'
+
+# Code changes made before the text is swapped, so Chinese word order works (English connectors such as
+# "at", "in", "to" are not translated on their own).
+ZH_BEFORE = [
+    # name's blueprint
+    ('esc(NAME)+"\'s":"Your"} blueprint</h2>', 'esc(NAME)+"的":"您的"} blueprint</h2>'),
+    # the book passages are English: no English story on screen and no English read aloud by a Chinese voice
+    ('${B?`<p class="story">${esc(firstWords(B.prologue.story,90))}</p>`:\'<p class="note">Opening your book…</p>\'}',
+     '${\'<p class="note">这本书目前只有英文版。</p>\'}'),
+    # what the deeper reading covers, in Chinese instead of the English book chapter titles
+    ('${["vedic","houses","signs","nakshatras","grid","cycles","code"].map(k=>`<li>${esc(BOOKS[R][k].title)}</li>`).join("")}',
+     '${["吠陀占星","十二宫","星座","星宿（nakshatra）","九宫格","人生周期","您的成功密码"].map(k=>`<li>${k}</li>`).join("")}'),
+    ('t.textContent=`${m}:${String(sec).padStart(2,"0")} left`', 't.textContent=`剩余 ${m}:${String(sec).padStart(2,"0")}`'),
+    ('the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")', 'the cosmic blueprint of ${a.book}。`'),
+    ('function bookSpeak(key,n=170){', 'function bookSpeak(key,n=170){return "";'),
+    # deeper reading word order
+    ('${b.y} at ${String(b.hh)', '${b.y} ${String(b.hh)'),
+    ('.padStart(2,"0")} in ${esc(b.place)} (UTC', '.padStart(2,"0")}，${esc(b.place)} (UTC'),
+    ('${k} brings ${NUM[PNUM[k]].kw} here.', '${k}把${NUM[PNUM[k]].kw} here.'),
+    ('${x.lord} from ${fmtD(x.start)}', '${x.lord}，始于 ${fmtD(x.start)}'),
+    ('for ${now.getFullYear()} is ${py.n}.', 'for ${now.getFullYear()}）是 ${py.n}。'),
+    ('${tr.Jupiter.house} expands ${', '${tr.Jupiter.house}，扩展 ${'),
+    # PDF: Chinese chakra line, no English remedy passage
+    ('para("Chakras: "+chakLine(G)', 'para("Chakras: "+zChak(G)'),
+    ('para("Your remedy",13,"bold",[150,110,20],2);para(firstWords(BK.remedy.teach,230))', ''),
+]
+ZH_BEFORE_ALL = [
+    (')} to ${fmtD(', ')} 至 ${fmtD('),
+    ('.split(",")[0]', '.split(/[,，、]/)[0]'),
+    ('d.st.split(",").slice(0,10).join(",")', 'd.st.split(/[,，、]/).slice(0,10).join("、")'),
+    ('[^.!?]+[.!?]*', '[^.!?。！？]+[.!?。！？]*'),
+    ('${g.N} and ${g.O}', '${g.N} 和 ${g.O}'),
+]
+
+# Code changes made after the text is swapped.
+ZH_AFTER = [
+    # Chinese voices, lady first: Microsoft Xiaoxiao/Xiaoyi (Edge, Windows), Google Mandarin (Chrome), Tingting (Apple)
+    ('const en=list.filter(v=>/^en/i.test(v.lang));const score=v=>{const n=v.name;if(/Google UK English Female/i.test(n))return 0;',
+     'const en=list.filter(v=>/^(zh|cmn)/i.test(v.lang));const score=v=>{const n=v.name;if(/Xiaoxiao|Xiaoyi|Xiaochen|Xiaohan|Xiaomo|Xiaoxuan/i.test(n))return 0;if(/Google/i.test(n)&&/CN|Hans/i.test(v.lang))return 0.5;if(/Tingting|Ting-Ting|Lili|Huihui|Yaoyao/i.test(n))return 1;if(/Yunxi|Yunyang|Yunjian|Kangkang/i.test(n))return 7;if(!/CN|Hans/i.test(v.lang))return 6.5;if(/Google UK English Female/i.test(n))return 0;'),
+    ('.replace(/ - English.*| Online \\(Natural\\)/,"")', '.replace(/ - (English|Chinese).*| Online \\(Natural\\)/,"")'),
+    ('const u=new SpeechSynthesisUtterance(p.trim());', 'const u=new SpeechSynthesisUtterance(p.trim());u.lang="zh-CN";'),
+    ('function speakText(text,id){', 'function speakText(text,id){text=ZT(text);'),
+    ('function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{20,}?[.!?](\\s|$)/);t=m?m[0].trim():t;return t.length>130?t.slice(0,127)',
+     'function lcFirst(t){t=String(t||"").replace(/\\s+/g," ").trim();const m=t.match(/^.{8,}?([.!?](\\s|$)|[。！？])/);t=m?m[0].trim():t;return t.length>70?t.slice(0,68)'),
+    ("d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})", "d.toLocaleDateString('zh-CN',{day:'numeric',month:'short',year:'numeric'})"),
+    ('const fmtD=d=>d.toLocaleDateString("en-GB",', 'const fmtD=d=>d.toLocaleDateString("zh-CN",'),
+    ("toLocaleTimeString(undefined,", "toLocaleTimeString('zh-CN',"),
+    ("toLocaleDateString(undefined,", "toLocaleDateString('zh-CN',"),
+    ('${g.S}${g.T} and ${g.U}${g.V}', '${g.S}${g.T} 与 ${g.U}${g.V}'),
+    # PDF drawn on a canvas page by page, so the browser's Chinese fonts are used (jsPDF's own fonts have no Chinese)
+    ('const need=h=>{if(y+h>Hh-M){doc.addPage();y=M}};',
+     'let zcv=null,zcx=null,zpg=0;const zFlush=()=>{if(!zcv)return;if(zpg++)doc.addPage();doc.addImage(zcv.toDataURL("image/jpeg",.9),"JPEG",0,0,W,Hh);zcv=null};'
+     'const zPage=()=>{zFlush();zcv=document.createElement("canvas");zcv.width=W*2;zcv.height=Hh*2;zcx=zcv.getContext("2d");zcx.scale(2,2);zcx.fillStyle="#fff";zcx.fillRect(0,0,W,Hh);zcx.textBaseline="top"};zPage();'
+     'const need=h=>{if(y+h>Hh-M){zPage();y=M}};'
+     'const zWrap=(t,mw)=>{const out=[];String(t).split("\\n").forEach(par=>{let line="";(par.match(/[\\u2E80-\\u9FFF\\uFF00-\\uFFEF\\u3000-\\u303F]|[^\\s\\u2E80-\\u9FFF\\uFF00-\\uFFEF\\u3000-\\u303F]+|\\s+/g)||[""]).forEach(tk=>{if(line&&zcx.measureText(line+tk).width>mw){out.push(line.trimEnd());line=/^\\s+$/.test(tk)?"":tk}else line+=tk});out.push(line)});return out};'),
+    ('const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{doc.setFont("helvetica",style);doc.setFontSize(size);doc.setTextColor(...color);doc.splitTextToSize(clean(t),W-2*M).forEach(l=>{need(size*1.35);doc.text(l,M,y);y+=size*1.35});y+=gap};',
+     'const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{zcx.font=(style.includes("italic")?"italic ":"")+(style.includes("bold")?"700 ":"")+size+"px ' + ZH_FONT.replace('"', "'") + '";zcx.fillStyle=`rgb(${color.join(",")})`;zWrap(ZT(t),W-2*M).forEach(l=>{need(size*1.5);zcx.fillText(l,M,y);y+=size*1.5});y+=gap};'),
+    ('doc.setFillColor(13,15,36);doc.rect(0,0,W,86,"F");const hx=DELIV[G.R].acc;doc.setFillColor(parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16));doc.rect(0,86,W,5,"F");doc.setTextColor(232,196,106);doc.setFont("times","normal");doc.setFontSize(24);doc.text("NumberSaySo",M,46);',
+     'zcx.fillStyle="#0d0f24";zcx.fillRect(0,0,W,86);const hx=DELIV[G.R].acc;zcx.fillStyle=hx;zcx.fillRect(0,86,W,5);zcx.fillStyle="rgb(232,196,106)";zcx.font="24px Marcellus,Georgia,serif";zcx.fillText("NumberSaySo",M,24);'),
+    ('doc.setFontSize(10);doc.setTextColor(200,200,225);doc.text("Welcome dear traveller to the abode of Cosmic Knowledge & your personal Quantum Roadmap",M,66);y=116;',
+     'zcx.font="10px ' + ZH_FONT.replace('"', "'") + '";zcx.fillStyle="rgb(200,200,225)";zcx.fillText("欢迎您，亲爱的旅人，来到宇宙知识的殿堂，开启您个人的量子路线图",M,60);y=116;'),
+    ('const name=(MODE==="deep"', 'zFlush();const name=(MODE==="deep"'),
+]
+
+ZH_JS = """<script>
+/* Chinese copy (added by tools/build_numbersayso.py): planet and element names stay English inside the code,
+   because the code looks things up by them, so they are shown and spoken in Chinese here. */
+const ZT_MAP={Sun:"太阳",Moon:"月亮",Jupiter:"木星",Rahu:"罗睺",Mercury:"水星",Venus:"金星",Ketu:"计都",Saturn:"土星",Mars:"火星",Metal:"金",Water:"水",Fire:"火",Wood:"木",Earth:"土"};
+Object.keys(ZT_MAP).forEach(k=>{ZT_MAP[k.toUpperCase()]=ZT_MAP[k]});
+const ZT_RE=new RegExp("\\\\b("+Object.keys(ZT_MAP).join("|")+")\\\\b","g");
+function ZT(s){return String(s).replace(ZT_RE,m=>ZT_MAP[m])}
+function zChak(g){return `海底轮 ${g.H2} · 脐轮 ${g.R} · 太阳神经丛轮 ${g.H5} · 心轮 ${g.H6} · 喉轮 ${g.H1} · 眉心轮 ${g.H7} · 顶轮 ${g.SAH} · 母亲 ${g.H3} · 父亲 ${g.H4}`}
+function zWalk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const p=n.parentElement;if(!p||p.closest("details.book,script,style,option,textarea"))continue;const t=ZT(n.data);if(t!==n.data)n.data=t}}
+let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFrame(()=>{zQ=false;zWalk()})}).observe(document.body,{subtree:true,childList:true,characterData:true});
+zWalk();
+ROUTE.unshift([/事业|工作|职业|学习|教育|读书|生意|投资|钱|财/,"career"],[/爱|伴侣|婚|关系|配偶|老公|老婆|丈夫|妻子|朋友|契合/,"love"],[/脉轮|能量|母亲|父亲/,"chakras"],[/星|今天|幸运|颜色|元素|方位/,"element"],[/未来|命运|成功|晚年/,"destiny"],[/挑战|优势/,"outcome"],[/性格|个性|我是谁/,"archetype"],[/预约|咨询|价格|书|联系/,"book"]);
+</script>
+"""
+
+
+def zh_literal(text, quote):
+    body = text.replace("\\", "\\\\").replace("\n", "\\n").replace(quote, "\\" + quote)
+    return quote + body + quote
+
+
+def build_zh(h):
+    zh = json.loads(ZH_FILE.read_text(encoding="utf-8"))
+    for a, b in ZH_BEFORE:
+        h = rep(h, a, b)
+    for a, b in ZH_BEFORE_ALL:
+        if a not in h:
+            raise SystemExit(f"Chinese build: could not find {a!r}")
+        h = h.replace(a, b)
+    tmp = OUT / "_zh_tmp.html"
+    tmp.write_text(h, encoding="utf-8")
+    frags = json.loads(subprocess.run(["node", str(Path(__file__).resolve().parent / "numbersayso_strings.cjs"), str(tmp)],
+                                      check=True, capture_output=True, text=True).stdout)
+    tmp.unlink()
+    # Positions from the JavaScript parser count UTF-16 units, so swap the text in UTF-16.
+    hb = h.encode("utf-16-le")
+    strings, done, missing = zh["strings"], 0, set()
+    for f in sorted(frags, key=lambda f: f["start"], reverse=True):
+        t = strings.get(f["text"])
+        if t is None:
+            if re.search(r"[A-Za-z]{3,} [A-Za-z]{3,}", f["text"]) and "<" not in f["text"]:
+                missing.add(f["text"])
+            continue
+        new = zh_literal(t, f["quote"]) if f["kind"] == "s" else t.replace("`", "'").replace("${", "$ {")
+        hb = hb[: 2 * f["start"]] + new.encode("utf-16-le") + hb[2 * f["end"]:]
+        done += 1
+    h = hb.decode("utf-16-le")
+    for a, b in zh["html"]:
+        h = rep(h, a, b)
+    for a, b in ZH_AFTER:
+        h = rep(h, a, b)
+    h = h.replace('href="/books/', 'href="/zh/books/')
+    h = rep(h, "</body>", ZH_JS + "</body>")
+    print(f"Chinese: {done} text pieces translated; {len(missing)} English sentences left as they are")
+    return h
 
 
 build()
