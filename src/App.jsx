@@ -33,6 +33,7 @@ const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
 const Profile = lazy(() => import('./pages/auth/Profile'))
 const Cart = lazy(() => import('./pages/Cart'))
+const FreeReading = lazy(() => import('./pages/FreeReading'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -58,6 +59,18 @@ export default function App() {
       <Suspense fallback={null}>
         <Admin />
       </Suspense>
+    )
+  }
+
+  // The NumberSaySo Guide app (opened from the logo) runs full screen: no navbar, footer or floating buttons.
+  if (pathname === '/free-reading') {
+    return (
+      <>
+        <Suspense fallback={null}>
+          <FreeReading />
+        </Suspense>
+        <CookieBanner />
+      </>
     )
   }
 

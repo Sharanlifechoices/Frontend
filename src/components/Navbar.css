@@ -81,6 +81,27 @@
 
 .navbar-brand {
   z-index: 101;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+}
+
+/* Small caption under the logo: the logo opens the free NumberSaySo reading. */
+.navbar-brand-caption {
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold-light);
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.navbar-brand:hover .navbar-brand-caption,
+.navbar-brand:focus-visible .navbar-brand-caption {
+  opacity: 1;
+  text-decoration: underline;
 }
 
 .navbar-logo {
