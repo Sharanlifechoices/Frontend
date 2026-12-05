@@ -39,3 +39,26 @@ Siddharth Ji, Maharishi Yoga Peeth, WizTec, RYS / TTC course codes, Claude.
 | Mahadasha / Antardasha | 大运 / 小运 | |
 | Lagna (rising sign) | 上升点 / 上升星座 | |
 | Metal, Water, Fire, Wood, Earth | 金、水、火、木、土 | |
+
+## Japanese (ja, for Japan)
+
+Polite です/ます style throughout. Brand names stay in English, with a space either side in Japanese text.
+
+| English | Japanese | Note |
+| --- | --- | --- |
+| The Numbers Say So | The Numbers Say So（数字は語る） | English title, Japanese gloss in brackets |
+| Karmic number | カルマナンバー | |
+| Numerology | 数秘術 | Chinese numerology 中国式数秘術 |
+| Vedic | ヴェーダ | |
+| Chakra / Chakra Reading | チャクラ / チャクラリーディング | Muladhara ムーラダーラ・チャクラ |
+| Meditation & Yogic Breathwork | 瞑想とヨガの呼吸法 | |
+| Retreat | リトリート | |
+| Teacher training (TTC) | ヨガ指導者養成（TTC） | |
+| Twin share / Private room | ツイン（相部屋）/ 個室 | |
+| Session (consultation) | セッション | |
+| The Old Fart's Guide | じいさんのガイド | playful, not rude |
+| Sun, Moon, Jupiter, Rahu, Mercury, Venus, Ketu, Saturn, Mars | 太陽、月、木星、ラーフ、水星、金星、ケートゥ、土星、火星 | |
+| Idealistic / Pragmatic / Realistic (book types) | 理想型 / 実務型 / 現実型 | |
+| Tantra | タントラ | |
+| Ayurveda | アーユルヴェーダ | |
+| Free Reading | 無料リーディング | logo caption |

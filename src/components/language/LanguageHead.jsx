@@ -36,19 +36,24 @@ export function LanguageHead() {
   return null
 }
 
-/** For an English page seen by someone whose browser prefers Chinese: one quiet offer to switch, never forced. */
+// The offer is written in the language it offers, since that is the one the visitor reads.
+const OFFER = {
+  zh: { text: '本网站提供简体中文版本。', go: '切换到中文' },
+  ja: { text: 'このサイトは日本語でもご覧いただけます。', go: '日本語で見る' },
+}
+
+/** For an English page seen by someone whose browser prefers another language we have: one quiet offer to switch, never forced. */
 export function LanguageSuggest() {
   const { pathname } = useLocation()
   const [hidden, setHidden] = useState(false)
   const wanted = LANG === 'en' && !savedLanguage()
-    ? LANGUAGES.find((l) => l.code !== 'en' && (navigator.languages || [navigator.language]).some((b) => b?.toLowerCase().startsWith(l.code)))
+    ? LANGUAGES.find((l) => OFFER[l.code] && (navigator.languages || [navigator.language]).some((b) => b?.toLowerCase().startsWith(l.code)))
     : null
   if (!wanted || hidden) return null
-  // Shown in the suggested language, since that is the one the visitor reads.
   return (
     <div className="lang-suggest" role="region" aria-label="Language" lang={wanted.html}>
-      <span>本网站提供简体中文版本。</span>
-      <button type="button" className="lang-suggest-go" onClick={() => switchLanguage(wanted.code, pathname)}>切换到中文</button>
+      <span>{OFFER[wanted.code].text}</span>
+      <button type="button" className="lang-suggest-go" onClick={() => switchLanguage(wanted.code, pathname)}>{OFFER[wanted.code].go}</button>
       <button type="button" className="lang-suggest-close" aria-label="Close" onClick={() => { switchLanguage('en'); setHidden(true) }}><HiX /></button>
     </div>
   )
