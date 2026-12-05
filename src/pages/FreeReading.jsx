@@ -7,6 +7,9 @@ import { track } from '../lib/analytics'
 import { LANG, t } from '../i18n'
 import './FreeReading.css'
 
+// Languages the free-reading app itself has been translated into (tools/build_numbersayso.py)
+const APP_LANGS = ['zh', 'ja']
+
 // The NumberSaySo Guide app (Sharan's free reading) runs full screen in a frame from public/numbersayso/,
 // built by tools/build_numbersayso.py. The app tells this page what happened:
 // - "lead": the person filled in their details and ticked the consent box (PDF, WhatsApp or deeper reading).
@@ -54,7 +57,7 @@ export default function FreeReading() {
       <iframe
         ref={frame}
         className="free-reading-frame"
-        src={LANG === 'zh' ? '/numbersayso/index.zh.html' : '/numbersayso/index.html'}
+        src={APP_LANGS.includes(LANG) ? `/numbersayso/index.${LANG}.html` : '/numbersayso/index.html'}
         title={t('NumberSaySo Guide - your free reading with SharanJi')}
         allow="autoplay; clipboard-write"
       />
