@@ -159,6 +159,28 @@ def build():
         ('para(gridLine(G),10.5,', 'para(lcGridPlain(G),10.5,'),
     ]:
         h = rep(h, a, b)
+    # Sharan (2026-12-05): the default browser voice sounded droning and slow. Put the clearest voices first
+    # (Microsoft "Natural"/"Online" neural voices, Google UK/US English, Apple Daniel/Samantha), pick the best one
+    # automatically. Sharan (later 2026-12-05): use the lady's voice (Google UK English Female, else a female
+    # neural voice) and slow her a little, to rate 1.0.
+    h = rep(h, 'if(window.speechSynthesis){speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).forEach(v=>opts.push({v:"web:"+v.name,l:v.name}))}',
+            'if(window.speechSynthesis){lcRankVoices(speechSynthesis.getVoices()).forEach(v=>opts.push({v:"web:"+v.name,l:v.name.replace(/^Microsoft |^Google /,"").replace(/ - English.*| Online \\(Natural\\)/,"")}))}')
+    h = rep(h, 'const keep=voiceSel.value;voiceSel.innerHTML=',
+            'const keep=voiceSel.dataset.picked?voiceSel.value:(opts[0]&&opts[0].v);voiceSel.innerHTML=')
+    # Sharan (2026-12-05): in the Relationships chapter give the reader about 7 seconds to type the other
+    # person's date of birth before the guide moves on, and keep waiting while they are still typing (max 1 min).
+    h = rep(h, '    await sleep(700);\n',
+            '    if(CH[k].id==="love"){const t0=Date.now();while(id===NARR&&(Date.now()-t0<7000||(["pd","pm","py"].includes((document.activeElement||{}).id)&&Date.now()-t0<60000)))await sleep(250)}\n'
+            '    await sleep(700);\n')
+    h = rep(h, 'u.rate=.95;', 'u.rate=1.0;')  # Sharan: the lady's voice, a touch slower than 1.06
+    h = rep(h, 'if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fillVoices}',
+            'voiceSel.addEventListener("change",()=>{voiceSel.dataset.picked="1"});\n'
+            'function lcRankVoices(list){const en=list.filter(v=>/^en/i.test(v.lang));'
+            'const score=v=>{const n=v.name;if(/Google UK English Female/i.test(n))return 0;if(/(Libby|Sonia|Maisie|Natasha|Aria|Jenny|Emma|Ava|Michelle|Clara|Neerja).*(Natural|Online)/i.test(n))return 1;if(/Natural|Online/i.test(n))return 2;if(/Serena|Kate|Stephanie|Samantha|Karen|Moira|Tessa/i.test(n))return 2.5;if(/Google UK English Male/i.test(n))return 3;'
+            'if(/Google US English/i.test(n))return 3.5;if(/Daniel/i.test(n))return 4;if(/Google/i.test(n))return 5;'
+            'if(/David|Zira|Mark|Hazel|George|Susan|eSpeak|Fred|Albert/i.test(n))return 9;return 6};'
+            'return en.map((v,i)=>[score(v),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}\n'
+            'if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fillVoices}')
     if CALM:
         h = rep(h, 'document.getElementById("reading").innerHTML=c.h;',
                 'document.getElementById("reading").innerHTML=c.h;if(window.lcCalm)lcCalm(document.getElementById("reading"));')
