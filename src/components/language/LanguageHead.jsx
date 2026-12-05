@@ -40,6 +40,7 @@ export function LanguageHead() {
 const OFFER = {
   zh: { text: '本网站提供简体中文版本。', go: '切换到中文' },
   ja: { text: 'このサイトは日本語でもご覧いただけます。', go: '日本語で見る' },
+  es: { text: 'Este sitio también está disponible en español.', go: 'Ver en español' },
 }
 
 /** For an English page seen by someone whose browser prefers another language we have: one quiet offer to switch, never forced. */
