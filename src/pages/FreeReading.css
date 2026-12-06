@@ -33,6 +33,10 @@
   text-decoration: underline;
 }
 
+.free-reading-limited {
+  color: #e8c46a;
+}
+
 .free-reading-title {
   margin-left: auto;
   color: #a6a8c8;

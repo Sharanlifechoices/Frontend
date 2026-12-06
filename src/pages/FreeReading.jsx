@@ -52,7 +52,7 @@ export default function FreeReading() {
     <div className="free-reading">
       <div className="free-reading-bar">
         <Link to="/" className="free-reading-back"><HiArrowLeft aria-hidden="true" /> My LifeChoices</Link>
-        <span className="free-reading-title">{t('Free NumberSaySo Reading')}</span>
+        <span className="free-reading-title">{t('Free NumberSaySo Reading')} · <span className="free-reading-limited">{t('Limited period only')}</span></span>
       </div>
       <iframe
         ref={frame}

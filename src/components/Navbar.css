@@ -98,6 +98,16 @@
   opacity: 0.9;
 }
 
+.navbar-brand-limited {
+  font-size: 0.55rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold-light);
+  white-space: nowrap;
+  opacity: 0.75;
+  font-style: italic;
+}
+
 .navbar-brand:hover .navbar-brand-caption,
 .navbar-brand:focus-visible .navbar-brand-caption {
   opacity: 1;
