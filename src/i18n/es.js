@@ -76,6 +76,8 @@ export default {
   "NumberSaySo Guide - your free reading with SharanJi": "Guía NumberSaySo - tu lectura gratuita con SharanJi",
   "My LifeChoices - open your free NumberSaySo reading": "My LifeChoices - abre tu lectura NumberSaySo gratuita",
   "Free Reading": "Lectura gratuita",
+  "Limited period only": "Solo por tiempo limitado",
+  "Free NumberSaySo reading - limited period only": "Lectura NumberSaySo gratuita - solo por tiempo limitado",
   "Toggle menu": "Abrir o cerrar el menú",
   "My account": "Mi cuenta",
   "Sign in": "Iniciar sesión",

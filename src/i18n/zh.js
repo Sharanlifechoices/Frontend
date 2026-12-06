@@ -76,6 +76,8 @@ export default {
   "Free NumberSaySo reading": "免费 NumberSaySo 解读",
   "My LifeChoices - open your free NumberSaySo reading": "My LifeChoices - 打开您的免费 NumberSaySo 解读",
   "Free Reading": "免费解读",
+  "Limited period only": "限时提供",
+  "Free NumberSaySo reading - limited period only": "免费 NumberSaySo 解读 - 限时提供",
   "Free NumberSaySo Reading": "免费 NumberSaySo 解读",
   "NumberSaySo Guide - your free reading with SharanJi": "NumberSaySo 指南 - 与 SharanJi 一起的免费解读",
   "Toggle menu": "打开或关闭菜单",

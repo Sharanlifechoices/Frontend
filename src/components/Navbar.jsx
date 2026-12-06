@@ -59,9 +59,10 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         {/* The logo opens Sharan's NumberSaySo Guide app (free reading); "Home" in the menu goes to the home page. */}
-        <Link to="/free-reading" className="navbar-brand" title={t('Free NumberSaySo reading')} aria-label={t('My LifeChoices - open your free NumberSaySo reading')}>
+        <Link to="/free-reading" className="navbar-brand" title={t('Free NumberSaySo reading - limited period only')} aria-label={t('My LifeChoices - open your free NumberSaySo reading')}>
           <img src={logo} alt="My LifeChoices" className="navbar-logo" fetchPriority="high" />
           <span className="navbar-brand-caption">{t('Free Reading')}</span>
+          <span className="navbar-brand-limited">{t('Limited period only')}</span>
         </Link>
 
         <button
