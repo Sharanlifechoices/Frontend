@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import FAQ from '../components/FAQ'
+import FlatEarthCosmos from '../components/FlatEarthCosmos'
 import { TbNumbers, TbBriefcase, TbHeart, TbCompass, TbUsers } from 'react-icons/tb'
 import './ServicePage.css'
 import { t } from '../i18n'
@@ -31,6 +33,20 @@ export default function Numerology() {
           <p className="fade-in fade-in-delay-1">
             {t('What if your birthdate held the clues to your career, relationships and life purpose?')}
           </p>
+        </div>
+      </section>
+
+      {/* Spinning flat earth with the 9 planets and the zodiac */}
+      <section style={{ padding: '80px 0 60px', background: 'rgba(5,5,20,0.70)' }}>
+        <div className="container">
+          <h2 className="section-title">{t('The 9 planets of')} <span className="gold-text">{t('your numbers')}</span></h2>
+          <p className="section-subtitle">{t('Every number from 1 to 9 has its own planet. Tap a planet to meet its number and its book.')}</p>
+          <div style={{ maxWidth: 960, margin: '40px auto 0' }}>
+            <FlatEarthCosmos />
+          </div>
+          <div style={{ textAlign: 'center', marginTop: 32 }}>
+            <Link to="/free-reading" className="btn btn-primary">{t('Find your number with a free reading')}</Link>
+          </div>
         </div>
       </section>
 
