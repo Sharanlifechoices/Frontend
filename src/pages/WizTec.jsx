@@ -138,7 +138,7 @@ function FormulaArt() {
           <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="url(#wzLine)" strokeWidth="1" opacity="0.35" />
         ))}
         {pts.map((p) => (
-          <g key={p.n}>
+          <g key={p.n} className="wiztec-formula-num">
             <circle cx={p.x} cy={p.y} r="26" fill="#05030d" stroke="url(#wzLine)" strokeWidth="1.5" opacity="0.9" />
             <text x={p.x} y={p.y + 8} textAnchor="middle" fill="#fff" fontSize="24" fontWeight="700" opacity="0.85">{p.n}</text>
           </g>

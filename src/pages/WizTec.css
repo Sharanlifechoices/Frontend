@@ -19,11 +19,18 @@
   animation: wiztec-spin 120s linear infinite;
   opacity: 0.7;
 }
+/* Each number turns back the other way, so it stays upright */
+.wiztec-formula-num {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wiztec-spin 120s linear infinite reverse;
+}
 @keyframes wiztec-spin {
   to { transform: rotate(360deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wiztec-formula-wheel { animation: none; }
+  .wiztec-formula-wheel,
+  .wiztec-formula-num { animation: none; }
 }
 
 /* Hero */
