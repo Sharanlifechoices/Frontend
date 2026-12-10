@@ -3,8 +3,11 @@ import './WizTec.css'
 import { track } from '../lib/analytics'
 import { t } from '../i18n'
 
-// Pitch video: paste the YouTube video id here (the part after "v=" or after
-// "youtu.be/") and the "coming soon" frame becomes the video.
+// Pitch video: Sharan's HeyGen avatar video (portrait), served from public/wiztec/.
+// To use a YouTube video instead, clear PITCH_VIDEO_SRC and paste the YouTube id
+// (the part after "v=" or "youtu.be/") into PITCH_VIDEO_ID.
+const PITCH_VIDEO_SRC = '/wiztec/pitch.mp4'
+const PITCH_VIDEO_POSTER = '/wiztec/pitch-poster.jpg'
 const PITCH_VIDEO_ID = ''
 
 const WHATSAPP = 'https://wa.me/6589220656'
@@ -138,7 +141,7 @@ function FormulaArt() {
           <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="url(#wzLine)" strokeWidth="1" opacity="0.35" />
         ))}
         {pts.map((p) => (
-          <g key={p.n}>
+          <g key={p.n} className="wiztec-formula-num">
             <circle cx={p.x} cy={p.y} r="26" fill="#05030d" stroke="url(#wzLine)" strokeWidth="1.5" opacity="0.9" />
             <text x={p.x} y={p.y + 8} textAnchor="middle" fill="#fff" fontSize="24" fontWeight="700" opacity="0.85">{p.n}</text>
           </g>
@@ -149,6 +152,21 @@ function FormulaArt() {
 }
 
 function PitchVideo() {
+  if (PITCH_VIDEO_SRC) {
+    return (
+      <div className="wiztec-video-frame wiztec-video-portrait">
+        <video
+          src={PITCH_VIDEO_SRC}
+          poster={PITCH_VIDEO_POSTER}
+          controls
+          playsInline
+          preload="metadata"
+          title={t('The WizTec pitch')}
+          onPlay={() => track('wiztec_pitch_play')}
+        />
+      </div>
+    )
+  }
   if (PITCH_VIDEO_ID) {
     return (
       <div className="wiztec-video-frame">
@@ -264,14 +282,42 @@ export default function WizTec() {
         <div className="container wiztec-proof">
           <div>
             <p className="wiztec-label">{t('Proof')}</p>
-            <h2 className="wiztec-h2">{t('We built it for ourselves first.')}</h2>
+            <h2 className="wiztec-h2">{t('Real systems, already working.')}</h2>
             <p className="wiztec-lead">
-              {t('The My LifeChoices website you are on right now runs on a system WizTec designed and built:')}
+              {t('WizTec has already built industry-standard operating systems for the security industry, and we love helping small businesses transform. The My LifeChoices website you are on right now runs on one too:')}
             </p>
           </div>
           <ul className="wiztec-proof-list">
             {proof.map((p) => <li key={p}>{t(p)}</li>)}
           </ul>
+        </div>
+      </section>
+
+      {/* Honest prices */}
+      <section className="wiztec-section">
+        <div className="container">
+          <p className="wiztec-label">{t('Honest prices')}</p>
+          <h2 className="wiztec-h2">{t('Keeping it real, up front.')}</h2>
+          <p className="wiztec-lead">
+            {t('No surprises. Every project starts small, and you only go further when you love what you see.')}
+          </p>
+          <div className="wiztec-prices">
+            <div className="wiztec-price">
+              <span className="wiztec-price-from">{t('From')}</span>
+              <span className="wiztec-price-num">SGD 3,000</span>
+              <h3>{t('Proof of concept')}</h3>
+              <p>{t('A working first look of your app and website, built around your business.')}</p>
+            </div>
+            <div className="wiztec-price">
+              <span className="wiztec-price-from">{t('From')}</span>
+              <span className="wiztec-price-num">SGD 25,000</span>
+              <h3>{t('Your full business OS')}</h3>
+              <p>{t('The complete system: website, avatar video, dashboard, customer records, bookings and more.')}</p>
+            </div>
+          </div>
+          <p className="wiztec-price-note">
+            {t('Bigger systems, like our own, go well beyond that. We will always tell you honestly what you need.')}
+          </p>
         </div>
       </section>
 
