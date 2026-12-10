@@ -21,6 +21,7 @@ const navLinks = [
   { path: '/books', label: 'Books' },
   { path: '/shop', label: 'Shop' },
   { path: '/gallery', label: 'Gallery' },
+  { path: '/wiztec', label: 'WizTec' },
 ]
 
 export default function Navbar() {

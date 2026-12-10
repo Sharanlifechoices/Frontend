@@ -1,4 +1,4 @@
-/* WizTec – Black & White Editorial */
+/* WizTec - black and white page, with one colourful "Baba Ji AI formula" picture */
 
 .wiztec-page {
   min-height: 100vh;
@@ -6,32 +6,39 @@
   color: #fff;
 }
 
-/* ── Hero ── */
+/* Formula artwork (hero and video placeholder) */
+.wiztec-formula {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wiztec-formula-wheel {
+  transform-origin: 600px 400px;
+  animation: wiztec-spin 120s linear infinite;
+  opacity: 0.7;
+}
+@keyframes wiztec-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiztec-formula-wheel { animation: none; }
+}
+
+/* Hero */
 .wiztec-hero {
   position: relative;
   overflow: hidden;
-  padding: 160px 0 120px;
+  padding: 170px 0 130px;
   text-align: center;
-  background: #000;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: #05030d;
 }
-.wiztec-hero-lines {
+.wiztec-hero-shade {
   position: absolute;
   inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.85) 100%);
   pointer-events: none;
-}
-.wiztec-hero-lines span {
-  position: absolute;
-  background: rgba(255,255,255,0.04);
-}
-.wiztec-hero-lines span:nth-child(1) {
-  top: 20%; left: 0; right: 0; height: 1px;
-}
-.wiztec-hero-lines span:nth-child(2) {
-  top: 0; bottom: 0; left: 30%; width: 1px;
-}
-.wiztec-hero-lines span:nth-child(3) {
-  top: 0; bottom: 0; right: 30%; width: 1px;
 }
 .wiztec-hero-inner {
   position: relative;
@@ -41,7 +48,7 @@
   font-size: 0.75rem;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.7);
   margin-bottom: 20px;
 }
 .wiztec-brand {
@@ -51,66 +58,282 @@
   line-height: 0.9;
   margin-bottom: 28px;
   color: #fff;
+  text-shadow: 0 6px 40px rgba(0,0,0,0.5);
 }
 .wiztec-brand-hollow {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 2px #fff;
 }
 .wiztec-tagline {
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  font-weight: 500;
-  color: rgba(255,255,255,0.75);
-  margin-bottom: 16px;
-  letter-spacing: 0.5px;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 18px;
 }
 .wiztec-sub {
-  font-size: 1rem;
-  color: rgba(255,255,255,0.45);
+  font-size: 1.02rem;
+  color: rgba(255,255,255,0.8);
   line-height: 1.85;
-  max-width: 580px;
+  max-width: 620px;
   margin: 0 auto 40px;
+}
+.wiztec-hero-ctas {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 .wiztec-hero-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 13px 32px;
-  border: 1px solid rgba(255,255,255,0.5);
+  padding: 13px 30px;
+  border: 1px solid rgba(255,255,255,0.7);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   text-decoration: none;
+  background: rgba(0,0,0,0.3);
   transition: background 0.2s, border-color 0.2s;
 }
 .wiztec-hero-cta:hover {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.12);
   border-color: #fff;
 }
+.wiztec-hero-cta-solid {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+.wiztec-hero-cta-solid:hover {
+  background: rgba(255,255,255,0.85);
+}
 
-/* ── Team ── */
-.wiztec-team-section {
+/* Sections */
+.wiztec-section {
   padding: 100px 0;
   background: #000;
+  border-top: 1px solid rgba(255,255,255,0.08);
 }
+.wiztec-section-alt {
+  background: #070707;
+}
+.wiztec-label {
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 14px;
+}
+.wiztec-h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 22px;
+}
+.wiztec-lead {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.85;
+  max-width: 760px;
+  margin-bottom: 0;
+}
+
+/* Problem */
+.wiztec-pains {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 50px;
+}
+.wiztec-pain {
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 34px 30px;
+}
+.wiztec-pain h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.wiztec-pain p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Offers */
+.wiztec-offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+.wiztec-offer {
+  border-top: 2px solid #fff;
+  padding-top: 24px;
+}
+.wiztec-offer-num {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 900;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.6);
+  margin-bottom: 10px;
+}
+.wiztec-offer h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.wiztec-offer p {
+  font-size: 0.93rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Steps */
+.wiztec-steps {
+  list-style: none;
+  padding: 0;
+  margin: 50px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.wiztec-step {
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 30px 26px;
+}
+.wiztec-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+.wiztec-step h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #fff;
+}
+.wiztec-step p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* Proof */
+.wiztec-proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.wiztec-proof-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wiztec-proof-list li {
+  padding: 16px 0 16px 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  position: relative;
+  line-height: 1.5;
+}
+.wiztec-proof-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+/* Pitch video */
+.wiztec-video-wrap {
+  text-align: center;
+  max-width: 960px;
+}
+.wiztec-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 30px;
+  overflow: hidden;
+  background: #05030d;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.wiztec-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wiztec-video-soon-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(0,0,0,0.35);
+}
+.wiztec-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 1.8rem;
+  padding-left: 5px;
+}
+.wiztec-video-soon-inner p {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Team */
 .wiztec-team-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  margin-top: 56px;
+  margin-top: 50px;
 }
 .wiztec-card {
   display: flex;
   flex-direction: column;
+  gap: 24px;
   align-items: flex-start;
-  background: #080808;
-  border: 1px solid rgba(255,255,255,0.06);
-  padding: 40px 36px;
-  transition: background 0.2s;
-}
-.wiztec-card:hover {
-  background: #0f0f0f;
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 36px 32px;
 }
 .wiztec-avatar {
   width: 120px;
@@ -120,14 +343,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 28px;
   flex-shrink: 0;
 }
 .wiztec-avatar span {
   font-size: 2.8rem;
   font-weight: 800;
   color: rgba(255,255,255,0.2);
-  letter-spacing: -1px;
 }
 .wiztec-avatar img {
   width: 100%;
@@ -145,26 +366,25 @@
   font-size: 0.65rem;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.45);
   margin-bottom: 8px;
 }
 .wiztec-card-name {
   font-size: 1.4rem;
   font-weight: 800;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   color: #fff;
-  letter-spacing: -0.5px;
 }
 .wiztec-card-desc {
   font-size: 0.88rem;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.55);
   line-height: 1.8;
   margin: 0;
 }
 
-/* ── Mission ── */
+/* Closing call to action */
 .wiztec-mission {
-  padding: 100px 0;
+  padding: 110px 0;
   background: #000;
   border-top: 1px solid rgba(255,255,255,0.08);
 }
@@ -177,26 +397,13 @@
   width: 80px;
   height: 1px;
   background: rgba(255,255,255,0.25);
-  margin: 0 auto 60px;
+  margin: 0 auto 50px;
 }
 .wiztec-mission-text {
   font-size: 1.05rem;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.6);
   line-height: 1.9;
-  margin-bottom: 24px;
-}
-.wiztec-cta-block {
-  margin: 56px 0 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-.wiztec-cta-text {
-  font-size: 1.15rem;
-  color: #fff;
-  font-weight: 600;
-  margin: 0;
+  margin-bottom: 36px;
 }
 .wiztec-cta-btn {
   display: inline-flex;
@@ -208,7 +415,7 @@
   font-size: 0.85rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  padding: 15px 36px;
+  padding: 15px 32px;
   text-decoration: none;
   transition: background 0.2s;
 }
@@ -216,20 +423,50 @@
   background: rgba(255,255,255,0.85);
 }
 .wiztec-closing {
-  font-size: 1.1rem;
+  margin: 44px 0 0;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.35);
   font-style: italic;
-  margin: 0;
-  letter-spacing: 0.5px;
 }
 
-/* ── Responsive ── */
-@media (max-width: 768px) {
+/* Responsive */
+@media (max-width: 960px) {
+  .wiztec-pains,
+  .wiztec-offers {
+    grid-template-columns: 1fr;
+  }
+  .wiztec-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wiztec-proof {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .wiztec-team-grid {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 600px) {
+  .wiztec-hero {
+    padding: 130px 0 90px;
+  }
   .wiztec-brand {
     letter-spacing: -2px;
+  }
+  .wiztec-section {
+    padding: 70px 0;
+  }
+  .wiztec-steps {
+    grid-template-columns: 1fr;
+  }
+  .wiztec-card {
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 24px;
+  }
+  .wiztec-cta-btn {
+    font-size: 0.75rem;
+    padding: 14px 20px;
   }
 }
