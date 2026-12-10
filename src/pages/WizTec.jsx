@@ -309,14 +309,14 @@ export default function WizTec() {
               <p>{t('A working first look of your app and website, built around your business.')}</p>
             </div>
             <div className="wiztec-price">
-              <span className="wiztec-price-from">{t('Up to')}</span>
+              <span className="wiztec-price-from">{t('From')}</span>
               <span className="wiztec-price-num">SGD 25,000</span>
               <h3>{t('Your full business OS')}</h3>
               <p>{t('The complete system: website, avatar video, dashboard, customer records, bookings and more.')}</p>
             </div>
           </div>
           <p className="wiztec-price-note">
-            {t('Our own system has grown well beyond that. Most small businesses need far less - we will tell you honestly what you need.')}
+            {t('Bigger systems, like our own, go well beyond that. We will always tell you honestly what you need.')}
           </p>
         </div>
       </section>
