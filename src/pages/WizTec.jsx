@@ -43,10 +43,12 @@ const offers = [
 ]
 
 const steps = [
-  { title: 'Talk', text: 'We listen to how your business runs today and where it hurts.' },
-  { title: 'Concept', text: 'You see a working first look of your app and website, built around you.' },
-  { title: 'Build', text: 'We build it in weeks, not months, and test it with you step by step.' },
-  { title: 'Handover', text: 'You own it all: your domain, your accounts, your data and your code.' },
+  { title: 'Get to know you', text: 'A short form and a chat: your business, your colours, your photos, your goals - and your written OK for anything with your face or voice.' },
+  { title: 'Research', text: 'We study the best websites in your trade and your town, so yours starts ahead of them.' },
+  { title: 'Concept', text: 'You see a first look of your website and your dashboard, in your own colours, before any big build begins.' },
+  { title: 'Website and avatar video', text: 'Your new website, with a video avatar of you that greets visitors and tells your story. A preview comes to you on WhatsApp.' },
+  { title: 'Your dashboard', text: 'One place for everything you need to run the business: enquiries, bookings, customers, tasks and daily numbers.' },
+  { title: 'Handover', text: 'You own it all: your domain, your accounts, your data and your code. We stay on hand if you want us.' },
 ]
 
 const proof = [
@@ -79,13 +81,6 @@ const team = [
     initials: 'TC',
     img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609735/site/team/tushar.jpg',
     desc: 'Leads the technical and visual side. A drone pilot, video director and designer, Tushar turns every build into something that works well and looks the part - from avatar videos to the final launch.',
-  },
-  {
-    role: 'Content & Marketing',
-    name: 'Ms Nikita',
-    initials: 'N',
-    img: 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609741/site/team/nikita.jpg',
-    desc: 'The voice behind your brand. Nikita writes the words, scripts and posts that tell your story clearly across your website and social media.',
   },
 ]
 
@@ -251,7 +246,7 @@ export default function WizTec() {
       <section className="wiztec-section">
         <div className="container">
           <p className="wiztec-label">{t('How it works')}</p>
-          <h2 className="wiztec-h2">{t('Four simple steps.')}</h2>
+          <h2 className="wiztec-h2">{t('From first chat to your own website and dashboard.')}</h2>
           <ol className="wiztec-steps">
             {steps.map((s, i) => (
               <li className="wiztec-step" key={s.title}>
