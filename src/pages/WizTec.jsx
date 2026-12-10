@@ -282,14 +282,42 @@ export default function WizTec() {
         <div className="container wiztec-proof">
           <div>
             <p className="wiztec-label">{t('Proof')}</p>
-            <h2 className="wiztec-h2">{t('We built it for ourselves first.')}</h2>
+            <h2 className="wiztec-h2">{t('Real systems, already working.')}</h2>
             <p className="wiztec-lead">
-              {t('The My LifeChoices website you are on right now runs on a system WizTec designed and built:')}
+              {t('WizTec has already built industry-standard operating systems for the security industry, and we love helping small businesses transform. The My LifeChoices website you are on right now runs on one too:')}
             </p>
           </div>
           <ul className="wiztec-proof-list">
             {proof.map((p) => <li key={p}>{t(p)}</li>)}
           </ul>
+        </div>
+      </section>
+
+      {/* Honest prices */}
+      <section className="wiztec-section">
+        <div className="container">
+          <p className="wiztec-label">{t('Honest prices')}</p>
+          <h2 className="wiztec-h2">{t('Keeping it real, up front.')}</h2>
+          <p className="wiztec-lead">
+            {t('No surprises. Every project starts small, and you only go further when you love what you see.')}
+          </p>
+          <div className="wiztec-prices">
+            <div className="wiztec-price">
+              <span className="wiztec-price-from">{t('From')}</span>
+              <span className="wiztec-price-num">SGD 3,000</span>
+              <h3>{t('Proof of concept')}</h3>
+              <p>{t('A working first look of your app and website, built around your business.')}</p>
+            </div>
+            <div className="wiztec-price">
+              <span className="wiztec-price-from">{t('Up to')}</span>
+              <span className="wiztec-price-num">SGD 25,000</span>
+              <h3>{t('Your full business OS')}</h3>
+              <p>{t('The complete system: website, avatar video, dashboard, customer records, bookings and more.')}</p>
+            </div>
+          </div>
+          <p className="wiztec-price-note">
+            {t('Our own system has grown well beyond that. Most small businesses need far less - we will tell you honestly what you need.')}
+          </p>
         </div>
       </section>
 
