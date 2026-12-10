@@ -3,8 +3,11 @@ import './WizTec.css'
 import { track } from '../lib/analytics'
 import { t } from '../i18n'
 
-// Pitch video: paste the YouTube video id here (the part after "v=" or after
-// "youtu.be/") and the "coming soon" frame becomes the video.
+// Pitch video: Sharan's HeyGen avatar video (portrait), served from public/wiztec/.
+// To use a YouTube video instead, clear PITCH_VIDEO_SRC and paste the YouTube id
+// (the part after "v=" or "youtu.be/") into PITCH_VIDEO_ID.
+const PITCH_VIDEO_SRC = '/wiztec/pitch.mp4'
+const PITCH_VIDEO_POSTER = '/wiztec/pitch-poster.jpg'
 const PITCH_VIDEO_ID = ''
 
 const WHATSAPP = 'https://wa.me/6589220656'
@@ -149,6 +152,21 @@ function FormulaArt() {
 }
 
 function PitchVideo() {
+  if (PITCH_VIDEO_SRC) {
+    return (
+      <div className="wiztec-video-frame wiztec-video-portrait">
+        <video
+          src={PITCH_VIDEO_SRC}
+          poster={PITCH_VIDEO_POSTER}
+          controls
+          playsInline
+          preload="metadata"
+          title={t('The WizTec pitch')}
+          onPlay={() => track('wiztec_pitch_play')}
+        />
+      </div>
+    )
+  }
   if (PITCH_VIDEO_ID) {
     return (
       <div className="wiztec-video-frame">
