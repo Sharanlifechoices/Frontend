@@ -619,6 +619,8 @@ const SLOTNAME={P:"深夜0時から午前4時",Q:"午前4時から午前8時",S:
 /* ---------- matrix drawing ---------- */
 const POS={L:[108,68],M:[156,68],N:[244,68],O:[292,68],P:[170,140],Q:[230,140],S:[72,222],T:[118,222],R:[200,212],U:[282,222],V:[328,222],W:[165,296],X:[235,296],Y:[165,440],Z:[235,440]};
 const BOX={A:[22,222],B:[378,222],C:[200,368],F:[200,512]};
+/* Sharan, 2026-12-11: the left (A), right (B) and bottom (F) boxes are for us only, not shown to readers. */
+const BOX_HIDDEN=new Set(["A","B","F"]);
 const CPOS={SAH:[200,-20],H7:[200,12],H1:[200,42],H6:[200,104],H5:[200,172],H2:[200,254],H3:[72,104],H4:[328,104]};
 const YIN=new Set(["L","M","P","S","T","A"]);
 function svgMatrix(g,lit){
@@ -629,6 +631,7 @@ function svgMatrix(g,lit){
     s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="${k==='R'?22:17}" fill="${tc}">${g[k]}</text></g>`;
   }
   for(const [k,[x,y]] of Object.entries(BOX)){
+    if(BOX_HIDDEN.has(k))continue;
     const v=k==="F"?g.F:g[k],tc=YIN.has(k)?"var(--rose)":"var(--gold)";
     s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><rect x="${x-16}" y="${y-16}" width="32" height="32" rx="4" fill="#1a1f48" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="17" fill="${tc}">${v}</text></g>`;
   }
