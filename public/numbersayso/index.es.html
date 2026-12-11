@@ -665,6 +665,23 @@ const COS_PL=[[1,"Sun (Surya)","☉","#ff8a1f","#ffd27a","#3b1600"],[2,"Moon (Ch
   [3,"Jupiter (Guru)","♃","#ffd21f","#fff1a0","#3a2a00"],[4,"Rahu","☊","#5a6cff","#b9c2ff","#ffffff"],
   [5,"Mercury (Budha)","☿","#2fe08a","#b8ffd9","#053a20"],[6,"Venus (Shukra)","♀","#ff8fd0","#ffe0f2","#3a0c26"],
   [7,"Ketu","☋","#b07cff","#e2ccff","#ffffff"],[8,"Saturn (Shani)","♄","#3e8bff","#b8d6ff","#ffffff"],[9,"Mars (Mangala)","♂","#ff3b3b","#ffb3b3","#ffffff"]];
+/* Second ring (Sharan, 2026-12-11): below Y and Z, the 12 zodiac constellations as clear star dots joined by thin lines,
+   turning slowly. [points], [lines as index pairs]; one per 30 degrees, in zodiac order. */
+const COS2={cx:200,cy:494,rx:150,ry:30,turn:150};
+const COS_CONS=[
+ [[[-8,2],[-2,-2],[5,-3],[9,0]],[[0,1],[1,2],[2,3]]],
+ [[[0,3],[-4,-1],[-9,-6],[4,-1],[9,-7],[0,-2]],[[0,1],[1,2],[0,5],[5,3],[3,4]]],
+ [[[-5,-8],[-5,0],[-6,8],[3,-8],[4,0],[3,8]],[[0,1],[1,2],[3,4],[4,5],[0,3]]],
+ [[[0,0],[0,-7],[-6,6],[6,6]],[[0,1],[0,2],[0,3]]],
+ [[[-9,-6],[-6,-9],[-2,-7],[-3,-3],[-6,0],[6,0],[9,6],[-5,5]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,4]]],
+ [[[-9,-4],[-4,-2],[0,0],[5,-3],[9,-6],[2,6],[-3,7]],[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6]]],
+ [[[0,-7],[-6,0],[6,0],[-4,7],[5,7]],[[0,1],[0,2],[1,2],[1,3],[2,4]]],
+ [[[-9,-6],[-6,-2],[-3,0],[0,2],[3,4],[6,6],[9,4],[8,0]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]],
+ [[[-6,-3],[0,-3],[4,-6],[6,-1],[0,4],[-6,3]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]],
+ [[[-9,-4],[0,6],[9,-6],[3,-3],[-4,-3]],[[0,1],[1,2],[2,3],[3,4],[4,0]]],
+ [[[-8,-6],[-3,-2],[1,-5],[5,0],[2,5],[8,7]],[[0,1],[1,2],[2,3],[3,4],[4,5]]],
+ [[[-9,-6],[-6,-2],[0,6],[6,0],[9,-5],[-10,-9]],[[0,1],[1,2],[2,3],[3,4],[0,5]]]];
+function cos2Pt(deg){const a=deg*Math.PI/180;return {x:COS2.cx+COS2.rx*Math.sin(a),y:COS2.cy-COS2.ry*Math.cos(a),z:-Math.cos(a)}}
 function cosmosBuild(){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return;
   const NS="http://www.w3.org/2000/svg",el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -689,6 +706,12 @@ function cosmosBuild(){
     t.textContent=n; // the planet's number inside the orb (Sun 1 ... Mars 9); its symbol stays in the hover title
     ti.textContent=`${name} · ${n} ${glyph}`;
     g.append(ti,c,t);COS.items.push({g,c,t,deg:i*40,k:0.64,r:9,dy:0.38,spin:-1})});
+  // the constellation ring below Y and Z
+  back.appendChild(el("ellipse",{cx:COS2.cx,cy:COS2.cy,rx:COS2.rx,ry:COS2.ry,fill:"rgba(124,92,255,.05)",stroke:"rgba(200,210,255,.28)","stroke-dasharray":"1 4"}));
+  COS.cons=COS_CONS.map(([pts,lines],i)=>{const g=el("g",{});
+    lines.forEach(([a,b])=>g.appendChild(el("line",{x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],stroke:"rgba(210,220,255,.7)","stroke-width":".6","vector-effect":"non-scaling-stroke"})));
+    pts.forEach(([x,y],j)=>g.appendChild(el("circle",{cx:x,cy:y,r:j%3===0?1.5:1.1,fill:"#ffffff"})));
+    const ti=el("title",{});ti.textContent=COS_SIGN_N[i];g.appendChild(ti);back.appendChild(g);return {g,deg:i*30+15}});
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
@@ -702,6 +725,10 @@ function cosmosFrame(now){
       it.bt.setAttribute("x",bx);it.bt.setAttribute("y",(by+br*0.48).toFixed(2));it.bt.setAttribute("font-size",(br*1.4).toFixed(2))}
     it.g.setAttribute("opacity",(0.7+0.3*(p.z+1)/2).toFixed(2));
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
+  const spin2=COS_STILL?0:((now-COS.t0)/1000)*(360/COS2.turn);
+  for(const c of COS.cons||[]){const p=cos2Pt(c.deg-spin2),s=0.95+0.55*(p.z+1)/2;
+    c.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${s.toFixed(3)} ${(s*0.7).toFixed(3)})`);
+    c.g.setAttribute("opacity",(0.45+0.55*(p.z+1)/2).toFixed(2))}
   return true;
 }
 function cosmosLoop(now){COS.raf=0;if(document.hidden||cosmosFrame(now))COS.raf=requestAnimationFrame(cosmosLoop)}
