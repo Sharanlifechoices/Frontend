@@ -538,3 +538,10 @@
     padding: 14px 20px;
   }
 }
+
+.wiztec-video-note {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
