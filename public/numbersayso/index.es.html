@@ -172,13 +172,13 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
       <div class="field"><label for="nm">Tu nombre</label><input id="nm" placeholder="p. ej. Maya"></div>
       <div class="field"><label for="dd">Fecha de nacimiento (día / mes / año)</label>
         <div class="dob"><input id="dd" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Día"><input id="mm" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Mes"><input id="yy" inputmode="numeric" maxlength="4" placeholder="AAAA" aria-label="Año"></div></div>
-      <div class="full form hide" id="deepFields" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
-        <div class="field"><label for="bTime">Hora de nacimiento</label><input id="bTime" type="time"></div>
+      <div class="full form" id="deepFields" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+        <div class="field"><label for="bTime">Hora de nacimiento (si la sabes)</label><input id="bTime" type="time"></div>
         <div class="field"><label for="bCity">Lugar de nacimiento</label><select id="bCity"></select></div>
-        <div class="field"><label for="bLat">Latitud</label><input id="bLat" inputmode="decimal"></div>
-        <div class="field"><label for="bLon">Longitud</label><input id="bLon" inputmode="decimal"></div>
-        <div class="field"><label for="bOff">Diferencia con UTC (horas)</label><input id="bOff" inputmode="decimal"></div>
-        <p class="note full" style="margin:0">Elige la ciudad más cercana, o elige Otro y escribe la latitud, la longitud y la zona horaria. Malasia y Singapur usaban UTC+7.5 antes de 1982; suma 1 hora si había horario de verano.</p>
+        <div class="field geo hide"><label for="bLat">Latitud</label><input id="bLat" inputmode="decimal"></div>
+        <div class="field geo hide"><label for="bLon">Longitud</label><input id="bLon" inputmode="decimal"></div>
+        <div class="field geo hide"><label for="bOff">Diferencia con UTC (horas)</label><input id="bOff" inputmode="decimal"></div>
+        <p class="note full" style="margin:0">¿No sabes tu hora de nacimiento? Déjala en blanco: leemos la carta a medianoche al final del día de tu nacimiento, y es lo bastante cercano. Elige la ciudad más cercana, u Otro para escribir la latitud, la longitud y la diferencia UTC.</p>
       </div>
       <div class="full row"><button class="primary" type="submit" id="goBtn">Revelar mi mapa</button><span class="note" id="formMsg">Ejemplo: 15 · 08 · 1990</span></div>
     </form>
@@ -683,13 +683,13 @@ function chapters(g){
   out.push({id:"book",t:"Reserva una lectura",lit:null,h:`<p class="eyebrow">Capítulo 11 · Tu siguiente paso</p><h2>Lleva tu resumen a SharanJi Baba</h2><p>Descarga un PDF de la lectura de hoy y luego envía tus datos por WhatsApp para una sesión más profunda: tus planetas, nakshatras, los tiempos de los próximos años y remedios. Tu lugar y hora de nacimiento hacen esa lectura mucho más precisa.</p>
 ${BOOKS[R]?`<details class="book" open><summary>Tu remedio según el libro (en inglés)</summary>${fmt(BOOKS[R].remedy.teach)}</details><h3>En tu lectura profunda con Sharan Ji Baba</h3><ul class="clean">${["Astrología védica","Las doce casas","Los signos","Los nakshatras","La cuadrícula de nacimiento","Los ciclos de la vida","Tu código del éxito"].map(k=>`<li>${k}</li>`).join("")}</ul>`:""}
 <form id="lead" class="form" novalidate>
-<div class="field"><label for="ldName">Nombre completo</label><input id="ldName" required></div>
+<div class="field" id="ldNameF"><label for="ldName">Tu nombre</label><input id="ldName" required></div>
 <div class="field"><label for="ldEmail">Correo electrónico</label><input id="ldEmail" type="email" required placeholder="tu@ejemplo.com"></div>
-<div class="field"><label for="ldCountry">País donde vives</label><select id="ldCountry"></select></div>
+<div class="field hide"><label for="ldCountry">País donde vives</label><select id="ldCountry"></select></div>
 <div class="field"><label for="ldPhone">Número de WhatsApp</label><div class="dob"><input id="ldCode" style="max-width:5.5em" aria-label="Código de país" inputmode="tel"><input id="ldPhone" type="tel" inputmode="tel" placeholder="9123 4567" aria-label="Número de WhatsApp"></div></div>
-<div class="field"><label for="ldDob">Fecha de nacimiento</label><input id="ldDob" required></div>
-<div class="field"><label for="ldTime">Hora de nacimiento (si la sabes)</label><input id="ldTime" type="time"></div>
-<div class="field full"><label for="ldPlace">Lugar de nacimiento (ciudad, país)</label><input id="ldPlace" placeholder="p. ej. Ipoh, Malaysia"></div>
+<div class="field hide"><label for="ldDob">Fecha de nacimiento</label><input id="ldDob" required></div>
+<div class="field hide"><label for="ldTime">Hora de nacimiento (si la sabes)</label><input id="ldTime" type="time"></div>
+<div class="field full hide"><label for="ldPlace">Lugar de nacimiento (ciudad, país)</label><input id="ldPlace" placeholder="p. ej. Ipoh, Malaysia"></div>
 <label class="full row" style="text-transform:none;letter-spacing:0;font-size:.85rem"><input type="checkbox" id="ldOk"> Acepto compartir estos datos con SharanJi Baba, y que My LifeChoices me contacte por correo, teléfono o WhatsApp sobre mi lectura.</label>
 <label class="full row" style="text-transform:none;letter-spacing:0;font-size:.85rem"><input type="checkbox" id="ldNews"> Envíenme también noticias ocasionales sobre retiros, libros y eventos. Puedo darme de baja en cualquier momento.</label>
 <div class="full row"><button type="button" class="primary" id="pdfBtn">Descargar mi resumen (PDF)</button><button type="button" id="waBtn">Enviar a SharanJi por WhatsApp</button></div>
@@ -905,7 +905,7 @@ function guessCountry(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions()
 let LEAD={};
 function wireLead(){
   const f=id=>document.getElementById(id);
-  f("ldName").value=LEAD.name||NAME;f("ldEmail").value=LEAD.email||"";f("ldDob").value=DOBTXT;f("ldTime").value=LEAD.time||(BIRTH?BIRTH.time:"");f("ldPlace").value=LEAD.place||(BIRTH?BIRTH.place:"");f("ldOk").checked=!!LEAD.ok;
+  f("ldName").value=LEAD.name||NAME;f("ldEmail").value=LEAD.email||"";f("ldDob").value=DOBTXT;f("ldTime").value=LEAD.time||(BIRTH?BIRTH.time:"");f("ldPlace").value=LEAD.place||(BIRTH?BIRTH.place:"");f("ldOk").checked=!!LEAD.ok;f("ldNameF").classList.toggle("hide",!!(LEAD.name||NAME));
   const cs=f("ldCountry");cs.innerHTML=COUNTRIES.map(c=>`<option>${c[0]}</option>`).join("");cs.value=LEAD.country||guessCountry();
   const setCode=()=>{const c=COUNTRIES.find(x=>x[0]===cs.value);if(c&&c[1])f("ldCode").value=c[1]};f("ldCode").value=LEAD.code||"";if(!LEAD.code)setCode();cs.onchange=setCode;f("ldPhone").value=LEAD.phone||"";
   f("pdfBtn").onclick=()=>{if(readLead()){lcLead("pdf");makePdf()}};
@@ -917,7 +917,7 @@ function readLead(){
   const f=id=>document.getElementById(id),msg=f("leadMsg");
   LEAD={name:f("ldName").value.trim(),email:f("ldEmail").value.trim(),dob:f("ldDob").value.trim(),time:f("ldTime").value,place:f("ldPlace").value.trim(),ok:f("ldOk").checked,country:f("ldCountry").value,code:f("ldCode").value.trim(),phone:f("ldPhone").value.trim(),news:!!(f("ldNews")&&f("ldNews").checked)};
   LEAD.wa=(LEAD.code+" "+LEAD.phone).trim();
-  if(!LEAD.name){msg.textContent="Escribe tu nombre completo.";f("ldName").focus();return false}
+  if(!LEAD.name){f("ldNameF").classList.remove("hide");msg.textContent="Escribe tu nombre.";f("ldName").focus();return false}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(LEAD.email)){msg.textContent="Escribe un correo electrónico válido.";f("ldEmail").focus();return false}
   if((LEAD.code+LEAD.phone).replace(/\D/g,"").length<8){msg.textContent="Añade tu número de WhatsApp con el código de país, para que Sharan Ji Baba pueda enviarte su agradecimiento y responderte.";f("ldPhone").focus();return false}
   if(!LEAD.ok){msg.textContent="Marca la casilla para aceptar compartir tus datos con SharanJi Baba.";return false}
@@ -937,7 +937,7 @@ async function makePdf(){
   para("Preparado para "+LEAD.name,15,"bold",[30,30,60],2);para(DELIV[G.R].hook,11,"italic",[90,60,140],8);
   para(`Fecha de nacimiento: ${LEAD.dob}${LEAD.time?"   Hora: "+LEAD.time:""}${LEAD.place?"   Lugar: "+LEAD.place:""}`,10.5);
   para("Correo: "+LEAD.email+"     WhatsApp: "+LEAD.wa+"     "+LEAD.country,10.5,"normal",[90,90,110],2);para("Resumen creado: "+new Date().toLocaleDateString("en-GB"),10.5,"normal",[90,90,110],10);
-  if(MODE==="deep"&&DEEPSUM){para("Lectura profunda: tu carta védica",13,"bold",[150,110,20],2);para(`Nacimiento: ${BIRTH.d}/${BIRTH.m}/${BIRTH.y} ${BIRTH.time}, ${BIRTH.place} (UTC${BIRTH.off>=0?"+":""}${BIRTH.off}). Lagna ${DEEPSUM.lagna}. Luna ${DEEPSUM.moon}. PN ${DEEPSUM.pn}, DN ${DEEPSUM.dn}, año personal ${DEEPSUM.py}.`);para(`Mahadasha ${DEEPSUM.md}. Antardasha ${DEEPSUM.ad}.`);DEEPSUM.table.forEach(l=>para(l,9.5,"normal",[60,60,80],0));y+=8}
+  if(MODE==="deep"&&DEEPSUM){para("Lectura profunda: tu carta védica",13,"bold",[150,110,20],2);para(`Nacimiento: ${BIRTH.d}/${BIRTH.m}/${BIRTH.y} ${BIRTH.tlabel}, ${BIRTH.place} (UTC${BIRTH.off>=0?"+":""}${BIRTH.off}). Lagna ${DEEPSUM.lagna}. Luna ${DEEPSUM.moon}. PN ${DEEPSUM.pn}, DN ${DEEPSUM.dn}, año personal ${DEEPSUM.py}.`);para(`Mahadasha ${DEEPSUM.md}. Antardasha ${DEEPSUM.ad}.`);DEEPSUM.table.forEach(l=>para(l,9.5,"normal",[60,60,80],0));y+=8}
   para("Tu Matriz de vida",13,"bold",[150,110,20],2);para(lcGridPlain(G),10.5,"normal",[40,40,60],2);para("Chakras: "+zChak(G),10.5,"normal",[40,40,60],10);
   CH.forEach(c=>{para(c.t,13,"bold",[150,110,20],2);para(c.s)});
   const BK=BOOKS[G.R];if(BK){para("Tu libro",13,"bold",[150,110,20],2);para(`The Numbers Say So (Los números lo dicen), libro ${WORDS[G.R-1]} de nueve: El ${NUM[G.R].arch}. Harvesting the Light (La cosecha de la luz), de Sharan Ji Baba.`);}
@@ -1051,7 +1051,7 @@ function deepChapters(g){
   const rows=Object.entries(ch.pl).map(([k,v])=>`<tr><td>${k} <span class="note">${PNUM[k]}</span></td><td>${SIGNS[v.sign][0]} ${v.deg.toFixed(1)}°</td><td>${v.house}</td><td>${NAK[v.nak][0]} ${v.pada}</td></tr>`).join("");
   const bs=k=>B&&B[k]?bookSec(k):"";
   const out=[];
-  out.push({id:"d-open",t:"Bienvenida profunda",lit:null,h:`<p class="eyebrow">${WELCOME}</p><h2>Tu lectura profunda</h2><p class="story">${esc(DELIV[R].hook)}</p><p>Nacimiento: ${b.d}/${b.m}/${b.y} a las ${String(b.hh).padStart(2,"0")}:${String(b.mi).padStart(2,"0")} en ${esc(b.place)} (UTC${b.off>=0?"+":""}${b.off}). Hoy recorremos el camino completo: tus números centrales, tu signo ascendente y el nakshatra de tu Luna, los planetas en tus doce casas, la etapa de la vida en la que estás ahora y tus remedios.</p>`,
+  out.push({id:"d-open",t:"Bienvenida profunda",lit:null,h:`<p class="eyebrow">${WELCOME}</p><h2>Tu lectura profunda</h2><p class="story">${esc(DELIV[R].hook)}</p><p>Nacimiento: ${b.d}/${b.m}/${b.y}, ${esc(b.tlabel)}, en ${esc(b.place)} (UTC${b.off>=0?"+":""}${b.off}). Hoy recorremos el camino completo: tus números centrales, tu signo ascendente y el nakshatra de tu Luna, los planetas en tus doce casas, la etapa de la vida en la que estás ahora y tus remedios.</p>`,
     s:`${WELCOME} ${DELIV[R].hook} Hoy vamos más a fondo: tus números centrales, tu signo ascendente, el nakshatra de tu Luna, los planetas en tus casas, la etapa que vives ahora y tus remedios.`});
   out.push({id:"d-core",t:"Números centrales",lit:["R","L"],h:`<p class="eyebrow">Paso 1 · Números del Sol, la Luna y Mercurio</p><h2>PN ${ls.pn} · DN ${ls.dn} · R ${R}</h2><div class="pair"><div class="num">${ls.pn}</div><div><h3>Número de personalidad (PN) · ${NUM[ls.pn].pl}</h3><p>Cómo te muestras en el día a día: ${NUM[ls.pn].kw}.</p></div></div><div class="pair"><div class="num">${ls.dn}</div><div><h3>Número del destino (DN) · ${NUM[ls.dn].pl}</h3><p>Hacia dónde te lleva la vida: ${NUM[ls.dn].kw}.</p></div></div><div class="pair"><div class="num">${R}</div><div><h3>Carácter central (R) · El ${a.arch}</h3><p>Tu esencia: ${a.kw}.</p><p class="note">${PAIR[""+ls.pn+ls.dn]?"PN con DN: "+esc(PAIR[""+ls.pn+ls.dn]):""}</p></div></div>`,
     s:`Tu número de personalidad es ${ls.pn}, ${NUM[ls.pn].pl}: ${NUM[ls.pn].kw}. Tu número del destino es ${ls.dn}, ${NUM[ls.dn].pl}: ${NUM[ls.dn].kw}. En el centro eres ${R}, el ${a.arch}. ${PAIR[""+ls.pn+ls.dn]||""}`});
@@ -1080,17 +1080,16 @@ let QCH=[];
 function buildCH(){QCH=chapters(G);CH=(MODE==="deep"&&BIRTH)?deepChapters(G):QCH}
 function setMode(m){
   MODE=m;document.getElementById("mQuick").setAttribute("aria-pressed",m==="quick");document.getElementById("mDeep").setAttribute("aria-pressed",m==="deep");
-  document.getElementById("deepFields").classList.toggle("hide",m!=="deep");
   document.getElementById("goBtn").textContent=m==="deep"?"Abrir mi lectura profunda":"Revelar mi mapa";
   const msg=document.getElementById("formMsg");
-  if(m==="deep"&&!BIRTH){msg.textContent="Añade tu hora y lugar de nacimiento y luego abre tu lectura profunda.";document.getElementById("bTime").focus()}
+  if(m==="deep"&&!BIRTH){msg.textContent="Añade tu nombre y tu fecha de nacimiento (y tu hora de nacimiento si la sabes), y luego abre tu lectura profunda.";document.getElementById("nm").focus()}
   if(G){stopVoice();buildCH();cur=0;chipsRender();render()}
 }
 function chipsRender(){document.getElementById("chips").innerHTML=CH.map((c,i)=>`<button type="button" role="tab" class="chip" data-i="${i}">${c.t}</button>`).join("");document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>narrateFrom(+b.dataset.i))}
 (function(){const sel=document.getElementById("bCity");sel.innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("")+'<option value="other">Otro (escríbelo abajo)</option>';
   const fill=()=>{if(sel.value==="other")return;const c=CITIES[+sel.value],y=+document.getElementById("yy").value||2000,m=+document.getElementById("mm").value||1,d=+document.getElementById("dd").value||1;
     document.getElementById("bLat").value=c[1];document.getElementById("bLon").value=c[2];document.getElementById("bOff").value=cityOffset(c,y,m,d)};
-  sel.onchange=fill;["yy","mm","dd"].forEach(id=>document.getElementById(id).addEventListener("change",fill));fill()})();
+  sel.onchange=()=>{document.querySelectorAll("#deepFields .geo").forEach(x=>x.classList.toggle("hide",sel.value!=="other"));fill()};["yy","mm","dd"].forEach(id=>document.getElementById(id).addEventListener("change",fill));fill()})();
 document.getElementById("mQuick").onclick=()=>setMode("quick");
 document.getElementById("mDeep").onclick=()=>setMode("deep");
 function openDeep(){setMode("deep");window.scrollTo({top:0,behavior:"smooth"})}
@@ -1101,11 +1100,11 @@ document.getElementById("dobForm").onsubmit=e=>{
   const ok=d>=1&&d<=31&&m>=1&&m<=12&&y>=1000&&y<=9999&&new Date(y,m-1,d).getDate()===d;
   if(!ok){msg.textContent="Escribe una fecha real: día, mes y año con cuatro dígitos.";return}
   NAME=nm.value.trim().slice(0,30);LEAD.name=NAME;
-  if(MODE==="deep"){const tv=document.getElementById("bTime").value,lat=parseFloat(document.getElementById("bLat").value),lon=parseFloat(document.getElementById("bLon").value),off=parseFloat(document.getElementById("bOff").value);
-    if(!tv){msg.textContent="Añade tu hora de nacimiento para la lectura profunda.";return}
+  /* Sharan 2026-12-11: time and place are asked once, up front, for every reading. No time given = 24:00 on the birth day. */
+  {const tv=document.getElementById("bTime").value,lat=parseFloat(document.getElementById("bLat").value),lon=parseFloat(document.getElementById("bLon").value),off=parseFloat(document.getElementById("bOff").value);
     if(!(Math.abs(lat)<=90&&Math.abs(lon)<=180&&Math.abs(off)<=14)){msg.textContent="Revisa la latitud, la longitud y la diferencia con UTC.";return}
-    if(!window.Astronomy){msg.textContent="El motor de la carta no se cargó. Revisa tu conexión y vuelve a cargar.";return}
-    const sel=document.getElementById("bCity");BIRTH={d,m,y,hh:+tv.slice(0,2),mi:+tv.slice(3,5),lat,lon,off,place:sel.value==="other"?`${lat}, ${lon}`:CITIES[+sel.value][0],time:tv};
+    if(MODE==="deep"&&!window.Astronomy){msg.textContent="El motor de la carta no se cargó. Revisa tu conexión y vuelve a cargar.";return}
+    const sel=document.getElementById("bCity");BIRTH={d,m,y,hh:tv?+tv.slice(0,2):24,mi:tv?+tv.slice(3,5):0,lat,lon,off,place:sel.value==="other"?`${lat}, ${lon}`:CITIES[+sel.value][0],time:tv,tlabel:tv||"medianoche, sin hora indicada"};
     LEAD.time=tv;LEAD.place=BIRTH.place}
   msg.textContent=MODE==="deep"?"Tu lectura profunda ha comenzado. La guía avanza por cada tema; usa Pausa o Atrás cuando quieras.":"Tu lectura ha comenzado. La guía avanza por cada tema; usa Pausa o Atrás cuando quieras.";start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(()=>{startTimer();narrateFrom(0)});
 };
