@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import BookSession from './components/BookSession'
 import ContactUs from './components/ContactUs'
 import RetreatsContact from './components/RetreatsContact'
+import WizTecEnquiry from './components/WizTecEnquiry'
 import MiraWidget from './components/MiraWidget'
 import RequireAuth from './components/auth/RequireAuth'
 import CookieBanner from './components/CookieBanner'
@@ -48,6 +49,7 @@ export default function App() {
   const { pathname } = useLocation()
   const isAdmin = pathname === '/secretadmin'
   const isRetreats = pathname === '/retreats'
+  const isWiztec = pathname === '/wiztec'
   // account pages: no floating Contact Us / Book Your Session buttons
   const hideFabs = ['/cart', '/profile', '/login', '/signup', '/verify-email', '/forgot-password', '/reset-password'].includes(pathname)
 
@@ -110,7 +112,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
-      {!hideFabs && (isRetreats ? <RetreatsContact /> : <ContactUs />)}
+      {!hideFabs && (isRetreats ? <RetreatsContact /> : isWiztec ? <WizTecEnquiry fab /> : <ContactUs />)}
       {!hideFabs && <BookSession />}
       {isRetreats && <MiraWidget />}
       <CookieBanner />

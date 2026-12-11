@@ -111,6 +111,73 @@ function Legend({ items }) {
   )
 }
 
+// Health: one line per data feed (daily job, emails, forms, payments, Google Analytics, Mira, WhatsApp).
+const HEALTH_ICON = { ok: '●', warn: '▲', bad: '■', off: '○' }
+const HEALTH_WORD = { ok: 'Working', warn: 'Check', bad: 'Problem', off: 'Not connected' }
+
+function Health({ rows = [] }) {
+  if (!rows.length) return null
+  const problems = rows.filter((r) => r.state === 'bad' || r.state === 'warn').length
+  return (
+    <Card wide title="Health: is every feed still sending data?"
+      tag={<span className={`ins-tag ins-tag--${problems ? 'warn' : 'ok'}`}>{problems ? `${problems} to check` : 'All working'}</span>}
+      note="Checked each time this page loads. Red means something has stopped; amber is worth a look.">
+      <ul className="ins-health">
+        {rows.map((r) => (
+          <li key={r.key} className={`ins-h-${r.state}`}>
+            <span className="ins-h-dot" aria-hidden="true">{HEALTH_ICON[r.state]}</span>
+            <strong>{r.label}</strong>
+            <span className="ins-h-word">{HEALTH_WORD[r.state]}</span>
+            <span className="ins-h-detail">{r.detail}{r.last ? ` Last: ${when(r.last)}.` : ''}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
+
+function Campaigns({ rows = [], gaOn }) {
+  return (
+    <Card wide title="Campaigns" tag={!gaOn && <Tag tone="soon">Visits: needs Google Analytics</Tag>}
+      note="By the campaign tag in the link people arrived by (utm_campaign, e.g. numbersayso on the Meta posts). Shop views count shop, book and course pages.">
+      {rows.length === 0 ? <p className="ins-muted">No tagged campaign visits in this period yet.</p> : (
+        <div className="ad-table-wrap">
+          <table className="ad-table">
+            <thead><tr><th>Campaign</th><th>Visits</th><th>Shop views</th><th>New contacts</th><th>Paid orders</th><th>Sales</th></tr></thead>
+            <tbody>{rows.map((c) => (
+              <tr key={c.campaign}>
+                <td>{c.campaign}</td>
+                <td>{c.visits == null ? '-' : n(c.visits)}</td>
+                <td>{c.shop_views == null ? '-' : n(c.shop_views)}</td>
+                <td>{n(c.contacts)}</td>
+                <td>{n(c.orders)}</td>
+                <td>{Object.entries(c.sales || {}).map(([cur, m]) => money(m, cur)).join(' · ') || '-'}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+    </Card>
+  )
+}
+
+function WizTecCard({ w = {}, openTab }) {
+  const gaOn = w.wiztec_visits !== undefined
+  return (
+    <Card title="WizTec" tag={!gaOn && <Tag tone="soon">Visits: needs Google Analytics</Tag>}
+      note="The /wiztec page: business enquiries for WizTec, kept apart from My LifeChoices.">
+      <div className="ins-minis">
+        <div><span className="ins-kpi-label">Page views</span><span className="ins-kpi-value">{gaOn ? n(w.wiztec_visits) : '-'}</span>
+          {gaOn && <span className="ins-change">{n(w.wiztec_visitors)} visitors</span>}</div>
+        <div><span className="ins-kpi-label">Pitch video plays</span><span className="ins-kpi-value">{w.pitch_plays !== undefined ? n(w.pitch_plays) : '-'}</span></div>
+        <div><span className="ins-kpi-label">Went to WhatsApp</span><span className="ins-kpi-value">{w.whatsapp_clicks !== undefined ? n(w.whatsapp_clicks) : '-'}</span></div>
+        <div><span className="ins-kpi-label">Enquiries saved</span><span className="ins-kpi-value">{n(w.leads)}</span><Change value={w.leads || 0} previous={w.leads_previous} /></div>
+      </div>
+      {w.leads > 0 && <button type="button" className="ad-link" onClick={() => openTab('leads')}>Open leads</button>}
+    </Card>
+  )
+}
+
 function Setup({ data }) {
   const s = data.setup || {}
   const items = [
@@ -180,6 +247,7 @@ function Insights({ data, openTab }) {
             </span>
           </Kpi>
         )}
+        {k.wiztec_leads && <Kpi label="WizTec enquiries" value={n(k.wiztec_leads.value)}><Change {...k.wiztec_leads} /></Kpi>}
         <Kpi label="Paid orders" value={n(k.paid_orders.value)}><Change {...k.paid_orders} /></Kpi>
         {(data.revenue.length ? data.revenue : [{ currency: 'SGD', minor: 0, previous_minor: 0 }]).map((r) => (
           <Kpi key={r.currency} label={`Sales (${r.currency})`} value={money(r.minor, r.currency).replace(`${r.currency} `, '')}>
@@ -202,6 +270,8 @@ function Insights({ data, openTab }) {
       )}
 
       <div className="ins-grid">
+        <Health rows={data.health} />
+
         <Card wide title={`New contacts per ${kind}`} note="Every name, email and birthday we collect, by the form it came through.">
           <Legend items={SERIES} />
           <Columns stacked labelEvery={every} aria="New contacts over time"
@@ -223,6 +293,10 @@ function Insights({ data, openTab }) {
             return i > 0 && funnelRows[i - 1].value ? `${n(v)} · ${Math.round((v / funnelRows[i - 1].value) * 1000) / 10}%` : n(v)
           }} />
         </Card>
+
+        {data.campaigns && <Campaigns rows={data.campaigns} gaOn={ga.configured && !ga.error} />}
+
+        {data.wiztec && <WizTecCard w={data.wiztec} openTab={openTab} />}
 
         <Card title="How complete our details are" tag={<span className="ins-muted">{n(c.total)} accounts</span>}
           note="Share of all website accounts with each detail. Phone is optional at sign-up.">

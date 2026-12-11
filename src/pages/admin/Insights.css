@@ -70,3 +70,20 @@
   .ins-hbar { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto; }
   .ins-status { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Health card */
+.ins-tag--ok { color: #86efac; border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08); }
+.ins-tag--warn { color: #fcd34d; border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.08); }
+.ins-health { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ins-health li { display: grid; grid-template-columns: 18px 150px 110px 1fr; gap: 8px; align-items: baseline; font-size: 0.9rem; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+.ins-h-word { font-size: 0.8rem; font-weight: 600; }
+.ins-h-detail { color: var(--text-secondary, #b0adc8); }
+.ins-h-ok .ins-h-dot, .ins-h-ok .ins-h-word { color: #4ade80; }
+.ins-h-warn .ins-h-dot, .ins-h-warn .ins-h-word { color: #fbbf24; }
+.ins-h-bad .ins-h-dot, .ins-h-bad .ins-h-word { color: #f87171; }
+.ins-h-bad { background: rgba(248, 113, 113, 0.08) !important; }
+.ins-h-off .ins-h-dot, .ins-h-off .ins-h-word { color: #94a3b8; }
+@media (max-width: 640px) {
+  .ins-health li { grid-template-columns: 18px 1fr auto; }
+  .ins-h-detail { grid-column: 2 / -1; }
+}

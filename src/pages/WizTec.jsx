@@ -2,6 +2,7 @@ import { FiArrowUpRight, FiPlay } from 'react-icons/fi'
 import './WizTec.css'
 import { track } from '../lib/analytics'
 import { t } from '../i18n'
+import { openWizTecEnquiry } from '../lib/wiztecEnquiry'
 
 // Pitch video: Sharan's HeyGen avatar video (portrait), served from public/wiztec/.
 // To use a YouTube video instead, clear PITCH_VIDEO_SRC and paste the YouTube id
@@ -192,7 +193,13 @@ function PitchVideo() {
 }
 
 export default function WizTec() {
-  const onWhatsApp = (where) => () => track('whatsapp_click', { location: `wiztec_${where}` })
+  // WhatsApp buttons first open the short WizTec form (saved in the CRM), which then opens WhatsApp.
+  // The plain wa.me link stays as the href, so it still works without JavaScript.
+  const onWhatsApp = (where) => (e) => {
+    e.preventDefault()
+    track('whatsapp_click', { location: `wiztec_${where}` })
+    openWizTecEnquiry(where)
+  }
 
   return (
     <div className="wiztec-page">
