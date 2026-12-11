@@ -449,6 +449,12 @@ def build_lang(h, L):
         h = rep(h, a, b)
     for a, b in cjk_after(L):
         h = rep(h, a, b)
+    # Baba's clips in this language (HeyGen Video Translate, Sharan 2026-12-11), in /baba/<code>/.
+    # Their captions are already on the picture, so no English caption cues here.
+    c = L["code"]
+    h = rep(h, 'function babaCues(name){', 'function babaCues(name){return Promise.resolve([]);')
+    h = rep(h, 'v.src=BABA_DIR+"welcome.mp4"', f'v.src=BABA_DIR+"{c}/welcome.mp4"')
+    h = rep(h, 'v.src=BABA_DIR+c+".mp4"', f'v.src=BABA_DIR+"{c}/"+c+".mp4"')
     h = h.replace('href="/books/', f'href="/{L["code"]}/books/')
     js = CJK_JS.replace("__NAME__", L["name"]).replace("__MAP__", L["map"]).replace("__CHAK__", L["chak"]).replace("__ROUTE__", L["route"])
     h = rep(h, "</body>", js + "</body>")

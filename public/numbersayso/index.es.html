@@ -833,8 +833,8 @@ const BABA_DIR=(/\/numbersayso\//.test(location.pathname)||/(^|\.)my-lifechoices
 const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
 const BABA_AR={1:"Innovador idealista",2:"Negociador pragmático",3:"Ejecutor realista",4:"Estratega idealista",5:"Arquitecto pragmático",6:"Protector realista",7:"Espiritualista idealista",8:"Comandante pragmático",9:"Creador realista"};
 let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
-function babaCues(name){if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
-function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"welcome.mp4";v.preload="metadata"}
+function babaCues(name){return Promise.resolve([]);if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
+function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"es/welcome.mp4";v.preload="metadata"}
 /* Sharan, 2026-12-11: Baba speaks to the number of the birth date being read (the central number R, e.g. 20/10/1966 = 7, Ketu). */
 function babaNum(){const n=(typeof G!=="undefined"&&G&&G.R)||0;return n>=1&&n<=9?{n}:null}
 function babaLine(t){return "Número "+t.n+" · "+BABA_PL[t.n]+" · "+BABA_AR[t.n]}
@@ -850,7 +850,7 @@ function playBaba(after){
   document.getElementById("babaNote").textContent=babaLine(t);
   setCaption("Número "+t.n+", "+BABA_PL[t.n]+", el "+BABA_AR[t.n]+". Este es el mensaje de Sharan Ji Baba para ti (en inglés).");
   BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
-  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+c+".mp4";v.play().catch(()=>{})};
+  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+"es/"+c+".mp4";v.play().catch(()=>{})};
   v.onended=next;next();
 }
 (function(){
