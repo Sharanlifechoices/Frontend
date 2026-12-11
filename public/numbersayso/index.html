@@ -826,7 +826,7 @@ document.getElementById("micBtn").onclick=()=>{
    Clips: welcome, then the day's clip (Your numbers + Your guidance), then the sky and the closing namaste.
    Baba sits in the guide panel from the start; the caption box shows what he is saying.
    On the website the clips are in /baba/; in the artifact they are in baba/. */
-const BABA_DIR=/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname)?"/baba/":"baba/";
+const BABA_DIR=(/\/numbersayso\//.test(location.pathname)||/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname))?"/baba/":"baba/";
 const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
 const BABA_AR={1:"Idealistic Innovator",2:"Pragmatic Negotiator",3:"Realistic Taskmaster",4:"Idealistic Strategist",5:"Pragmatic Architect",6:"Realistic Protector",7:"Idealistic Spiritualist",8:"Pragmatic Commander",9:"Realistic Creator"};
 let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
