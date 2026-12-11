@@ -654,44 +654,49 @@ function svgMatrix(g,lit){
 /* ---------- spinning sky around box C (Sharan, 2026-12-11) ----------
    An imaginary flat 360-degree ring around box C, seen at a tilt: 0 degrees is the far point, 180 the nearest.
    The 12 houses sit on the ring and today's 9 planets sit in their houses (whole sign from the Lagna, Lahiri);
-   houses and planets turn together slowly. A small star glows and turns behind C. No world is drawn. */
+   Sharan's update: the 12 signs turn on the outer band and the 9 grahas (Vedic colours, Rahu and Ketu included) turn
+   the other way, evenly spaced, on the inner ring. No star and no world. */
 const COS={cx:200,cy:368,rx:150,ry:40,turn:90,items:[],t0:performance.now(),raf:0};
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cosPt(deg,k=1){const a=deg*Math.PI/180;return {x:COS.cx+COS.rx*k*Math.sin(a),y:COS.cy-COS.ry*k*Math.cos(a),z:-Math.cos(a)}}
+const COS_SIGNS=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"],COS_SIGN_N=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+/* The nine grahas in their traditional Vedic colours, brightened: glyph, colour, glow, ink */
+const COS_PL=[[1,"Sun (Surya)","☉","#ff8a1f","#ffd27a","#3b1600"],[2,"Moon (Chandra)","☽","#f4f6ff","#ffffff","#22263a"],
+  [3,"Jupiter (Guru)","♃","#ffd21f","#fff1a0","#3a2a00"],[4,"Rahu","☊","#5a6cff","#b9c2ff","#ffffff"],
+  [5,"Mercury (Budha)","☿","#2fe08a","#b8ffd9","#053a20"],[6,"Venus (Shukra)","♀","#ff8fd0","#ffe0f2","#3a0c26"],
+  [7,"Ketu","☋","#b07cff","#e2ccff","#ffffff"],[8,"Saturn (Shani)","♄","#3e8bff","#b8d6ff","#ffffff"],[9,"Mars (Mangala)","♂","#ff3b3b","#ffb3b3","#ffffff"]];
 function cosmosBuild(){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return;
   const NS="http://www.w3.org/2000/svg",el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-  const {cx,cy,rx,ry}=COS;
-  // fixed grid: the ring, a degree tick every 30, and the 0 / 90 / 180 / 270 labels
-  back.appendChild(el("ellipse",{cx,cy,rx,ry,fill:"rgba(124,92,255,.05)",stroke:"rgba(232,196,106,.35)","stroke-dasharray":"2 4"}));
-  back.appendChild(el("ellipse",{cx,cy,rx:rx*0.72,ry:ry*0.72,fill:"none",stroke:"rgba(232,196,106,.15)"}));
-  for(let d=0;d<360;d+=30){const a=cosPt(d,1.0),b=cosPt(d,0.72);back.appendChild(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:"rgba(232,196,106,.22)"}))}
-  [[0,"0°"],[90,"90°"],[180,"180°"],[270,"270°"]].forEach(([d,t])=>{const p=cosPt(d,1.13),e=el("text",{x:p.x,y:p.y+3,"text-anchor":"middle","font-size":"8",fill:"var(--muted)"});e.textContent=t;back.appendChild(e)});
-  // the star behind C
-  const star=el("g",{id:"cosStar"});
-  star.appendChild(el("circle",{cx,cy,r:26,fill:"rgba(242,162,30,.12)"}));
-  star.appendChild(el("path",{d:`M${cx} ${cy-30}L${cx+5} ${cy-5}L${cx+30} ${cy}L${cx+5} ${cy+5}L${cx} ${cy+30}L${cx-5} ${cy+5}L${cx-30} ${cy}L${cx-5} ${cy-5}Z`,fill:"rgba(242,196,106,.35)"}));
-  back.appendChild(star);
-  // moving items: 12 house numbers on the ring, 9 planets just inside it
+  const {cx,cy,rx,ry}=COS,svg=document.getElementById("matrix");
+  if(!document.getElementById("cosDefs")){const d=el("defs",{id:"cosDefs"});
+    COS_PL.forEach(([n,,,c,gl])=>{const g=el("radialGradient",{id:"cosG"+n,cx:"35%",cy:"30%",r:"75%"});g.append(el("stop",{offset:"0%","stop-color":gl}),el("stop",{offset:"55%","stop-color":c}),el("stop",{offset:"100%","stop-color":c,"stop-opacity":".85"}));d.appendChild(g)});
+    const f=el("filter",{id:"cosGlow",x:"-60%",y:"-60%",width:"220%",height:"220%"});f.append(el("feGaussianBlur",{stdDeviation:"2.2",result:"b"}));const m=el("feMerge",{});m.append(el("feMergeNode",{in:"b"}),el("feMergeNode",{in:"SourceGraphic"}));f.appendChild(m);d.appendChild(f);
+    svg.insertBefore(d,svg.firstChild)}
+  // fixed grid: bright ring, 30-degree spokes and the 0 / 90 / 180 / 270 labels
+  back.appendChild(el("ellipse",{cx,cy,rx:rx*1.0,ry:ry*1.0,fill:"rgba(124,92,255,.08)",stroke:"rgba(255,214,120,.75)","stroke-width":"1.2"}));
+  back.appendChild(el("ellipse",{cx,cy,rx:rx*0.78,ry:ry*0.78,fill:"none",stroke:"rgba(255,214,120,.35)"}));
+  back.appendChild(el("ellipse",{cx,cy,rx:rx*0.5,ry:ry*0.5,fill:"none",stroke:"rgba(169,123,255,.35)","stroke-dasharray":"2 3"}));
+  for(let d=0;d<360;d+=30){const a=cosPt(d,1.0),b=cosPt(d,0.5);back.appendChild(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:"rgba(255,214,120,.28)"}))}
+  [[0,"0°"],[90,"90°"],[180,"180°"],[270,"270°"]].forEach(([d,t])=>{const p=cosPt(d,1.14),e=el("text",{x:p.x,y:p.y+3,"text-anchor":"middle","font-size":"8",fill:"rgba(255,214,120,.85)"});e.textContent=t;back.appendChild(e)});
+  // moving items: the 12 signs between the two gold rings, the 9 grahas evenly spaced on the inner ring
   COS.items=[];
-  for(let h=1;h<=12;h++){const g=el("g",{}),c=el("circle",{r:"7",fill:"#120f35",stroke:"rgba(232,196,106,.6)"}),t=el("text",{"text-anchor":"middle","font-size":"8",fill:"var(--gold)"});t.textContent=h;g.append(c,t);COS.items.push({g,c,t,deg:(h-1)*30+15,k:1,r:7})}
-  const sky=window.SKY_NOW?window.SKY_NOW():null;
-  const pls=sky&&sky.planets?sky.planets:[1,2,3,4,5,6,7,8,9].map((n,i)=>({n,lon:i*40,c:"#e8c46a",t:"#1b1630",name:""}));
-  const base=sky?sky.ascSign*30:0,used={};
-  pls.forEach(p=>{const deg=((p.lon-base)%360+360)%360,slot=Math.floor(deg/30);used[slot]=(used[slot]||0)+1;
-    const g=el("g",{}),c=el("circle",{r:"8",fill:p.c,stroke:"rgba(255,255,255,.5)"}),t=el("text",{"text-anchor":"middle","font-size":"9","font-weight":"700",fill:p.t});t.textContent=p.n;
-    const ti=el("title",{});ti.textContent=p.name?`${p.name} (${p.n}) in house ${Math.floor(deg/30)+1}`:"";g.append(ti,c,t);
-    COS.items.push({g,c,t,deg,k:0.6-0.12*(used[slot]-1),r:8})});
+  COS_SIGNS.forEach((g0,i)=>{const g=el("g",{}),ti=el("title",{});ti.textContent=COS_SIGN_N[i];
+    const c=el("circle",{r:"8",fill:"rgba(18,15,53,.85)",stroke:"rgba(255,214,120,.9)","stroke-width":".8"}),t=el("text",{"text-anchor":"middle","font-size":"10",fill:"#ffd678","font-family":"'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif"});
+    t.textContent=g0+"︎";g.append(ti,c,t);COS.items.push({g,c,t,deg:i*30+15,k:0.89,r:8,dy:0.38})});
+  COS_PL.forEach(([n,name,glyph,,,ink],i)=>{const g=el("g",{filter:"url(#cosGlow)"}),ti=el("title",{});ti.textContent=`${name} · ${n}`;
+    const c=el("circle",{r:"9",fill:`url(#cosG${n})`,stroke:"rgba(255,255,255,.85)","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"11","font-weight":"700",fill:ink,"font-family":"'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif"});
+    t.textContent=glyph+"︎";g.append(ti,c,t);COS.items.push({g,c,t,deg:i*40,k:0.64,r:9,dy:0.38,spin:-1})});
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
 function cosmosFrame(now){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return false;
   const spin=COS_STILL?0:((now-COS.t0)/1000)*(360/COS.turn);
-  const st=document.getElementById("cosStar");if(st)st.setAttribute("transform",`rotate(${(spin*0.6)%360} ${COS.cx} ${COS.cy})`);
-  for(const it of COS.items){const p=cosPt(it.deg+spin,it.k),s=0.75+0.35*(p.z+1)/2,r=it.r*s;
+  for(const it of COS.items){const p=cosPt(it.deg+spin*(it.spin||1)*(it.spin?1.5:1),it.k),s=0.72+0.4*(p.z+1)/2,r=it.r*s;
     it.c.setAttribute("cx",p.x);it.c.setAttribute("cy",p.y);it.c.setAttribute("r",r.toFixed(2));
-    it.t.setAttribute("x",p.x);it.t.setAttribute("y",(p.y+r*0.42).toFixed(2));it.g.setAttribute("opacity",(0.55+0.45*(p.z+1)/2).toFixed(2));
+    it.t.setAttribute("x",p.x);it.t.setAttribute("y",(p.y+r*(it.dy||0.42)).toFixed(2));it.t.setAttribute("font-size",(r*1.15).toFixed(2));
+    it.g.setAttribute("opacity",(0.7+0.3*(p.z+1)/2).toFixed(2));
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
   return true;
 }
