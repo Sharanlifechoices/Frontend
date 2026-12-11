@@ -189,7 +189,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
     <div class="chapters" id="chips" role="tablist" aria-label="章"></div>
     <div class="blue" style="margin-top:14px">
       <div>
-        <svg id="matrix" viewBox="0 -44 400 590" role="img" aria-label="ライフ・マトリックス：浮かぶ数字の円とチャクラの点"></svg>
+        <svg id="matrix" viewBox="0 -44 400 620" role="img" aria-label="ライフ・マトリックス：浮かぶ数字の円とチャクラの点"></svg>
         <p class="note" style="text-align:center" id="dobLine"></p>
       </div>
       <article class="reading" id="reading"></article>
@@ -667,7 +667,7 @@ const COS_PL=[[1,"Sun (Surya)","☉","#ff8a1f","#ffd27a","#3b1600"],[2,"Moon (Ch
   [7,"Ketu","☋","#b07cff","#e2ccff","#ffffff"],[8,"Saturn (Shani)","♄","#3e8bff","#b8d6ff","#ffffff"],[9,"Mars (Mangala)","♂","#ff3b3b","#ffb3b3","#ffffff"]];
 /* Second ring (Sharan, 2026-12-11): below Y and Z, the 12 zodiac constellations as clear star dots joined by thin lines,
    turning slowly. [points], [lines as index pairs]; one per 30 degrees, in zodiac order. */
-const COS2={cx:200,cy:496,rx:172,ry:34,turn:150};
+const COS2={cx:200,cy:502,rx:162,ry:36,turn:150};
 const COS_CONS=[
  [[[-8,2],[-2,-2],[5,-3],[9,0]],[[0,1],[1,2],[2,3]]],
  [[[0,3],[-4,-1],[-9,-6],[4,-1],[9,-7],[0,-2]],[[0,1],[1,2],[0,5],[5,3],[3,4]]],
@@ -710,7 +710,7 @@ function cosmosBuild(){
   back.appendChild(el("ellipse",{cx:COS2.cx,cy:COS2.cy,rx:COS2.rx,ry:COS2.ry,fill:"rgba(124,92,255,.05)",stroke:"rgba(200,210,255,.28)","stroke-dasharray":"1 4"}));
   COS.cons=COS_CONS.map(([pts,lines],i)=>{const g=el("g",{});
     lines.forEach(([a,b])=>g.appendChild(el("line",{x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],stroke:"rgba(210,220,255,.7)","stroke-width":".6","vector-effect":"non-scaling-stroke"})));
-    pts.forEach(([x,y],j)=>g.appendChild(el("circle",{cx:x,cy:y,r:j%3===0?1.9:1.4,fill:"#ffffff"})));
+    pts.forEach(([x,y],j)=>g.appendChild(el("circle",{cx:x,cy:y,r:j%3===0?1.25:0.95,fill:"#ffffff"})));
     const ti=el("title",{});ti.textContent=COS_SIGN_N[i];g.appendChild(ti);back.appendChild(g);return {g,deg:i*30+15}});
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
@@ -726,7 +726,7 @@ function cosmosFrame(now){
     it.g.setAttribute("opacity",(0.7+0.3*(p.z+1)/2).toFixed(2));
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
   const spin2=COS_STILL?0:((now-COS.t0)/1000)*(360/COS2.turn);
-  for(const c of COS.cons||[]){const p=cos2Pt(c.deg-spin2),s=1.3+0.6*(p.z+1)/2;
+  for(const c of COS.cons||[]){const p=cos2Pt(c.deg-spin2),s=1.85+0.75*(p.z+1)/2;
     c.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${s.toFixed(3)} ${(s*0.7).toFixed(3)})`);
     c.g.setAttribute("opacity",(0.45+0.55*(p.z+1)/2).toFixed(2))}
   return true;
