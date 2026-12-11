@@ -685,11 +685,10 @@ function cosmosBuild(){
     const c=el("circle",{r:"8",fill:"rgba(18,15,53,.85)",stroke:"rgba(255,214,120,.9)","stroke-width":".8"}),t=el("text",{"text-anchor":"middle","font-size":"10",fill:"#ffd678","font-family":"'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif"});
     t.textContent=g0+"︎";g.append(ti,c,t);COS.items.push({g,c,t,deg:i*30+15,k:0.89,r:8,dy:0.38})});
   COS_PL.forEach(([n,name,glyph,,,ink],i)=>{const g=el("g",{filter:"url(#cosGlow)"}),ti=el("title",{});ti.textContent=`${name} · ${n}`;
-    const c=el("circle",{r:"9",fill:`url(#cosG${n})`,stroke:"rgba(255,255,255,.85)","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"11","font-weight":"700",fill:ink,"font-family":"'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif"});
-    t.textContent=glyph+"︎";
-    // the planet's number (Sun 1 ... Mars 9) in a small gold badge
-    const bc=el("circle",{r:"4.6",fill:"#ffd678",stroke:"#1b1630","stroke-width":".6"}),bt=el("text",{"text-anchor":"middle","font-size":"6.5","font-weight":"800",fill:"#1b1630"});bt.textContent=n;
-    g.append(ti,c,t,bc,bt);COS.items.push({g,c,t,bc,bt,deg:i*40,k:0.64,r:9,dy:0.38,spin:-1})});
+    const c=el("circle",{r:"9",fill:`url(#cosG${n})`,stroke:"rgba(255,255,255,.85)","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"11","font-weight":"700",fill:ink,"font-family":"Marcellus,serif"});
+    t.textContent=n; // the planet's number inside the orb (Sun 1 ... Mars 9); its symbol stays in the hover title
+    ti.textContent=`${name} · ${n} ${glyph}`;
+    g.append(ti,c,t);COS.items.push({g,c,t,deg:i*40,k:0.64,r:9,dy:0.38,spin:-1})});
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
