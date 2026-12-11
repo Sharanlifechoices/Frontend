@@ -5,6 +5,8 @@ import { useScrollLock } from '../hooks/useScrollLock'
 import { track } from '../lib/analytics'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
+import { DateInput } from './auth/AuthParts'
+import '../pages/auth/Auth.css'
 import './ContactUs.css'
 import { t } from '../i18n'
 
@@ -27,10 +29,15 @@ export default function ContactUs() {
     return () => window.removeEventListener('open-contact', handler)
   }, [])
 
+  const [dobError, setDobError] = useState('')
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (!form.dob) {
+      setDobError(t('Please enter your date of birth as DD/MM/YYYY.'))
+      return
+    }
     // Save the person in the CRM first (in the background, so WhatsApp still opens straight away and
     // is never blocked as a pop-up). If saving fails, the WhatsApp message still reaches Sharan.
     api.post('/contact-leads', { ...form, attribution: getAttribution() }, { auth: false }).catch(() => {})
@@ -101,13 +108,15 @@ export default function ContactUs() {
 
                   <div className="form-group">
                     <label>{t('Date of Birth')}</label>
-                    <input
-                      type="date"
-                      name="dob"
-                      required
+                    {/* Typeable DD/MM/YYYY: phones show the number pad instead of a slow date wheel */}
+                    <DateInput
+                      className=""
                       value={form.dob}
-                      onChange={handleChange}
+                      max={new Date().toISOString().slice(0, 10)}
+                      autoComplete="bday"
+                      onChange={(v) => { setForm((f) => ({ ...f, dob: v })); setDobError('') }}
                     />
+                    {dobError && <p className="auth-field-error" role="alert" style={{ color: '#fca5a5', fontSize: '0.82rem', marginTop: 6 }}>{dobError}</p>}
                   </div>
 
                   {/* Hidden from people; bots fill it in and are quietly ignored. */}
