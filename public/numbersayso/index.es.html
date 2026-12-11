@@ -27,6 +27,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 @media (max-width:820px){.guide{position:static}}
 #avatar{width:100%;aspect-ratio:1/1;max-width:300px;margin:0 auto;display:block;border-radius:50%}
 .vid{width:100%;border-radius:14px;display:none;background:#000}
+#babaBar{gap:8px;align-items:center}
+#babaBar .note{flex:1;min-width:0}
 .caption{min-height:4.8em;font-size:.95rem;color:var(--ink);background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button,.btn{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -143,7 +145,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
 <main class="wrap">
   <aside class="panel guide" aria-label="Tu guía">
     <canvas id="avatar" width="600" height="600" aria-label="Sharan Ji Baba, tu guía, con los círculos de los chakras"></canvas>
-    <video id="vid" class="vid" controls playsinline></video>
+    <video id="vid" class="vid" controls playsinline preload="metadata"></video>
+    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">Ir a mi lectura ›</button></div>
     <div class="caption" id="caption" aria-live="polite">Bienvenido. Soy Sharan Ji Baba. Escribe tu fecha de nacimiento y te acompañaré paso a paso por tus números, tus chakras y tu camino.</div>
     <div class="row">
       <button id="prevBtn" type="button" aria-label="Volver al tema anterior">‹ Atrás</button>
@@ -766,7 +769,7 @@ function speakText(text,id){text=ZT(text);
   }
   return (async()=>{const end=Date.now()+Math.max(5000,text.length*55);while(Date.now()<end){if(id!==NARR)return;await sleep(250);while(STATE==="paused"&&id===NARR)await sleep(250)}})();
 }
-function hush(){NARR++;speaking=false;try{TTS&&TTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
+function hush(){if(BABA_ON)stopBaba(false);NARR++;speaking=false;try{TTS&&TTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
 function stopVoice(){hush();STATE="idle";updBtn()}
 async function narrateFrom(i){
   hush();const id=NARR;STATE="playing";updBtn();
@@ -816,6 +819,33 @@ document.getElementById("micBtn").onclick=()=>{
   if(b.dataset.on){DICT.stop().catch(()=>{});return}
   inp.value="";DICT.start().catch(()=>{});
 };
+
+/* ---------- Baba Ji's message of the day (his own face and voice) ----------
+   The day's number is the planet that rules the nakshatra the Moon is in right now,
+   read from the same engine as the planetary grid. Everyone sees the same message that day.
+   Clips: welcome, then the day's clip (Your numbers + Your guidance), then the sky and the closing namaste.
+   On the website the clips are in /baba/; inside claude.ai they are fetched from the website. */
+const BABA_DIR=/(^|\.)my-lifechoices\.com$|vercel\.app$|^localhost$|^127\./.test(location.hostname)?"/baba/":"https://my-lifechoices.com/baba/";
+const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
+let BABA_ON=false,BABA_AFTER=null;
+function babaToday(){try{const d=TodaySky.compute(Date.now(),false),mo=d.planets.find(p=>p.k===2);return mo?{n:mo.nakLord,nak:mo.nak}:null}catch(e){return null}}
+function stopBaba(runAfter){
+  const v=document.getElementById("vid");BABA_ON=false;v.onended=null;v.onerror=null;try{v.pause()}catch(e){}v.removeAttribute("src");v.load();
+  v.style.display="none";document.getElementById("avatar").style.display="block";document.getElementById("babaBar").classList.add("hide");
+  const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
+}
+function playBaba(after){
+  const t=babaToday();if(!t){after();return}
+  hush();STATE="idle";updBtn();
+  const v=document.getElementById("vid"),list=["welcome.mp4","day"+t.n+".mp4","sky-closing.mp4"];let i=0;
+  document.getElementById("babaNote").textContent="Número de hoy: "+t.n+" · "+BABA_PL[t.n]+" · "+t.nak;
+  setCaption("Hoy la Luna está en "+t.nak+", regido por "+BABA_PL[t.n]+". Este es el mensaje de Sharan Ji Baba para ti (en inglés).");
+  BABA_ON=true;BABA_AFTER=after;
+  v.style.display="block";document.getElementById("avatar").style.display="none";document.getElementById("babaBar").classList.remove("hide");
+  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}v.src=BABA_DIR+list[i++];v.play().catch(()=>{})};
+  v.onended=next;v.onerror=()=>stopBaba(true);next();
+}
+document.getElementById("babaSkip").onclick=()=>stopBaba(true);
 
 /* ---------- intro video slot ---------- */
 document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById("vid");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("avatar").style.display="none";v.play().catch(()=>{})};
@@ -1061,7 +1091,7 @@ document.getElementById("dobForm").onsubmit=e=>{
     if(!window.Astronomy){msg.textContent="El motor de la carta no se cargó. Revisa tu conexión y vuelve a cargar.";return}
     const sel=document.getElementById("bCity");BIRTH={d,m,y,hh:+tv.slice(0,2),mi:+tv.slice(3,5),lat,lon,off,place:sel.value==="other"?`${lat}, ${lon}`:CITIES[+sel.value][0],time:tv};
     LEAD.time=tv;LEAD.place=BIRTH.place}
-  msg.textContent=MODE==="deep"?"Tu lectura profunda ha comenzado. La guía avanza por cada tema; usa Pausa o Atrás cuando quieras.":"Tu lectura ha comenzado. La guía avanza por cada tema; usa Pausa o Atrás cuando quieras.";start(d,m,y);startTimer();narrateFrom(0);lcPost("reading_start",{mode:MODE,number:G.R});
+  msg.textContent=MODE==="deep"?"Tu lectura profunda ha comenzado. La guía avanza por cada tema; usa Pausa o Atrás cuando quieras.":"Tu lectura ha comenzado. La guía avanza por cada tema; usa Pausa o Atrás cuando quieras.";start(d,m,y);lcPost("reading_start",{mode:MODE,number:G.R});playBaba(()=>{startTimer();narrateFrom(0)});
 };
 start(15,8,1990);
 
