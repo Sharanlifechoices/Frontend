@@ -146,7 +146,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
   <aside class="panel guide" aria-label="あなたのガイド">
     <canvas id="avatar" width="600" height="600" aria-label="Sharan Ji Baba、あなたのガイドとチャクラの円"></canvas>
     <video id="vid" class="vid" controls playsinline preload="metadata"></video>
-    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">スキップ ›</button></div>
+    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">スキップ ›</button><button id="babaTalk" type="button" class="primary">ババ・ジと話す</button></div>
     <div class="caption" id="caption" aria-live="polite">ようこそ。Sharan Ji Baba です。生年月日を入れてください。あなたの数字、チャクラ、人生の道を、一歩ずつご案内します。</div>
     <div class="row">
       <button id="prevBtn" type="button" aria-label="前のテーマに戻る">‹ 戻る</button>
@@ -1118,7 +1118,7 @@ if(window.claude&&claude.use){
     d.onState(({state})=>{if(state==="listening"){b.dataset.on="1";b.classList.add("pulse")}else{delete b.dataset.on;b.classList.remove("pulse");if(inp.value.trim())ask()}})}).catch(()=>{});
 }
 </script>
-<script>
+<script>document.getElementById("babaTalk").onclick=()=>{lcPost("baba_talk",{number:(typeof G!=="undefined"&&G)?G.R:null,name:NAME||""})};</script><script>
 /* Calmer screen (added by tools/build_numbersayso.py): keep the title, hook, circles, pictures, a few key points
    and everything to tap; move the rest behind "Read the full text". The voice still reads the whole chapter. */
 let LC_FULL=false;

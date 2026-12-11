@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
 import { track } from '../lib/analytics'
 import { LANG, t } from '../i18n'
+import BabaWidget from '../components/BabaWidget'
 import './FreeReading.css'
 
 // Languages the free-reading app itself has been translated into (tools/build_numbersayso.py)
@@ -15,9 +16,11 @@ const APP_LANGS = ['zh', 'ja', 'es']
 // - "lead": the person filled in their details and ticked the consent box (PDF, WhatsApp or deeper reading).
 //   We save them as a Contact Us lead (form "numbersayso_app") so Sharan sees them in the admin panel.
 // - "reading_start" / "buy_book": counted in Google Analytics (reading type and number 1-9 only, never personal details).
+// - "baba_talk": the visitor pressed Talk with Baba Ji; we show Baba's ElevenLabs button with their first name and number.
 export default function FreeReading() {
   const frame = useRef(null)
   const saved = useRef(new Set())
+  const [baba, setBaba] = useState(null)
 
   useEffect(() => {
     const onMessage = (ev) => {
@@ -25,7 +28,10 @@ export default function FreeReading() {
       const m = ev.data
       if (!m || m.source !== 'numbersayso') return
       const number = Number.isInteger(m.number) && m.number >= 1 && m.number <= 9 ? m.number : undefined
-      if (m.type === 'reading_start') {
+      if (m.type === 'baba_talk' && number) {
+        setBaba({ number, name: String(m.name || '').trim().slice(0, 30) })
+        track('baba_talk_open', { karmic_number: number })
+      } else if (m.type === 'reading_start') {
         track('numbersayso_reading', { reading_type: m.mode === 'deep' ? 'deeper' : 'quick', karmic_number: number })
       } else if (m.type === 'buy_book') {
         track('numbersayso_buy_book', { karmic_number: number })
@@ -61,6 +67,7 @@ export default function FreeReading() {
         title={t('NumberSaySo Guide - your free reading with SharanJi')}
         allow="autoplay; clipboard-write"
       />
+      {baba && <BabaWidget name={baba.name} number={baba.number} />}
     </div>
   )
 }

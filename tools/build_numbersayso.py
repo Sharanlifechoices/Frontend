@@ -135,6 +135,11 @@ def build():
             'f("waBtn").onclick=()=>{if(readLead()){lcLead("whatsapp");sendWa()}};')
     h = rep(h, 'f("deepBtn").onclick=()=>{if(readLead())sendDeep()};',
             'f("deepBtn").onclick=()=>{if(readLead()){const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value;if(dt)lcLead("deep_reading",dt+" "+tm+" (Singapore time)");sendDeep()}};')
+    # Sharan (2026-12-11): Talk with Baba Ji. The website shows Baba's ElevenLabs button (BabaWidget.jsx)
+    # with the visitor's first name and the number of the birth date in their blueprint.
+    h = rep(h, '<button id="babaSkip" type="button">Skip ›</button></div>',
+            '<button id="babaSkip" type="button">Skip ›</button><button id="babaTalk" type="button" class="primary">Talk with Baba Ji</button></div>')
+    h = rep(h, "</body>", '<script>document.getElementById("babaTalk").onclick=()=>{lcPost("baba_talk",{number:(typeof G!=="undefined"&&G)?G.R:null,name:NAME||""})};</script></body>')
     h = rep(h, 'start(d,m,y);babaLabel();playBaba(',
             'start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(')
     # Sharan (2026-12-05): clients don't need the letter labels (A B C, L-Z, 9) beside the number circles.
