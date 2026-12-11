@@ -7,7 +7,11 @@ import { openWizTecEnquiry } from '../lib/wiztecEnquiry'
 // Pitch video: Sharan's HeyGen avatar video (portrait), served from public/wiztec/.
 // To use a YouTube video instead, clear PITCH_VIDEO_SRC and paste the YouTube id
 // (the part after "v=" or "youtu.be/") into PITCH_VIDEO_ID.
-const PITCH_VIDEO_SRC = '/wiztec/pitch.mp4'
+// Dubbed versions (HeyGen video translation, Sharan's own voice) per language. A language left out
+// plays the English video and shows "The video is in English." under it.
+const DUBBED = { zh: false, ja: false, es: false }
+const HAS_DUB = LANG !== 'en' && Boolean(DUBBED[LANG])
+const PITCH_VIDEO_SRC = HAS_DUB ? `/wiztec/pitch.${LANG}.mp4` : '/wiztec/pitch.mp4'
 const PITCH_VIDEO_POSTER = '/wiztec/pitch-poster.jpg'
 const PITCH_VIDEO_ID = ''
 
@@ -337,7 +341,7 @@ export default function WizTec() {
           <p className="wiztec-label">{t('The pitch')}</p>
           <h2 className="wiztec-h2">{t('Hear it from Sharan.')}</h2>
           <PitchVideo />
-          {LANG !== 'en' && <p className="wiztec-video-note">{t('The video is in English.')}</p>}
+          {LANG !== 'en' && !HAS_DUB && <p className="wiztec-video-note">{t('The video is in English.')}</p>}
         </div>
       </section>
 
