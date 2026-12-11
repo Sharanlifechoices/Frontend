@@ -11,7 +11,7 @@ const STATUSES = ['new', 'replied', 'customer', 'closed']
 const TONE = { new: 'warn', replied: 'muted', customer: 'ok', closed: 'bad' }
 const CHANNEL = { instagram: 'Instagram', facebook: 'Facebook', google: 'Google', youtube: 'YouTube', whatsapp: 'WhatsApp', email: 'Email', ai: 'AI assistant', search: 'Search engine', direct: 'Typed in', website: 'Our website', other: 'Other link' }
 
-const FORM = { contact_us: 'Contact Us form', numbersayso_app: 'Free reading app (NumberSaySo)', wiztec: 'WizTec page (business enquiry)' }
+const FORM = { contact_us: 'Contact Us form', numbersayso_app: 'Free reading app (NumberSaySo)', wiztec: 'WizTec page (business enquiry)', whatsapp_mira: 'WhatsApp (Mira)' }
 
 const dob = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '')
 
