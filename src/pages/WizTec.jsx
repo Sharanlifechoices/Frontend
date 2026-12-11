@@ -9,7 +9,7 @@ import { openWizTecEnquiry } from '../lib/wiztecEnquiry'
 // (the part after "v=" or "youtu.be/") into PITCH_VIDEO_ID.
 // Dubbed versions (HeyGen video translation, Sharan's own voice) per language. A language left out
 // plays the English video and shows "The video is in English." under it.
-const DUBBED = { zh: false, ja: false, es: false }
+const DUBBED = { zh: true, ja: true, es: true }
 const HAS_DUB = LANG !== 'en' && Boolean(DUBBED[LANG])
 const PITCH_VIDEO_SRC = HAS_DUB ? `/wiztec/pitch.${LANG}.mp4` : '/wiztec/pitch.mp4'
 const PITCH_VIDEO_POSTER = '/wiztec/pitch-poster.jpg'
