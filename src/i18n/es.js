@@ -594,4 +594,5 @@ export default {
   "Your message is ready to send to the WizTec team.": "Tu mensaje está listo para enviarse al equipo de WizTec.",
   "Just open WhatsApp": "Solo abrir WhatsApp",
   "Price: from": "Desde",
+  "Please enter your date of birth as DD/MM/YYYY.": "Escribe tu fecha de nacimiento como DD/MM/AAAA.",
 }

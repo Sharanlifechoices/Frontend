@@ -594,4 +594,5 @@ export default {
   "Your message is ready to send to the WizTec team.": "您的消息已准备好发送给 WizTec 团队。",
   "Just open WhatsApp": "直接打开 WhatsApp",
   "Price: from": "起价",
+  "Please enter your date of birth as DD/MM/YYYY.": "请按 日/月/年 格式输入您的出生日期。",
 }

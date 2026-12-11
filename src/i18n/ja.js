@@ -594,4 +594,5 @@ export default {
   "Your message is ready to send to the WizTec team.": "WizTec チームへのメッセージの準備ができました。",
   "Just open WhatsApp": "WhatsApp を開くだけにする",
   "Price: from": "最低価格",
+  "Please enter your date of birth as DD/MM/YYYY.": "生年月日を 日/月/年 の形で入力してください。",
 }
