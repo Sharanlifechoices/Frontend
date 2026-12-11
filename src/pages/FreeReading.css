@@ -51,3 +51,42 @@
   border: 0;
   display: block;
 }
+
+/* Language buttons in the bar: switch the app and the whole website. */
+.free-reading-langs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(232, 196, 106, 0.3);
+  border-radius: 999px;
+}
+
+.free-reading-langs button {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: transparent;
+  color: #ecebf7;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.free-reading-langs button:hover,
+.free-reading-langs button:focus-visible {
+  background: rgba(232, 196, 106, 0.15);
+  outline: none;
+}
+
+.free-reading-langs button.active {
+  background: #e8c46a;
+  color: #0b0d20;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .free-reading-bar { gap: 10px; padding: 8px 10px; }
+  .free-reading-title { display: none; }
+  .free-reading-langs { margin-left: auto; }
+  .free-reading-langs button { padding: 4px 8px; }
+}
