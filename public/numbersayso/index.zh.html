@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberSaySo 指南 - 免费解读 | My LifeChoices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Night sky with suspended circles; gold for numbers, chakra colours for the energy points.
+     Layout: guide (avatar + voice) on the left, floating blueprint and reading on the right. */
+  --sky:#0d0f24; --sky2:#151a3a; --ink:#ecebf7; --muted:#a6a8c8; --gold:#e8c46a; --rose:#ff8a9a; --line:rgba(232,196,106,.25);
+  --display:"Marcellus", Georgia, serif; --body:"Mulish", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 30% 0%,#22285a 0%,var(--sky) 55%) fixed,var(--sky);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--gold)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em}
+.brand small{display:block;font-family:var(--body);font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px;padding:20px;max-width:1280px;margin:0 auto}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+.panel{background:rgba(21,26,58,.72);border:1px solid var(--line);border-radius:18px;padding:18px}
+.guide{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:14px}
+@media (max-width:820px){.guide{position:static}}
+#avatar{width:100%;aspect-ratio:1/1;max-width:300px;margin:0 auto;display:block;border-radius:50%}
+.vid{width:100%;border-radius:14px;display:none;background:#000}
+#babaBar{gap:8px;align-items:center}
+#babaBar .note{flex:1;min-width:0}
+.caption{min-height:4.8em;font-size:.95rem;color:var(--ink);background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.primary,.btn.primary{background:var(--gold);color:#1b1630}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+input,select{font:inherit;background:#0b0d20;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px}
+.dob{display:flex;gap:6px}.dob input{width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:1.6rem;color:var(--gold)}
+h3{font-size:1.15rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.blue{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start}
+@media (max-width:980px){.blue{grid-template-columns:1fr}}
+#matrix{width:100%;max-width:400px;display:block;margin:0 auto}
+.ball{transition:opacity .4s}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.float,.pulse{animation:none!important}}
+.dim{opacity:.28}
+.lit circle,.lit rect{filter:drop-shadow(0 0 8px rgba(232,196,106,.9))}
+.chapters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.chip{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:transparent;font-weight:600}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.reading{display:flex;flex-direction:column;gap:12px;max-width:68ch}
+.reading p{margin:0}
+.pair{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.num{font-family:var(--display);font-size:1.6rem;color:var(--gold);font-variant-numeric:tabular-nums;text-align:center}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(232,196,106,.15);color:var(--gold);margin-left:6px}
+.chak{display:grid;grid-template-columns:22px 130px 36px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.95rem}
+.dot{width:16px;height:16px;border-radius:50%}
+.stars{font-size:1.6rem;color:var(--gold);letter-spacing:.1em}
+ul.clean{margin:0;padding-left:18px}
+.note{font-size:.82rem;color:var(--muted)}
+.ask{display:flex;gap:6px}.ask input{flex:1;min-width:0}
+.hide{display:none!important}
+.pulse{animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{50%{opacity:.6}}
+details.book{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(0,0,0,.18)}
+details.book summary{cursor:pointer;color:var(--gold);font-weight:700}
+details.book .tx p{margin:.5em 0}
+.story{font-style:italic;color:var(--muted);border-left:2px solid var(--gold);padding-left:12px}
+.bookhead{display:flow-root}
+.bookhead img{float:left;width:120px;margin:4px 16px 8px 0;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.2)}
+.card b{color:var(--gold);display:block}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes button{padding:6px 14px}
+.modes button[aria-pressed="true"]{background:var(--gold);color:#1b1630}
+.tbl{border-collapse:collapse;width:100%;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-variant-numeric:tabular-nums}
+.tbl th{color:var(--muted);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.skyhost{--label:"Marcellus",Georgia,serif;--red:#ff8a86;--green:#8fd3a8;max-width:1280px;margin:0 auto;padding:0 20px 10px}
+.sky{background:linear-gradient(180deg,rgba(8,18,54,.92),rgba(11,24,70,.92));border:1px solid var(--gold);border-radius:14px;padding:12px 14px 10px;display:grid;gap:8px;box-shadow:inset 0 0 0 3px #0B1846,inset 0 0 0 4px rgba(232,70,63,.55)}
+.sky-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.sky-title{font-family:var(--label);letter-spacing:.08em;color:var(--gold);font-size:.95rem}
+.sky-sub{font-size:.85rem;color:var(--muted)}
+.sky-scroll{overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.sky-svg{display:block;min-width:900px;width:100%;height:auto}
+.sky-info{min-height:1.6em;font-size:.95rem;color:var(--ink)}
+.sky-info b{color:var(--gold)}
+.sky details{font-size:.92rem}
+.sky summary{cursor:pointer;font-family:var(--label);letter-spacing:.05em;color:var(--gold);font-size:.85rem}
+.sky table{border-collapse:collapse;width:100%;min-width:620px;margin-top:6px}
+.sky th,.sky td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sky th{font-family:var(--label);font-size:.75rem;letter-spacing:.05em;color:var(--gold);font-weight:500}
+.sky .mv-r{color:var(--red)} .sky .mv-d{color:var(--green)}
+.sky{position:relative}
+.sky .pl-btn{cursor:pointer}
+.sky .pl-btn:hover rect{filter:brightness(1.25)}
+.sky-pop{position:absolute;z-index:20;width:min(330px,calc(100% - 16px));background:#0B1846;border:1px solid var(--gold);border-radius:12px;padding:12px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 3px #0B1846,inset 0 0 0 4px rgba(232,70,63,.5);font-size:.92rem;line-height:1.45;color:var(--ink)}
+.sky-pop[hidden]{display:none}
+.sky-pop h4{margin:0 26px 2px 0;font-family:var(--label);font-weight:500;letter-spacing:.04em;color:var(--gold);font-size:1rem}
+.sky-pop .sub{color:var(--muted);font-size:.82rem;font-style:italic;margin-bottom:6px}
+.sky-pop ul{margin:4px 0 6px;padding-left:18px}.sky-pop li{margin:1px 0}
+.sky-pop .k{font-family:var(--label);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.sky-pop .good{color:#8FD3A8}.sky-pop .bad{color:#FF8F86}
+.sky-pop .today{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:.85rem;color:#C9D3F2}
+.sky-pop .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--gold);font-size:1.2rem;cursor:pointer;padding:2px 6px;line-height:1}
+.sky .pl-btn:focus-visible circle{stroke:#fff;stroke-width:2.5}
+.sky-ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.9rem;color:var(--muted)}
+.sky-ctrl button{padding:4px 12px;font-size:.82rem}
+.sky-ctrl button[aria-pressed=true]{background:var(--gold);color:#0B1846}
+.sky-ctrl input{font:inherit;font-size:.9rem;color:var(--ink);background:#081236;border:1px solid var(--line);border-radius:8px;padding:4px 8px;color-scheme:dark}
+.sky-ctrl .live{color:var(--green);font-size:.8rem;font-style:italic}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
+
+/* calmer screen on the website (tools/build_numbersayso.py) */
+#reading .chak>span:last-child{display:none}
+#reading .chak{grid-template-columns:22px 1fr 36px}
+#reading .bookhead .story{display:none}
+.keypts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.keypts li::marker{color:var(--gold)}
+.caption{max-height:12.5em;overflow:auto}
+details.fulltext{border-top:1px solid var(--line);padding-top:10px}
+details.fulltext>summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.9rem;list-style:none}
+details.fulltext>summary::-webkit-details-marker{display:none}
+details.fulltext>summary::before{content:"+ "}
+details.fulltext[open]>summary::before{content:"- "}
+details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NumberSaySo <small>My LifeChoices · 与 SharanJi 一起</small></div>
+  <div class="modes" role="group" aria-label="解读长度"><button type="button" id="mQuick" aria-pressed="true">快速解读</button><button type="button" id="mDeep" aria-pressed="false">5分钟深度解读</button></div>
+  <div class="row"><a class="btn" href="/zh/" target="_top">my-lifechoices.com</a></div>
+</header>
+<main class="wrap">
+  <aside class="panel guide" aria-label="您的向导">
+    <canvas id="avatar" width="600" height="600" aria-label="Sharan Ji Baba，您的向导，带着脉轮光圈"></canvas>
+    <video id="vid" class="vid" controls playsinline preload="metadata"></video>
+    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">跳过 ›</button></div>
+    <div class="caption" id="caption" aria-live="polite">欢迎。我是 Sharan Ji Baba。输入您的出生日期，我会一步一步带您了解您的数字、您的脉轮和您的人生道路。</div>
+    <div class="row">
+      <button id="prevBtn" type="button" aria-label="返回上一个主题">‹ 返回</button>
+      <button id="pauseBtn" class="primary" type="button" aria-label="播放或暂停向导">▶ 播放</button>
+      <button id="nextBtn" type="button" aria-label="跳到下一个主题">下一页 ›</button>
+      <button id="pdfJump" type="button">我的PDF</button>
+      <span class="note" id="timer" aria-live="polite"></span>
+    </div>
+    <div class="row"><label for="voiceSel">声音</label><select id="voiceSel"></select></div>
+    <div>
+      <label for="askIn">和向导聊聊</label>
+      <div class="ask"><input id="askIn" placeholder="问问事业、感情、财富、脉轮…"><button id="micBtn" type="button" class="hide" aria-label="说出您的问题">🎙</button><button id="askBtn" type="button">提问</button></div>
+      <p class="note" id="askNote">用您自己的话提问。向导会根据您的数字来回答。</p>
+    </div>
+    <details class="hide"><summary class="note">Intro video</summary>
+      <p class="note">Play a short welcome clip from SharanJi in the guide window.</p>
+      <input type="file" id="vidFile" accept="video/*">
+    </details>
+  </aside>
+
+  <section class="panel">
+    <form id="dobForm" class="form" autocomplete="off">
+      <div class="field"><label for="nm">您的名字</label><input id="nm" placeholder="例如：Maya"></div>
+      <div class="field"><label for="dd">出生日期（日 / 月 / 年）</label>
+        <div class="dob"><input id="dd" inputmode="numeric" maxlength="2" placeholder="日" aria-label="日"><input id="mm" inputmode="numeric" maxlength="2" placeholder="月" aria-label="月"><input id="yy" inputmode="numeric" maxlength="4" placeholder="年" aria-label="年"></div></div>
+      <div class="full form hide" id="deepFields" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+        <div class="field"><label for="bTime">出生时间</label><input id="bTime" type="time"></div>
+        <div class="field"><label for="bCity">出生地点</label><select id="bCity"></select></div>
+        <div class="field"><label for="bLat">纬度</label><input id="bLat" inputmode="decimal"></div>
+        <div class="field"><label for="bLon">经度</label><input id="bLon" inputmode="decimal"></div>
+        <div class="field"><label for="bOff">UTC时差（小时）</label><input id="bOff" inputmode="decimal"></div>
+        <p class="note full" style="margin:0">选择最近的城市，或选择「其他」并输入纬度、经度和时区。1982年以前，马来西亚和新加坡使用 UTC+7.5；如果当时实行夏令时，请加1小时。</p>
+      </div>
+      <div class="full row"><button class="primary" type="submit" id="goBtn">揭示我的蓝图</button><span class="note" id="formMsg">示例：15 · 08 · 1990</span></div>
+    </form>
+    <div class="chapters" id="chips" role="tablist" aria-label="章节"></div>
+    <div class="blue" style="margin-top:14px">
+      <div>
+        <svg id="matrix" viewBox="0 -44 400 590" role="img" aria-label="生命矩阵：漂浮的数字圆圈和脉轮点"></svg>
+        <p class="note" style="text-align:center" id="dobLine"></p>
+      </div>
+      <article class="reading" id="reading"></article>
+    </div>
+  </section>
+</main>
+<div class="skyhost" aria-label="实时行星图">
+<section class="sky" id="todaySky" aria-label="行星图"></section>
+<script>
+const TodaySky = (function(){
+  // ---------- engine (from the NumberSaySo Blueprint) ----------
+  const rad=Math.PI/180, norm=x=>((x%360)+360)%360;
+  function julian(y,m,d,hUT){ if(m<=2){y--;m+=12;} const A=Math.floor(y/100),B=2-A+Math.floor(A/4); return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+hUT/24; }
+  function sunLon(jd){ const T=(jd-2451545)/36525, L0=280.46646+36000.76983*T, M=(357.52911+35999.05029*T)*rad;
+    const C=(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M)+0.000289*Math.sin(3*M);
+    return norm(L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*rad)); }
+  function moonLon(jd){ const T=(jd-2451545)/36525;
+    const Lp=218.3164477+481267.88123421*T, D=297.8501921+445267.1114034*T, M=357.5291092+35999.0502909*T, Mp=134.9633964+477198.8675055*T, F=93.2720950+483202.0175233*T, E=1-0.002516*T;
+    const t=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520]];
+    let s=0; for(const [d,m,mp,f,c] of t){ let k=c; if(Math.abs(m)===1)k*=E; if(Math.abs(m)===2)k*=E*E; s+=k*Math.sin((d*D+m*M+mp*Mp+f*F)*rad); }
+    const A1=119.75+131.849*T, A2=53.09+479264.29*T; s+=3958*Math.sin(A1*rad)+1962*Math.sin((Lp-F)*rad)+318*Math.sin(A2*rad);
+    return norm(Lp+s/1e6-0.00478*Math.sin((125.04-1934.136*T)*rad)); }
+  const ayanamsa=jd=>23.857+(jd-2451545)/365.25*0.0139685;
+  function ascendant(jd,lat,lon){ const T=(jd-2451545)/36525, gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);
+    const lst=norm(gmst+lon)*rad, eps=(23.4392911-0.0130042*T)*rad; return norm(Math.atan2(Math.cos(lst),-(Math.sin(lst)*Math.cos(eps)+Math.tan(lat*rad)*Math.sin(eps)))/rad); }
+  const EL={5:[48.3313,3.24587e-5,7.0047,5.00e-8,29.1241,1.01444e-5,0.387098,0,0.205635,5.59e-10,168.6562,4.0923344368],6:[76.6799,2.46590e-5,3.3946,2.75e-8,54.8910,1.38374e-5,0.723330,0,0.006773,-1.302e-9,48.0052,1.6021302244],9:[49.5574,2.11081e-5,1.8497,-1.78e-8,286.5016,2.92961e-5,1.523688,0,0.093405,2.516e-9,18.6021,0.5240207766],3:[100.4542,2.76854e-5,1.3030,-1.557e-7,273.8777,1.64505e-5,5.20256,0,0.048498,4.469e-9,19.8950,0.0830853001],8:[113.6634,2.38980e-5,2.4886,-1.081e-7,339.3939,2.97661e-5,9.55475,0,0.055546,-9.499e-9,316.9670,0.0334442282]};
+  function helio(k,d){ const E0=EL[k], N=(E0[0]+E0[1]*d)*rad, i=(E0[2]+E0[3]*d)*rad, w=(E0[4]+E0[5]*d)*rad, a=E0[6], e=E0[8]+E0[9]*d, M=norm(E0[10]+E0[11]*d)*rad;
+    let E=M+e*Math.sin(M)*(1+e*Math.cos(M)); for(let n=0;n<6;n++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+    const xv=a*(Math.cos(E)-e), yv=a*Math.sqrt(1-e*e)*Math.sin(E), v=Math.atan2(yv,xv), r=Math.hypot(xv,yv);
+    return {x:r*(Math.cos(N)*Math.cos(v+w)-Math.sin(N)*Math.sin(v+w)*Math.cos(i)), y:r*(Math.sin(N)*Math.cos(v+w)+Math.cos(N)*Math.sin(v+w)*Math.cos(i)), z:r*Math.sin(v+w)*Math.sin(i)}; }
+  function sunXY(d){ const w=(282.9404+4.70935e-5*d)*rad, e=0.016709-1.151e-9*d, M=norm(356.0470+0.9856002585*d)*rad, E=M+e*Math.sin(M)*(1+e*Math.cos(M));
+    const xv=Math.cos(E)-e, yv=Math.sqrt(1-e*e)*Math.sin(E), v=Math.atan2(yv,xv), r=Math.hypot(xv,yv), lon=v+w; return {x:r*Math.cos(lon), y:r*Math.sin(lon)}; }
+  function planetLonTrop(k,jd){ const d=jd-2451543.5, h=helio(k,d);
+    let lonH=Math.atan2(h.y,h.x)/rad; const latH=Math.atan2(h.z,Math.hypot(h.x,h.y))/rad, rH=Math.hypot(h.x,h.y,h.z);
+    if(k===3||k===8){ const Mj=norm(19.8950+0.0830853001*d), Ms=norm(316.9670+0.0334442282*d), s=x=>Math.sin(x*rad), c=x=>Math.cos(x*rad);
+      if(k===3) lonH+=-0.332*s(2*Mj-5*Ms-67.6)-0.056*s(2*Mj-2*Ms+21)+0.042*s(3*Mj-5*Ms+21)-0.036*s(Mj-2*Ms)+0.022*c(Mj-Ms)+0.023*s(2*Mj-3*Ms+52)-0.016*s(Mj-5*Ms-69);
+      else lonH+=0.812*s(2*Mj-5*Ms-67.6)-0.229*c(2*Mj-4*Ms-2)+0.119*s(Mj-2*Ms-3)+0.046*s(2*Mj-6*Ms-69)+0.014*s(Mj-3*Ms+32); }
+    const xh=rH*Math.cos(lonH*rad)*Math.cos(latH*rad), yh=rH*Math.sin(lonH*rad)*Math.cos(latH*rad), s0=sunXY(d);
+    return norm(Math.atan2(yh+s0.y,xh+s0.x)/rad); }
+  const meanNodeTrop=jd=>{ const T=(jd-2451545)/36525; return norm(125.0445479-1934.1362891*T+0.0020754*T*T); };
+  function grahas(jd){ const ay=ayanamsa(jd), sid=x=>norm(x-ay), out={1:sid(sunLon(jd)),2:sid(moonLon(jd))};
+    [5,6,9,3,8].forEach(k=>out[k]=sid(planetLonTrop(k,jd))); out[4]=sid(meanNodeTrop(jd)); out[7]=norm(out[4]+180);
+    const retro={1:false,2:false,4:true,7:true}; [5,6,9,3,8].forEach(k=>{ const a=planetLonTrop(k,jd-0.5), b=planetLonTrop(k,jd+0.5); retro[k]=((b-a+540)%360)-180<0; });
+    return {lon:out, retro, ay}; }
+  // ---------- reference data (from the Blueprint) ----------
+  const PL={1:['Sun','#F2A21E','#3B2300','日'],2:['Moon','#D9DCE3','#26293A','月'],3:['Jupiter','#D2A46C','#3A2408','木'],4:['Rahu','#39414F','#FFFFFF','罗'],5:['Mercury','#9C9FA6','#1F2230','水'],6:['Venus','#EFE3B4','#3A3010','金'],7:['Ketu','#7B5B45','#FFFFFF','计'],8:['Saturn','#D6C27C','#342A06','土'],9:['Mars','#C1440E','#FFFFFF','火']};
+  const ORDER=[1,2,9,5,3,6,8,4,7];
+  const SIGN=[['白羊座','Mesha','♈'],['金牛座','Vrishabha','♉'],['双子座','Mithuna','♊'],['巨蟹座','Karka','♋'],['狮子座','Simha','♌'],['处女座','Kanya','♍'],['天秤座','Tula','♎'],['天蝎座','Vrishchika','♏'],['射手座','Dhanu','♐'],['摩羯座','Makara','♑'],['水瓶座','Kumbha','♒'],['双鱼座','Meena','♓']];
+  const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+  const NAKLORD=[7,6,1,2,9,4,3,8,5];
+  const HOUSE={1:'自我与身体',2:'金钱与财物',3:'兄弟姐妹与沟通',4:'家庭与母亲',5:'创造力与子女',6:'健康与服务',7:'婚姻与伴侣',8:'转化',9:'正法与好运',10:'事业与地位',11:'收获与友谊',12:'解脱与灵性解放（moksha）'};
+  const PLACE={name:'新加坡',lat:1.35,lon:103.82};
+  // Ophiuchus, the 13th constellation on the ecliptic (IAU boundaries), in sidereal longitude: Scorpio 13°47′ to Sagittarius 2°23′
+  const OPH={a:223.79,b:242.39}; const inOph=lon=>lon>=OPH.a&&lon<OPH.b;
+  const OPH_TEXT='<b>⛎&#xFE0E; 蛇夫座 · 持蛇者，第13个星座</b> · 太阳经过的第13个星座（约11月29日至12月17日）。吠陀占星保留12个等分星座，所以蛇夫座没有自己的宫位：它所在的天区从天蝎座13°47′延伸到射手座2°23′（恒星黄道），即上方的色带。';
+  // ---------- learning notes (simple Vedic keys) ----------
+  const SIGN_L=[
+   {el:'Fire',q:'基本',ru:9,ex:'Sun',db:'Saturn',good:['勇气与主动','开拓者，天生的发起人','诚实直接'],watch:['急躁','脾气急','没有计划就冲进去']},
+   {el:'Earth',q:'固定',ru:6,ex:'Moon',db:null,good:['稳定忠诚','有耐心，能建立长久的价值','热爱美、舒适和美食'],watch:['固执','占有欲强','抗拒改变']},
+   {el:'Air',q:'变动',ru:5,ex:null,db:null,good:['好奇机智','出色的沟通者','多才多艺，学得快'],watch:['不安定','精力分散','紧张担忧']},
+   {el:'Water',q:'基本',ru:2,ex:'Jupiter',db:'Mars',good:['关怀并善于保护','直觉敏锐','全心投入家庭'],watch:['情绪多变','依赖黏人','容易受伤']},
+   {el:'Fire',q:'固定',ru:1,ex:null,db:null,good:['慷慨温暖','自信的领导者','有创意且忠诚'],watch:['骄傲与自我','需要赞美','可能过于强势']},
+   {el:'Earth',q:'变动',ru:5,ex:'Mercury',db:'Venus',good:['务实乐于助人','善于分析，注重细节','擅长服务与疗愈'],watch:['过于挑剔','忧虑','完美主义']},
+   {el:'Air',q:'基本',ru:6,ex:'Saturn',db:'Sun',good:['公正圆融','迷人且有艺术气质','重视伙伴关系与和谐'],watch:['优柔寡断','讨好他人','回避冲突']},
+   {el:'Water',q:'固定',ru:9,ex:null,db:'Moon',good:['深刻而强烈','忠诚坚定','擅长研究与转化'],watch:['神秘内敛','爱嫉妒','记仇']},
+   {el:'Fire',q:'变动',ru:3,ex:null,db:null,good:['乐观睿智','爱冒险','灵性的追寻者与导师'],watch:['说话太直','爱说教','不安定，容易过度承诺']},
+   {el:'Earth',q:'基本',ru:8,ex:'Mars',db:'Jupiter',good:['自律有抱负','有责任感','有耐心，成功持久'],watch:['刻板','悲观','工作狂']},
+   {el:'Air',q:'固定',ru:8,ex:null,db:null,good:['博爱','独创的思考者','独立，心系群体'],watch:['疏离','坚持己见','冷淡']},
+   {el:'Water',q:'变动',ru:3,ex:'Venus',db:'Mercury',good:['富有同情心','灵性深厚，直觉敏锐','富于想象力和艺术气质'],watch:['爱逃避','迷茫或含糊','太容易相信别人']}];
+  const HOUSE_L={
+   1:{n:'Tanu bhava（命宫）',k:'自我',a:['身体、健康与活力','个性与外表','您在人生中如何开始一件事'],t:'Kendra（支柱宫）与 Trikona（福德宫）'},
+   2:{n:'Dhana bhava（财帛宫）',k:'财富与家庭',a:['金钱、储蓄与财物','家庭与早年的家','言语、饮食与价值观'],t:'Maraka（敏感）宫'},
+   3:{n:'Sahaja bhava（兄弟宫）',k:'勇气与努力',a:['兄弟姐妹与邻居','沟通、写作、媒体','短途旅行，动手的技能'],t:'Upachaya（随时间改善）'},
+   4:{n:'Sukha bhava（田宅宫）',k:'家庭与幸福',a:['母亲与情感的根','家、土地、房产、车辆','内心平静与基础教育'],t:'Kendra（支柱宫）'},
+   5:{n:'Putra bhava（子女宫）',k:'创造力与子女',a:['子女与创造力','智力与学习','浪漫、喜悦与前世福德（purva punya）'],t:'Trikona（福德宫）'},
+   6:{n:'Ripu bhava（疾厄宫）',k:'障碍与服务',a:['健康问题与疗愈','债务、对手、竞争','日常工作、作息与服务'],t:'Dusthana（挑战宫）与 Upachaya（随时间改善）'},
+   7:{n:'Kalatra bhava（夫妻宫）',k:'伴侣关系',a:['婚姻与配偶','事业伙伴与合约','您如何面对公众'],t:'Kendra（支柱宫），Maraka（敏感）'},
+   8:{n:'Ayur bhava（寿命宫）',k:'转化',a:['寿命与突然的变化','秘密、隐藏之事与玄学','遗产与共同的钱财'],t:'Dusthana（挑战宫）'},
+   9:{n:'Dharma bhava（福德宫）',k:'好运与更高的智慧',a:['福气与祝福','父亲、上师与老师','信仰、高等教育、远行'],t:'Trikona（最受祝福的宫）'},
+   10:{n:'Karma bhava（事业宫）',k:'事业与地位',a:['事业与职业','名誉与权威','您在世间的行动'],t:'Kendra（最强的支柱宫），Upachaya'},
+   11:{n:'Labha bhava（收获宫）',k:'收获与心愿',a:['收入与利润','朋友与人脉','希望与心愿得以实现'],t:'Upachaya（随时间改善）'},
+   12:{n:'Vyaya bhava（解脱宫）',k:'放下与解脱',a:['开支与损失','异国他乡、静修、医院','睡眠、冥想与解脱（moksha）'],t:'Dusthana（挑战宫），放下之宫'}};
+  const PLANET_L={
+   1:{n:'Surya（太阳）',nat:'轻微凶星，王者之星',k:'灵魂与自我',g:['自信与活力','领导力与权威','父亲、政府、认可'],w:['自我膨胀或傲慢','自卑','精力不足，与父亲的问题'],ru:'狮子座',ex:'白羊座',db:'天秤座'},
+   2:{n:'Chandra（月亮）',nat:'吉星（明亮时）',k:'心智与情绪',g:['情绪平和','养育与关怀','母亲、大众、人气'],w:['情绪起伏','焦虑不安','情感依赖'],ru:'巨蟹座',ex:'金牛座',db:'天蝎座'},
+   3:{n:'Guru（木星）',nat:'大吉星',k:'智慧与恩典',g:['智慧与良好判断','老师、子女、信仰','财富、成长与好运'],w:['过度乐观','过度放纵','缺少指引'],ru:'射手座，双鱼座',ex:'巨蟹座',db:'摩羯座'},
+   4:{n:'Rahu',nat:'影子行星，凶星',k:'欲望与野心',g:['世俗的野心与动力','创新、科技、外来事物','开拓新天地'],w:['执念与贪婪','幻象与迷惑','不安定，永不满足'],ru:'没有自己的星座（与水瓶座相连）',ex:'金牛座',db:'天蝎座'},
+   5:{n:'Budha（水星）',nat:'吉星（随同宫行星而定）',k:'智力与言语',g:['头脑敏锐，善于学习','沟通与幽默','商业、贸易与技能'],w:['紧张','困惑与想太多','言语欠妥或粗心'],ru:'双子座，处女座',ex:'处女座',db:'双鱼座'},
+   6:{n:'Shukra（金星）',nat:'吉星',k:'爱与美',g:['爱情、婚姻与吸引力','艺术、音乐与美','舒适、奢华与车辆'],w:['过度放纵','虚荣','感情问题'],ru:'金牛座，天秤座',ex:'双鱼座',db:'处女座'},
+   7:{n:'Ketu',nat:'影子行星，灵性之星',k:'超脱与解脱',g:['灵性洞见与直觉','前世的天赋','放下，解脱（moksha）'],w:['感到迷失或疏离','突然的损失','孤立'],ru:'没有自己的星座（与天蝎座相连）',ex:'天蝎座',db:'金牛座'},
+   8:{n:'Shani（土星）',nat:'大凶星，严师',k:'业力与纪律',g:['自律与耐心','持久的努力','长寿、正义、服务'],w:['延误与障碍','恐惧、沉重、孤独','功课不学会就一再重复'],ru:'摩羯座，水瓶座',ex:'天秤座',db:'白羊座'},
+   9:{n:'Mangala（火星）',nat:'凶星，战士',k:'能量与勇气',g:['勇气与冲劲','保护与行动','兄弟姐妹、土地与房产'],w:['愤怒与急躁','冲突与意外','草率的决定'],ru:'白羊座，天蝎座',ex:'摩羯座',db:'巨蟹座'}};
+  const NAK_L=[{"d": "Ashwini Kumaras，神圣的医者", "sym": "马头", "g": "Deva（温和、神性）", "q": "轻快迅捷", "cap": ["速度与快速的结果", "疗愈与急救", "开始的勇气"], "good": "开始新事物、疗愈、旅行、医药", "watch": "匆忙、急躁"}, {"d": "阎摩（Yama），正法与终结之主", "sym": "子宫（yoni）", "g": "Manushya（人性）", "q": "猛烈", "cap": ["承担重大的责任", "创造性的诞生与转化", "意志坚强，耐力持久"], "good": "艰难或果断的任务、创作、结束该结束的事", "watch": "极端、嫉妒、过度放纵"}, {"d": "阿耆尼（Agni），火神", "sym": "剃刀或火焰", "g": "Rakshasa（猛烈、强烈）", "q": "混合", "cap": ["直击真相", "净化与精炼", "勇气与犀利的诚实"], "good": "烹饪、火供仪式、斩断牵绊、果断行动", "watch": "言语尖刻、脾气"}, {"d": "梵天（Prajapati），创造之神", "sym": "牛车或战车", "g": "Manushya（人性）", "q": "固定", "cap": ["成长与丰盛", "美丽、魅力与吸引力", "生育力与创造力"], "good": "种植、建造、婚姻、长久的开端、艺术", "watch": "物质主义、占有欲"}, {"d": "苏摩（Soma），月亮甘露", "sym": "鹿头", "g": "Deva（温和、神性）", "q": "柔和", "cap": ["好奇与探寻", "温柔敏感的心", "研究与探索"], "good": "旅行、学习、浪漫、艺术", "watch": "不安定，永远不满足"}, {"d": "楼陀罗（Rudra），风暴之神", "sym": "泪滴", "g": "Manushya（人性）", "q": "锐利", "cap": ["风暴过后的突破", "敏锐的智力", "深刻的转化"], "good": "清理、打破旧模式、研究", "watch": "动荡、破坏性的情绪"}, {"d": "阿底提（Aditi），众神之母", "sym": "一袋箭", "g": "Deva（温和、神性）", "q": "基本", "cap": ["更新与光明回归", "乐观与信心", "养育与慷慨"], "good": "旅行、挫折后的重新开始、购买车辆", "watch": "反复无常，太容易满足"}, {"d": "祈主（Brihaspati），众神的上师", "sym": "牛乳房或一朵花", "g": "Deva（温和、神性）", "q": "轻快迅捷", "cap": ["滋养与保护", "灵性教导", "对大多数事情最吉祥的星宿"], "good": "几乎一切：灵修、学习、创业", "watch": "过度保护、刻板"}, {"d": "那伽（Nagas），蛇神", "sym": "盘绕的蛇", "g": "Rakshasa（猛烈、强烈）", "q": "锐利", "cap": ["洞察力与昆达里尼能量", "说服力与谋略", "看见隐藏之事"], "good": "研究、玄学、应对对手", "watch": "操控、隐秘、多疑"}, {"d": "Pitris，祖先", "sym": "王室宝座厅", "g": "Rakshasa（猛烈、强烈）", "q": "猛烈", "cap": ["尊严与领导力", "祖先的祝福", "尊重传统"], "good": "敬拜祖先、仪式、权威角色", "watch": "骄傲、追求地位"}, {"d": "Bhaga，喜乐与好运之神", "sym": "床或吊床的前腿", "g": "Manushya（人性）", "q": "猛烈", "cap": ["享乐、爱与魅力", "创造与玩乐", "休息与恢复"], "good": "浪漫、艺术、庆祝、休息", "watch": "懒惰、放纵"}, {"d": "Aryaman，契约与友谊之神", "sym": "床的后腿", "g": "Manushya（人性）", "q": "固定", "cap": ["承诺与忠诚", "仁慈与慷慨", "可靠的支持"], "good": "婚姻、协议、长久的伙伴关系", "watch": "付出过多、依赖"}, {"d": "Savitr，掌管技艺的太阳神", "sym": "张开的手或拳头", "g": "Deva（温和、神性）", "q": "轻快迅捷", "cap": ["手艺灵巧", "疗愈之手", "机智与手艺"], "good": "手工艺、商业、疗愈、学习技能", "watch": "控制、狡猾"}, {"d": "Vishvakarma，神圣的建筑师", "sym": "明亮的宝石或珍珠", "g": "Rakshasa（猛烈、强烈）", "q": "柔和", "cap": ["设计与美", "建造与创造", "让光彩成形"], "good": "艺术、设计、建筑、佩戴新珠宝", "watch": "虚荣、自我中心"}, {"d": "伐由（Vayu），风神", "sym": "在风中摇曳的嫩芽", "g": "Deva（温和、神性）", "q": "基本", "cap": ["独立与灵活", "贸易与外交", "能弯而不折"], "good": "商业、旅行、学习、购买车辆", "watch": "优柔寡断、不安定"}, {"d": "因陀罗与阿耆尼，力量与火", "sym": "凯旋门或陶轮", "g": "Rakshasa（猛烈、强烈）", "q": "混合", "cap": ["专注于目标", "决心", "随时间累积的成就"], "good": "追求目标、仪式、比赛", "watch": "执念、嫉妒"}, {"d": "密多罗（Mitra），友谊之神", "sym": "莲花", "g": "Deva（温和、神性）", "q": "柔和", "cap": ["奉献与忠诚", "友谊与团队合作", "在远离家乡之处成功"], "good": "友谊、团体、旅行、浪漫", "watch": "忧郁、控制型的爱"}, {"d": "因陀罗（Indra），众神之王", "sym": "圆耳环或伞", "g": "Rakshasa（猛烈、强烈）", "q": "锐利", "cap": ["资历与保护", "勇气与精通", "为他人承担责任"], "good": "主导、保护、果断行动", "watch": "傲慢、隐秘"}, {"d": "Nirriti，消融女神", "sym": "捆在一起的根", "g": "Rakshasa（猛烈、强烈）", "q": "锐利", "cap": ["追根究底", "研究与灵性真理", "放下虚假之物"], "good": "研究、根除旧模式、医药", "watch": "突然的损失、破坏性"}, {"d": "Apas，宇宙之水", "sym": "扇子或簸箕", "g": "Manushya（人性）", "q": "猛烈", "cap": ["无敌与自信", "净化", "说服力"], "good": "净化、辩论、与水有关的一切", "watch": "固执的骄傲"}, {"d": "Vishvedevas，宇宙众神", "sym": "象牙", "g": "Manushya（人性）", "q": "固定", "cap": ["持久的胜利", "正直与领导力", "责任"], "good": "新的长期项目、合约、权威职位", "watch": "刻板"}, {"d": "毗湿奴（Vishnu），护持之神", "sym": "一只耳朵，或三个脚印", "g": "Deva（温和、神性）", "q": "基本", "cap": ["倾听与学习", "连结与指导", "传承智慧"], "good": "学习、咨询、旅行、媒体", "watch": "闲言碎语，对批评敏感"}, {"d": "八位婆薮（Vasus），丰盛之神", "sym": "鼓", "g": "Rakshasa（猛烈、强烈）", "q": "基本", "cap": ["节奏、音乐与时机", "财富", "团体的成就"], "good": "音乐、团队工作、金钱事务", "watch": "贪婪、急躁"}, {"d": "伐楼拿（Varuna），宇宙之水之神", "sym": "空心圆（一百位医者）", "g": "Rakshasa（猛烈、强烈）", "q": "基本", "cap": ["疗愈", "研究与秘密", "独立"], "good": "疗愈疗法、研究、科技", "watch": "孤立、隐秘"}, {"d": "Aja Ekapada，独脚山羊", "sym": "剑，或灵床的前端", "g": "Manushya（人性）", "q": "猛烈", "cap": ["灵性之火与强度", "理想主义", "深刻的转化"], "good": "灵性修持、果断行动", "watch": "极端、焦虑"}, {"d": "Ahir Budhnya，深渊之蛇", "sym": "灵床的后腿", "g": "Manushya（人性）", "q": "固定", "cap": ["深度与智慧", "耐心", "驾驭情绪"], "good": "冥想、长久的承诺、慈善", "watch": "退缩、懒惰"}, {"d": "Pushan，旅途的守护者", "sym": "鱼，或鼓", "g": "Deva（温和、神性）", "q": "柔和", "cap": ["养育与慈悲", "旅途中的安全指引", "优雅的圆满"], "good": "旅行、优雅的结束、疗愈、艺术", "watch": "过度敏感、天真"}];
+  // exact Sun ingress dates (local time) for the sign period that starts in the current year
+  function ingress(target, sidereal, jd0){
+    const lonAt=jd=>sidereal?norm(sunLon(jd)-ayanamsa(jd)):sunLon(jd);
+    let jd=jd0+((target-lonAt(jd0)+720)%360)/0.98565;
+    for(let k=0;k<6;k++){ const d=((target-lonAt(jd)+540)%360)-180; jd+=d/0.98565; }
+    return jd; }
+  const fmtJD=jd=>{ const d=new Date((jd-2440587.5)*86400000);
+    return d.toLocaleDateString('zh-CN',{day:'numeric',month:'short',year:'numeric'}); };
+  function signDates(i){
+    const y=data.date.getFullYear(), j1=julian(y,1,1,0-data.tz);
+    const one=sid=>{ const a=ingress(30*i,sid,j1), b=ingress((30*(i+1))%360,sid,a+1); return [fmtJD(a),fmtJD(b)]; };
+    return {year:y, sid:one(true), trop:one(false)}; }
+  const nakOf=lon=>{ const span=360/27, i=Math.floor(lon/span); return {i, pada:Math.floor((lon-i*span)/(span/4))+1}; };
+  const fmtDeg=lon=>{ const d=lon%30, D=Math.floor(d), M=Math.floor((d-D)*60); return `${D}°${String(M).padStart(2,'0')}′`; };
+  // ---------- compute for a moment: now (default), 12:00 am today, or a chosen local date and time ----------
+  let MODE='now', CHOSEN=null;
+  function compute(when, midnight){
+    const d=new Date(when||Date.now()); if(midnight) d.setHours(0,0,0,0);
+    const tz=-d.getTimezoneOffset()/60;
+    const jd=d.getTime()/86400000+2440587.5;
+    const g=grahas(jd), asc=norm(ascendant(jd,PLACE.lat,PLACE.lon)-g.ay), ascSign=Math.floor(asc/30);
+    const planets=ORDER.map(k=>{ const lon=g.lon[k], s=Math.floor(lon/30), n=nakOf(lon);
+      return {k, name:PL[k][0], lon, sign:s, deg:fmtDeg(lon), nak:NAK[n.i], pada:n.pada, nakLord:NAKLORD[n.i%9], house:((s-ascSign+12)%12)+1, retro:!!g.retro[k]}; });
+    return {date:d, tz, jd, asc, ascSign, ascDeg:fmtDeg(asc), ascNak:NAK[nakOf(asc).i], planets};
+  }
+  const momentNow=()=>MODE==='chosen'&&CHOSEN?compute(CHOSEN,false):compute(Date.now(),MODE==='midnight');
+  let data=momentNow();
+  // ---------- draw ----------
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(){
+    const el=document.getElementById('todaySky'); if(!el) return;
+    const W=1200, padL=10, cw=(W-2*padL)/12, X=lon=>padL+lon/360*(W-2*padL);
+    const yS=0, hS=46, yH=hS, hH=22, yO=hS+hH, hO=20, yT=yO+hO, hT=122, yN=yT+hT, hN=26, H=yN+hN+4;
+    let s=`<svg class="sky-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="沿黄道分布的行星，${esc(whenLabel())}">`;
+    for(let i=0;i<12;i++){ const x=padL+i*cw, lag=i===data.ascSign;
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-pop="s:${i}" aria-label="${SIGN[i][0]}：点按了解"><rect x="${x}" y="${yS}" width="${cw}" height="${hS}" fill="${i%2?'#13286E':'#0F2160'}" stroke="#E6B93D" stroke-opacity=".35"/>`;
+      s+=`<text x="${x+cw/2}" y="${yS+19}" text-anchor="middle" font-size="17" fill="#E6B93D">${SIGN[i][2]}&#xFE0E; <tspan font-size="13" font-family="Cinzel,Georgia,serif" fill="#FFFFFF">${SIGN[i][0]}</tspan></text>`;
+      s+=`<text x="${x+cw/2}" y="${yS+37}" text-anchor="middle" font-size="11" font-style="italic" fill="#C9D3F2">${SIGN[i][1]}</text></g>`;
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-pop="h:${i}" aria-label="宫位 ${((i-data.ascSign+12)%12)+1}：点按了解"><rect x="${x}" y="${yH}" width="${cw}" height="${hH}" fill="${lag?'#E6B93D':'#0A1850'}" stroke="#E6B93D" stroke-opacity=".35"/>`;
+      s+=`<text x="${x+cw/2}" y="${yH+15}" text-anchor="middle" font-size="11.5" font-family="Cinzel,Georgia,serif" fill="${lag?'#0B1846':'#E6B93D'}">${(()=>{ const h=((i-data.ascSign+12)%12)+1, o=((h+5)%12)+1; return `宫位 ${h}<tspan font-size="9.5" fill="${lag?'#0B1846':'#9FB0E8'}"> - (${o})</tspan>`; })()}</text></g>`;
+      s+=`<rect x="${x}" y="${yT}" width="${cw}" height="${hT}" fill="${i%2?'rgba(255,255,255,.035)':'rgba(255,255,255,.015)'}" stroke="#E6B93D" stroke-opacity=".18"/>`;
+      for(let dd=10;dd<30;dd+=10){ const tx=x+dd/30*cw; s+=`<line x1="${tx}" x2="${tx}" y1="${yT}" y2="${yT+6}" stroke="#C9D3F2" stroke-opacity=".4"/>`; }
+    }
+    // Ophiuchus row (its own space) + shading in the planet track
+    { const ox=X(OPH.a), ow=X(OPH.b)-X(OPH.a);
+      s+=`<rect x="${padL}" y="${yO}" width="${W-2*padL}" height="${hO}" fill="#081340" stroke="#E6B93D" stroke-opacity=".25"/>`;
+      s+=`<text x="${padL+8}" y="${yO+14}" font-size="10" font-style="italic" fill="#7F8FC8">第13星座</text>`;
+      s+=`<rect x="${ox}" y="${yT}" width="${ow}" height="${hT}" fill="rgba(64,200,190,.10)" stroke="#40C8BE" stroke-opacity=".5" stroke-dasharray="3 3"/>`;
+      s+=`<g class="pl-btn" id="ophBtn" data-pop="oph" tabindex="0" role="button" aria-label="Ophiuchus, the 13th sign: Scorpio 13 degrees 47 to Sagittarius 2 degrees 23"><rect x="${ox}" y="${yO+1}" width="${ow}" height="${hO-2}" rx="3" fill="#1D6E78" stroke="#40C8BE"/>`;
+      s+=`<text x="${ox+ow/2}" y="${yO+14}" text-anchor="middle" font-size="11" font-family="Cinzel,Georgia,serif" fill="#FFFFFF">⛎&#xFE0E; 蛇夫座</text></g>`; }
+    // nakshatra strip
+    for(let i=0;i<27;i++){ const x=X(i*360/27), w=(W-2*padL)/27;
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-pop="n:${i}" aria-label="${esc(NAK[i])} 星宿（nakshatra）：点按了解"><rect x="${x}" y="${yN}" width="${w}" height="${hN}" fill="${i%2?'#0E1F5C':'#132A74'}" stroke="#E6B93D" stroke-opacity=".25"/>`;
+      s+=`<text x="${x+w/2}" y="${yN+16}" text-anchor="middle" font-size="9.5" fill="#C9D3F2">${esc(NAK[i].replace('Purva ','P. ').replace('Uttara ','U. '))}</text></g>`; }
+    // lagna line
+    const ax=X(data.asc); s+=`<line x1="${ax}" x2="${ax}" y1="${yT}" y2="${yN+hN}" stroke="#E6B93D" stroke-width="2" stroke-dasharray="4 3"/><text x="${ax+4}" y="${yT+16}" font-size="10" fill="#E6B93D">上升 ${data.ascDeg}</text>`;
+    // planets, stacked when close
+    const placed=[]; const sorted=[...data.planets].sort((a,b)=>a.lon-b.lon);
+    sorted.forEach(p=>{ let lane=0; while(placed.some(q=>q.lane===lane && Math.abs(q.lon-p.lon)<9)) lane++; placed.push({lon:p.lon,lane}); p.lane=lane; });
+    data.planets.forEach(p=>{ const x=X(p.lon), cy=yT+30+p.lane*44, c=PL[p.k];
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-k="${p.k}" data-pop="p:${p.k}" aria-label="${esc(p.name)} ${p.retro?'retrograde':'direct'}, ${SIGN[p.sign][0]} ${p.deg}, ${esc(p.nak)} pada ${p.pada}，宫位 ${p.house}">`;
+      s+=`<line x1="${x}" x2="${x}" y1="${yT}" y2="${cy-13}" stroke="${c[1]}" stroke-opacity=".6"/>`;
+      s+=`<circle cx="${x}" cy="${cy}" r="13" fill="${c[1]}" stroke="#0B1846" stroke-width="1.5"/>`;
+      s+=`<text x="${x}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${c[2]}">${p.k}</text>`;
+      s+=`<text x="${x}" y="${cy+29}" text-anchor="middle" font-size="12" font-weight="700" fill="${p.retro?'#FF7A70':'#8FD3A8'}">${p.retro?'◀ ':''}${c[3]}${p.retro?'':' ▶'}</text></g>`; });
+    s+='</svg>';
+    const pad=n=>String(n).padStart(2,'0'), dv=data.date, inputVal=`${dv.getFullYear()}-${pad(dv.getMonth()+1)}-${pad(dv.getDate())}T${pad(dv.getHours())}:${pad(dv.getMinutes())}`;
+    el.innerHTML=`<div class="sky-head"><span class="sky-title">行星图 · ${esc(whenLabel())}</span>
+      <span class="sky-sub">恒星黄道（Lahiri） · 宫位从上升点（Lagna）起算，地点：${PLACE.name} · <span class="mv-d">▶ 顺行</span> · <span class="mv-r">◀ 逆行</span></span></div>
+      <div class="sky-ctrl" role="group" aria-label="显示的时间"><span>显示天空：</span>
+        <button type="button" class="small" data-mode="now" aria-pressed="${MODE==='now'}">现在</button>
+        <button type="button" class="small" data-mode="midnight" aria-pressed="${MODE==='midnight'}">今天 00:00</button>
+        <label style="display:flex;gap:6px;align-items:center">或选择时间 <input type="datetime-local" id="skyWhen" value="${inputVal}"></label>
+        ${MODE==='now'?'<span class="live">● 实时，每分钟更新</span>':''}</div>
+      <div class="sky-scroll">${s}</div>
+      <div class="sky-info" id="skyInfo" aria-live="polite">点按一个星座、宫位、行星或星宿来了解它。上升星座（Lagna）是 ${SIGN[data.ascSign][0]} ${data.ascDeg}, ${esc(data.ascNak)}.</div>
+      <details id="skyTable"${tableOpen?' open':''}><summary>全部九颗行星 · ${esc(whenLabel())}</summary><div class="sky-scroll"><table><thead><tr><th>编号 · 行星</th><th>运行</th><th>星座</th><th>度数</th><th>星宿 · 区（pada）</th><th>星宿之主</th><th>宫位</th></tr></thead><tbody>
+      ${data.planets.map(p=>`<tr><td>${p.k} · ${p.name}</td><td class="${p.retro?'mv-r':'mv-d'}">${p.retro?'◀ 逆行':'顺行 ▶'}</td><td>${SIGN[p.sign][0]} (${SIGN[p.sign][1]})${inOph(p.lon)?' · <span style="color:#40C8BE">位于蛇夫座</span>':''}</td><td>${p.deg}</td><td>${esc(p.nak)} · ${p.pada}</td><td>${p.nakLord} · ${PL[p.nakLord][0]}</td><td>${p.house} · ${HOUSE[p.house]}</td></tr>`).join('')}
+      </tbody></table></div><p class="note" style="margin:6px 0 0;font-size:.85rem">⛎&#xFE0E; 蛇夫座是第13个星座，位于天蝎座和射手座之间：从天蝎座13°47′到射手座2°23′（恒星黄道）。吠陀占星保留12个等分的星座和宫位，所以它以独立的色带显示，而不是一个宫位。</p></details>`;
+
+    const pop=document.createElement('div'); pop.className='sky-pop'; pop.hidden=true; pop.setAttribute('role','dialog'); el.appendChild(pop); POP=pop;
+    const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+    const plIn=fn=>{ const l=data.planets.filter(fn); return l.length?l.map(p=>`${p.k} ${p.name}${p.retro?' ◀':''}`).join(', '):'没有行星'; };
+    function popHtml(key){
+      const [t,v]=key.split(':'), n=+v;
+      if(t==='s'){ const S=SIGN[n], L=SIGN_L[n], h=((n-data.ascSign+12)%12)+1, sd=signDates(n);
+        return `<h4>${S[2]}&#xFE0E; ${S[0]} · ${S[1]}</h4><div class="sub">${L.el} 星座 · ${L.q} · 主星 ${L.ru} ${PL[L.ru][0]}${L.ex?` · 擢升 ${L.ex}`:''}${L.db?` · 削弱 ${L.db}`:''}</div>
+          <div class="k">太阳在此星座 · ${sd.year}</div>
+          <p style="margin:2px 0 4px"><b>吠陀（恒星黄道）：</b> ${sd.sid[0]} to ${sd.sid[1]}<br><b>西方（回归黄道）：</b> ${sd.trop[0]} to ${sd.trop[1]}</p>
+          <div class="k good">优点</div>${li(L.good)}<div class="k bad">需要留意</div>${li(L.watch)}
+          <div class="today">${MODE==='now'?'现在':'此时'}：宫位 ${h}（从上升点起算） · ${plIn(p=>p.sign===n)}</div>`; }
+      if(t==='n'){ const L=NAK_L[n], span=360/27, a=n*span, b=a+span, sg=x=>`${SIGN[Math.floor(x/30)][0]} ${fmtDeg(x)}`, lord=NAKLORD[n%9];
+        const here=data.planets.filter(p=>p.nak===NAK[n]), moon=here.some(p=>p.k===2);
+        return `<h4>${n+1} · ${esc(NAK[n])}</h4><div class="sub">${sg(a+1e-9)} to ${(()=>{ const m=Math.round(b*60), si=Math.floor((m-1)/1800), w=m-si*1800; return `${SIGN[si][0]} ${Math.floor(w/60)}°${String(w%60).padStart(2,'0')}′`; })()} · 主星 ${lord} ${PL[lord][0]}</div>
+          <p style="margin:2px 0"><b>神祇：</b> ${esc(L.d)}<br><b>象征：</b> ${esc(L.sym)}<br><b>性质：</b> ${esc(L.g)} · ${esc(L.q)}</p>
+          <div class="k good">它的能力</div>${li(L.cap)}
+          <div class="k">适合</div><p style="margin:2px 0 4px">${esc(L.good)}</p>
+          <div class="k bad">需要留意</div><p style="margin:2px 0 4px">${esc(L.watch)}</p>
+          <div class="today">${moon?'<b style="color:var(--gold)">月亮所在的星宿：月亮在这里。</b><br>':''}${MODE==='now'?'现在':'此时'}: ${here.length?here.map(p=>`${p.k} ${p.name}${p.retro?' ◀':''}（区 ${p.pada})`).join(', '):'没有行星'}${data.ascNak===NAK[n]?' · 上升点在此升起':''}</div>`; }
+      if(t==='h'){ const h=((n-data.ascSign+12)%12)+1, L=HOUSE_L[h], o=((h+5)%12)+1;
+        return `<h4>宫位 ${h} · ${esc(L.k)}</h4><div class="sub">${L.n} · ${esc(L.t)}</div>
+          <div class="k">代表的事物</div>${li(L.a)}
+          <div class="today">对宫：宫位 ${o}: ${esc(HOUSE_L[o].k.toLowerCase())}<br>${MODE==='now'?'现在':'此时'}: ${SIGN[n][0]} · ${plIn(p=>p.sign===n)}</div>`; }
+      if(t==='p'){ const p=data.planets.find(q=>q.k===n), L=PLANET_L[n];
+        return `<h4>${n} · ${p.name} · ${L.n}</h4><div class="sub">${esc(L.nat)} · 主管 ${esc(L.ru)} · 擢升于 ${L.ex} · 落陷于 ${L.db}</div>
+          <div class="k">带来 · ${esc(L.k.toLowerCase())}</div>${li(L.g)}<div class="k bad">处于弱势或受困时</div>${li(L.w)}
+          ${p.retro && n!==4 && n!==7 ? '<div class="k bad">◀ 此时逆行</div><p style="margin:2px 0 4px">它的能量转向内在：这是回顾、重做和重新审视相关事务的时候，而不是向前猛冲。</p>' : ''}
+          <div class="today">${MODE==='now'?'现在':'此时'}: ${p.retro?'<span class="mv-r">◀ 逆行</span>':'<span class="mv-d">顺行 ▶</span>'} · ${SIGN[p.sign][0]} ${p.deg} · ${esc(p.nak)} pada ${p.pada} · 宫位 ${p.house} (${esc(HOUSE_L[p.house].k.toLowerCase())})${inOph(p.lon)?' · 位于蛇夫座':''}</div>`; }
+      return `<h4>⛎&#xFE0E; 蛇夫座 · 持蛇者</h4><div class="sub">太阳路径上的第13个星座</div>
+        ${li(['位于天蝎座和射手座之间（天蝎座13°47′至射手座2°23′，恒星黄道）','太阳约在11月29日至12月17日经过这里','在西方神话中与疗愈和医药相关（阿斯克勒庇俄斯）','吠陀占星保留12个等分星座，所以它没有自己的宫位'])}
+        <div class="today">${MODE==='now'?'现在':'此时'}: ${plIn(p=>inOph(p.lon))}</div>`;
+    }
+    let popKey=null;
+    function openPop(g){
+      const key=g.dataset.pop; if(popKey===key && !pop.hidden){ closePop(); return; }
+      popKey=key; pop.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>`+popHtml(key); pop.hidden=false;
+      pop.querySelector('.x').onclick=closePop;
+      const sr=el.getBoundingClientRect(), gr=g.getBoundingClientRect(), pw=pop.offsetWidth;
+      let left=gr.left+gr.width/2-sr.left-pw/2; left=Math.max(8,Math.min(left, sr.width-pw-8));
+      pop.style.left=left+'px'; pop.style.top=(gr.bottom-sr.top+6)+'px';
+      try{ pop.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
+    }
+    function closePop(){ pop.hidden=true; popKey=null; }
+    if(!docBound){ docBound=true;
+      document.addEventListener('click',e=>{ if(POP && !POP.hidden && !POP.contains(e.target) && !e.target.closest('#todaySky [data-pop]')){ POP.hidden=true; } });
+      document.addEventListener('keydown',e=>{ if(e.key==='Escape' && POP) POP.hidden=true; }); }
+    el.querySelectorAll('.sky-ctrl [data-mode]').forEach(b=>b.addEventListener('click',()=>{ MODE=b.dataset.mode; CHOSEN=null; refresh(); }));
+    const wi=el.querySelector('#skyWhen'); wi.addEventListener('change',()=>{ const t=new Date(wi.value); if(!isNaN(t)){ MODE='chosen'; CHOSEN=t.getTime(); refresh(); } });
+    el.querySelector('#skyTable').addEventListener('toggle',e=>{ tableOpen=e.target.open; });
+    el.querySelectorAll('[data-pop]').forEach(g=>{ const o=()=>openPop(g); g.addEventListener('click',o); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o(); } }); });
+    el.querySelectorAll('.pl-btn[data-k]').forEach(g=>{ const show=()=>{ const p=data.planets.find(q=>q.k==g.dataset.k);
+      document.getElementById('skyInfo').innerHTML=`<b>${p.k} · ${esc(p.name)}</b> ${p.retro?'<span class="mv-r">◀ 逆行</span>':'<span class="mv-d">顺行 ▶</span>'} · ${SIGN[p.sign][0]} (${SIGN[p.sign][1]}) ${p.deg} · ${esc(p.nak)} pada ${p.pada}（主星 ${p.nakLord} ${PL[p.nakLord][0]}） · 宫位 ${p.house}（对宫：宫位 ${((p.house+5)%12)+1}): ${HOUSE[p.house]}${inOph(p.lon)?' · <span style="color:#40C8BE">位于⛎&#xFE0E; 蛇夫座所在的天区</span>':''}`; };
+      g.addEventListener('click',show); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(); } }); });
+  }
+  function whenLabel(){ const d=data.date, t=d.toLocaleTimeString('zh-CN',{hour:'numeric',minute:'2-digit'}), ds=d.toLocaleDateString('zh-CN',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+    return MODE==='now'?`现在，${t}, ${ds}`:MODE==='midnight'?`今天 00:00，${ds}`:`${t}, ${ds}`; }
+  let POP=null, docBound=false, tableOpen=false;
+  function refresh(){ data=momentNow(); render(); }
+  // live: while showing "now", move the planets on every minute (paused while a note is open or the tab is hidden)
+  setInterval(()=>{ if(MODE==='now' && !document.hidden && (!POP||POP.hidden) && !document.activeElement?.closest?.('#todaySky .sky-ctrl')) refresh(); },60000);
+  function summaryText(){ return `天空 ${MODE==='now'?'此刻':'at '+whenLabel()}（恒星黄道，Lahiri；上升点地点：${PLACE.name} ${SIGN[data.ascSign][0]}): `+data.planets.map(p=>`${p.name} ${p.retro?'（逆行） ':''}in ${SIGN[p.sign][0]} ${p.deg}${inOph(p.lon)?'（位于蛇夫座的天区）':''}, ${p.nak} pada ${p.pada}，宫位 ${p.house}`).join('; ')+'.'; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
+  return {get data(){ return data; }, compute, summaryText, render, refresh};
+})();
+</script>
+</div>
+<footer>NumberSaySo 解读是供您反思与成长的指引。如需完整的个人解读，请预约 SharanJi 的咨询。</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const D={"1": {"st": "有能力的领导者，创新，独立，有影响力，善于发起改变，自主，有抱负，天生（本性）外向，富有魅力，性格温暖，体贴，乐善好施，慷慨，乐于助人，喜欢维持社交和谐，喜欢给予和接受赞美，以成就为导向，证明自我价值，有礼貌，正直，人际交往能力强，适应力强，理想主义者，善于经营人际关系，偏向动觉，以研究为导向，专注，敬业，有承诺，精益求精，渴望获得深入的知识，善于调查，追求用新方法做事，有远见，开路先锋，先驱，可靠，重视个人成长，精致", "ipr": ["理想型：点子很多的人", "叛逆者，有远见，富于想象，憧憬一个理想的世界而不是现实的世界", "您追求完美，想让世界变得更好。", "您倾向于追求更高的目标和理想，尽管别人可能觉得您不切实际、脱离现实", "非常依靠数据的智慧", "强烈的正义感与是非观"], "buy": ["喜欢购买房产用于长期自住", "在同一个地方住很久", "终身寿险计划", "提供细节、来历，关于产品、房产、营养的一切", "想知道它是怎么来的，怎么发生的"], "learn": "您是动觉型学习者。您通过动手做、亲身参与行动和实际过程来学得最好。在课堂上，您可能被看作学得慢的人。问题不在您，而在于教学方式与您的学习风格不一致。一般来说，1号的人最好把自己放在可以亲身参与的学习环境中，特别是参与过程和操作工具。机器人课、雕塑，以及任何需要手巧和亲自动手的活动都最适合您。", "comp": {"1": "生命灵数1和1的人以富有挑战性的目标、专注自我和天生的领导才能为特点。他们有冲劲，掌控局面，一心求胜，在生活的各个方面都是行动派。两个生命灵数1的人在一起时，共同的特质可能带来强大而充满活力的伙伴关系，也可能导致冲突和竞争。", "3": "生命灵数1和3的人有很强的契合度，根植于他们的创造力、抱负和自信。1号的特点是有出色的点子，3号则带来魅力和吸引力，把这些点子提升到新的层次。他们之间是一种创意的协同：3号的表达天赋与1号的冲劲、独创性和创造力相辅相成。", "5": "生命灵数1和5的人都热爱自由、冒险和独创。两种性格都在多变中茁壮成长，喜欢探索新的可能。1号和5号的关系有可能充满刺激、惊喜，以及持续的乐趣和冒险。", "6": "生命灵数1和6无疑充满活力，但在恋爱关系中可能具有挑战性。生命灵数1的人以独立、果断和追求成功著称。他们常常是行动派，可能与6号和谐、善于照顾人的本性发生冲突。", "7": "生命灵数1和7的人各有鲜明的特质，在关系中既能带来和谐，也会带来挑战。1号的人以行动为导向，外向，是天生的领导者。他们渴望成功，果断，常常想掌控局面。", "9": "生命灵数1和9被形容为美丽而独特的连结：1代表开始，9代表结束，象征着这两条生命之路和谐地走到一起。两个数字都有灵性倾向，与本源直接相连。生命灵数9的人非常有智慧，富有同情心和同理心，拥有所有数字的能量。"}}, "2": {"st": "出色的沟通者，口才天赋，能言善道，雄辩，说话有说服力，圆融，嘴甜，出色的演讲者，辩论者，谈判者，公众演说家，强有力的演说家，说话直接，表达果断，外向，善于交际，心软，有同情心，令人信服，务实，善于讲故事，擅长销售，有社会意识，出色的服务提供者，女性非常有女人味，真诚的演说者，坦率诚实，感性，足智多谋，在谈话中占主导，言语有影响力，渴望关注，天生（本性）外向，富于想象，有娱乐性", "ipr": ["IPR（258）：务实型 - 眼见为实。", "您有条理、有结构、务实且以目标为导向。", "您为人直接，依靠事实和逻辑。", "您根据具体情况采取行动，而不是依据", "抽象的想法和死板的理论。", "用事实和逻辑来辩论。"], "buy": ["投资房产以获得租金回报。", "短期储蓄保险计划 - 要看得到回报", "短期投资，佣金。"], "learn": "您是偏重味觉的人，倾向于动觉型学习风格。您通过说话和亲身参与活动学得最好。如果有机会背诵或参与讨论，您会学得更好。一般来说，2号的孩子应该有机会发言、做口头报告、参加辩论或有讲故事的舞台。您可以对着录音机说话来记录所学，这种输出方式能有效加强记忆。此外，味觉对您有很强的刺激作用。", "comp": {"1": "生命灵数2和1的能量形成对比，体现了最基本的阴阳关系。1号的人非常注重行动和目标，表现出果断独立的性格。而2号的人则偏向被动和照顾他人的一面，寻求支持和相互依靠。", "3": "生命灵数2和3的人可以形成和谐互补的关系。3号的特点是创造力、魅力和吸引力，而2号天生被3号的创意事业所吸引。2号的直觉成为3号自发性的支持力量，形成充满活力的伙伴关系。", "5": "生命灵数2和5可能因本质上的差异而遇到挑战。生命灵数5的人爱冒险、追求变化，在冒险活动中如鱼得水。然而，他们的放纵和轻浮可能让生命灵数2的人反感。", "7": "生命灵数2和7因共同热爱神秘学、玄学和通灵能力而有深刻的连结。两人都天生喜欢学习新事物、探索哲学，深入许多人不愿公开谈论的灵性领域。他们的对话充满深度，探讨宗教、灵魂和灵媒等话题。", "9": "生命灵数2和9是和谐的组合，因为两人都无私、富有同情心，爱得深沉。这种组合几乎没有摩擦，建立在相互理解和共同价值观之上。两条生命之路都与灵性领域有着紧密的连结。"}}, "3": {"st": "外向……在社交上内向。您倾向于寻求社交的刺激和与他人互动的机会。在团体中，您的肢体表达可能更丰富，话多，也敢于表达自己。您从社交互动中获得能量，与他人交谈和讨论想法会给您灵感和兴奋。优势", "ipr": ["IPR（369）现实型 - 两全其美", "您喜欢依靠事实和过去的事件，崇尚现实。", "而不是靠充满希望的感觉和愿望来预测未来。", "您传达的是现实，而不是远景式的想法。", "不让别人表达梦想或无形的东西。"], "buy": ["短期投资房产，目的是再投资。", "短期储蓄保险计划，要看得到回报，再投资股票和外汇。", "依靠事实。简短明快，不讲长故事。"], "learn": "您是听觉型学习者。您善于听讲，能记住听到的内容。不过，教学必须生动有趣，才能抓住并保持您的注意力。虽然您很会听，但您很难忍受单调乏味的讲话和课程。一旦如此，您会很快失去兴趣。老师可能会认为您注意力不集中。但要知道，如果教学冗长、缓慢、重复，老师抓不住您的注意力并不是您的错。", "comp": {"1": "生命灵数3和1有着充满活力的连结，使他们的伙伴关系可能既精彩又成功。1号充满创新点子和天生的领导能力。而3号带来魅力和创造力，把伙伴关系提升到新的高度。", "3": "生命灵数3和3的人天生喜爱创意、欢乐和聚光灯。两人都外向开朗，在社交场合如鱼得水，珍惜创造难忘回忆的艺术。在事业、感情和友谊等各个方面，他们的活力相辅相成，形成和谐而充满生气的连结。", "4": "生命灵数3和4因核心特质的本质差异而是具有挑战性的组合。生命灵数4的人有条理、有结构，注重稳定。他们勤奋地打基础，非常重视财务安全，并为后代留下传承。", "5": "生命灵数3和5都富有魅力、爱冒险、聪明，表面上很合得来。两人都是出色的沟通者，很容易一起参与精彩的活动、环游世界、创造难忘的经历。然而在情感方面，3号和5号都倾向于停留在表面。", "6": "生命灵数3和6很有可能建立美好而充满爱的关系，无论是朋友、恋人还是事业伙伴。6号的人充满爱心、有创造力、追求和谐。他们在家庭中如鱼得水，以照顾家和家人为乐。", "7": "生命灵数3和7的人各有鲜明特质，视情况可能互补，也可能冲突。3号的人以机智、创造力和表达天赋为特点，用魅力吸引他人。他们合群外向，充沛的精力可能让7号感到疲惫。", "8": "生命灵数3和8的人具有互补的特质，可以形成兴旺的事业关系。两人都富有魅力且自信，3号的创造力与8号的冲劲和抱负完美融合。这种组合形成一个充满活力的团队，能在商业世界取得成功。", "9": "生命灵数3和9的人可以在个人关系和事业合作中形成充满活力和创意的伙伴关系。3号被形容为社交蝴蝶，富有魅力和创意。9号同样善于表达，富有魅力和创意。"}}, "4": {"st": "优势", "ipr": ["理想型：点子很多的人", "叛逆者，有远见，富于想象，憧憬一个理想的世界而不是现实的世界", "您追求完美，想让世界变得更好。", "您倾向于追求更高的目标和理想，尽管别人可能觉得您不切实际、脱离现实", "非常依靠数据的智慧", "强烈的正义感与是非观"], "buy": ["喜欢购买房产用于长期自住", "在同一个地方住很久", "终身寿险计划", "提供细节、来历，关于产品、房产、营养的一切", "想知道它是怎么来的，怎么发生的"], "learn": "您一般偏重视觉。您喜欢文字，所以喜欢阅读。因此，您常被认为是学业上的好学生。不过，重要的是给自己设定目标，或把自己放在能应用知识的环境中，这样您才不会成为只有书本知识的抽象学习者。您很喜欢经常阅读，而且大多选择纸质书而不是电子设备。这是因为4号与木元素相关，所以您特别喜欢把书捧在手里。", "comp": {"3": "生命灵数4和3的人各有鲜明特点，既能互补也会互相挑战。3号被形容为开阔、灵活、多变，带着无忧无虑的气质。他们拥抱生活，专注于创作艺术和回忆，享受当下。", "5": "生命灵数4和5在根本性格上差异很大，在契合度方面既有挑战也有机会。5号的人是追求自由的人，适应力强，爱冒险。他们觉得承诺很难，在变化和流动中如鱼得水。", "7": "生命灵数4和7可以建立和谐平衡的伙伴关系，架起物质与灵性世界之间的桥梁。7号的人重思考，与灵性相通，寻求揭开生命的奥秘。而4号的人务实、脚踏实地，专注于在物质世界中打下稳固的基础。", "9": "生命灵数4和9为关系带来各自的特质，契合度取决于他们能否欣赏并向对方学习。9号的人有灵性倾向，自由奔放，热衷于提升人类。他们拥有从丰富经历中积累的智慧，是出色的老师。"}}, "5": {"st": "建设者，开发者，「修理」能手，多任务能手，善于即兴发挥，变色龙（能扮演许多不同角色），适应力强，足智多谋，可能进行广泛的研究，循序渐进，持续改进，爱冒险，自由，自主，探索与实验，经常寻求新奇，想要多样性，喜欢旅行，逆主流而行，不遵循社会惯例，不随大流，坚定，坚持，脚踏实地，坚韧，有原则，孝顺，传统，嗅觉灵敏，敢于冒高风险，务实主义者，眼见为实，消息灵通，内外向兼具。", "ipr": ["IPR（258）：务实型 - 眼见为实。", "您有条理、有结构、务实且以目标为导向。", "您为人直接，依靠事实和逻辑。", "您根据具体情况采取行动，而不是依据抽象的想法和死板的理论。", "用事实和逻辑来辩论。"], "buy": ["投资房产以获得租金回报。", "短期储蓄保险计划 - 要看得到回报", "短期投资，佣金。"], "learn": "您是动觉型学习者。您喜欢亲身参与做事的过程来巩固所学。您的嗅觉也很灵敏。您可以借助香气来学习，比如点精油或使用香薰机，这对您的学习过程很有帮助。您不是那种在被动学习环境中专心坐着的人。您喜欢参与其中，接触各种各样的科目。", "comp": {"1": "生命灵数5和1的关系有着令人心动的契合度。1号的人以热爱自由、冒险精神和外向性格著称。他们在多变中茁壮成长，富有创新、创意和勇气。", "2": "生命灵数5和2可能是冒险与挑战交织的有趣组合。5号的人以爱冒险、多变著称，乐于冒险。然而，他们有时会被看作放纵自己，这对更无私、更会照顾人的2号来说可能是个挑战。", "3": "生命灵数5和3有许多共同特质，是令人兴奋、充满活力的一对。两人都富有魅力、爱冒险、聪明，思维活跃，喜欢精彩的对话。他们热爱探索，享受充实的生活。", "4": "生命灵数5和4的人各有鲜明特点，可能互补也可能冲突，取决于他们能否理解并欣赏彼此的差异。5号是自由奔放的追寻者，热爱冒险，但可能觉得承诺很难。他们往往富有魅力、爱冒险，在随性和变化中如鱼得水。", "6": "生命灵数5和6的人在生活方式上有明显差异，契合度需要细腻的平衡。生命灵数6以家庭为重，充满爱心，善于照顾人。他们倾向于在二十出头就安定下来组建家庭，重视稳定和承诺。", "7": "生命灵数5和7通过智力和对知识的热爱而相连。5号富有魅力、思维开阔，会吸引重视智慧和哲学的7号。不过，由于两人社交倾向不同，可能会出现挑战。", "8": "生命灵数5和8的人各有鲜明特点，可能互补也可能冲突。生命灵数8的人有冲劲、有威严、有条理，是重视掌控、脚踏实地的领导者。而生命灵数5的人追求自由，讨厌被束缚，常常显得散漫轻浮。", "9": "生命灵数5和9的人关系和谐，深深欣赏彼此的特质。两人都被认为是多才多艺的老灵魂，5号对9号的智慧和直觉的欣赏为他们的关系打下坚实基础。5号以进步、有吸引力和热情著称，这些特质与9号对生活的热忱和激情非常契合。"}}, "6": {"st": "重视金钱，以家庭为重，理财，安全，稳定，舒适，照顾者，保护者，供养者，养育者，拯救者，乐于助人，支持他人，外表出众，举止得体，有同情心，富有同情心，敏感，慷慨，友善，亲切，善良，保守，传统，重视社交和谐，富有魅力，有影响力，人际交往能力强，善于经营人际关系，现实主义者，正直，虔诚，善待下属，天生（本性）内向，以家庭为中心，充满爱心，支持他人。", "ipr": ["IPR - 现实型 - 两全其美", "您喜欢依靠事实和过去的事件，崇尚现实。", "而不是靠充满希望的感觉和愿望来预测未来。", "您传达的是现实，而不是远景式的想法。", "不让别人表达梦想或无形的东西。"], "buy": ["短期投资房产，目的是再投资。", "短期储蓄保险计划，要看得到回报，再投资股票和外汇。", "依靠事实。说话简短明快，不讲长故事。"], "learn": "您是动觉型学习者。如果有机会去触摸和感受，您会学得很好。因此，您最好通过能触摸和操作物品的实际活动来学习。小时候，您可能被认为学得慢。这不一定是因为您有学习障碍，更多是因为教学方式与您的学习风格不匹配。您只靠看、读和听，接收效果不太好。您通过感受、亲身参与活动或沉浸在参与式的过程中学得最好。", "comp": {"1": "生命灵数6和1因特质相反而形成有趣的关系。6号在关系中寻求和谐与平衡，希望在付出和接受爱与关注时是平等的伙伴。而1号非常独立，专注自我，不一定擅长妥协。", "3": "生命灵数6和3的人有着爱、创造力与和谐的坚实基础。两人都喜欢艺术表达，能在家里家外的各种项目上有效合作。6号更扎根于家庭，而3号为关系带来自由奔放和外向的性格。", "5": "生命灵数6和5代表能量和生活方式截然不同的人。5号的人爱冒险、积极进取、多才多艺。他们自由奔放，在各种体验中寻找乐趣，可能被看作不可靠、反复无常、容易上瘾。", "7": "生命灵数6和7是有挑战但可能很丰富的组合。6号的人以家庭为重，非常重视爱、关怀和为他人服务。相反，7号的人独立、好奇、富有哲思、喜欢沉思，家庭不是他们的首要考虑。", "8": "生命灵数6和8在许多方面似乎相辅相成，为成功的伙伴关系打下坚实基础。8号的人可靠、有冲劲、自我激励，与1号有相似之处。两人都专注于获得丰盛和财务成功，以努力工作来实现目标。", "9": "生命灵数6和9的组合是和谐且深深令人满足的关系。两人都有很强的直觉、智慧和服务他人的愿望。他们慷慨、富有同情心、有创造力，让他们的连结充满爱与理解。"}}, "7": {"st": "合群，迷人，富有魅力，温暖，热情好客，善于交际，友善，人脉广，善于排解纠纷，善于解决问题，圆融的创业者，敢于发声，天生（本性）内向，理想主义者，偏重味觉，味觉灵敏，出色的销售员，擅长转介绍生意，不歧视他人，社会意识强，以服务为导向，多任务能手，善于建立人际连结，心思多变，有灵性，理想主义者，温和，不具攻击性。", "ipr": ["理想型：点子很多的创新者。", "富有魅力，总是带头。", "与宇宙的直觉相连。", "理想主义者，喜欢重新发明轮子、争当第一。领导者，善于表现，外向，人际交往能力强。", "点子很多的人", "叛逆者，有远见，富于想象，憧憬一个理想的世界而不是现实的世界。"], "buy": ["喜欢购买房产用于长期自住，往往在同一个地方住很久。", "更喜欢终身保单、意外险、住院险和旅游险。", "喜欢请客吃饭 - 乐于看到别人吃得开心。总是在付出"], "learn": "您是动觉型学习者。因此，如果有机会亲身参与学习过程，比如角色扮演或动手完成实际练习、与一群人互动，您会学得很好。如果只是被动听讲，您有时可能被认为学得慢。如果这样，要明白您并没有问题，只是教学方法不适合您的学习风格。此外，您对饮食很敏感，很可能懂得欣赏美食。", "comp": {"1": "生命灵数7和1结合了相反的特质，可以形成充满活力、激发思考的关系。1号的特点是创新、创造力和强烈的独立意识，正踏上自我发现的旅程。相反，7号非常内省、善于分析、富有哲思，是1号自我探索路上的宝贵资源。", "3": "生命灵数7和3代表两个特质鲜明的人，在关系中既有吸引也有挑战。生命灵数3被形容为聪明、机智、有创意，而且极善于用语言表达。他们精力充沛、性格外向，令人着迷，吸引着更内省、更爱沉思的7号。", "4": "生命灵数7和4因特质互补而很有前景。4号的人务实、全面、工作态度认真，而7号的人更倾向于心智和灵性的领域，寻求奥秘的答案。两人一起在物质与形而上之间取得和谐的平衡。", "6": "生命灵数7和6的人在感情和家庭生活上有不同的优先次序和风格。6号深深扎根于家庭，非常重视承诺和家人。他们慷慨、会照顾人、有责任感，在照顾他人特别是家人中获得满足。", "7": "生命灵数7和7的人契合度很高，基于相互理解、相似的兴趣，以及在关系中尊重彼此的空间。两人都喜欢深入研究奥秘和玄学，对神秘与未知有共同的热情。他们热爱学习，能互相教授新事物，这进一步巩固了他们的连结。", "9": "生命灵数7和9的人都有灵性和知性的取向，他们的连结可能深刻而有意义。生命灵数7的人以善于分析、内省和对生命奥秘的浓厚兴趣著称。他们常常追求知识和理解，珍惜独处和内省。"}}, "8": {"st": "有责任感，有韧性，敬业，勤奋，工作狂，坚持不懈，严格认真的纪律执行者，耐力强，信念坚定，对任务投入，偏重听觉，有威严，有始有终，确保交出工作成果，可靠，在压力下表现出色，天生（本性）内向，自我激励，重执行，专注任务，以行动为导向，快速，积极进取，坚定，务实主义者，善于解决问题，爱听音乐，喜欢运动，体格健壮，有组织能力，追求权力和地位，专断，有权威", "ipr": ["IPR（258）：务实型 -（眼见为实）", "您有条理、有结构、务实且以目标为导向。", "您为人直接，依靠事实和逻辑。", "您根据具体情况采取行动，而不是依据抽象的想法和死板的理论。", "用事实和逻辑来辩论。", "想说服他们，就做给他们看。"], "buy": ["投资房产以获得租金回报。", "短期储蓄保险计划 - 要看得到回报", "短期投资，佣金。"], "learn": "您是听觉型学习者。您善于倾听，能有效记住老师说的话。您通过故事学得很好，成年后很可能喜欢听播客，尤其是在工作的时候。在学习环境中，最好给您一些能承担责任的角色。这些角色不一定是领导角色，而是让您有机会发挥影响、帮助交出实际成果的角色。", "comp": {"1": "生命灵数8和1的人可以形成充满活力、强大的伙伴关系，特别是在商业领域。两人都渴望成功、成就和实现目标。他们结合的能量以行动为导向，坚持而强大，是能一起建立王朝、征服世界的强大团队。", "3": "生命灵数8和3的人都富有魅力且自信，在各种社交场合都很有吸引力。两人都有才华和创造力，8号还多了一份抱负。结合在一起，就是在商业事业中大放异彩的强大组合。", "5": "生命灵数8和5的人各有鲜明特点，在生活的各个方面可能互补也可能互相挑战。生命灵数8的人以抱负、决心和对成功的渴望著称。他们常常一心实现目标，对待生活相当有权威感。", "7": "生命灵数8和7的人各有鲜明特点，可能互补也可能冲突，取决于他们的观点和优先次序。生命灵数8的人常被抱负、权力和物质成功所驱动。他们务实、以目标为导向，强烈渴望财务上的丰盛。", "9": "生命灵数8和9的人有某些共同特质，但对生活的态度和优先次序差异很大。生命灵数8非常注重财务成功、权力和成就。这条生命之路的人往往有抱负、务实、以目标为导向，渴望在个人和事业上获得物质财富和成功。"}}, "9": {"st": "有进取心，商业头脑强，有创意，精明，洞察力强，聪明，偏重视觉，终身学习者，喜欢观察，思想开放，看大局的人，善于发现机会，乐观，无忧无虑，非常欣赏视觉美感，现实主义者，利他，天生（本性）内向，乐善好施，博爱，文明，有教养，想造福大众，会照顾人，富有同情心，宽宏大量，乐观开朗，不记仇，热爱大自然，喜欢宠物，享受独处。出色的模仿者（但懂得把原版改得更好），善于利用已经行得通的东西加以调整", "ipr": ["IPR -（369）现实型 -（两全其美）", "您喜欢依靠事实和过去的事件。", "而不是靠充满希望的感觉和愿望来预测未来。", "您传达的是现实，而不是远景式的想法。", "不让别人表达梦想或无形的东西。", "眼见为实。"], "buy": ["短期投资房产，目的是再投资。", "短期储蓄保险计划，要看得到回报，再投资股票和外汇。", "依靠事实。简短明快，不讲长故事。", "花钱非常精打细算、小心谨慎 - 节俭（916）：做计划要有动机", "见面喜欢选对自己更方便的地方。"], "learn": "您是视觉型学习者，通过视觉刺激学得最有效。不过，比起阅读文字，您会觉得通过图片学习更有吸引力。您特别喜欢颜色、图表、图像和思维导图。比起书面文字，您更容易接受图像。您常常非常欣赏具有美感设计和视觉美的物品，比如绘画或创新的产品设计。视觉型学习者的特点：使用图表和插图时，您会理解得更好。", "comp": {"1": "生命灵数9和1是耐人寻味的一对，代表开始与结束以循环的方式走到一起。生命灵数9包含之前所有数字的能量，充满智慧，对世界有深刻的理解。它天生博爱，透过宇宙意识的视角看待事物。", "7": "生命灵数9和7有着深刻的契合，根植于他们直觉敏锐、与灵性相连的本性。两人都深刻理解生命的奥秘，是出色的老师，为意识的集体进化作出贡献。他们共同的目标与人类在地球上持续的觉醒一致。", "9": "生命灵数9和9的人可以形成迷人而和谐的关系，在深层次上深深理解彼此。两人都是老灵魂，可能在前世就相遇过，这带来了很强的灵性连结。他们对神圣、神、灵或宇宙的共同信仰是他们之间纽带的基础，带来安全感和信任。"}}};
+const PAIR={
+"11":"独立而感性。在变化中保持家人之间的紧密联系，并学会该信任谁。",
+"12":"天生的专才，有自己的专长领域。创新者、策略家、领导者和沟通者，受五行护佑。",
+"13":"行动迅速、意志坚定，善于规划。以任务为导向，说到做到。",
+"14":"有系统、有条理的规划者、旅行者和冒险者。障碍会来，努力会有回报。",
+"15":"富有魅力，有原则，财务独立。出色的谈判者，因工作而出行；财富随努力而来。",
+"16":"财务独立，懂得如何找钱。以家庭为重，在意自己的形象。",
+"17":"好运与您同行。天生吸引支持者和投资者；天生的创业者，圈子不断扩大。",
+"18":"非常有责任感，看世界非黑即白。要看透人的表面，避免为别人做担保。",
+"19":"一个人的独角戏：直接、独立、自力更生。善于处理金钱、人际关系和文书。",
+"21":"极其直接，实话实说。说话柔和一些，人们会更愿意追随您。",
+"22":"敢于发声，富有魅力，有创意，心软。容易相信别人，所以要一步步建立信任，说话前先想好。",
+"23":"行动迅速、精力充沛的沟通者，说到做到。",
+"24":"出色的沟通者、规划者和演讲者。控制好压力，协议要落实到书面。",
+"25":"有原则的沟通者，吸引支持者和投资者。清楚地说一次，胜过说很多次。",
+"26":"注重金钱和家庭；对安全感很务实，对自己人很忠诚。",
+"27":"富有魅力的「樱花」组合。吸引支持者、投资者和转介绍；在关系中保持清晰的界限。",
+"28":"天生的销售员：有说服力、独立、令人信服。说话负责任，效果会倍增。",
+"29":"事业心强，善于规划；在需要与人沟通的生意中如鱼得水。",
+"31":"有创意，没耐心，追求知识。智慧在耐心中增长。",
+"32":"说到做到的直接沟通者，有一颗富有哲思、善良、能疗愈的心。",
+"33":"动力十足，感性而有灵性。这里钱来得快去得也快，所以要谨慎投资，照顾好自己的心。",
+"34":"行动迅速、有进取心的规划者，直率的顾问，吸引支持者和投资者。",
+"35":"热情、快速、难以预料。钱来得快去得也快；冷静的脾气才能守住收获。",
+"36":"投资组合。愿意以敏锐的眼光承担有分寸的风险，结果可能很可观。",
+"37":"独立勤奋，朋友圈变化很快。耐心能保护您的约定。",
+"38":"财务独立，敢于发声，拥有深厚的老灵魂知识。许多挑战在咨询工作中会成为优势。",
+"39":"人生有三大考验，后半生更强更好。短期的商业模式适合您。",
+"41":"有系统、有条理的规划者和旅行者。计划成熟前要保密；努力会有回报。",
+"42":"出色的沟通者、规划者和演讲者。控制好压力，协议要落实到书面。",
+"43":"行动迅速、有进取心的规划者，直率的顾问，吸引支持者和投资者。",
+"44":"非常聪明，好学，规划周全。开始之前要谨慎选择事业伙伴。",
+"45":"专注，以成功为导向，有原则的规划者。以良好的动机做计划；您付出的会三倍回报。",
+"46":"财务独立，富有魅力；吸引投资者和朋友。把钱花在需要上，而不是想要上。",
+"47":"出色的沟通者，有创业的天分。向长辈学习，成为值得信赖的顾问。",
+"48":"忙碌、追求完美的规划者和组织者。平衡工作与家庭，让成功有人分享。",
+"49":"有创意、聪明的商业规划者，总是为成功做计划。多给您爱的人一些时间。",
+"51":"富有魅力，有原则，财务独立。因工作而出行的谈判者；财富随努力而来。",
+"52":"有原则的沟通者，吸引支持者和投资者。清楚地说一次就好。",
+"53":"热情、快速、难以预料。冷静的脾气才能守住收获。",
+"54":"专注、敏锐、懂得人情世故。出色的规划者和人脉经营者，直面挑战。",
+"55":"独立，事业心强，点子很多。一次专注做一件事；后半生更好。",
+"56":"懂得生财，花钱谨慎。只有在协议清楚的情况下才使用别人的资金。",
+"57":"认识许多有钱有影响力的人，带来许多机会。明智地选择人脉。",
+"58":"有原则，有创意，感情深厚。在家中培养和谐。",
+"59":"财务独立，思想传统。保持灵活，成功就会打开。",
+"61":"财务独立；吸引好朋友。天生的顾问，在意外表。",
+"62":"重视金钱，以家庭为重，迷人而有创意。",
+"63":"投资组合。善于发现机会，结果可能很可观。",
+"64":"财务独立，富有魅力；吸引投资者和朋友。用心经营您的人际关系。",
+"65":"机智，善于交际，善于理财和与人相处；天生适合创意事业。",
+"66":"钱像坐过山车一样起伏，许多机会到来。做好尽职调查；成功会在后来成熟。",
+"67":"黄金组合：直接、富有魅力、有创意。人们会为您的规划和建议付钱给您。",
+"68":"有威严、感性的建设者，永不言弃。钱靠努力工作而来；要管理好压力。",
+"69":"冒险者组合。承担您自己有分寸的风险；对的机会会找到您。",
+"71":"有威严的建设者，永不言弃。钱靠努力工作而来；要管理好压力。",
+"72":"富有魅力的「樱花」组合。吸引支持者、追随者和转介绍；保持清晰的界限。",
+"73":"独立勤奋，朋友圈变化很快。",
+"74":"出色的沟通者和创业者；向长辈学习，成为顾问。",
+"75":"许多机会来自您认识的人。明智选择，绝不为人做担保。",
+"76":"黄金组合：人们会给您钱，钱从来不是主要问题。",
+"77":"脚踏实地，富有魅力，运气好；认识各行各业的人。划清界限。",
+"78":"自律有责任感：善于解决麻烦，能同时处理多项任务。您在生意中亲力亲为。",
+"79":"黄金组合：生意来自导师、客户和转介绍。有进取心，富有魅力，运气好。",
+"81":"事业心强的工作狂，总是很忙。保持文书和协议清楚干净。",
+"82":"天生的销售员：有说服力，独立。说话要负责任。",
+"83":"财务独立，敢于发声，拥有老灵魂的知识。",
+"84":"聪明的工作者，能找到做事的新方法。用休息和家庭来平衡压力。",
+"85":"有原则，有创意，感情深厚。在家中培养和谐。",
+"86":"有威严的建设者；钱靠努力工作和永不言弃的态度而来。",
+"87":"黄金百万富翁组合：您经营的是事业本身。学会授权和外包，您做得更少却赚得更多。",
+"88":"有进取心，想要两全其美。经过几次尝试后大多会成功。",
+"89":"强大的黄金千万富翁组合。有责任感，努力会带来许多商机。",
+"91":"一个人的独角戏：独立、自力更生。要看透人的表面。",
+"92":"事业心强，善于规划；适合需要与人沟通的生意。",
+"93":"黄金投资组合：短期商业模式能带来可观的回报。",
+"94":"勇敢、精力充沛、富有创意的规划者。把能量投入到建设中。",
+"95":"财务独立，因工作而出行，属于赢家的圈子。",
+"96":"黄金点金手：对的商机会出现。财富和成功触手可及。",
+"97":"有进取心，富有魅力，运气好；通过支持和转介绍获得成功。",
+"98":"黄金组合：给朋友带来好运。有责任感，有许多兴旺的机会。",
+"99":"有许多致富的商机。保持专注，不要贪心，跟随知识之星。"
+};
+const NUM={
+1:{pl:"Sun",el:"Metal",kw:"领导力、独创性和自我驱动",arch:"理想型创新者",book:"Sun"},
+2:{pl:"Moon",el:"Water",kw:"感受、圆融和直觉",arch:"务实型谈判者",book:"Moon"},
+3:{pl:"Jupiter",el:"Fire",kw:"知识、智慧和行动",arch:"现实型执行者",book:"Jupiter"},
+4:{pl:"Rahu",el:"Wood",kw:"规划、创新和新点子",arch:"理想型策略家",book:"Rahu"},
+5:{pl:"Mercury",el:"Earth",kw:"沟通、发展和方向",arch:"务实型建筑师",book:"Mercury"},
+6:{pl:"Venus",el:"Metal",kw:"爱、美、财富和保护",arch:"现实型守护者",book:"Venus"},
+7:{pl:"Ketu",el:"Water",kw:"灵性、研究和内在的觉知",arch:"理想型灵性者",book:"Ketu"},
+8:{pl:"Saturn",el:"Fire",kw:"纪律、责任和耐力",arch:"务实型统帅",book:"Saturn"},
+9:{pl:"Mars",el:"Wood",kw:"勇气、远见和博爱",arch:"现实型创造者",book:"Mars"}};
+const ELEM={
+Metal:{nums:"1 · 6",sense:"动觉型：感受与触摸",col:"白色、银色和金色",dir:"西方",career:["机械、机器和土木工程","科学与研究","银行、金融和保险","政府、法律和执法","法律、网络安全和交通运输","珠宝和贵金属"]},
+Water:{nums:"2 · 7",sense:"味觉型：味道与说出的话",col:"蓝色和黑色",dir:"北方",career:["外交和网络生意","餐饮，厨师","销售和服务业","数学、货币兑换和外汇","新闻、广播和报道","航运、贸易和旅游","自由职业"]},
+Fire:{nums:"3 · 8",sense:"听觉型：倾听与听觉",col:"红色、橙色和紫色",dir:"南方",career:["化工、燃料、电气和电子","化妆品、销售、品牌和店面","采购、贸易和批发","广告、营销和媒体","电影制作和网红影响力","服务业和人力资源","快餐和热饮"]},
+Wood:{nums:"4 · 9",sense:"视觉型：看与读",col:"green",dir:"东方",career:["医学、心理学、药学和中医","教育：教师、教授、图书馆","咨询和分析","作家、艺术家、室内和时装设计","木工、家具和园艺","行政和出版"]},
+Earth:{nums:"5",sense:"嗅觉型：气味与方向感",col:"黄色和棕色",dir:"中央",career:["会计和商业","建筑、承包和房地产开发","风水和数字命理学","宝石、陶艺和园艺","慈善工作"]}};
+const CTRL={Wood:"Earth",Earth:"Water",Water:"Fire",Fire:"Metal",Metal:"Wood"};
+const FEED={Fire:"Wood",Earth:"Fire",Metal:"Earth",Water:"Metal",Wood:"Water"};
+const GOLDSET=new Set(["12","27","72","36","63","45","54","79","87","89","93","96","99"]);
+const CHAK=[
+{k:"SAH",nm:"Sahasrara（顶轮）",en:"顶轮",th:"与神性的连结，以及您更高的目标",c:"#ffffff"},
+{k:"H7",nm:"Ajna（眉心轮）",en:"眉心轮",th:"直觉与内在的洞见",c:"#6A3FB0"},
+{k:"H1",nm:"Vishuddha（喉轮）",en:"喉轮",th:"真理与自我表达",c:"#3b82f6"},
+{k:"H6",nm:"Anahata（心轮）",en:"心轮",th:"爱、慈悲与平衡",c:"#22c55e"},
+{k:"H5",nm:"Manipura（太阳神经丛轮）",en:"太阳神经丛轮",th:"意志力与自信",c:"#facc15"},
+{k:"R",nm:"Swadhisthana（脐轮）",en:"脐轮",th:"创造力、喜悦与人际关系",c:"#f97316"},
+{k:"H2",nm:"Muladhara（海底轮）",en:"海底轮",th:"扎根、安全感与身体",c:"#ef4444"}];
+
+
+
+
+/* ---- deeper reading settings: fill these in when ready ---- */
+const DEEP={price:"",payUrl:"",calUrl:"",minutes:5};
+const WELCOME="欢迎您，亲爱的旅人，来到宇宙知识的殿堂，开启您个人的量子路线图。";
+const DELIV={
+1:{hook:"您从来不是为了跟随众人 - 您生来就是要引领众人。数字1带着战车之王的频率：大胆、独创，永远争先。您的故事从顶峰开始。去拥有它。",acc:"#f2b84b",tint:"#3a2a12",tone:"bold, direct and regal",voice:"buttery",rate:1.0,look:"Black coat with gold accents, standing power shot at sunrise over the Ganga"},
+2:{hook:"您能感受到别人错过的东西 - 这份敏感从来不是您的弱点，而是您的天赋。数字2带着王后的频率：直觉敏锐、圆融、安静而有吸引力。学会引领那些您早已打动的人。",acc:"#9cc3f0",tint:"#14243f",tone:"gentle, soft and unhurried",voice:"airy",rate:.9,look:"Soft linen and red scarf, seated by the river at moonrise, listening"},
+3:{hook:"每个人都来找您要答案 - 您有没有问过自己为什么？数字3带着上师的频率：开阔、睿智、有说服力的吸引力。您的智慧从来不是偶然。",acc:"#f0a3b5",tint:"#3a1a26",tone:"warm, wise and teacherly",voice:"rounded",rate:.95,look:"Library of books, explaining with open hands"},
+4:{hook:"您能看见别人看不见的系统 - 在众人眼中的一片混乱之下的那张网格。数字4带着建筑师的频率：有远见、一丝不苟、安静地革新。终于看清整个设计吧。",acc:"#9fd0a8",tint:"#14301f",tone:"precise, strategic and a little mysterious",voice:"glassy",rate:.95,look:"Modern study with plans spread out, city lights behind, writing"},
+5:{hook:"您天生就是要行动的 - 思绪飞快，双手忙碌，在别人还没开始之前已经领先三步。数字5带着机智与灵活应变的频率。您的下一章节奏很快。现在就开始吧。",acc:"#e9c27a",tint:"#33270f",tone:"quick, witty and energetic",voice:"glassy",rate:1.08,look:"Travel scene by the jeep, walking shot, relaxed and on the move"},
+6:{hook:"您是每个人都依靠的人 - 可是轮到您跌倒时，谁来扶住您？数字6带着守护者的频率：善于照顾、自律、安静而有力量。您用一生在付出。这一次是属于您的。",acc:"#f3b28a",tint:"#3a2216",tone:"warm, caring and reassuring",voice:"rounded",rate:.92,look:"Riverside garden café, warm smile, rudraksha and copper bangle"},
+7:{hook:"有些真理无法被教导 - 它们必须先被感受到，很久以后才能被解释。数字7带着追寻者的频率：直觉敏锐、内敛、充满智慧。您的内在世界终于找到了地图。",acc:"#8fb0ff",tint:"#0f1a3d",tone:"calm, spacious and spiritual, with pauses",voice:"airy",rate:.85,look:"Himalayan stillness, seated meditation, eyes closed then opening"},
+8:{hook:"您建立的一切都来之不易 - 而在这条路上，这恰恰成了意义所在。数字8带着统帅的频率：自律、坚持不懈，为长远而生。您的帝国值得拥有它的蓝图。",acc:"#c3a3f0",tint:"#24163d",tone:"steady, grounded and authoritative",voice:"buttery",rate:.9,look:"Ancient temple stones, black coat, calm stillness"},
+9:{hook:"当所有人都从前线退后时，您是留下来的那一个。数字9带着创造者的频率：无畏、有谋略，生来就要完成别人只是开始的事。您的故事让圆圈圆满。去拥有它。",acc:"#9bd38a",tint:"#16301a",tone:"courageous, motivating and fiery",voice:"buttery",rate:1.02,look:"Mountain trail with backpack, pointing to make a point"}};
+function applyDelivery(r){
+  const d=DELIV[r],root=document.documentElement.style;
+  root.setProperty("--gold",d.acc);root.setProperty("--line",d.acc+"40");
+  document.body.style.background=`radial-gradient(ellipse at 30% 0%, ${d.tint} 0%, #0d0f24 60%) fixed, #0d0f24`;
+}
+
+const BOOKS={},WORDS=["一","二","三","四","五","六","七","八","九"];
+function fmt(t){
+  return '<div class="tx">'+String(t).split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>/^•/.test(l)?`<p>• ${esc(l.replace(/^•\s*/,""))}</p>`:`<p>${esc(l)}</p>`).join("")+'</div>';
+}
+function firstWords(t,n){const w=String(t).replace(/\s+/g," ").split(" ");return w.slice(0,n).join(" ")+(w.length>n?"…":"")}
+function bookSec(key,open){
+  const B=BOOKS[G&&G.R];if(!B)return '<p class="note">正在打开您的书…</p>';const c=B[key];if(!c)return "";
+  const body=c.teach||c.story;
+  return `<details class="book"${open?" open":""}><summary>书中原文（英文） · ${esc(c.title)}</summary>${c.teach&&c.story?`<p class="story">${esc(firstWords(c.story,60))}</p>`:""}${fmt(body)}<p><a class="btn" target="_top" href="/zh/books/${G.R}" onclick="lcPost('buy_book',{number:G.R})">获取我的书</a></p></details>`;
+}
+function bookSpeak(key,n=170){return "";const B=BOOKS[G&&G.R];if(!B||!B[key])return "";return " From your book: "+firstWords((B[key].teach||B[key].story).replace(/•/g,""),n)}
+async function loadBook(r){
+  if(BOOKS[r])return;
+  try{const res=await fetch("books/"+r+".json");if(!res.ok)throw 0;BOOKS[r]=await res.json();if(G&&G.R===r){const keep=cur;buildCH();cur=Math.min(keep,CH.length-1);chipsRender();render()}}
+  catch(e){BOOKS[r]=null}
+}
+
+
+
+function red(n){n=Math.abs(n);while(n>9)n=String(n).split("").reduce((a,b)=>a+ +b,0);return n===0?5:n}
+function dsum(s){return String(s).split("").reduce((a,b)=>a+ +b,0)}
+function matrix(d,m,y){
+  const dd=String(d).padStart(2,"0"),mm=String(m).padStart(2,"0"),yy=String(y).padStart(4,"0");
+  const L=red(dsum(dd)),M=red(dsum(mm)),N=red(dsum(yy.slice(0,2))),O=red(dsum(yy.slice(2)));
+  return build(L,M,N,O,red(dsum(mm)+dsum(yy.slice(0,2))));
+}
+function build(L,M,N,O,h7){
+  const P=red(L+M),Q=red(N+O),R=red(P+Q),S=red(L+P),T=red(M+P),U=red(N+Q),V=red(O+Q),A=red(S+T),B=red(U+V),
+  W=red(Q+R),X=red(P+R),C=red(W+X),Y=red(X+C),Z=red(W+C),F=red(Y+Z);
+  const H7=h7,H1=red(2*H7),H2=red(L+O+R),H3=red(L+M+P),H4=red(N+O+Q),H5=red(P+Q+R),H6=red(M+N+P+Q);
+  const SAH=red(H2+R+H5+H6+H1+H7+W+X+C+Y+Z+F);
+  return {L,M,N,O,P,Q,R,S,T,U,V,A,B,W,X,C,Y,Z,F,H1,H2,H3,H4,H5,H6,H7,SAH};
+}
+const ELN={1:"Metal",6:"Metal",2:"Water",7:"Water",3:"Fire",8:"Fire",4:"Wood",9:"Wood",5:"Earth"};
+function stars(g){
+  let s=0,why=[];const isG=(a,b)=>GOLDSET.has(""+a+b);
+  if(isG(g.S,g.T)){s++;why.push("黄金挑战组合 "+g.S+g.T)}
+  if(isG(g.U,g.V)){s++;why.push("黄金优势组合 "+g.U+g.V)}
+  if(isG(g.Y,g.Z)){s++;why.push("黄金成功密码 "+g.Y+g.Z+"9")}
+  const inner=[g.L,g.M,g.N,g.O,g.P,g.Q,g.R,g.H1,g.H2,g.H3,g.H4,g.H5,g.H6,g.H7];
+  [6,7,9].forEach(n=>{if(inner.includes(n)){s++;why.push(n+" present")}});
+  if(isG(g.P,g.Q)){s+=.5;why.push("黄金个性组合 "+g.P+g.Q)}
+  const els=new Set([g.W,g.X,g.C,g.Y,g.Z].map(n=>ELN[n]));
+  if(els.size===5){s+=.5;why.push("您的命运圆圈中五行俱全")}
+  return {s,why};
+}
+function today(g){
+  const t=new Date(),td=matrix(t.getDate(),t.getMonth()+1,t.getFullYear());
+  return build(red(g.L+td.L),red(g.M+td.M),red(g.N+td.N),red(g.O+td.O),red(g.H7+td.H7));
+}
+function slot(){const h=new Date().getHours();return h<4?"P":h<8?"Q":h<10?"S":h<12?"T":h<14?"U":h<16?"V":h<20?"W":"X"}
+const SLOTNAME={P:"午夜到凌晨4点",Q:"凌晨4点到早上8点",S:"早上8点到10点",T:"上午10点到中午",U:"中午到下午2点",V:"下午2点到4点",W:"下午4点到晚上8点",X:"晚上8点到午夜"};
+
+/* ---------- matrix drawing ---------- */
+const POS={L:[108,68],M:[156,68],N:[244,68],O:[292,68],P:[170,140],Q:[230,140],S:[72,222],T:[118,222],R:[200,212],U:[282,222],V:[328,222],W:[165,296],X:[235,296],Y:[165,440],Z:[235,440]};
+const BOX={A:[22,222],B:[378,222],C:[200,368],F:[200,512]};
+const CPOS={SAH:[200,-20],H7:[200,12],H1:[200,42],H6:[200,104],H5:[200,172],H2:[200,254],H3:[72,104],H4:[328,104]};
+const YIN=new Set(["L","M","P","S","T","A"]);
+function svgMatrix(g,lit){
+  const on=k=>!lit||lit.includes(k);let s="",i=0;
+  const cl=(k)=>"ball float"+(on(k)?(lit?" lit":""):" dim");
+  for(const [k,[x,y]] of Object.entries(POS)){
+    const r=k==="R"?25:18,fill=k==="R"?"#f97316":"#1a1f48",tc=k==="R"?"#1b1630":(YIN.has(k)?"var(--rose)":"var(--gold)");
+    s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="${k==='R'?22:17}" fill="${tc}">${g[k]}</text></g>`;
+  }
+  for(const [k,[x,y]] of Object.entries(BOX)){
+    const v=k==="F"?g.F:g[k],tc=YIN.has(k)?"var(--rose)":"var(--gold)";
+    s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><rect x="${x-16}" y="${y-16}" width="32" height="32" rx="4" fill="#1a1f48" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="17" fill="${tc}">${v}</text></g>`;
+  }
+  for(const [k,[x,y]] of Object.entries(CPOS)){
+    const c=k==="H3"||k==="H4"?"#9fd3ff":CHAK.find(c=>c.k===k).c,dark=(k==="SAH"||k==="H5"||k==="H3"||k==="H4");
+    s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><circle cx="${x}" cy="${y}" r="11" fill="${c}" opacity=".95"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${dark?"#1b1630":"#fff"}">${g[k]}</text></g>`;
+  }
+  s+=`<text x="72" y="84" text-anchor="middle" font-size="9" fill="var(--muted)">母亲</text><text x="328" y="84" text-anchor="middle" font-size="9" fill="var(--muted)">父亲</text>`;
+  document.getElementById("matrix").innerHTML=s;
+}
+
+/* ---------- reading chapters ---------- */
+let G=null,NAME="",CH=[],cur=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pairRow(lbl,a,b,age){
+  const k=""+a+b,gold=GOLDSET.has(k);
+  return {h:`<div class="pair"><div class="num">${a}${b}</div><div><h3>${lbl}${gold?'<span class="tag">黄金</span>':""}</h3><p class="note">${age}</p><p>${esc(PAIR[k]||"")}</p></div></div>`,t:`${lbl}, ${a} ${b}${gold?"，黄金组合":""}. ${PAIR[k]||""}`};
+}
+function chapters(g){
+  const R=g.R,d=D[R],a=NUM[R],el=ELEM[a.el],nm=NAME?NAME+", ":"";
+  const st=stars(g),td=today(g),ts=stars(td),sl=slot();
+  const starStr=n=>"★".repeat(Math.floor(n))+(n%1?"½":"")+"☆".repeat(7-Math.ceil(n));
+  const out=[];
+  const DV=DELIV[R];
+  out.push({id:"welcome",t:"欢迎",lit:null,h:`<p class="eyebrow">${WELCOME}</p><h2>${NAME?esc(NAME)+"的":"您的"}蓝图</h2><p class="story" style="font-size:1.05rem">${esc(DV.hook)}</p><p>这些漂浮的圆圈就是展开的您的出生日期。最上面四个是您的命运数字。下面每两个相加得出下一个圆圈，直到一切汇聚到最后两个圆圈和底部的9。中间那排彩色的点是您的七个脉轮，从红色的海底轮到白色的顶轮。两侧两个浅蓝色的点代表您母亲和父亲的传承。</p><p>您的命运数字是 <b>${g.L} ${g.M} ${g.N} ${g.O}</b>，您的核心数字是 <b>${R}</b>。</p><p class="note">按「播放」聆听每一章，或按「下一页」继续。</p>`,
+    s:`${WELCOME} ${DV.hook} 这些漂浮的圆圈就是展开的您的出生日期。您的命运数字是 ${g.L}, ${g.M}, ${g.N} 和 ${g.O}，您的核心数字是 ${R}。这些彩色的点是您的七个脉轮，从海底轮到顶轮。让我们一起走一遍。`});
+  const B=BOOKS[R];
+  out.push({id:"book1",t:"您的书",lit:["R"],h:`<p class="eyebrow">您的书 · 九本中的第${WORDS[R-1]}本</p><div class="bookhead"><img src="img/book${R}.jpg" alt="The Numbers Say So（数字会说话）封面，第${R}册：${a.arch}"><div><h2>${a.arch}</h2><p><b>Harvesting the Light（收获光明）</b>：Suryaloka 编年史，以及 ${a.book.toUpperCase()} ${R} 的宇宙蓝图，作者 Sharan Ji Baba。</p><p><a class="btn primary" target="_top" href="/zh/books/${R}" onclick="lcPost('buy_book',{number:${R}})">购买我的书</a></p>${'<p class="note">这本书目前只有英文版。</p>'}</div></div>`,
+    s:`您的数字 ${R} 有专属于它的一本书：${a.arch}，九本中的第${WORDS[R-1].toLowerCase()}本，主题是${a.book}。`});
+  out.push({id:"archetype",t:"性格",lit:["R"],h:`<p class="eyebrow">第2章 · 行为、个性、性格</p><h2>${R} · ${a.arch}</h2><p><b>${a.pl}</b> · ${a.el} · ${a.kw}。</p><h3>您的优势</h3><p>${esc(d.st)}。</p><h3>您如何思考和决定</h3><ul class="clean">${d.ipr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${bookSec("character",true)}${bookSec("social")}${bookSec("destiny")}`,
+    s:`您的核心数字是 ${R}, ${a.arch}，主星是${a.pl}，元素是${a.el}。它带来${a.kw}。您的优势：${d.st.split(/[,，、]/).slice(0,10).join("、")}. ${d.ipr.slice(0,3).map(x=>x.replace(/[.\s]+$/,"")).join(". ")}.`+bookSpeak("character")});
+  const lm=pairRow("行为",g.L,g.M,"0到9岁 · 您如何起步"),no=pairRow("行为",g.N,g.O,"0到9岁 · 您身边的家庭氛围"),pq=pairRow("个性",g.P,g.Q,"18到27岁 · 您会成为怎样的人");
+  out.push({id:"early",t:"早年人生",lit:["L","M","N","O","P","Q"],h:`<p class="eyebrow">第3章 · 按年龄顺序解读九宫格</p><h2>行为与个性</h2>${lm.h}${no.h}${pq.h}<p class="note">您个性的成长领域是 ${g.P}，它的优势是 ${g.Q}.</p>`,s:[lm.t,no.t,pq.t].join(" ")});
+  const stp=pairRow("结果：挑战",g.S,g.T,"45到54岁 · 塑造您的人生功课"),uv=pairRow("结果：优势",g.U,g.V,"54到63岁 · 您与生俱来的优势显现出来");
+  out.push({id:"outcome",t:"结果",lit:["S","T","U","V","A","B"],h:`<p class="eyebrow">第4章 · 一生的结果</p><h2>挑战与优势</h2>${stp.h}${uv.h}`,s:stp.t+" "+uv.t});
+  const wx=pairRow("归宿",g.W,g.X,"63到81岁 · 人生带您去往的地方"),yz=pairRow("命运的成功",g.Y,g.Z,"您一生的成功密码");
+  out.push({id:"destiny",t:"命运",lit:["W","X","C","Y","Z","F"],h:`<p class="eyebrow">第5章 · 归宿与命运</p><h2>您的道路通往何方</h2>${wx.h}${yz.h}<p>您的底部相加为 <b>9</b>，代表圆满：您经历的一切都会化为智慧回到您身上。</p>`,s:wx.t+" "+yz.t+" 您的底部是9，代表圆满。"});
+  const crows=CHAK.slice().reverse().map(c=>{const n=g[c.k];return {h:`<div class="chak"><span class="dot" style="background:${c.c}"></span><b>${c.nm}<br><span class="note">${c.en}</span></b><span class="num">${n}</span><span>${c.th[0].toUpperCase()+c.th.slice(1)}，能量来自${NUM[n].pl}: ${NUM[n].kw}.</span></div>`,t:`${c.en}, ${c.nm}: ${n}, ${NUM[n].pl}，带来${NUM[n].kw}.`}});
+  out.push({id:"chakras",t:"脉轮",lit:["H2","R","H5","H6","H1","H7","SAH","H3","H4"],h:`<p class="eyebrow">第6章 · 脉轮解读，从海底轮到顶轮</p><h2>您的七个能量中心</h2>${crows.map(x=>x.h).join("")}${bookSec("chakras")}<h3 style="margin-top:12px">您的家族传承</h3><p><b>母亲的传承 · ${g.H3}</b>：从母亲这一方，您承载着${NUM[g.H3].kw}。</p><p><b>父亲的传承 · ${g.H4}</b>：从父亲这一方，您承载着${NUM[g.H4].kw}.</p>`,
+    s:"让我们从海底轮到顶轮，一层层走过您的脉轮。"+crows.map(x=>x.t).join(" ")+` 从母亲的传承中，您承载着 ${g.H3}, ${NUM[g.H3].kw}。从父亲的传承中，${g.H4}, ${NUM[g.H4].kw}.`});
+  out.push({id:"learning",t:"学习",lit:["R"],h:`<p class="eyebrow">第7章 · 学习风格与感官</p><h2>${el.sense}</h2><p>${esc(d.learn)}</p>${bookSec("learning")}${bookSec("education")}`,s:`您的主导感官是 ${el.sense}. ${d.learn}`+bookSpeak("learning",90)});
+  const own=a.el,c1=CTRL[own],c2=FEED[own],li=e=>ELEM[e].career.map(x=>`<li>${x}</li>`).join("");
+  out.push({id:"career",t:"事业与财富",lit:["R","Q","U","V"],h:`<p class="eyebrow">第8章 · 教育、事业、投资</p><h2>您的频率在哪里发挥得最好</h2><h3>天然 · ${own} (${ELEM[own].nums}）</h3><p class="note">在这里学习和工作会很顺手。</p><ul class="clean">${li(own)}</ul><h3>首选 · ${c1} (${ELEM[c1].nums})</h3><p class="note">${own} directs ${c1}：您会擅长的新技能。</p><ul class="clean">${li(c1)}</ul><h3>支持 · ${c2} (${ELEM[c2].nums})</h3><p class="note">${c2} feeds ${own}：伙伴和帮助来自这里。</p><ul class="clean">${li(c2)}</ul><h3>您如何投资和购买</h3><ul class="clean">${d.buy.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${bookSec("career")}${bookSec("buying")}`,
+    s:`您的天然元素是 ${own}。容易上手的职业：${ELEM[own].career.slice(0,4).join(", ")}。您首选要学习的是 ${c1}: ${ELEM[c1].career.slice(0,3).join(", ")}。支持来自 ${c2}。投资时：${d.buy.slice(0,3).map(x=>x.replace(/[.\s]+$/,"")).join(". ")}.`});
+  out.push({id:"love",t:"人际关系",lit:["R","H3","H4"],h:`<p class="eyebrow">第9章 · 契合度</p><h2>您和您爱的人</h2><p>输入伴侣、朋友或同事的出生日期，看看你们的核心数字如何相遇。</p><div class="dob" style="max-width:320px"><input id="pd" placeholder="日" maxlength="2" inputmode="numeric" aria-label="对方出生日"><input id="pm" placeholder="月" maxlength="2" inputmode="numeric" aria-label="对方出生月"><input id="py" placeholder="年" maxlength="4" inputmode="numeric" aria-label="对方出生年"><button type="button" id="pBtn">配对</button></div><div id="pOut"></div>${bookSec("compat")}`,
+    s:"人际关系。输入您身边某个人的出生日期，我会告诉您你们的核心数字如何相遇。"});
+  out.push({id:"element",t:"元素与星星",lit:["S","T","U","V","Y","Z","P","Q","W","X","C"],h:`<p class="eyebrow">第10章 · 元素、颜色与星星</p><h2>${own} · ${ELEM[own].col}</h2><p>您的幸运方位是 <b>${ELEM[own].dir}</b>。多穿戴、多接触这些颜色：${ELEM[own].col}。</p><h3>您的出生星星</h3><p class="stars" aria-label="${st.s} 颗星（共7颗）">${starStr(st.s)}</p><p class="note">${st.s} / 7 · ${st.why.join(" · ")||"星星会随您每天的周期而增长"}</p><h3>今天的星星</h3><p class="stars" aria-label="${ts.s} 颗星（共7颗）">${starStr(ts.s)}</p><p class="note">${ts.s} / 7（今天） · ${ts.why.join(" · ")||"适合规划的安静的一天"}</p><p>此刻（${SLOTNAME[sl]}）您的一天落在 <b>${td[sl]}</b>: ${NUM[td[sl]].kw}。</p><div class="card" style="margin-top:6px"><b>与 Sharan Ji Baba 深入了解</b><p>今天有 ${ts.s} 颗星（共7颗）。一次 ${DEEP.minutes} 分钟的深度解读会加入您的行星、星宿，以及未来几个月的时机。</p><div class="row"><button type="button" class="primary" onclick="openDeep()">打开我的5分钟解读</button><button type="button" onclick="goDeep()">预约现场咨询</button></div></div>${bookSec("strengths")}`,
+    s:`您的元素是 ${own}。您的颜色是 ${ELEM[own].col}，您的方位是 ${ELEM[own].dir}。您出生时有 ${st.s} 颗星（共7颗）。今天您有 ${ts.s} 颗星。此刻您的能量落在 ${td[sl]}，带来${NUM[td[sl]].kw}.`});
+  out.push({id:"book",t:"预约解读",lit:null,h:`<p class="eyebrow">第11章 · 您的下一步</p><h2>把您的摘要交给 SharanJi Baba</h2><p>下载今天解读的PDF，然后通过 WhatsApp 发送您的资料，预约更深入的咨询：您的行星、星宿、未来几年的时机，以及化解方法。您的出生地点和时间会让解读精准得多。</p>
+${BOOKS[R]?`<details class="book" open><summary>书中给您的化解方法（英文）</summary>${fmt(BOOKS[R].remedy.teach)}</details><h3>在与 Sharan Ji Baba 的深度解读中</h3><ul class="clean">${["吠陀占星","十二宫","星座","星宿（nakshatra）","九宫格","人生周期","您的成功密码"].map(k=>`<li>${k}</li>`).join("")}</ul>`:""}
+<form id="lead" class="form" novalidate>
+<div class="field"><label for="ldName">全名</label><input id="ldName" required></div>
+<div class="field"><label for="ldEmail">电子邮箱</label><input id="ldEmail" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="ldCountry">您居住的国家</label><select id="ldCountry"></select></div>
+<div class="field"><label for="ldPhone">WhatsApp 号码</label><div class="dob"><input id="ldCode" style="max-width:5.5em" aria-label="国家区号" inputmode="tel"><input id="ldPhone" type="tel" inputmode="tel" placeholder="9123 4567" aria-label="WhatsApp 号码"></div></div>
+<div class="field"><label for="ldDob">出生日期</label><input id="ldDob" required></div>
+<div class="field"><label for="ldTime">出生时间（如果知道）</label><input id="ldTime" type="time"></div>
+<div class="field full"><label for="ldPlace">出生地点（城市，国家）</label><input id="ldPlace" placeholder="例如：Ipoh, Malaysia"></div>
+<label class="full row" style="text-transform:none;letter-spacing:0;font-size:.85rem"><input type="checkbox" id="ldOk"> 我同意与 SharanJi Baba 分享这些资料，并同意 My LifeChoices 就我的解读通过电子邮件、电话或 WhatsApp 联系我。</label>
+<label class="full row" style="text-transform:none;letter-spacing:0;font-size:.85rem"><input type="checkbox" id="ldNews"> 也请偶尔给我发送有关静修营、书籍和活动的消息。我可以随时取消订阅。</label>
+<div class="full row"><button type="button" class="primary" id="pdfBtn">下载我的摘要（PDF）</button><button type="button" id="waBtn">通过 WhatsApp 发送给 SharanJi</button></div>
+<p class="full note" id="leadMsg">第1步：下载您的PDF。第2步：点按 WhatsApp；您的资料会写进消息里，发送前用回形针图标附上PDF。</p>
+</form>
+<div class="card" id="deep" style="margin-top:12px"><b>预约您的 ${DEEP.minutes} 分钟深度解读${DEEP.price?" · "+esc(DEEP.price):""}</b>
+<p>选择您希望的日期和时间（新加坡时间）。Sharan Ji Baba 会确认您的时段${DEEP.payUrl?"":"，并发送付款链接"}，通过 WhatsApp 通知您。付款后，您会收到深度解读的个人链接。</p>
+<div class="form"><div class="field"><label for="dpDate">希望的日期</label><input type="date" id="dpDate"></div>
+<div class="field"><label for="dpTime">希望的时间</label><select id="dpTime"><option>10:00 am</option><option>11:30 am</option><option>2:00 pm</option><option>3:30 pm</option><option>5:00 pm</option><option>7:00 pm</option><option>8:30 pm</option></select></div>
+<div class="full row"><button type="button" class="primary" id="deepBtn">申请我的深度解读</button>${DEEP.calUrl?`<a class="btn" target="_blank" rel="noopener" href="${DEEP.calUrl}">查看可预约时段</a>`:""}${DEEP.payUrl?`<a class="btn" target="_blank" rel="noopener" href="${DEEP.payUrl}">立即付款</a>`:""}</div>
+<p class="full note" id="deepMsg">使用上面填写的姓名、电子邮箱和出生资料。</p></div></div><p class="note">WhatsApp：+65 8922 0656 · <a target="_blank" rel="noopener" href="https://www.my-lifechoices.com/zh/">my-lifechoices.com</a></p>`,
+    s:`谢谢您，${nm}和我一起走过您的数字。想与 SharanJi Baba 更深入地了解，请填写您的资料，把摘要下载为PDF，并通过 WhatsApp 发给他。您的出生时间和地点让他能精准地解读您的行星和星宿。`});
+  return out;
+}
+let DOBTXT="",LOG=[],DL=null;
+function render(){
+  const c=CH[cur];svgMatrix(G,c.lit);
+  document.getElementById("reading").innerHTML=c.h;if(window.lcCalm)lcCalm(document.getElementById("reading"));
+  document.querySelectorAll("#chips .chip").forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",i===cur)});
+  document.getElementById("prevBtn").disabled=cur===0;document.getElementById("nextBtn").disabled=cur===CH.length-1;updBtn();
+  setCaption(c.s);
+  const pb=document.getElementById("pBtn");if(pb)pb.onclick=match;
+  if(document.getElementById("lead"))wireLead();
+}
+function match(){
+  const d=+pd.value,m=+pm.value,y=+py.value,o=document.getElementById("pOut");
+  if(!d||!m||y<1000){o.innerHTML='<p class="note">请输入日、月和四位数的年份。</p>';return}
+  const p=matrix(d,m,y),a=G.R,b=p.R,txt=(D[a].comp[b]||(D[b].comp[a]))||null;
+  const k=""+a+b,gold=GOLDSET.has(k);
+  o.innerHTML=`<div class="pair"><div class="num">${a}·${b}</div><div><h3>${NUM[a].arch} with ${NUM[b].arch}${gold?'<span class="tag">黄金</span>':""}</h3><p>${esc(PAIR[k]||"")}</p>${txt?`<p>${esc(txt)}</p>`:""}<p class="note">元素：${NUM[a].el} meets ${NUM[b].el}。完整的契合度解读还会合并双方的九宫格。</p></div></div>`;
+  const mt=`${NUM[a].arch} with ${NUM[b].arch}. ${PAIR[k]||""} ${txt||""}`;LOG.push({q:"与出生于以下日期的对象的契合度："+d+"/"+m+"/"+y,a:mt});say(mt);
+}
+function setCaption(t){document.getElementById("caption").textContent=t}
+function go(i){cur=Math.max(0,Math.min(CH.length-1,i));stopVoice();render()}
+function start(d,m,y){
+  G=matrix(d,m,y);DOBTXT=`${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y}`;
+  document.getElementById("dobLine").textContent=(NAME?NAME+" · ":"")+DOBTXT;
+  buildCH();cur=0;LOG=[];loadBook(G.R);applyDelivery(G.R);chipsRender();
+  render();
+}
+
+/* ---------- voice ---------- */
+let TTS=null,speaking=false,SAMPLE=null,DICT=null;
+const voiceSel=document.getElementById("voiceSel");
+function fillVoices(){
+  let opts=[];
+  if(TTS)opts=["buttery","airy","glassy","rounded"].map(v=>({v:"claude:"+v,l:"向导 · "+v}));
+  if(window.speechSynthesis){lcRankVoices(speechSynthesis.getVoices()).forEach(v=>opts.push({v:"web:"+v.name,l:v.name.replace(/^Microsoft |^Google /,"").replace(/ - (English|Chinese).*| Online \(Natural\)/,"")}))}
+  if(!opts.length)opts=[{v:"none",l:"仅文字"}];
+  const keep=voiceSel.dataset.picked?voiceSel.value:(opts[0]&&opts[0].v);voiceSel.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.l)}</option>`).join("");if(keep)voiceSel.value=keep;
+}
+voiceSel.addEventListener("change",()=>{voiceSel.dataset.picked="1"});
+function lcRankVoices(list){const en=list.filter(v=>/^(zh|cmn)/i.test(v.lang));const score=v=>{const n=v.name;if(/Xiaoxiao|Xiaoyi|Xiaochen|Xiaohan|Xiaomo|Xiaoxuan/i.test(n))return 0;if(/Google/i.test(n)&&/CN|Hans/i.test(v.lang))return 0.5;if(/Tingting|Ting-Ting|Lili|Huihui|Yaoyao/i.test(n))return 1;if(/Yunxi|Yunyang|Yunjian|Kangkang/i.test(n))return 7;if(!/CN|Hans/i.test(v.lang))return 6.5;if(/Google UK English Female/i.test(n))return 0;if(/(Libby|Sonia|Maisie|Natasha|Aria|Jenny|Emma|Ava|Michelle|Clara|Neerja).*(Natural|Online)/i.test(n))return 1;if(/Natural|Online/i.test(n))return 2;if(/Serena|Kate|Stephanie|Samantha|Karen|Moira|Tessa/i.test(n))return 2.5;if(/Google UK English Male/i.test(n))return 3;if(/Google US English/i.test(n))return 3.5;if(/Daniel/i.test(n))return 4;if(/Google/i.test(n))return 5;if(/David|Zira|Mark|Hazel|George|Susan|eSpeak|Fred|Albert/i.test(n))return 9;return 6};return en.map((v,i)=>[score(v),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fillVoices}
+fillVoices();
+
+let TEND=0,TID=null,TDONE=false;
+function startTimer(){
+  const mins=5;TEND=Date.now()+mins*60000;TDONE=false;clearInterval(TID);
+  TID=setInterval(()=>{const left=Math.max(0,TEND-Date.now()),m=Math.floor(left/60000),sec=Math.floor(left/1000)%60,t=document.getElementById("timer");
+    t.textContent=`剩余 ${m}:${String(sec).padStart(2,"0")}`;if(left<=0){clearInterval(TID);timeUp()}},1000);
+}
+function timeUp(){
+  if(TDONE)return;TDONE=true;clearInterval(TID);document.getElementById("timer").textContent="时间到";
+  stopVoice();const i=CH.findIndex(c=>c.id==="book");cur=i;render();
+  setTimeout(()=>{const f=document.getElementById("lead");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.style.boxShadow="0 0 0 2px var(--gold)";document.getElementById("ldName").focus()}},60);
+  const n=NAME?", "+NAME:"";
+  say(`我们这次的时间就到这里${n}。您的完整摘要已经准备好了。填写您的姓名、电子邮箱和 WhatsApp 号码，然后下载您的PDF，发给 Sharan Ji Baba，进一步深入了解。`);
+}
+let NARR=0,STATE="idle";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function updBtn(){const b=document.getElementById("pauseBtn");b.textContent=STATE==="playing"?"⏸ 暂停":STATE==="paused"?"▶ 继续":"▶ 播放"}
+function speakText(text,id){text=ZT(text);
+  {const v0=voiceSel.value||"";setCaption(window.speechSynthesis&&v0!=="none"&&!v0.startsWith("claude:")?((text.match(/[^.!?。！？]+[.!?。！？]*/)||[text])[0]).trim():text)}const v=voiceSel.value||"";
+  if(v.startsWith("claude:")&&TTS){speaking=true;return TTS.speak(text.slice(0,2000),{voice:v.slice(7)}).catch(()=>{}).then(()=>{speaking=false})}
+  if(window.speechSynthesis&&v!=="none"){
+    return new Promise(res=>{const parts=text.match(/[^.!?。！？]+[.!?。！？]*/g)||[text];
+      parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang="zh-CN";const vv=speechSynthesis.getVoices().find(x=>"web:"+x.name===v);if(vv)u.voice=vv;u.rate=1.0;
+        u.onstart=()=>{speaking=true;setCaption(p.trim())};if(i===parts.length-1){u.onend=()=>{speaking=false;res()};u.onerror=()=>{speaking=false;res()}}speechSynthesis.speak(u)})});
+  }
+  return (async()=>{const end=Date.now()+Math.max(5000,text.length*55);while(Date.now()<end){if(id!==NARR)return;await sleep(250);while(STATE==="paused"&&id===NARR)await sleep(250)}})();
+}
+function hush(){if(BABA_ON)stopBaba(false);NARR++;speaking=false;try{TTS&&TTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
+function stopVoice(){hush();STATE="idle";updBtn()}
+async function narrateFrom(i){
+  hush();const id=NARR;STATE="playing";updBtn();
+  for(let k=Math.max(0,i);k<CH.length;k++){
+    if(id!==NARR)return;
+    if(k!==cur){cur=k;render()}
+    await speakText(CH[k].s,id);
+    if(id!==NARR)return;
+    while(STATE==="paused"&&id===NARR)await sleep(250);
+    if(CH[k].id==="love"){const t0=Date.now();while(id===NARR&&(Date.now()-t0<7000||(["pd","pm","py"].includes((document.activeElement||{}).id)&&Date.now()-t0<60000)))await sleep(250)}
+    await sleep(700);
+  }
+  if(id===NARR){STATE="idle";updBtn();if(G&&!TDONE&&cur===CH.length-1)timeUp()}
+}
+async function say(text){hush();const id=NARR;STATE="playing";updBtn();await speakText(text,id);if(id===NARR){STATE="idle";updBtn()}}
+function togglePause(){
+  if(STATE==="playing"){STATE="paused";try{TTS&&TTS.pause()}catch(e){}if(window.speechSynthesis)speechSynthesis.pause()}
+  else if(STATE==="paused"){STATE="playing";try{TTS&&TTS.resume()}catch(e){}if(window.speechSynthesis)speechSynthesis.resume()}
+  else{narrateFrom(cur);return}
+  updBtn();
+}
+document.getElementById("pauseBtn").onclick=togglePause;
+document.getElementById("nextBtn").onclick=()=>narrateFrom(cur+1);
+document.getElementById("prevBtn").onclick=()=>narrateFrom(cur-1);
+document.getElementById("pdfJump").onclick=()=>{const i=CH.findIndex(c=>c.id==="book");stopVoice();cur=i;render();setTimeout(()=>{const f=document.getElementById("lead");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("ldName").focus()}},60)};
+
+/* ---------- ask the guide ---------- */
+const ROUTE=[[/career|job|work|study|educat|business|invest|money|financ|wealth/i,"career"],[/love|partner|marri|relation|wife|husband|compat|friend/i,"love"],[/chakra|energy|crown|heart|root|throat|mother|father/i,"chakras"],[/star|today|lucky|colou?r|element|direction/i,"element"],[/learn|sense|school/i,"learning"],[/future|old|destiny|destination|success/i,"destiny"],[/challenge|strength|outcome/i,"outcome"],[/child|young|personality|behaviou?r/i,"early"],[/who am i|character|archetype|strength/i,"archetype"],[/book|session|appointment|price|whatsapp|contact/i,"book"]];
+async function ask(){
+  const q=document.getElementById("askIn").value.trim();if(!q)return;
+  const note=document.getElementById("askNote");
+  if(SAMPLE){
+    note.textContent="向导正在思考…";note.classList.add("pulse");
+    const ctx=CH.map(c=>c.t+": "+c.s).join("\n");const BK=BOOKS[G.R];
+    const lib=BK?["character","social","destiny","strengths","learning","education","career","buying","chakras","compat","vedic","houses","signs","nakshatras","cycles","code"].map(k=>"## "+BK[k].title+"\n"+(BK[k].teach||BK[k].story).slice(0,2400)).join("\n\n"):"";
+    const prompt=`You are the warm, wise NumberSaySo guide speaking for SharanJi of My LifeChoices (numerology with Vedic insight). Answer the client's question in 3 to 5 short spoken sentences using ONLY their reading and Sharan Ji Baba's own book teachings below. Speak with his warmth: grounded, kind, a little playful, like a wise elder who has travelled. For this client's number, deliver it in a ${DELIV[G.R].tone} way. Speak to them as "you". Do not predict illness, death, accidents or divorce, and give no medical, legal or financial instructions. If the question needs a deeper look (timing, planets, nakshatras, remedies), invite them to book a session with SharanJi. Plain text only.\n\nClient: ${NAME||"the client"}, born ${DOBTXT}. Grid L${G.L} M${G.M} N${G.N} O${G.O} P${G.P} Q${G.Q} R${G.R} S${G.S} T${G.T} U${G.U} V${G.V} W${G.W} X${G.X} C${G.C} Y${G.Y} Z${G.Z}. Chakras: root ${G.H2}, sacral ${G.R}, solar ${G.H5}, heart ${G.H6}, throat ${G.H1}, third eye ${G.H7}, crown ${G.SAH}; mother ${G.H3}, father ${G.H4}.\nReading:\n${ctx}\n\nSharan Ji Baba's book for this number:\n${lib}\n\nQuestion: ${q}`;
+    try{const r=await SAMPLE(prompt,{cache:false});LOG.push({q,a:r.text});note.classList.remove("pulse");note.textContent="随时可以再问一个问题。";say(r.text);return}
+    catch(e){note.classList.remove("pulse");if(e&&e.code==="not_granted"){SAMPLE=null}note.textContent="我会根据您的解读来回答。"}
+  }
+  const hit=ROUTE.find(([re])=>re.test(q));const id=hit?hit[1]:"archetype";
+  const i=CH.findIndex(c=>c.id===id);LOG.push({q,a:CH[i].s});go(i);say(CH[i].s);
+}
+document.getElementById("askBtn").onclick=ask;
+document.getElementById("askIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ask()}});
+document.getElementById("micBtn").onclick=()=>{
+  if(!DICT)return;const b=document.getElementById("micBtn"),inp=document.getElementById("askIn");
+  if(b.dataset.on){DICT.stop().catch(()=>{});return}
+  inp.value="";DICT.start().catch(()=>{});
+};
+
+/* ---------- Baba Ji's message of the day (his own face and voice) ----------
+   Baba speaks to the number of the birth date on screen (the central number R): the example at first,
+   then the visitor's own number once they press Reveal.
+   Clips: welcome, then the day's clip (Your numbers + Your guidance), then the sky and the closing namaste.
+   Baba sits in the guide panel from the start; the caption box shows what he is saying.
+   On the website the clips are in /baba/; in the artifact they are in baba/. */
+const BABA_DIR=/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname)?"/baba/":"baba/";
+const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
+const BABA_AR={1:"理想型创新者",2:"务实型谈判者",3:"现实型执行者",4:"理想型策略家",5:"务实型建筑师",6:"现实型守护者",7:"理想型灵性者",8:"务实型统帅",9:"现实型创造者"};
+let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
+function babaCues(name){if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
+function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"welcome.mp4";v.preload="metadata"}
+/* Sharan, 2026-12-11: Baba speaks to the number of the birth date being read (the central number R, e.g. 20/10/1966 = 7, Ketu). */
+function babaNum(){const n=(typeof G!=="undefined"&&G&&G.R)||0;return n>=1&&n<=9?{n}:null}
+function babaLine(t){return "数字 "+t.n+" · "+BABA_PL[t.n]+" · "+BABA_AR[t.n]}
+function babaLabel(){const t=babaNum();if(t)document.getElementById("babaNote").textContent=babaLine(t)}
+function stopBaba(runAfter){
+  const v=document.getElementById("vid");BABA_ON=false;BABA_CUES=[];document.getElementById("babaSkip").hidden=true;v.onended=null;try{v.pause()}catch(e){}babaRest();
+  const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
+}
+function playBaba(after){
+  const t=babaNum();if(!t||!BABA_OK){if(after)after();return}
+  hush();STATE="idle";updBtn();
+  const v=document.getElementById("vid"),list=["welcome","day"+t.n,"sky-closing"];let i=0;
+  document.getElementById("babaNote").textContent=babaLine(t);
+  setCaption("数字 "+t.n+", "+BABA_PL[t.n]+"，"+BABA_AR[t.n]+"。这是 Sharan Ji Baba 给你的讯息（英文）。");
+  BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
+  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+c+".mp4";v.play().catch(()=>{})};
+  v.onended=next;next();
+}
+(function(){
+  const v=document.getElementById("vid"),bar=document.getElementById("babaBar"),t=babaNum();
+  v.addEventListener("error",()=>{if(v.error&&!v.currentSrc.startsWith("blob:")){BABA_OK=false;BABA_ON=false;v.style.display="none";bar.classList.add("hide");document.getElementById("avatar").style.display="block";const f=BABA_AFTER;BABA_AFTER=null;if(f)f()}},true);
+  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){v.pause();playBaba(null)}});
+  v.addEventListener("timeupdate",()=>{if(!BABA_ON||!BABA_CUES.length)return;const x=v.currentTime,q=BABA_CUES.find(c=>x>=c[0]&&x<c[1]);if(q&&document.getElementById("caption").textContent!==q[2])setCaption(q[2])});
+  document.getElementById("babaSkip").hidden=true;babaRest();v.style.display="block";document.getElementById("avatar").style.display="none";
+  bar.classList.remove("hide");if(t)document.getElementById("babaNote").textContent=babaLine(t);
+})();
+document.getElementById("babaSkip").onclick=()=>stopBaba(true);
+
+/* ---------- intro video slot ---------- */
+document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById("vid");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("avatar").style.display="none";v.play().catch(()=>{})};
+
+/* ---------- avatar: floating chakra circles ---------- */
+(function(){
+  const cv=document.getElementById("avatar"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
+  const cols=["#ef4444","#f97316","#facc15","#22c55e","#3b82f6","#6A3FB0","#ffffff"];
+  const img=new Image();img.src="img/baba.jpg";
+  const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motes=Array.from({length:40},()=>({a:Math.random()*6.28,r:150+Math.random()*120,s:.001+Math.random()*.003,z:1+Math.random()*2.5}));
+  function frame(t){
+    x.clearRect(0,0,W,H);
+    const g=x.createRadialGradient(W/2,H/2,20,W/2,H/2,W/2);g.addColorStop(0,"#2a2f6b");g.addColorStop(1,"#0d0f24");x.fillStyle=g;x.fillRect(0,0,W,H);
+    const amp=speaking?1:0,beat=speaking?(Math.sin(t/110)+1)/2:0;
+    motes.forEach(m=>{m.a+=motion?m.s:0;x.fillStyle="rgba(232,196,106,.5)";x.beginPath();x.arc(W/2+Math.cos(m.a)*m.r,H/2+Math.sin(m.a)*m.r*.9,m.z,0,6.28);x.fill()});
+    const cx=W/2,cy=H/2-10,pr=165+beat*4;
+    x.save();x.shadowColor="#e8c46a";x.shadowBlur=20+beat*40;x.beginPath();x.arc(cx,cy,pr,0,6.28);x.fillStyle="#1a1f48";x.fill();x.restore();
+    if(img.complete&&img.naturalWidth){x.save();x.beginPath();x.arc(cx,cy,pr,0,6.28);x.clip();x.drawImage(img,cx-pr,cy-pr,pr*2,pr*2);x.restore()}
+    x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--gold").trim()||"#e8c46a";x.globalAlpha=.6+beat*.4;x.lineWidth=3;x.beginPath();x.arc(cx,cy,pr,0,6.28);x.stroke();x.globalAlpha=1;
+    cols.forEach((c,i)=>{
+      const ang=-Math.PI/2+(i-3)*0.42+Math.PI+(motion?Math.sin(t/1600)*0.06:0),rr=222,px=cx+Math.cos(ang)*rr*-1,py=cy+Math.sin(ang)*rr*-1;
+      const qx=cx+Math.cos(Math.PI/2-(i-3)*0.42)*rr, qy=cy+Math.sin(Math.PI/2-(i-3)*0.42)*rr;
+      const r=15+(i===6?4:0)+beat*7*(i===4?1.6:0.6)+(motion?Math.sin(t/700+i)*1.5:0);
+      x.shadowColor=c;x.shadowBlur=18+beat*30;x.fillStyle=c;x.globalAlpha=.95;x.beginPath();x.arc(qx,qy,r,0,6.28);x.fill();
+    });
+    x.globalAlpha=1;x.shadowBlur=0;
+    x.fillStyle="rgba(236,235,247,.9)";x.font="30px Marcellus, serif";x.textAlign="center";x.fillText("Sharan Ji Baba",W/2,52);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+
+/* ---------- lead form, PDF summary, WhatsApp ---------- */
+
+const COUNTRIES=[["新加坡","+65"],["Malaysia","+60"],["India","+91"],["Indonesia","+62"],["Thailand","+66"],["Philippines","+63"],["Vietnam","+84"],["Sri Lanka","+94"],["Nepal","+977"],["Bangladesh","+880"],["Pakistan","+92"],["Hong Kong","+852"],["China","+86"],["Taiwan","+886"],["Japan","+81"],["South Korea","+82"],["Australia","+61"],["New Zealand","+64"],["United Arab Emirates","+971"],["Qatar","+974"],["Saudi Arabia","+966"],["United Kingdom","+44"],["Ireland","+353"],["Germany","+49"],["France","+33"],["Netherlands","+31"],["Switzerland","+41"],["United States","+1"],["Canada","+1"],["South Africa","+27"],["Kenya","+254"],["Other",""]];
+const TZC={"Asia/Singapore":"新加坡","Asia/Kuala_Lumpur":"Malaysia","Asia/Kuching":"Malaysia","Asia/Kolkata":"India","Asia/Calcutta":"India","Asia/Jakarta":"Indonesia","Asia/Bangkok":"Thailand","Asia/Manila":"Philippines","Asia/Ho_Chi_Minh":"Vietnam","Asia/Colombo":"Sri Lanka","Asia/Kathmandu":"Nepal","Asia/Dhaka":"Bangladesh","Asia/Karachi":"Pakistan","Asia/Hong_Kong":"Hong Kong","Asia/Shanghai":"China","Asia/Taipei":"Taiwan","Asia/Tokyo":"Japan","Asia/Seoul":"South Korea","Asia/Dubai":"United Arab Emirates","Asia/Qatar":"Qatar","Asia/Riyadh":"Saudi Arabia","Europe/London":"United Kingdom","Europe/Dublin":"Ireland","Europe/Berlin":"Germany","Europe/Paris":"France","Europe/Amsterdam":"Netherlands","Europe/Zurich":"Switzerland","Pacific/Auckland":"New Zealand","Africa/Johannesburg":"South Africa","Africa/Nairobi":"Kenya"};
+function guessCountry(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  if(TZC[tz])return TZC[tz];if(/^Australia\//.test(tz))return "Australia";if(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax)/.test(tz))return "Canada";if(/^America\//.test(tz))return "United States";return "新加坡"}
+let LEAD={};
+function wireLead(){
+  const f=id=>document.getElementById(id);
+  f("ldName").value=LEAD.name||NAME;f("ldEmail").value=LEAD.email||"";f("ldDob").value=DOBTXT;f("ldTime").value=LEAD.time||(BIRTH?BIRTH.time:"");f("ldPlace").value=LEAD.place||(BIRTH?BIRTH.place:"");f("ldOk").checked=!!LEAD.ok;
+  const cs=f("ldCountry");cs.innerHTML=COUNTRIES.map(c=>`<option>${c[0]}</option>`).join("");cs.value=LEAD.country||guessCountry();
+  const setCode=()=>{const c=COUNTRIES.find(x=>x[0]===cs.value);if(c&&c[1])f("ldCode").value=c[1]};f("ldCode").value=LEAD.code||"";if(!LEAD.code)setCode();cs.onchange=setCode;f("ldPhone").value=LEAD.phone||"";
+  f("pdfBtn").onclick=()=>{if(readLead()){lcLead("pdf");makePdf()}};
+  f("waBtn").onclick=()=>{if(readLead()){lcLead("whatsapp");sendWa()}};
+  const dd2=f("dpDate");if(dd2){const t=new Date();t.setDate(t.getDate()+1);dd2.min=t.toISOString().slice(0,10);if(!dd2.value)dd2.value=dd2.min}
+  if(f("deepBtn"))f("deepBtn").onclick=()=>{if(readLead()){const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value;if(dt)lcLead("deep_reading",dt+" "+tm+"（新加坡时间）");sendDeep()}};
+}
+function readLead(){
+  const f=id=>document.getElementById(id),msg=f("leadMsg");
+  LEAD={name:f("ldName").value.trim(),email:f("ldEmail").value.trim(),dob:f("ldDob").value.trim(),time:f("ldTime").value,place:f("ldPlace").value.trim(),ok:f("ldOk").checked,country:f("ldCountry").value,code:f("ldCode").value.trim(),phone:f("ldPhone").value.trim(),news:!!(f("ldNews")&&f("ldNews").checked)};
+  LEAD.wa=(LEAD.code+" "+LEAD.phone).trim();
+  if(!LEAD.name){msg.textContent="请输入您的全名。";f("ldName").focus();return false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(LEAD.email)){msg.textContent="请输入有效的电子邮箱地址。";f("ldEmail").focus();return false}
+  if((LEAD.code+LEAD.phone).replace(/\D/g,"").length<8){msg.textContent="请加上带国家区号的 WhatsApp 号码，这样 Sharan Ji Baba 才能给您发送感谢信息并回复您。";f("ldPhone").focus();return false}
+  if(!LEAD.ok){msg.textContent="请勾选同意与 SharanJi Baba 分享您的资料。";return false}
+  return true;
+}
+function gridLine(g){return `L${g.L} M${g.M} N${g.N} O${g.O} | P${g.P} Q${g.Q} R${g.R} | S${g.S} T${g.T} U${g.U} V${g.V} | A${g.A} B${g.B} | W${g.W} X${g.X} C${g.C} | Y${g.Y} Z${g.Z} 9`}
+function chakLine(g){return `Root ${g.H2} · Sacral ${g.R} · Solar plexus ${g.H5} · Heart ${g.H6} · Throat ${g.H1} · Third eye ${g.H7} · Crown ${g.SAH} · Mother ${g.H3} · Father ${g.H4}`}
+async function makePdf(){
+  const msg=document.getElementById("leadMsg");
+  if(!window.jspdf){msg.textContent="PDF 生成器没有加载。请检查网络连接并重新载入页面。";return}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"pt",format:"a4"}),W=doc.internal.pageSize.getWidth(),Hh=doc.internal.pageSize.getHeight(),M=48;let y=M;
+  const clean=t=>String(t).replace(/[★☆½·–—’‘“”]/g,c=>({"★":"*","☆":"-","½":".5","·":"-","–":"-","—":"-","’":"'","‘":"'","“":'"',"”":'"'}[c]));
+  let zcv=null,zcx=null,zpg=0;const zFlush=()=>{if(!zcv)return;if(zpg++)doc.addPage();doc.addImage(zcv.toDataURL("image/jpeg",.9),"JPEG",0,0,W,Hh);zcv=null};const zPage=()=>{zFlush();zcv=document.createElement("canvas");zcv.width=W*2;zcv.height=Hh*2;zcx=zcv.getContext("2d");zcx.scale(2,2);zcx.fillStyle="#fff";zcx.fillRect(0,0,W,Hh);zcx.textBaseline="top"};zPage();const need=h=>{if(y+h>Hh-M){zPage();y=M}};const zWrap=(t,mw)=>{const out=[];String(t).split("\n").forEach(par=>{let line="";(par.match(/[\u2E80-\u9FFF\uFF00-\uFFEF\u3000-\u303F]|[^\s\u2E80-\u9FFF\uFF00-\uFFEF\u3000-\u303F]+|\s+/g)||[""]).forEach(tk=>{if(line&&zcx.measureText(line+tk).width>mw){out.push(line.trimEnd());line=/^\s+$/.test(tk)?"":tk}else line+=tk});out.push(line)});return out};
+  const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{zcx.font=(style.includes("italic")?"italic ":"")+(style.includes("bold")?"700 ":"")+size+"px 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif";zcx.fillStyle=`rgb(${color.join(",")})`;zWrap(ZT(t),W-2*M).forEach(l=>{need(size*1.5);zcx.fillText(l,M,y);y+=size*1.5});y+=gap};
+  zcx.fillStyle="#0d0f24";zcx.fillRect(0,0,W,86);const hx=DELIV[G.R].acc;zcx.fillStyle=hx;zcx.fillRect(0,86,W,5);zcx.fillStyle="rgb(232,196,106)";zcx.font="24px Marcellus,Georgia,serif";zcx.fillText("NumberSaySo",M,24);
+  zcx.font="10px 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif";zcx.fillStyle="rgb(200,200,225)";zcx.fillText("欢迎您，亲爱的旅人，来到宇宙知识的殿堂，开启您个人的量子路线图",M,60);y=116;
+  para("解读对象："+LEAD.name,15,"bold",[30,30,60],2);para(DELIV[G.R].hook,11,"italic",[90,60,140],8);
+  para(`出生日期：${LEAD.dob}${LEAD.time?"   时间："+LEAD.time:""}${LEAD.place?"   地点："+LEAD.place:""}`,10.5);
+  para("电子邮箱："+LEAD.email+"     WhatsApp: "+LEAD.wa+"     "+LEAD.country,10.5,"normal",[90,90,110],2);para("摘要日期："+new Date().toLocaleDateString("en-GB"),10.5,"normal",[90,90,110],10);
+  if(MODE==="deep"&&DEEPSUM){para("深度解读：您的吠陀星盘",13,"bold",[150,110,20],2);para(`出生于 ${BIRTH.d}/${BIRTH.m}/${BIRTH.y} ${BIRTH.time}, ${BIRTH.place} (UTC${BIRTH.off>=0?"+":""}${BIRTH.off}）。上升点（Lagna） ${DEEPSUM.lagna}。月亮 ${DEEPSUM.moon}。PN ${DEEPSUM.pn}，DN ${DEEPSUM.dn}，个人流年 ${DEEPSUM.py}.`);para(`大运（Mahadasha） ${DEEPSUM.md}。小运（Antardasha） ${DEEPSUM.ad}.`);DEEPSUM.table.forEach(l=>para(l,9.5,"normal",[60,60,80],0));y+=8}
+  para("您的生命矩阵",13,"bold",[150,110,20],2);para(lcGridPlain(G),10.5,"normal",[40,40,60],2);para("脉轮："+zChak(G),10.5,"normal",[40,40,60],10);
+  CH.forEach(c=>{para(c.t,13,"bold",[150,110,20],2);para(c.s)});
+  const BK=BOOKS[G.R];if(BK){para("您的书",13,"bold",[150,110,20],2);para(`The Numbers Say So（数字会说话），九本中的第${WORDS[G.R-1]}本：${NUM[G.R].arch}。Harvesting the Light（收获光明），作者 Sharan Ji Baba。`);}
+  if(LOG.length){para("您向向导提出的问题",13,"bold",[150,110,20],2);LOG.forEach(l=>{para("Q: "+l.q,10.5,"bold",[40,40,60],2);para(l.a)})}
+  y+=6;para(`您的 ${DEEP.minutes} 分钟深度解读：行星、宫位、星宿、您的大运与小运时机，以及个人化解方法，以您的数字的风格呈现。通过 WhatsApp +65 8922 0656 预约。`,10.5,"bold",[90,60,140],4);para("下一步：把这份PDF通过 WhatsApp +65 8922 0656 发给 SharanJi Baba，预约包含行星、星宿、时机和化解方法的深度解读。www.my-lifechoices.com/zh/",10.5,"italic",[90,60,140]);
+  para("NumberSaySo 解读是供您反思与成长的指引。",8.5,"normal",[120,120,140]);
+  zFlush();const name=(MODE==="deep"?"NumberSaySo-Deeper-":"NumberSaySo-")+LEAD.name.replace(/[^A-Za-z0-9]+/g,"-").slice(0,30)+".pdf",blob=doc.output("blob");
+  if(DL){try{await DL.save({filename:name,data:blob});msg.textContent="您的PDF已保存。通过 WhatsApp 发送，或在下方预约深度解读。";deepNudge();return}catch(e){if(e&&e.code&&/declin|cancel|abort/i.test(e.code)){msg.textContent="已取消下载。准备好后再点一次按钮。";return}}}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  msg.innerHTML=`如果下载没有开始，<a href="${u}" target="_blank" rel="noopener" download="${name}">请在这里打开您的PDF</a>并保存。然后点按「通过 WhatsApp 发送给 SharanJi」，或在下方预约深度解读。`;deepNudge();
+}
+
+function deepNudge(){const d=document.getElementById("deep");if(d){d.style.boxShadow="0 0 0 2px var(--gold)";d.scrollIntoView({behavior:"smooth",block:"center"})}}
+function goDeep(){const i=CH.findIndex(c=>c.id==="book");go(i);setTimeout(()=>{const d=document.getElementById("deep");if(d){d.scrollIntoView({behavior:"smooth",block:"center"});d.style.boxShadow="0 0 0 2px var(--gold)"}},60);say("太好了。填写您的资料并选择时间，Sharan Ji Baba 会通过 WhatsApp 确认您的深度解读。")}
+function sendDeep(){
+  const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value,msg=document.getElementById("deepMsg");
+  if(!dt){msg.textContent="请选择希望的日期。";return}
+  const nice=new Date(dt+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const t=`Hi Sharan Ji Baba, I'd like to book a ${DEEP.minutes}-minute deeper reading.
+Preferred slot: ${nice}, ${tm} (Singapore time)
+Name: ${LEAD.name}
+Email: ${LEAD.email}
+WhatsApp: ${LEAD.wa}
+Country: ${LEAD.country}
+Date of birth: ${LEAD.dob}
+Time of birth: ${LEAD.time||"not known"}
+Place of birth: ${LEAD.place||"not given"}
+My number: ${G.R}, The ${NUM[G.R].arch}
+${DEEP.payUrl?"I will pay using your payment link.":"Please send me the payment details to confirm."}`;
+  const a=document.createElement("a");a.href="https://wa.me/6589220656?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  LOG.push({q:"已申请深度解读",a:nice+", "+tm+"（新加坡时间）"});
+  msg.textContent="WhatsApp 正在打开您的预约请求。按下发送，Sharan Ji Baba 会确认您的时段和付款。";thankYou();
+}
+
+function thankYou(){const n=(LEAD.name||"").split(" ")[0];say(`谢谢您${n?", "+n:""}。您的资料正在送往 Sharan Ji Baba。请留意您的 WhatsApp：他会亲自回复感谢您，并指引您的下一步。`)}
+function sendWa(){
+  const t=`Hi SharanJi Baba, I'd like a deeper NumberSaySo reading.
+Name: ${LEAD.name}
+Email: ${LEAD.email}
+WhatsApp: ${LEAD.wa}
+Country: ${LEAD.country}
+Date of birth: ${LEAD.dob}
+Time of birth: ${LEAD.time||"not known"}
+Place of birth: ${LEAD.place||"not given"}
+My numbers: ${gridLine(G)}
+Chakras: ${chakLine(G)}
+I'm attaching my summary PDF.`;
+  const a=document.createElement("a");a.href="https://wa.me/6589220656?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  document.getElementById("leadMsg").textContent="WhatsApp 正在打开，您的资料已写好。用回形针图标附上您的PDF，然后按发送。";thankYou();
+}
+
+/* ================= 30-minute deeper reading ================= */
+const PLN=[["Sun",1],["Moon",2],["Jupiter",3],["Rahu",4],["Mercury",5],["Venus",6],["Ketu",7],["Saturn",8],["Mars",9]];
+const PNUM=Object.fromEntries(PLN);
+const SIGNS=[["白羊座","Mars","勇气、主动、开拓者"],["金牛座","Venus","稳定、舒适、积累价值"],["双子座","Mercury","好奇、沟通、兴趣广泛"],["巨蟹座","Moon","感受、家庭、养育"],["狮子座","Sun","领导力、骄傲、创意的自我表达"],["处女座","Mercury","细节、服务、分析"],["天秤座","Venus","平衡、伙伴关系、美"],["天蝎座","Mars","深度、转化、强烈"],["射手座","Jupiter","智慧、信仰、漫长的旅程"],["摩羯座","Saturn","纪律、抱负、长远之计"],["水瓶座","Saturn","远见、群体、不拘一格"],["双鱼座","Jupiter","慈悲、直觉、臣服"]];
+const HOUSES=["自我、身体，以及您如何面对世界","财富、家庭、言语和价值观","勇气、兄弟姐妹、技能和短途旅行","家、母亲、内心平静和房产","创造力、子女、智力和浪漫","工作、服务、日常习惯和克服障碍","婚姻和伙伴关系","转化、隐秘之事和共同资源","福气、父亲、老师和高等教育","事业、地位和公众生活","收获、朋友、人脉和心愿实现","放下、灵性、异国他乡和休息"];
+const NAK=[["Ashwini","Ketu","疗愈者的迅速开端"],["Bharani","Venus","承载生命及其界限"],["Krittika","Sun","净化之刃"],["Rohini","Moon","成长、美丽与丰饶"],["Mrigashira","Mars","温柔的追寻者"],["Ardra","Rahu","清理一切的风暴"],["Punarvasu","Jupiter","光明的回归"],["Pushya","Saturn","滋养与关怀"],["Ashlesha","Mercury","盘绕的智慧"],["Magha","Ketu","祖先的宝座"],["Purva Phalguni","Venus","享乐与休息"],["Uttara Phalguni","Sun","忠诚的伙伴关系"],["Hasta","Moon","灵巧的双手"],["Chitra","Mars","杰出的工匠"],["Swati","Rahu","独立，如风"],["Vishakha","Jupiter","目标与决心"],["Anuradha","Saturn","奉献与友谊"],["Jyeshtha","Mercury","长者，守护者"],["Mula","Ketu","根，直达核心"],["Purva Ashadha","Venus","不可战胜的精神"],["Uttara Ashadha","Sun","最终的胜利"],["Shravana","Moon","倾听者"],["Dhanishta","Mars","节奏与丰盛"],["Shatabhisha","Rahu","一百位医者"],["Purva Bhadrapada","Jupiter","转化之火"],["Uttara Bhadrapada","Saturn","深度与宁静"],["Revati","Mercury","平安回家的旅程"]];
+const DASH=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
+const CITIES=[["新加坡",1.29,103.85,8,"my"],["Kuala Lumpur",3.14,101.69,8,"my"],["Ipoh",4.6,101.08,8,"my"],["Penang",5.41,100.33,8,"my"],["Johor Bahru",1.49,103.74,8,"my"],["Kuching",1.55,110.34,8,"my"],["Chennai",13.08,80.27,5.5],["Mumbai",19.08,72.88,5.5],["New Delhi",28.61,77.21,5.5],["Kolkata",22.57,88.36,5.5],["Bengaluru",12.97,77.59,5.5],["Hyderabad",17.39,78.49,5.5],["Amritsar",31.63,74.87,5.5],["Chandigarh",30.73,76.78,5.5],["Kochi",9.93,76.27,5.5],["Rishikesh",30.09,78.27,5.5],["Colombo",6.93,79.86,5.5],["Kathmandu",27.72,85.32,5.75],["Dhaka",23.81,90.41,6],["Karachi",24.86,67.0,5],["Lahore",31.55,74.34,5],["Jakarta",-6.2,106.85,7],["Bangkok",13.76,100.5,7],["Ho Chi Minh City",10.82,106.63,7],["Manila",14.6,120.98,8],["Hong Kong",22.32,114.17,8],["Shanghai",31.23,121.47,8],["Beijing",39.9,116.4,8],["Taipei",25.03,121.57,8],["Tokyo",35.68,139.69,9],["Seoul",37.57,126.98,9],["Perth",-31.95,115.86,8],["Sydney",-33.87,151.21,10],["Melbourne",-37.81,144.96,10],["Auckland",-36.85,174.76,12],["Dubai",25.2,55.27,4],["Doha",25.29,51.53,3],["London",51.51,-0.13,0],["Paris",48.86,2.35,1],["Berlin",52.52,13.4,1],["New York",40.71,-74.01,-5],["Toronto",43.65,-79.38,-5],["Los Angeles",34.05,-118.24,-8],["Vancouver",49.28,-123.12,-8],["Johannesburg",-26.2,28.05,2],["Nairobi",-1.29,36.82,3]];
+const norm=a=>((a%360)+360)%360,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+function cityOffset(c,y,m,d){if(c[4]==="my"){const dt=y*10000+m*100+d;return dt<19820101?7.5:8}return c[3]}
+function vedicChart(d,m,y,hh,mi,lat,lon,off){
+  const utc=new Date(Date.UTC(y,m-1,d,hh,mi)-off*3600000),t=Astronomy.MakeTime(utc),T=(t.tt)/36525;
+  const ay=23.853+0.013957*((t.tt)/365.25);
+  const tropical={};
+  ["Sun","Mercury","Venus","Mars","Jupiter","Saturn"].forEach(b=>{tropical[b]=Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon});
+  tropical.Moon=Astronomy.EclipticGeoMoon(t).lon;
+  tropical.Rahu=norm(125.04452-1934.136261*T);tropical.Ketu=norm(tropical.Rahu+180);
+  const eps=rad(23.4393-0.0130*T),ramc=rad(norm(Astronomy.SiderealTime(t)*15+lon));
+  const asc=norm(deg(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(rad(lat))*Math.sin(eps)))));
+  const sid=x=>norm(x-ay),lagna=sid(asc),ls=Math.floor(lagna/30);
+  const pl={};
+  Object.entries(tropical).forEach(([k,v])=>{const s=sid(v),sg=Math.floor(s/30),nk=Math.floor(s/(360/27));pl[k]={lon:s,sign:sg,deg:s-sg*30,house:((sg-ls+12)%12)+1,nak:nk,pada:Math.floor((s%(360/27))/(360/108))+1}});
+  return {lagna,ls,pl,utc,ay};
+}
+function transits(ls,ms){
+  const t=Astronomy.MakeTime(new Date()),T=t.tt/36525,ay=23.853+0.013957*(t.tt/365.25),o={};
+  ["Sun","Mercury","Venus","Mars","Jupiter","Saturn"].forEach(b=>o[b]=Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon);
+  o.Moon=Astronomy.EclipticGeoMoon(t).lon;o.Rahu=norm(125.04452-1934.136261*T);o.Ketu=norm(o.Rahu+180);
+  const r={};Object.entries(o).forEach(([k,v])=>{const sg=Math.floor(norm(v-ay)/30);r[k]={sign:sg,house:((sg-ls+12)%12)+1,fromMoon:((sg-ms+12)%12)+1}});return r;
+}
+function dashas(moonLon,birth){
+  const span=360/27,nk=Math.floor(moonLon/span),frac=(moonLon%span)/span;let i=nk%9;
+  const yr=365.2425*86400000;let start=new Date(birth.getTime()-frac*DASH[i][1]*yr);const out=[];
+  for(let k=0;k<10;k++){const [lord,ys]=DASH[(i+k)%9],end=new Date(start.getTime()+ys*yr),subs=[];let s2=start;
+    for(let j=0;j<9;j++){const [l2,y2]=DASH[(i+k+j)%9],e2=new Date(s2.getTime()+ys*y2/120*yr);subs.push({lord:l2,start:s2,end:e2});s2=e2}
+    out.push({lord,start,end,subs});start=end}
+  return out;
+}
+const fmtD=d=>d.toLocaleDateString("zh-CN",{month:"short",year:"numeric"});
+const WEEKNUM=[1,2,9,5,3,6,8];
+function personalYear(d,m,yr){const pn=red(d),wd=new Date(yr,m-1,d).getDay();return {n:red(pn+m+(yr%100)+WEEKNUM[wd]),wd:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][wd]}}
+const PLAINS=[["319","智力平面","高等教育、知识和社会成就；教育是您上升的关键。"],["675","商业与爱情平面","商业头脑、伙伴关系和自主选择的爱情；通过创业赚钱。"],["362","Dhan yog，丰盛平面","积累财富、咨询、教学和创意媒体。"],["178","服务平面","灵性、道德和博爱；全心投入后获得成功。"],["374","Raj yog（王者瑜伽）","跳出框架的思维、名声和稳定的成功。"],["972","勇气平面","在对的时机迈出勇敢的一步就会成功。"],["954","高能量平面","行动迅速、直觉敏锐、多种收入来源；好好引导这股能量。"],["284","深度平面","深刻的感受，通过坚持获得不寻常的成功。"]];
+function loshu(d,m,y){const pn=red(d),dn=red(dsum(""+d+m+y));const digits=(String(d)+String(m)+String(y)).replace(/0/g,"").split("").map(Number);digits.push(pn,dn);const c={};digits.forEach(n=>c[n]=(c[n]||0)+1);return {pn,dn,c}}
+function southChart(ch){
+  const pos=[[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0],[0,0]];
+  const ab={Sun:"日",Moon:"月",Mars:"火",Mercury:"水",Jupiter:"木",Venus:"金",Saturn:"土",Rahu:"罗",Ketu:"计"};let s="";
+  pos.forEach(([r,c],sg)=>{const inside=Object.entries(ch.pl).filter(([k,v])=>v.sign===sg).map(([k])=>ab[k]);const lg=sg===ch.ls;
+    s+=`<rect x="${c*100}" y="${r*80}" width="100" height="80" fill="${lg?"rgba(232,196,106,.12)":"none"}" stroke="var(--line)"/><text x="${c*100+6}" y="${r*80+14}" font-size="10" fill="var(--muted)">${SIGNS[sg][0]}</text>${lg?`<text x="${c*100+94}" y="${r*80+14}" font-size="10" text-anchor="end" fill="var(--gold)">上升点</text>`:""}<text x="${c*100+50}" y="${r*80+48}" text-anchor="middle" font-size="14" fill="var(--ink)">${inside.join(" ")}</text>`});
+  s+=`<text x="200" y="155" text-anchor="middle" font-family="Marcellus,serif" font-size="16" fill="var(--gold)">本命星盘（Rashi）</text><text x="200" y="175" text-anchor="middle" font-size="11" fill="var(--muted)">恒星黄道 · Lahiri · 整宫制</text>`;
+  return `<svg viewBox="0 0 400 320" style="width:100%;max-width:420px" role="img" aria-label="South Indian rashi chart">${s}</svg>`;
+}
+let MODE="quick",BIRTH=null;
+function deepChapters(g){
+  const b=BIRTH,ch=vedicChart(b.d,b.m,b.y,b.hh,b.mi,b.lat,b.lon,b.off),R=g.R,a=NUM[R],B=BOOKS[R];
+  const mo=ch.pl.Moon,nk=NAK[mo.nak],lag=SIGNS[ch.ls],tr=transits(ch.ls,mo.sign),ds=dashas(mo.lon,ch.utc),now=new Date();
+  const md=ds.find(x=>x.start<=now&&x.end>now)||ds[0],ad=md.subs.find(x=>x.start<=now&&x.end>now)||md.subs[0];
+  const ls=loshu(b.d,b.m,b.y),py=personalYear(b.d,b.m,now.getFullYear()),py2=personalYear(b.d,b.m,now.getFullYear()+1);
+  const has=n=>!!ls.c[n],plains=PLAINS.filter(([p])=>p.split("").every(x=>has(+x)));
+  const lit=k=>({lit:k});
+  const rows=Object.entries(ch.pl).map(([k,v])=>`<tr><td>${k} <span class="note">${PNUM[k]}</span></td><td>${SIGNS[v.sign][0]} ${v.deg.toFixed(1)}°</td><td>${v.house}</td><td>${NAK[v.nak][0]} ${v.pada}</td></tr>`).join("");
+  const bs=k=>B&&B[k]?bookSec(k):"";
+  const out=[];
+  out.push({id:"d-open",t:"深度欢迎",lit:null,h:`<p class="eyebrow">${WELCOME}</p><h2>您的深度解读</h2><p class="story">${esc(DELIV[R].hook)}</p><p>出生于 ${b.d}/${b.m}/${b.y} ${String(b.hh).padStart(2,"0")}:${String(b.mi).padStart(2,"0")}，${esc(b.place)} (UTC${b.off>=0?"+":""}${b.off}）。今天我们走完整条路：您的核心数字、上升星座和月亮星宿、您十二宫中的行星、您现在所处的人生阶段，以及您的化解方法。</p>`,
+    s:`${WELCOME} ${DELIV[R].hook} 今天我们更深入：您的核心数字、上升星座、月亮的星宿、各宫中的行星、您现在所处的时期，以及您的化解方法。`});
+  out.push({id:"d-core",t:"核心数字",lit:["R","L"],h:`<p class="eyebrow">第1步 · 太阳、月亮与水星数字</p><h2>PN ${ls.pn} · DN ${ls.dn} · R ${R}</h2><div class="pair"><div class="num">${ls.pn}</div><div><h3>个性数字（PN） · ${NUM[ls.pn].pl}</h3><p>您日常的表现：${NUM[ls.pn].kw}.</p></div></div><div class="pair"><div class="num">${ls.dn}</div><div><h3>命运数字（DN） · ${NUM[ls.dn].pl}</h3><p>人生引领您去往的方向：${NUM[ls.dn].kw}.</p></div></div><div class="pair"><div class="num">${R}</div><div><h3>核心性格（R） · ${a.arch}</h3><p>您的核心：${a.kw}.</p><p class="note">${PAIR[""+ls.pn+ls.dn]?"PN 与 DN："+esc(PAIR[""+ls.pn+ls.dn]):""}</p></div></div>`,
+    s:`您的个性数字是 ${ls.pn}, ${NUM[ls.pn].pl}: ${NUM[ls.pn].kw}。您的命运数字是 ${ls.dn}, ${NUM[ls.dn].pl}: ${NUM[ls.dn].kw}。在核心，您是 ${R}，${a.arch}. ${PAIR[""+ls.pn+ls.dn]||""}`});
+  out.push({id:"d-chart",t:"上升与月亮",lit:null,h:`<p class="eyebrow">第2步 · 您的吠陀星盘</p><h2>上升 ${lag[0]} · 月亮在 ${nk[0]}</h2>${southChart(ch)}<p><b>上升点 ${lag[0]}</b>，主星 ${lag[1]} (${PNUM[lag[1]]}): ${lag[2]}。</p><p><b>月亮在 ${SIGNS[mo.sign][0]}, ${nk[0]} pada ${mo.pada}</b>，主星 ${nk[1]} (${PNUM[nk[1]]}): ${nk[2]}。</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>行星</th><th>星座</th><th>宫位</th><th>星宿</th></tr></thead><tbody>${rows}</tbody></table></div>${bs("signs")}${bs("nakshatras")}`,
+    s:`您出生时的上升星座是 ${lag[0]}，主星 ${lag[1]}: ${lag[2]}。您的月亮位于 ${SIGNS[mo.sign][0]}，星宿是 ${nk[0]}，主星是${nk[1]}: ${nk[2]}.`});
+  const hl=Object.entries(ch.pl).map(([k,v])=>`<div class="pair"><div class="num">${v.house}</div><div><h3>${k} (${PNUM[k]}）位于宫位 ${v.house} · ${SIGNS[v.sign][0]}</h3><p>${HOUSES[v.house-1]}: ${k}把${NUM[PNUM[k]].kw} 带到这里。</p></div></div>`).join("");
+  out.push({id:"d-houses",t:"宫位",lit:null,h:`<p class="eyebrow">第3步 · 十二宫</p><h2>每颗行星在您生命中的位置</h2>${hl}${bs("houses")}`,
+    s:"这是每颗行星在您生命中的位置。"+Object.entries(ch.pl).map(([k,v])=>`${k} 位于宫位 ${v.house}, ${HOUSES[v.house-1].split(/[,，、]/)[0]}.`).join(" ")});
+  out.push({id:"d-dasha",t:"您的时机",lit:null,h:`<p class="eyebrow">第4步 · 大运与小运</p><h2>您正处于 ${md.lord} ${PNUM[md.lord]} · ${ad.lord} ${PNUM[ad.lord]}</h2><p><b>大运：${md.lord}</b> (${fmtD(md.start)} 至 ${fmtD(md.end)}）：这一整个人生篇章承载着 ${NUM[PNUM[md.lord]].kw}。对应的书：Book ${PNUM[md.lord]}, The ${NUM[PNUM[md.lord]].arch}。</p><p><b>小运：${ad.lord}</b> (${fmtD(ad.start)} 至 ${fmtD(ad.end)}）：此刻的副主题是 ${NUM[PNUM[ad.lord]].kw}。</p><p><b>数字命理个人流年 ${now.getFullYear()}: ${py.n}</b> (${NUM[py.n].pl}，生日落在${py.wd}） · 明年 ${py2.n} (${NUM[py2.n].pl}）。</p><h3>接下来的时期</h3><ul class="clean">${md.subs.filter(x=>x.end>now).slice(0,5).map(x=>`<li>${x.lord} ${PNUM[x.lord]}: ${fmtD(x.start)} 至 ${fmtD(x.end)}</li>`).join("")}</ul><p class="note">之后的大运：${ds.filter(x=>x.start>now).slice(0,3).map(x=>`${x.lord}，始于 ${fmtD(x.start)}`).join(" · ")}</p>${bs("cycles")}`,
+    s:`您正处于大运：${md.lord}，数字 ${PNUM[md.lord]}，直到 ${fmtD(md.end)}。这个人生篇章承载着 ${NUM[PNUM[md.lord]].kw}。在其中，小运 ${ad.lord} 持续到 ${fmtD(ad.end)}，带来${NUM[PNUM[ad.lord]].kw}。您的个人流年数字（${now.getFullYear()}）是 ${py.n}。`});
+  const trl=Object.entries(tr).map(([k,v])=>`<li><b>${k}</b> 位于 ${SIGNS[v.sign][0]}：您的宫位 ${v.house}, ${HOUSES[v.house-1].split(/[,，、]/)[0].toLowerCase()}</li>`).join("");
+  out.push({id:"d-transit",t:"当下的行运",lit:null,h:`<p class="eyebrow">第5步 · 今天运行经过您星盘的行星</p><h2>天空正在激活什么</h2><ul class="clean">${trl}</ul><p><b>土星</b>位于您的宫位 ${tr.Saturn.house}：${HOUSES[tr.Saturn.house-1].toLowerCase()} 这个领域需要耐心和结构。<b>木星</b>位于您的宫位 ${tr.Jupiter.house}，扩展 ${HOUSES[tr.Jupiter.house-1].split(/[,，、]/)[0].toLowerCase()}.</p>`,
+    s:`今天土星运行经过您的宫位 ${tr.Saturn.house}，要求您在这方面保持耐心：${HOUSES[tr.Saturn.house-1].split(/[,，、]/)[0].toLowerCase()}。木星运行经过您的宫位 ${tr.Jupiter.house}，扩展 ${HOUSES[tr.Jupiter.house-1].split(/[,，、]/)[0].toLowerCase()}.`});
+  const grid=[[4,9,2],[3,5,7],[8,1,6]].map(r=>`<tr>${r.map(n=>`<td style="text-align:center;width:64px;height:48px;font-family:Marcellus,serif;font-size:1.2rem;color:${ls.c[n]?"var(--gold)":"var(--muted)"}">${ls.c[n]?String(n).repeat(ls.c[n]):"·"}</td>`).join("")}</tr>`).join("");
+  out.push({id:"d-plains",t:"平面与瑜伽",lit:null,h:`<p class="eyebrow">第6步 · 平面、合相与瑜伽（yoga）</p><h2>您的出生九宫格</h2><table class="tbl" style="width:auto">${grid}</table><p class="note">日期数字加上 PN ${ls.pn} 和 DN ${ls.dn}。缺少的数字是需要补上的功课；重复的数字是需要平衡的优势。</p>${plains.length?plains.map(([p,n,t])=>`<div class="pair"><div class="num">${p}</div><div><h3>${n}</h3><p>${t}</p></div></div>`).join(""):"<p>您的日期中没有完整的平面；您的力量来自下面的数字组合。</p>"}${bs("grid")}${bs("code")}`,
+    s:plains.length?"您的出生九宫格完成了这些平面："+plains.map(([p,n,t])=>`${n}. ${t}`).join(" "):"您的日期中没有出现完整的平面；您的力量来自数字组合和您的时机。"});
+  out.push({id:"d-vedic",t:"您的行星",lit:["R"],h:`<p class="eyebrow">第7步 · 从吠陀角度看您的主宰行星</p><h2>${a.pl} · ${R}</h2>${bs("vedic")}`,s:`您的主宰行星是 ${a.pl}.`+bookSpeak("vedic",150)});
+  const q=QCH.find(c=>c.id==="book");
+  out.push(Object.assign({},q,{t:"化解方法与PDF",s:`您的化解方法来自您的行星 ${a.pl}，以及您目前所处的时期：${md.lord}。把您的深度摘要下载为PDF，通过 WhatsApp 发给 Sharan Ji Baba，一起详细解读。`}));
+  DEEPSUM={lagna:lag[0],moon:`${SIGNS[mo.sign][0]}, ${nk[0]} pada ${mo.pada}`,md:`${md.lord} (${fmtD(md.start)} - ${fmtD(md.end)})`,ad:`${ad.lord} (${fmtD(ad.start)} - ${fmtD(ad.end)})`,pn:ls.pn,dn:ls.dn,py:py.n,table:Object.entries(ch.pl).map(([k,v])=>`${k}: ${SIGNS[v.sign][0]} ${v.deg.toFixed(1)} 度，宫位 ${v.house}, ${NAK[v.nak][0]} ${v.pada}`)};
+  return out;
+}
+let DEEPSUM=null;
+
+let QCH=[];
+function buildCH(){QCH=chapters(G);CH=(MODE==="deep"&&BIRTH)?deepChapters(G):QCH}
+function setMode(m){
+  MODE=m;document.getElementById("mQuick").setAttribute("aria-pressed",m==="quick");document.getElementById("mDeep").setAttribute("aria-pressed",m==="deep");
+  document.getElementById("deepFields").classList.toggle("hide",m!=="deep");
+  document.getElementById("goBtn").textContent=m==="deep"?"打开我的深度解读":"揭示我的蓝图";
+  const msg=document.getElementById("formMsg");
+  if(m==="deep"&&!BIRTH){msg.textContent="加上您的出生时间和地点，然后打开您的深度解读。";document.getElementById("bTime").focus()}
+  if(G){stopVoice();buildCH();cur=0;chipsRender();render()}
+}
+function chipsRender(){document.getElementById("chips").innerHTML=CH.map((c,i)=>`<button type="button" role="tab" class="chip" data-i="${i}">${c.t}</button>`).join("");document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>narrateFrom(+b.dataset.i))}
+(function(){const sel=document.getElementById("bCity");sel.innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("")+'<option value="other">其他（在下方输入）</option>';
+  const fill=()=>{if(sel.value==="other")return;const c=CITIES[+sel.value],y=+document.getElementById("yy").value||2000,m=+document.getElementById("mm").value||1,d=+document.getElementById("dd").value||1;
+    document.getElementById("bLat").value=c[1];document.getElementById("bLon").value=c[2];document.getElementById("bOff").value=cityOffset(c,y,m,d)};
+  sel.onchange=fill;["yy","mm","dd"].forEach(id=>document.getElementById(id).addEventListener("change",fill));fill()})();
+document.getElementById("mQuick").onclick=()=>setMode("quick");
+document.getElementById("mDeep").onclick=()=>setMode("deep");
+function openDeep(){setMode("deep");window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- form ---------- */
+document.getElementById("dobForm").onsubmit=e=>{
+  e.preventDefault();const d=+dd.value,m=+mm.value,y=+yy.value,msg=document.getElementById("formMsg");
+  const ok=d>=1&&d<=31&&m>=1&&m<=12&&y>=1000&&y<=9999&&new Date(y,m-1,d).getDate()===d;
+  if(!ok){msg.textContent="请输入真实的日期：日、月和四位数的年份。";return}
+  NAME=nm.value.trim().slice(0,30);LEAD.name=NAME;
+  if(MODE==="deep"){const tv=document.getElementById("bTime").value,lat=parseFloat(document.getElementById("bLat").value),lon=parseFloat(document.getElementById("bLon").value),off=parseFloat(document.getElementById("bOff").value);
+    if(!tv){msg.textContent="深度解读需要您的出生时间。";return}
+    if(!(Math.abs(lat)<=90&&Math.abs(lon)<=180&&Math.abs(off)<=14)){msg.textContent="请检查纬度、经度和UTC时差。";return}
+    if(!window.Astronomy){msg.textContent="星盘引擎没有加载。请检查网络连接并重新载入。";return}
+    const sel=document.getElementById("bCity");BIRTH={d,m,y,hh:+tv.slice(0,2),mi:+tv.slice(3,5),lat,lon,off,place:sel.value==="other"?`${lat}, ${lon}`:CITIES[+sel.value][0],time:tv};
+    LEAD.time=tv;LEAD.place=BIRTH.place}
+  msg.textContent=MODE==="deep"?"您的深度解读已经开始。向导会逐一讲解每个主题；随时可以暂停或返回。":"您的解读已经开始。向导会逐一讲解每个主题；随时可以暂停或返回。";start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(()=>{startTimer();narrateFrom(0)});
+};
+start(15,8,1990);babaLabel();
+
+/* ---------- capabilities (light up when available) ---------- */
+if(window.claude&&claude.use){
+  claude.use("tts").then(t=>{if(t){TTS=t;fillVoices();voiceSel.value="claude:buttery";t.onState(({state})=>{speaking=state==="speaking"});if(G)applyDelivery(G.R)}}).catch(()=>{});
+  claude.use("downloads").then(d=>{if(d)DL=d}).catch(()=>{});
+  claude.use("sample").then(s=>{if(s)SAMPLE=s}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(!d)return;DICT=d;const b=document.getElementById("micBtn"),inp=document.getElementById("askIn");b.classList.remove("hide");
+    d.onPartial(({text})=>{inp.value=text});d.onFinal(({text})=>{inp.value=text});
+    d.onState(({state})=>{if(state==="listening"){b.dataset.on="1";b.classList.add("pulse")}else{delete b.dataset.on;b.classList.remove("pulse");if(inp.value.trim())ask()}})}).catch(()=>{});
+}
+</script>
+<script>
+/* Calmer screen (added by tools/build_numbersayso.py): keep the title, hook, circles, pictures, a few key points
+   and everything to tap; move the rest behind "Read the full text". The voice still reads the whole chapter. */
+let LC_FULL=false;
+function lcFirst(t){t=String(t||"").replace(/\s+/g," ").trim();const m=t.match(/^.{8,}?([.!?](\s|$)|[。！？])/);t=m?m[0].trim():t;return t.length>70?t.slice(0,68).replace(/\s\S*$/,"")+"…":t}
+function lcCalm(el){
+  if(!el)return;const kids=[...el.children],keep=[],hide=[];
+  const tappable=n=>!n.matches("details")&&(n.matches("form,.card,.dob,.bookhead,.stars")||n.querySelector("a,button,input,select,textarea"));
+  kids.forEach((n,i)=>{
+    const prev=kids[i-1];
+    if(n.matches(".eyebrow,h2,p.story,.pair,.chak")||tappable(n)||(prev&&prev.matches(".dob"))||(n.matches("p.note")&&prev&&prev.matches(".stars"))||(n.matches("h3")&&kids[i+1]&&kids[i+1].matches(".stars")))keep.push(n);else hide.push(n)});
+  if(!hide.length)return;
+  const visual=keep.some(n=>n.matches(".pair,.chak,.bookhead,form,.dob"));
+  const pts=[];
+  if(!visual)hide.forEach(n=>{if(pts.length>=3||n.matches("details,p.note,h3")||n.querySelector("svg"))return;
+    const items=n.matches("ul")?[...n.children].slice(0,2):[n];items.forEach(x=>{const t=lcFirst(x.textContent);if(t&&!/^•/.test(t)&&pts.length<3)pts.push(t)})});
+  const d=document.createElement("details");d.className="fulltext";d.open=LC_FULL;
+  d.innerHTML='<summary>阅读全文</summary><div class="ft"></div>';d.addEventListener("toggle",()=>{LC_FULL=d.open});
+  const ft=d.lastChild;hide.forEach(n=>{if(n.matches("details.book"))n.open=false;ft.appendChild(n)});
+  let anchor=[...keep].reverse().find(n=>n.matches(".eyebrow,h2,p.story,.pair,.chak,.stars,p.note"));
+  if(pts.length){const ul=document.createElement("ul");ul.className="keypts";pts.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+    if(anchor)anchor.after(ul);else el.prepend(ul);anchor=ul}
+  if(anchor&&!keep.slice(keep.indexOf(anchor)+1).length)anchor.after(d);else el.appendChild(d);
+}
+window.lcCalm=lcCalm;try{if(G)render()}catch(e){}
+</script>
+<script>
+/* ---------- website bridge (added by tools/build_numbersayso.py) ----------
+   The website page around this app (/free-reading) saves the person in the CRM, only after they tick the
+   consent box, and counts readings in Google Analytics. Outside the website this does nothing. */
+function lcGridPlain(g){return `命运数字 ${g.L} ${g.M} ${g.N} ${g.O} · 核心数字 ${g.R} · 个性 ${g.P}${g.Q} · 结果 ${g.S}${g.T} 与 ${g.U}${g.V} · 归宿 ${g.W}${g.X} · 成功密码 ${g.Y}${g.Z}9`}
+function lcPost(type,data){try{if(window.parent&&window.parent!==window)window.parent.postMessage(Object.assign({source:"numbersayso",type:type},data||{}),location.origin)}catch(e){}}
+function lcLead(action,slot){
+  if(!LEAD||!LEAD.ok)return;
+  const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+}
+</script>
+<script>
+/* Chinese copy (added by tools/build_numbersayso.py): planet and element names stay English inside the code,
+   because the code looks things up by them, so they are shown and spoken in Chinese here. */
+const ZT_MAP={Sun:"太阳",Moon:"月亮",Jupiter:"木星",Rahu:"罗睺",Mercury:"水星",Venus:"金星",Ketu:"计都",Saturn:"土星",Mars:"火星",Metal:"金",Water:"水",Fire:"火",Wood:"木",Earth:"土"};
+Object.keys(ZT_MAP).forEach(k=>{ZT_MAP[k.toUpperCase()]=ZT_MAP[k].toUpperCase()});
+const ZT_RE=new RegExp("\\b("+Object.keys(ZT_MAP).join("|")+")\\b","g");
+function ZT(s){return String(s).replace(ZT_RE,m=>ZT_MAP[m])}
+function zChak(g){return `海底轮 ${g.H2} · 脐轮 ${g.R} · 太阳神经丛轮 ${g.H5} · 心轮 ${g.H6} · 喉轮 ${g.H1} · 眉心轮 ${g.H7} · 顶轮 ${g.SAH} · 母亲 ${g.H3} · 父亲 ${g.H4}`}
+function zWalk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const p=n.parentElement;if(!p||p.closest("details.book,script,style,option,textarea"))continue;const t=ZT(n.data);if(t!==n.data)n.data=t}}
+let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFrame(()=>{zQ=false;zWalk()})}).observe(document.body,{subtree:true,childList:true,characterData:true});
+zWalk();
+ROUTE.unshift([/事业|工作|职业|学习|教育|读书|生意|投资|钱|财/,"career"],[/爱|伴侣|婚|关系|配偶|老公|老婆|丈夫|妻子|朋友|契合/,"love"],[/脉轮|能量|母亲|父亲/,"chakras"],[/星|今天|幸运|颜色|元素|方位/,"element"],[/未来|命运|成功|晚年/,"destiny"],[/挑战|优势/,"outcome"],[/性格|个性|我是谁/,"archetype"],[/预约|咨询|价格|书|联系/,"book"]);
+</script>
+</body>
+</html>

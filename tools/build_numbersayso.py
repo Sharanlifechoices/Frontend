@@ -135,8 +135,8 @@ def build():
             'f("waBtn").onclick=()=>{if(readLead()){lcLead("whatsapp");sendWa()}};')
     h = rep(h, 'f("deepBtn").onclick=()=>{if(readLead())sendDeep()};',
             'f("deepBtn").onclick=()=>{if(readLead()){const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value;if(dt)lcLead("deep_reading",dt+" "+tm+" (Singapore time)");sendDeep()}};')
-    h = rep(h, 'start(d,m,y);playBaba(',
-            'start(d,m,y);lcPost("reading_start",{mode:MODE,number:G.R});playBaba(')
+    h = rep(h, 'start(d,m,y);babaLabel();playBaba(',
+            'start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(')
     # Sharan (2026-12-05): clients don't need the letter labels (A B C, L-Z, 9) beside the number circles.
     h = rep(h, '<text x="${x}" y="${y-r-5}" text-anchor="middle" font-size="9" fill="var(--muted)">${k}</text>', '')
     h = rep(h, '<text x="${x}" y="${y+28}" text-anchor="middle" font-size="9" fill="var(--muted)">${k==="F"?"9":k}</text>', '')

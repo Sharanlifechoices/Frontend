@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberSaySo Guide - Free Reading | My LifeChoices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Night sky with suspended circles; gold for numbers, chakra colours for the energy points.
+     Layout: guide (avatar + voice) on the left, floating blueprint and reading on the right. */
+  --sky:#0d0f24; --sky2:#151a3a; --ink:#ecebf7; --muted:#a6a8c8; --gold:#e8c46a; --rose:#ff8a9a; --line:rgba(232,196,106,.25);
+  --display:"Marcellus", Georgia, serif; --body:"Mulish", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 30% 0%,#22285a 0%,var(--sky) 55%) fixed,var(--sky);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--gold)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em}
+.brand small{display:block;font-family:var(--body);font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px;padding:20px;max-width:1280px;margin:0 auto}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+.panel{background:rgba(21,26,58,.72);border:1px solid var(--line);border-radius:18px;padding:18px}
+.guide{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:14px}
+@media (max-width:820px){.guide{position:static}}
+#avatar{width:100%;aspect-ratio:1/1;max-width:300px;margin:0 auto;display:block;border-radius:50%}
+.vid{width:100%;border-radius:14px;display:none;background:#000}
+#babaBar{gap:8px;align-items:center}
+#babaBar .note{flex:1;min-width:0}
+.caption{min-height:4.8em;font-size:.95rem;color:var(--ink);background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.primary,.btn.primary{background:var(--gold);color:#1b1630}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+input,select{font:inherit;background:#0b0d20;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px}
+.dob{display:flex;gap:6px}.dob input{width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:1.6rem;color:var(--gold)}
+h3{font-size:1.15rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.blue{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start}
+@media (max-width:980px){.blue{grid-template-columns:1fr}}
+#matrix{width:100%;max-width:400px;display:block;margin:0 auto}
+.ball{transition:opacity .4s}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.float,.pulse{animation:none!important}}
+.dim{opacity:.28}
+.lit circle,.lit rect{filter:drop-shadow(0 0 8px rgba(232,196,106,.9))}
+.chapters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.chip{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:transparent;font-weight:600}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.reading{display:flex;flex-direction:column;gap:12px;max-width:68ch}
+.reading p{margin:0}
+.pair{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.num{font-family:var(--display);font-size:1.6rem;color:var(--gold);font-variant-numeric:tabular-nums;text-align:center}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(232,196,106,.15);color:var(--gold);margin-left:6px}
+.chak{display:grid;grid-template-columns:22px 130px 36px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.95rem}
+.dot{width:16px;height:16px;border-radius:50%}
+.stars{font-size:1.6rem;color:var(--gold);letter-spacing:.1em}
+ul.clean{margin:0;padding-left:18px}
+.note{font-size:.82rem;color:var(--muted)}
+.ask{display:flex;gap:6px}.ask input{flex:1;min-width:0}
+.hide{display:none!important}
+.pulse{animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{50%{opacity:.6}}
+details.book{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(0,0,0,.18)}
+details.book summary{cursor:pointer;color:var(--gold);font-weight:700}
+details.book .tx p{margin:.5em 0}
+.story{font-style:italic;color:var(--muted);border-left:2px solid var(--gold);padding-left:12px}
+.bookhead{display:flow-root}
+.bookhead img{float:left;width:120px;margin:4px 16px 8px 0;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.2)}
+.card b{color:var(--gold);display:block}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes button{padding:6px 14px}
+.modes button[aria-pressed="true"]{background:var(--gold);color:#1b1630}
+.tbl{border-collapse:collapse;width:100%;font-size:.9rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-variant-numeric:tabular-nums}
+.tbl th{color:var(--muted);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.skyhost{--label:"Marcellus",Georgia,serif;--red:#ff8a86;--green:#8fd3a8;max-width:1280px;margin:0 auto;padding:0 20px 10px}
+.sky{background:linear-gradient(180deg,rgba(8,18,54,.92),rgba(11,24,70,.92));border:1px solid var(--gold);border-radius:14px;padding:12px 14px 10px;display:grid;gap:8px;box-shadow:inset 0 0 0 3px #0B1846,inset 0 0 0 4px rgba(232,70,63,.55)}
+.sky-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.sky-title{font-family:var(--label);letter-spacing:.08em;color:var(--gold);font-size:.95rem}
+.sky-sub{font-size:.85rem;color:var(--muted)}
+.sky-scroll{overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.sky-svg{display:block;min-width:900px;width:100%;height:auto}
+.sky-info{min-height:1.6em;font-size:.95rem;color:var(--ink)}
+.sky-info b{color:var(--gold)}
+.sky details{font-size:.92rem}
+.sky summary{cursor:pointer;font-family:var(--label);letter-spacing:.05em;color:var(--gold);font-size:.85rem}
+.sky table{border-collapse:collapse;width:100%;min-width:620px;margin-top:6px}
+.sky th,.sky td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sky th{font-family:var(--label);font-size:.75rem;letter-spacing:.05em;color:var(--gold);font-weight:500}
+.sky .mv-r{color:var(--red)} .sky .mv-d{color:var(--green)}
+.sky{position:relative}
+.sky .pl-btn{cursor:pointer}
+.sky .pl-btn:hover rect{filter:brightness(1.25)}
+.sky-pop{position:absolute;z-index:20;width:min(330px,calc(100% - 16px));background:#0B1846;border:1px solid var(--gold);border-radius:12px;padding:12px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 3px #0B1846,inset 0 0 0 4px rgba(232,70,63,.5);font-size:.92rem;line-height:1.45;color:var(--ink)}
+.sky-pop[hidden]{display:none}
+.sky-pop h4{margin:0 26px 2px 0;font-family:var(--label);font-weight:500;letter-spacing:.04em;color:var(--gold);font-size:1rem}
+.sky-pop .sub{color:var(--muted);font-size:.82rem;font-style:italic;margin-bottom:6px}
+.sky-pop ul{margin:4px 0 6px;padding-left:18px}.sky-pop li{margin:1px 0}
+.sky-pop .k{font-family:var(--label);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.sky-pop .good{color:#8FD3A8}.sky-pop .bad{color:#FF8F86}
+.sky-pop .today{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:.85rem;color:#C9D3F2}
+.sky-pop .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--gold);font-size:1.2rem;cursor:pointer;padding:2px 6px;line-height:1}
+.sky .pl-btn:focus-visible circle{stroke:#fff;stroke-width:2.5}
+.sky-ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.9rem;color:var(--muted)}
+.sky-ctrl button{padding:4px 12px;font-size:.82rem}
+.sky-ctrl button[aria-pressed=true]{background:var(--gold);color:#0B1846}
+.sky-ctrl input{font:inherit;font-size:.9rem;color:var(--ink);background:#081236;border:1px solid var(--line);border-radius:8px;padding:4px 8px;color-scheme:dark}
+.sky-ctrl .live{color:var(--green);font-size:.8rem;font-style:italic}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
+
+/* calmer screen on the website (tools/build_numbersayso.py) */
+#reading .chak>span:last-child{display:none}
+#reading .chak{grid-template-columns:22px 1fr 36px}
+#reading .bookhead .story{display:none}
+.keypts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.keypts li::marker{color:var(--gold)}
+.caption{max-height:12.5em;overflow:auto}
+details.fulltext{border-top:1px solid var(--line);padding-top:10px}
+details.fulltext>summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.9rem;list-style:none}
+details.fulltext>summary::-webkit-details-marker{display:none}
+details.fulltext>summary::before{content:"+ "}
+details.fulltext[open]>summary::before{content:"- "}
+details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NumberSaySo <small>My LifeChoices · with SharanJi</small></div>
+  <div class="modes" role="group" aria-label="Reading length"><button type="button" id="mQuick" aria-pressed="true">Quick reading</button><button type="button" id="mDeep" aria-pressed="false">5-minute deeper reading</button></div>
+  <div class="row"><a class="btn" href="/" target="_top">my-lifechoices.com</a></div>
+</header>
+<main class="wrap">
+  <aside class="panel guide" aria-label="Your guide">
+    <canvas id="avatar" width="600" height="600" aria-label="Sharan Ji Baba, your guide, with chakra circles"></canvas>
+    <video id="vid" class="vid" controls playsinline preload="metadata"></video>
+    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">Skip ›</button></div>
+    <div class="caption" id="caption" aria-live="polite">Welcome. I'm Sharan Ji Baba. Enter your date of birth and I will walk you through your numbers, your chakras and your path, one step at a time.</div>
+    <div class="row">
+      <button id="prevBtn" type="button" aria-label="Back to the previous topic">‹ Back</button>
+      <button id="pauseBtn" class="primary" type="button" aria-label="Play or pause the guide">▶ Play</button>
+      <button id="nextBtn" type="button" aria-label="Skip to the next topic">Next ›</button>
+      <button id="pdfJump" type="button">My PDF</button>
+      <span class="note" id="timer" aria-live="polite"></span>
+    </div>
+    <div class="row"><label for="voiceSel">Voice</label><select id="voiceSel"></select></div>
+    <div>
+      <label for="askIn">Talk with the guide</label>
+      <div class="ask"><input id="askIn" placeholder="Ask about career, love, money, chakras…"><button id="micBtn" type="button" class="hide" aria-label="Speak your question">🎙</button><button id="askBtn" type="button">Ask</button></div>
+      <p class="note" id="askNote">Ask a question in your own words. The guide answers from your numbers.</p>
+    </div>
+    <details class="hide"><summary class="note">Intro video</summary>
+      <p class="note">Play a short welcome clip from SharanJi in the guide window.</p>
+      <input type="file" id="vidFile" accept="video/*">
+    </details>
+  </aside>
+
+  <section class="panel">
+    <form id="dobForm" class="form" autocomplete="off">
+      <div class="field"><label for="nm">Your first name</label><input id="nm" placeholder="e.g. Maya"></div>
+      <div class="field"><label for="dd">Date of birth (day / month / year)</label>
+        <div class="dob"><input id="dd" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day"><input id="mm" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month"><input id="yy" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year"></div></div>
+      <div class="full form hide" id="deepFields" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+        <div class="field"><label for="bTime">Time of birth</label><input id="bTime" type="time"></div>
+        <div class="field"><label for="bCity">Place of birth</label><select id="bCity"></select></div>
+        <div class="field"><label for="bLat">Latitude</label><input id="bLat" inputmode="decimal"></div>
+        <div class="field"><label for="bLon">Longitude</label><input id="bLon" inputmode="decimal"></div>
+        <div class="field"><label for="bOff">UTC offset (hours)</label><input id="bOff" inputmode="decimal"></div>
+        <p class="note full" style="margin:0">Pick the nearest city, or choose Other and type the latitude, longitude and time zone. Malaysia and Singapore before 1982 used UTC+7.5; add 1 hour if summer time applied.</p>
+      </div>
+      <div class="full row"><button class="primary" type="submit" id="goBtn">Reveal my blueprint</button><span class="note" id="formMsg">Showing an example: 15 · 08 · 1990</span></div>
+    </form>
+    <div class="chapters" id="chips" role="tablist" aria-label="Chapters"></div>
+    <div class="blue" style="margin-top:14px">
+      <div>
+        <svg id="matrix" viewBox="0 -44 400 590" role="img" aria-label="Life Matrix: floating number circles with chakra points"></svg>
+        <p class="note" style="text-align:center" id="dobLine"></p>
+      </div>
+      <article class="reading" id="reading"></article>
+    </div>
+  </section>
+</main>
+<div class="skyhost" aria-label="Live planetary ruler">
+<section class="sky" id="todaySky" aria-label="Planetary grid"></section>
+<script>
+const TodaySky = (function(){
+  // ---------- engine (from the NumberSaySo Blueprint) ----------
+  const rad=Math.PI/180, norm=x=>((x%360)+360)%360;
+  function julian(y,m,d,hUT){ if(m<=2){y--;m+=12;} const A=Math.floor(y/100),B=2-A+Math.floor(A/4); return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+hUT/24; }
+  function sunLon(jd){ const T=(jd-2451545)/36525, L0=280.46646+36000.76983*T, M=(357.52911+35999.05029*T)*rad;
+    const C=(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M)+0.000289*Math.sin(3*M);
+    return norm(L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*rad)); }
+  function moonLon(jd){ const T=(jd-2451545)/36525;
+    const Lp=218.3164477+481267.88123421*T, D=297.8501921+445267.1114034*T, M=357.5291092+35999.0502909*T, Mp=134.9633964+477198.8675055*T, F=93.2720950+483202.0175233*T, E=1-0.002516*T;
+    const t=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520]];
+    let s=0; for(const [d,m,mp,f,c] of t){ let k=c; if(Math.abs(m)===1)k*=E; if(Math.abs(m)===2)k*=E*E; s+=k*Math.sin((d*D+m*M+mp*Mp+f*F)*rad); }
+    const A1=119.75+131.849*T, A2=53.09+479264.29*T; s+=3958*Math.sin(A1*rad)+1962*Math.sin((Lp-F)*rad)+318*Math.sin(A2*rad);
+    return norm(Lp+s/1e6-0.00478*Math.sin((125.04-1934.136*T)*rad)); }
+  const ayanamsa=jd=>23.857+(jd-2451545)/365.25*0.0139685;
+  function ascendant(jd,lat,lon){ const T=(jd-2451545)/36525, gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);
+    const lst=norm(gmst+lon)*rad, eps=(23.4392911-0.0130042*T)*rad; return norm(Math.atan2(Math.cos(lst),-(Math.sin(lst)*Math.cos(eps)+Math.tan(lat*rad)*Math.sin(eps)))/rad); }
+  const EL={5:[48.3313,3.24587e-5,7.0047,5.00e-8,29.1241,1.01444e-5,0.387098,0,0.205635,5.59e-10,168.6562,4.0923344368],6:[76.6799,2.46590e-5,3.3946,2.75e-8,54.8910,1.38374e-5,0.723330,0,0.006773,-1.302e-9,48.0052,1.6021302244],9:[49.5574,2.11081e-5,1.8497,-1.78e-8,286.5016,2.92961e-5,1.523688,0,0.093405,2.516e-9,18.6021,0.5240207766],3:[100.4542,2.76854e-5,1.3030,-1.557e-7,273.8777,1.64505e-5,5.20256,0,0.048498,4.469e-9,19.8950,0.0830853001],8:[113.6634,2.38980e-5,2.4886,-1.081e-7,339.3939,2.97661e-5,9.55475,0,0.055546,-9.499e-9,316.9670,0.0334442282]};
+  function helio(k,d){ const E0=EL[k], N=(E0[0]+E0[1]*d)*rad, i=(E0[2]+E0[3]*d)*rad, w=(E0[4]+E0[5]*d)*rad, a=E0[6], e=E0[8]+E0[9]*d, M=norm(E0[10]+E0[11]*d)*rad;
+    let E=M+e*Math.sin(M)*(1+e*Math.cos(M)); for(let n=0;n<6;n++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+    const xv=a*(Math.cos(E)-e), yv=a*Math.sqrt(1-e*e)*Math.sin(E), v=Math.atan2(yv,xv), r=Math.hypot(xv,yv);
+    return {x:r*(Math.cos(N)*Math.cos(v+w)-Math.sin(N)*Math.sin(v+w)*Math.cos(i)), y:r*(Math.sin(N)*Math.cos(v+w)+Math.cos(N)*Math.sin(v+w)*Math.cos(i)), z:r*Math.sin(v+w)*Math.sin(i)}; }
+  function sunXY(d){ const w=(282.9404+4.70935e-5*d)*rad, e=0.016709-1.151e-9*d, M=norm(356.0470+0.9856002585*d)*rad, E=M+e*Math.sin(M)*(1+e*Math.cos(M));
+    const xv=Math.cos(E)-e, yv=Math.sqrt(1-e*e)*Math.sin(E), v=Math.atan2(yv,xv), r=Math.hypot(xv,yv), lon=v+w; return {x:r*Math.cos(lon), y:r*Math.sin(lon)}; }
+  function planetLonTrop(k,jd){ const d=jd-2451543.5, h=helio(k,d);
+    let lonH=Math.atan2(h.y,h.x)/rad; const latH=Math.atan2(h.z,Math.hypot(h.x,h.y))/rad, rH=Math.hypot(h.x,h.y,h.z);
+    if(k===3||k===8){ const Mj=norm(19.8950+0.0830853001*d), Ms=norm(316.9670+0.0334442282*d), s=x=>Math.sin(x*rad), c=x=>Math.cos(x*rad);
+      if(k===3) lonH+=-0.332*s(2*Mj-5*Ms-67.6)-0.056*s(2*Mj-2*Ms+21)+0.042*s(3*Mj-5*Ms+21)-0.036*s(Mj-2*Ms)+0.022*c(Mj-Ms)+0.023*s(2*Mj-3*Ms+52)-0.016*s(Mj-5*Ms-69);
+      else lonH+=0.812*s(2*Mj-5*Ms-67.6)-0.229*c(2*Mj-4*Ms-2)+0.119*s(Mj-2*Ms-3)+0.046*s(2*Mj-6*Ms-69)+0.014*s(Mj-3*Ms+32); }
+    const xh=rH*Math.cos(lonH*rad)*Math.cos(latH*rad), yh=rH*Math.sin(lonH*rad)*Math.cos(latH*rad), s0=sunXY(d);
+    return norm(Math.atan2(yh+s0.y,xh+s0.x)/rad); }
+  const meanNodeTrop=jd=>{ const T=(jd-2451545)/36525; return norm(125.0445479-1934.1362891*T+0.0020754*T*T); };
+  function grahas(jd){ const ay=ayanamsa(jd), sid=x=>norm(x-ay), out={1:sid(sunLon(jd)),2:sid(moonLon(jd))};
+    [5,6,9,3,8].forEach(k=>out[k]=sid(planetLonTrop(k,jd))); out[4]=sid(meanNodeTrop(jd)); out[7]=norm(out[4]+180);
+    const retro={1:false,2:false,4:true,7:true}; [5,6,9,3,8].forEach(k=>{ const a=planetLonTrop(k,jd-0.5), b=planetLonTrop(k,jd+0.5); retro[k]=((b-a+540)%360)-180<0; });
+    return {lon:out, retro, ay}; }
+  // ---------- reference data (from the Blueprint) ----------
+  const PL={1:['Sun','#F2A21E','#3B2300','Su'],2:['Moon','#D9DCE3','#26293A','Mo'],3:['Jupiter','#D2A46C','#3A2408','Ju'],4:['Rahu','#39414F','#FFFFFF','Ra'],5:['Mercury','#9C9FA6','#1F2230','Me'],6:['Venus','#EFE3B4','#3A3010','Ve'],7:['Ketu','#7B5B45','#FFFFFF','Ke'],8:['Saturn','#D6C27C','#342A06','Sa'],9:['Mars','#C1440E','#FFFFFF','Ma']};
+  const ORDER=[1,2,9,5,3,6,8,4,7];
+  const SIGN=[['Aries','Mesha','♈'],['Taurus','Vrishabha','♉'],['Gemini','Mithuna','♊'],['Cancer','Karka','♋'],['Leo','Simha','♌'],['Virgo','Kanya','♍'],['Libra','Tula','♎'],['Scorpio','Vrishchika','♏'],['Sagittarius','Dhanu','♐'],['Capricorn','Makara','♑'],['Aquarius','Kumbha','♒'],['Pisces','Meena','♓']];
+  const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+  const NAKLORD=[7,6,1,2,9,4,3,8,5];
+  const HOUSE={1:'Self & body',2:'Money & possessions',3:'Siblings & communication',4:'Home & mother',5:'Creativity & children',6:'Health & service',7:'Marriage & partnership',8:'Transformation',9:'Dharma & luck',10:'Career & status',11:'Gains & friendships',12:'Release & moksha'};
+  const PLACE={name:'Singapore',lat:1.35,lon:103.82};
+  // Ophiuchus, the 13th constellation on the ecliptic (IAU boundaries), in sidereal longitude: Scorpio 13°47′ to Sagittarius 2°23′
+  const OPH={a:223.79,b:242.39}; const inOph=lon=>lon>=OPH.a&&lon<OPH.b;
+  const OPH_TEXT='<b>⛎&#xFE0E; Ophiuchus · the Serpent Bearer, the 13th sign</b> · the 13th constellation the Sun passes through (about 29 Nov to 17 Dec). Vedic astrology keeps 12 equal signs, so Ophiuchus has no house of its own: its stretch of sky runs from Scorpio 13°47′ to Sagittarius 2°23′ (sidereal), shown by the band above.';
+  // ---------- learning notes (simple Vedic keys) ----------
+  const SIGN_L=[
+   {el:'Fire',q:'Movable',ru:9,ex:'Sun',db:'Saturn',good:['Courage and initiative','Pioneering, a natural starter','Honest and direct'],watch:['Impatience','Quick temper','Rushing in without a plan']},
+   {el:'Earth',q:'Fixed',ru:6,ex:'Moon',db:null,good:['Steady and loyal','Patient, builds lasting value','Loves beauty, comfort and good food'],watch:['Stubborn','Possessive','Resists change']},
+   {el:'Air',q:'Dual',ru:5,ex:null,db:null,good:['Curious and witty','Great communicator','Versatile, learns fast'],watch:['Restless','Scattered energy','Nervous worry']},
+   {el:'Water',q:'Movable',ru:2,ex:'Jupiter',db:'Mars',good:['Caring and protective','Intuitive','Devoted to home and family'],watch:['Moody','Clingy','Easily hurt']},
+   {el:'Fire',q:'Fixed',ru:1,ex:null,db:null,good:['Generous and warm','Confident leader','Creative and loyal'],watch:['Pride and ego','Needs praise','Can be domineering']},
+   {el:'Earth',q:'Dual',ru:5,ex:'Mercury',db:'Venus',good:['Practical and helpful','Analytical, good with details','Skilled in service and healing'],watch:['Over-critical','Worry','Perfectionism']},
+   {el:'Air',q:'Movable',ru:6,ex:'Saturn',db:'Sun',good:['Fair and diplomatic','Charming and artistic','Values partnership and harmony'],watch:['Indecisive','People-pleasing','Avoids conflict']},
+   {el:'Water',q:'Fixed',ru:9,ex:null,db:'Moon',good:['Deep and intense','Loyal and determined','Gift for research and transformation'],watch:['Secretive','Jealous','Holds grudges']},
+   {el:'Fire',q:'Dual',ru:3,ex:null,db:null,good:['Optimistic and wise','Adventurous','Spiritual seeker and teacher'],watch:['Blunt','Preachy','Restless, over-promises']},
+   {el:'Earth',q:'Movable',ru:8,ex:'Mars',db:'Jupiter',good:['Disciplined and ambitious','Responsible','Patient, success that lasts'],watch:['Rigid','Pessimistic','Workaholic']},
+   {el:'Air',q:'Fixed',ru:8,ex:null,db:null,good:['Humanitarian','Original thinker','Independent, community-minded'],watch:['Detached','Stubborn in ideas','Aloof']},
+   {el:'Water',q:'Dual',ru:3,ex:'Venus',db:'Mercury',good:['Compassionate','Deeply spiritual and intuitive','Imaginative and artistic'],watch:['Escapist','Confused or vague','Too trusting']}];
+  const HOUSE_L={
+   1:{n:'Tanu bhava',k:'The self',a:['Body, health and vitality','Personality and appearance','How you start things in life'],t:'Kendra (pillar) and Trikona (blessing)'},
+   2:{n:'Dhana bhava',k:'Wealth and family',a:['Money, savings and possessions','Family and early home','Speech, food and values'],t:'Maraka (sensitive) house'},
+   3:{n:'Sahaja bhava',k:'Courage and effort',a:['Siblings and neighbours','Communication, writing, media','Short trips, skills with the hands'],t:'Upachaya (improves with time)'},
+   4:{n:'Sukha bhava',k:'Home and happiness',a:['Mother and emotional roots','Home, land, property, vehicles','Inner peace and basic education'],t:'Kendra (pillar)'},
+   5:{n:'Putra bhava',k:'Creativity and children',a:['Children and creativity','Intelligence and learning','Romance, joy and past-life merit (purva punya)'],t:'Trikona (blessing)'},
+   6:{n:'Ripu bhava',k:'Obstacles and service',a:['Health problems and healing','Debts, enemies, competition','Daily work, routine and service'],t:'Dusthana (challenge) and Upachaya (improves with time)'},
+   7:{n:'Kalatra bhava',k:'Partnership',a:['Marriage and spouse','Business partners and contracts','How you meet the public'],t:'Kendra (pillar), Maraka (sensitive)'},
+   8:{n:'Ayur bhava',k:'Transformation',a:['Longevity and sudden changes','Secrets, the hidden and the occult','Inheritance and shared money'],t:'Dusthana (challenge)'},
+   9:{n:'Dharma bhava',k:'Luck and higher wisdom',a:['Fortune and blessings','Father, guru and teachers','Faith, higher learning, long journeys'],t:'Trikona (the most blessed)'},
+   10:{n:'Karma bhava',k:'Career and status',a:['Career and profession','Reputation and authority','Your actions in the world'],t:'Kendra (the strongest pillar), Upachaya'},
+   11:{n:'Labha bhava',k:'Gains and wishes',a:['Income and profits','Friends and networks','Hopes and wishes fulfilled'],t:'Upachaya (improves with time)'},
+   12:{n:'Vyaya bhava',k:'Release and liberation',a:['Expenses and losses','Foreign lands, retreats, hospitals','Sleep, meditation and moksha'],t:'Dusthana (challenge), house of letting go'}};
+  const PLANET_L={
+   1:{n:'Surya',nat:'Mild malefic, royal',k:'Soul and self',g:['Confidence and vitality','Leadership and authority','Father, government, recognition'],w:['Ego or arrogance','Low self-esteem','Weak energy, issues with father'],ru:'Leo',ex:'Aries',db:'Libra'},
+   2:{n:'Chandra',nat:'Benefic (when bright)',k:'Mind and emotions',g:['Emotional peace','Nurturing and care','Mother, the public, popularity'],w:['Mood swings','Anxiety and restlessness','Emotional dependence'],ru:'Cancer',ex:'Taurus',db:'Scorpio'},
+   3:{n:'Guru',nat:'Great benefic',k:'Wisdom and grace',g:['Wisdom and good judgement','Teachers, children, faith','Wealth, growth and good fortune'],w:['Over-optimism','Over-indulgence','Lack of guidance'],ru:'Sagittarius, Pisces',ex:'Cancer',db:'Capricorn'},
+   4:{n:'Rahu',nat:'Shadow planet, malefic',k:'Desire and ambition',g:['Worldly ambition and drive','Innovation, technology, foreign things','Breaking new ground'],w:['Obsession and greed','Illusion and confusion','Restlessness, never satisfied'],ru:'no sign of its own (linked to Aquarius)',ex:'Taurus',db:'Scorpio'},
+   5:{n:'Budha',nat:'Benefic (takes on its company)',k:'Intellect and speech',g:['Sharp mind and learning','Communication and humour','Business, trade and skill'],w:['Nervousness','Confusion and overthinking','Poor or careless speech'],ru:'Gemini, Virgo',ex:'Virgo',db:'Pisces'},
+   6:{n:'Shukra',nat:'Benefic',k:'Love and beauty',g:['Love, marriage and attraction','Art, music and beauty','Comfort, luxury and vehicles'],w:['Over-indulgence','Vanity','Relationship troubles'],ru:'Taurus, Libra',ex:'Pisces',db:'Virgo'},
+   7:{n:'Ketu',nat:'Shadow planet, spiritual',k:'Detachment and liberation',g:['Spiritual insight and intuition','Past-life gifts','Letting go, moksha'],w:['Feeling lost or disconnected','Sudden loss','Isolation'],ru:'no sign of its own (linked to Scorpio)',ex:'Scorpio',db:'Taurus'},
+   8:{n:'Shani',nat:'Great malefic, the teacher',k:'Karma and discipline',g:['Discipline and patience','Hard work that lasts','Longevity, justice, service'],w:['Delays and obstacles','Fear, heaviness, loneliness','Lessons repeated until learned'],ru:'Capricorn, Aquarius',ex:'Libra',db:'Aries'},
+   9:{n:'Mangala',nat:'Malefic, the warrior',k:'Energy and courage',g:['Courage and drive','Protection and action','Siblings, land and property'],w:['Anger and impatience','Conflict and accidents','Rash decisions'],ru:'Aries, Scorpio',ex:'Capricorn',db:'Cancer'}};
+  const NAK_L=[{"d": "Ashwini Kumaras, the divine physicians", "sym": "A horse's head", "g": "Deva (gentle, divine)", "q": "Light and swift", "cap": ["Speed and quick results", "Healing and first aid", "Courage to begin"], "good": "Starting new things, healing, travel, medicine", "watch": "Rushing, impatience"}, {"d": "Yama, lord of dharma and endings", "sym": "The womb (yoni)", "g": "Manushya (human)", "q": "Fierce", "cap": ["Carrying heavy responsibility", "Creative birth and transformation", "Strong will and endurance"], "good": "Hard or decisive tasks, creative work, finishing what must end", "watch": "Extremes, jealousy, over-indulgence"}, {"d": "Agni, the god of fire", "sym": "A razor or flame", "g": "Rakshasa (fierce, intense)", "q": "Mixed", "cap": ["Cutting through to the truth", "Purifying and refining", "Courage and sharp honesty"], "good": "Cooking, fire rituals, cutting ties, decisive action", "watch": "Harsh words, temper"}, {"d": "Brahma (Prajapati), the creator", "sym": "An ox cart or chariot", "g": "Manushya (human)", "q": "Fixed", "cap": ["Growth and abundance", "Beauty, charm and attraction", "Fertility and creativity"], "good": "Planting, building, marriage, lasting beginnings, the arts", "watch": "Materialism, possessiveness"}, {"d": "Soma, the Moon nectar", "sym": "A deer's head", "g": "Deva (gentle, divine)", "q": "Soft", "cap": ["Curiosity and searching", "Gentle, sensitive mind", "Research and exploring"], "good": "Travel, learning, romance, the arts", "watch": "Restlessness, never feeling satisfied"}, {"d": "Rudra, the storm god", "sym": "A teardrop", "g": "Manushya (human)", "q": "Sharp", "cap": ["Breakthrough after a storm", "Sharp intellect", "Deep transformation"], "good": "Clearing out, breaking old patterns, research", "watch": "Turmoil, destructive moods"}, {"d": "Aditi, the mother of the gods", "sym": "A quiver of arrows", "g": "Deva (gentle, divine)", "q": "Movable", "cap": ["Renewal and the return of light", "Optimism and faith", "Nurturing and generosity"], "good": "Travel, a fresh start after a setback, buying vehicles", "watch": "Inconsistency, being too easily satisfied"}, {"d": "Brihaspati, guru of the gods", "sym": "A cow's udder or a flower", "g": "Deva (gentle, divine)", "q": "Light and swift", "cap": ["Nourishment and protection", "Spiritual teaching", "The most auspicious nakshatra for most work"], "good": "Almost everything: spiritual practice, study, starting a business", "watch": "Over-protectiveness, rigidity"}, {"d": "The Nagas, serpent deities", "sym": "A coiled serpent", "g": "Rakshasa (fierce, intense)", "q": "Sharp", "cap": ["Insight and kundalini energy", "Persuasion and strategy", "Seeing what is hidden"], "good": "Research, occult study, dealing with opponents", "watch": "Manipulation, secrecy, suspicion"}, {"d": "The Pitris, the ancestors", "sym": "A royal throne room", "g": "Rakshasa (fierce, intense)", "q": "Fierce", "cap": ["Dignity and leadership", "Ancestral blessings", "Respect for tradition"], "good": "Honouring ancestors, ceremonies, roles of authority", "watch": "Pride, status-seeking"}, {"d": "Bhaga, god of delight and good fortune", "sym": "The front legs of a bed or hammock", "g": "Manushya (human)", "q": "Fierce", "cap": ["Pleasure, love and charm", "Creativity and play", "Rest and recovery"], "good": "Romance, art, celebrations, rest", "watch": "Laziness, indulgence"}, {"d": "Aryaman, god of contracts and friendship", "sym": "The back legs of a bed", "g": "Manushya (human)", "q": "Fixed", "cap": ["Commitment and loyalty", "Kindness and generosity", "Reliable support"], "good": "Marriage, agreements, lasting partnerships", "watch": "Over-giving, dependence"}, {"d": "Savitr, the Sun god of skill", "sym": "An open hand or fist", "g": "Deva (gentle, divine)", "q": "Light and swift", "cap": ["Skill with the hands", "Healing touch", "Quick wit and craft"], "good": "Crafts, business, healing, learning a skill", "watch": "Control, cunning"}, {"d": "Vishvakarma, the divine architect", "sym": "A bright jewel or pearl", "g": "Rakshasa (fierce, intense)", "q": "Soft", "cap": ["Design and beauty", "Building and creating", "Bringing brilliance into form"], "good": "Art, design, building, wearing new jewellery", "watch": "Vanity, self-centredness"}, {"d": "Vayu, the wind god", "sym": "A young shoot swaying in the wind", "g": "Deva (gentle, divine)", "q": "Movable", "cap": ["Independence and flexibility", "Trade and diplomacy", "Bending without breaking"], "good": "Business, travel, learning, buying vehicles", "watch": "Indecision, restlessness"}, {"d": "Indra and Agni, power and fire", "sym": "A triumphal arch or potter's wheel", "g": "Rakshasa (fierce, intense)", "q": "Mixed", "cap": ["Focus on a goal", "Determination", "Achievement over time"], "good": "Pursuing goals, ceremonies, competitions", "watch": "Obsession, jealousy"}, {"d": "Mitra, god of friendship", "sym": "A lotus", "g": "Deva (gentle, divine)", "q": "Soft", "cap": ["Devotion and loyalty", "Friendship and teamwork", "Success far from home"], "good": "Friendships, groups, travel, romance", "watch": "Melancholy, controlling love"}, {"d": "Indra, king of the gods", "sym": "A round earring or umbrella", "g": "Rakshasa (fierce, intense)", "q": "Sharp", "cap": ["Seniority and protection", "Courage and mastery", "Taking responsibility for others"], "good": "Taking charge, protecting, decisive action", "watch": "Arrogance, secrecy"}, {"d": "Nirriti, goddess of dissolution", "sym": "Roots tied together", "g": "Rakshasa (fierce, intense)", "q": "Sharp", "cap": ["Getting to the root", "Research and spiritual truth", "Letting go of what is false"], "good": "Research, uprooting old patterns, medicine", "watch": "Sudden loss, destructiveness"}, {"d": "Apas, the cosmic waters", "sym": "A fan or winnowing basket", "g": "Manushya (human)", "q": "Fierce", "cap": ["Invincibility and confidence", "Purification", "Persuasion"], "good": "Purifying, debates, anything with water", "watch": "Stubborn pride"}, {"d": "The Vishvedevas, the universal gods", "sym": "An elephant's tusk", "g": "Manushya (human)", "q": "Fixed", "cap": ["Lasting victory", "Integrity and leadership", "Responsibility"], "good": "New lasting projects, contracts, positions of authority", "watch": "Rigidity"}, {"d": "Vishnu, the preserver", "sym": "An ear, or three footprints", "g": "Deva (gentle, divine)", "q": "Movable", "cap": ["Listening and learning", "Connection and counsel", "Passing on wisdom"], "good": "Study, counselling, travel, media", "watch": "Gossip, sensitivity to criticism"}, {"d": "The eight Vasus, gods of abundance", "sym": "A drum", "g": "Rakshasa (fierce, intense)", "q": "Movable", "cap": ["Rhythm, music and timing", "Wealth", "Group achievement"], "good": "Music, group work, money matters", "watch": "Greed, impatience"}, {"d": "Varuna, god of the cosmic waters", "sym": "An empty circle (a hundred healers)", "g": "Rakshasa (fierce, intense)", "q": "Movable", "cap": ["Healing", "Research and secrets", "Independence"], "good": "Healing therapies, research, technology", "watch": "Isolation, secretiveness"}, {"d": "Aja Ekapada, the one-footed goat", "sym": "A sword, or the front of a funeral cot", "g": "Manushya (human)", "q": "Fierce", "cap": ["Spiritual fire and intensity", "Idealism", "Deep transformation"], "good": "Spiritual discipline, decisive acts", "watch": "Extremes, anxiety"}, {"d": "Ahir Budhnya, the serpent of the deep", "sym": "The back legs of a funeral cot", "g": "Manushya (human)", "q": "Fixed", "cap": ["Depth and wisdom", "Patience", "Mastery of the emotions"], "good": "Meditation, lasting commitments, charity", "watch": "Withdrawal, laziness"}, {"d": "Pushan, guardian of journeys", "sym": "A fish, or a drum", "g": "Deva (gentle, divine)", "q": "Soft", "cap": ["Nurturing and compassion", "Safe guidance on journeys", "Graceful completion"], "good": "Travel, endings with grace, healing, the arts", "watch": "Over-sensitivity, naivety"}];
+  // exact Sun ingress dates (local time) for the sign period that starts in the current year
+  function ingress(target, sidereal, jd0){
+    const lonAt=jd=>sidereal?norm(sunLon(jd)-ayanamsa(jd)):sunLon(jd);
+    let jd=jd0+((target-lonAt(jd0)+720)%360)/0.98565;
+    for(let k=0;k<6;k++){ const d=((target-lonAt(jd)+540)%360)-180; jd+=d/0.98565; }
+    return jd; }
+  const fmtJD=jd=>{ const d=new Date((jd-2440587.5)*86400000);
+    return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); };
+  function signDates(i){
+    const y=data.date.getFullYear(), j1=julian(y,1,1,0-data.tz);
+    const one=sid=>{ const a=ingress(30*i,sid,j1), b=ingress((30*(i+1))%360,sid,a+1); return [fmtJD(a),fmtJD(b)]; };
+    return {year:y, sid:one(true), trop:one(false)}; }
+  const nakOf=lon=>{ const span=360/27, i=Math.floor(lon/span); return {i, pada:Math.floor((lon-i*span)/(span/4))+1}; };
+  const fmtDeg=lon=>{ const d=lon%30, D=Math.floor(d), M=Math.floor((d-D)*60); return `${D}°${String(M).padStart(2,'0')}′`; };
+  // ---------- compute for a moment: now (default), 12:00 am today, or a chosen local date and time ----------
+  let MODE='now', CHOSEN=null;
+  function compute(when, midnight){
+    const d=new Date(when||Date.now()); if(midnight) d.setHours(0,0,0,0);
+    const tz=-d.getTimezoneOffset()/60;
+    const jd=d.getTime()/86400000+2440587.5;
+    const g=grahas(jd), asc=norm(ascendant(jd,PLACE.lat,PLACE.lon)-g.ay), ascSign=Math.floor(asc/30);
+    const planets=ORDER.map(k=>{ const lon=g.lon[k], s=Math.floor(lon/30), n=nakOf(lon);
+      return {k, name:PL[k][0], lon, sign:s, deg:fmtDeg(lon), nak:NAK[n.i], pada:n.pada, nakLord:NAKLORD[n.i%9], house:((s-ascSign+12)%12)+1, retro:!!g.retro[k]}; });
+    return {date:d, tz, jd, asc, ascSign, ascDeg:fmtDeg(asc), ascNak:NAK[nakOf(asc).i], planets};
+  }
+  const momentNow=()=>MODE==='chosen'&&CHOSEN?compute(CHOSEN,false):compute(Date.now(),MODE==='midnight');
+  let data=momentNow();
+  // ---------- draw ----------
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(){
+    const el=document.getElementById('todaySky'); if(!el) return;
+    const W=1200, padL=10, cw=(W-2*padL)/12, X=lon=>padL+lon/360*(W-2*padL);
+    const yS=0, hS=46, yH=hS, hH=22, yO=hS+hH, hO=20, yT=yO+hO, hT=122, yN=yT+hT, hN=26, H=yN+hN+4;
+    let s=`<svg class="sky-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planets along the zodiac, ${esc(whenLabel())}">`;
+    for(let i=0;i<12;i++){ const x=padL+i*cw, lag=i===data.ascSign;
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-pop="s:${i}" aria-label="${SIGN[i][0]}: tap to learn"><rect x="${x}" y="${yS}" width="${cw}" height="${hS}" fill="${i%2?'#13286E':'#0F2160'}" stroke="#E6B93D" stroke-opacity=".35"/>`;
+      s+=`<text x="${x+cw/2}" y="${yS+19}" text-anchor="middle" font-size="17" fill="#E6B93D">${SIGN[i][2]}&#xFE0E; <tspan font-size="13" font-family="Cinzel,Georgia,serif" fill="#FFFFFF">${SIGN[i][0]}</tspan></text>`;
+      s+=`<text x="${x+cw/2}" y="${yS+37}" text-anchor="middle" font-size="11" font-style="italic" fill="#C9D3F2">${SIGN[i][1]}</text></g>`;
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-pop="h:${i}" aria-label="House ${((i-data.ascSign+12)%12)+1}: tap to learn"><rect x="${x}" y="${yH}" width="${cw}" height="${hH}" fill="${lag?'#E6B93D':'#0A1850'}" stroke="#E6B93D" stroke-opacity=".35"/>`;
+      s+=`<text x="${x+cw/2}" y="${yH+15}" text-anchor="middle" font-size="11.5" font-family="Cinzel,Georgia,serif" fill="${lag?'#0B1846':'#E6B93D'}">${(()=>{ const h=((i-data.ascSign+12)%12)+1, o=((h+5)%12)+1; return `House ${h}<tspan font-size="9.5" fill="${lag?'#0B1846':'#9FB0E8'}"> - (${o})</tspan>`; })()}</text></g>`;
+      s+=`<rect x="${x}" y="${yT}" width="${cw}" height="${hT}" fill="${i%2?'rgba(255,255,255,.035)':'rgba(255,255,255,.015)'}" stroke="#E6B93D" stroke-opacity=".18"/>`;
+      for(let dd=10;dd<30;dd+=10){ const tx=x+dd/30*cw; s+=`<line x1="${tx}" x2="${tx}" y1="${yT}" y2="${yT+6}" stroke="#C9D3F2" stroke-opacity=".4"/>`; }
+    }
+    // Ophiuchus row (its own space) + shading in the planet track
+    { const ox=X(OPH.a), ow=X(OPH.b)-X(OPH.a);
+      s+=`<rect x="${padL}" y="${yO}" width="${W-2*padL}" height="${hO}" fill="#081340" stroke="#E6B93D" stroke-opacity=".25"/>`;
+      s+=`<text x="${padL+8}" y="${yO+14}" font-size="10" font-style="italic" fill="#7F8FC8">13th sign</text>`;
+      s+=`<rect x="${ox}" y="${yT}" width="${ow}" height="${hT}" fill="rgba(64,200,190,.10)" stroke="#40C8BE" stroke-opacity=".5" stroke-dasharray="3 3"/>`;
+      s+=`<g class="pl-btn" id="ophBtn" data-pop="oph" tabindex="0" role="button" aria-label="Ophiuchus, the 13th sign: Scorpio 13 degrees 47 to Sagittarius 2 degrees 23"><rect x="${ox}" y="${yO+1}" width="${ow}" height="${hO-2}" rx="3" fill="#1D6E78" stroke="#40C8BE"/>`;
+      s+=`<text x="${ox+ow/2}" y="${yO+14}" text-anchor="middle" font-size="11" font-family="Cinzel,Georgia,serif" fill="#FFFFFF">⛎&#xFE0E; Ophiuchus</text></g>`; }
+    // nakshatra strip
+    for(let i=0;i<27;i++){ const x=X(i*360/27), w=(W-2*padL)/27;
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-pop="n:${i}" aria-label="${esc(NAK[i])} nakshatra: tap to learn"><rect x="${x}" y="${yN}" width="${w}" height="${hN}" fill="${i%2?'#0E1F5C':'#132A74'}" stroke="#E6B93D" stroke-opacity=".25"/>`;
+      s+=`<text x="${x+w/2}" y="${yN+16}" text-anchor="middle" font-size="9.5" fill="#C9D3F2">${esc(NAK[i].replace('Purva ','P. ').replace('Uttara ','U. '))}</text></g>`; }
+    // lagna line
+    const ax=X(data.asc); s+=`<line x1="${ax}" x2="${ax}" y1="${yT}" y2="${yN+hN}" stroke="#E6B93D" stroke-width="2" stroke-dasharray="4 3"/><text x="${ax+4}" y="${yT+16}" font-size="10" fill="#E6B93D">Lagna ${data.ascDeg}</text>`;
+    // planets, stacked when close
+    const placed=[]; const sorted=[...data.planets].sort((a,b)=>a.lon-b.lon);
+    sorted.forEach(p=>{ let lane=0; while(placed.some(q=>q.lane===lane && Math.abs(q.lon-p.lon)<9)) lane++; placed.push({lon:p.lon,lane}); p.lane=lane; });
+    data.planets.forEach(p=>{ const x=X(p.lon), cy=yT+30+p.lane*44, c=PL[p.k];
+      s+=`<g class="pl-btn" tabindex="0" role="button" data-k="${p.k}" data-pop="p:${p.k}" aria-label="${esc(p.name)} ${p.retro?'retrograde':'direct'}, ${SIGN[p.sign][0]} ${p.deg}, ${esc(p.nak)} pada ${p.pada}, house ${p.house}">`;
+      s+=`<line x1="${x}" x2="${x}" y1="${yT}" y2="${cy-13}" stroke="${c[1]}" stroke-opacity=".6"/>`;
+      s+=`<circle cx="${x}" cy="${cy}" r="13" fill="${c[1]}" stroke="#0B1846" stroke-width="1.5"/>`;
+      s+=`<text x="${x}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${c[2]}">${p.k}</text>`;
+      s+=`<text x="${x}" y="${cy+29}" text-anchor="middle" font-size="12" font-weight="700" fill="${p.retro?'#FF7A70':'#8FD3A8'}">${p.retro?'◀ ':''}${c[3]}${p.retro?'':' ▶'}</text></g>`; });
+    s+='</svg>';
+    const pad=n=>String(n).padStart(2,'0'), dv=data.date, inputVal=`${dv.getFullYear()}-${pad(dv.getMonth()+1)}-${pad(dv.getDate())}T${pad(dv.getHours())}:${pad(dv.getMinutes())}`;
+    el.innerHTML=`<div class="sky-head"><span class="sky-title">Planetary grid · ${esc(whenLabel())}</span>
+      <span class="sky-sub">Sidereal (Lahiri) · houses from the Lagna for ${PLACE.name} · <span class="mv-d">▶ moving forward</span> · <span class="mv-r">◀ retrograde</span></span></div>
+      <div class="sky-ctrl" role="group" aria-label="Time shown"><span>Show the sky:</span>
+        <button type="button" class="small" data-mode="now" aria-pressed="${MODE==='now'}">Now</button>
+        <button type="button" class="small" data-mode="midnight" aria-pressed="${MODE==='midnight'}">12:00 am today</button>
+        <label style="display:flex;gap:6px;align-items:center">or pick a time <input type="datetime-local" id="skyWhen" value="${inputVal}"></label>
+        ${MODE==='now'?'<span class="live">● live, updates every minute</span>':''}</div>
+      <div class="sky-scroll">${s}</div>
+      <div class="sky-info" id="skyInfo" aria-live="polite">Tap a sign, a house, a planet or a nakshatra to learn about it. Lagna (rising sign) is ${SIGN[data.ascSign][0]} ${data.ascDeg}, ${esc(data.ascNak)}.</div>
+      <details id="skyTable"${tableOpen?' open':''}><summary>All nine planets · ${esc(whenLabel())}</summary><div class="sky-scroll"><table><thead><tr><th>No. · Planet</th><th>Moving</th><th>Sign</th><th>Degree</th><th>Nakshatra · pada</th><th>Nakshatra lord</th><th>House</th></tr></thead><tbody>
+      ${data.planets.map(p=>`<tr><td>${p.k} · ${p.name}</td><td class="${p.retro?'mv-r':'mv-d'}">${p.retro?'◀ Retrograde':'Forward ▶'}</td><td>${SIGN[p.sign][0]} (${SIGN[p.sign][1]})${inOph(p.lon)?' · <span style="color:#40C8BE">in Ophiuchus</span>':''}</td><td>${p.deg}</td><td>${esc(p.nak)} · ${p.pada}</td><td>${p.nakLord} · ${PL[p.nakLord][0]}</td><td>${p.house} · ${HOUSE[p.house]}</td></tr>`).join('')}
+      </tbody></table></div><p class="note" style="margin:6px 0 0;font-size:.85rem">⛎&#xFE0E; Ophiuchus, the 13th sign, sits between Scorpio and Sagittarius: Scorpio 13°47′ to Sagittarius 2°23′ (sidereal). Vedic astrology keeps 12 equal signs and houses, so it is shown as its own band, not a house.</p></details>`;
+
+    const pop=document.createElement('div'); pop.className='sky-pop'; pop.hidden=true; pop.setAttribute('role','dialog'); el.appendChild(pop); POP=pop;
+    const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+    const plIn=fn=>{ const l=data.planets.filter(fn); return l.length?l.map(p=>`${p.k} ${p.name}${p.retro?' ◀':''}`).join(', '):'no planets'; };
+    function popHtml(key){
+      const [t,v]=key.split(':'), n=+v;
+      if(t==='s'){ const S=SIGN[n], L=SIGN_L[n], h=((n-data.ascSign+12)%12)+1, sd=signDates(n);
+        return `<h4>${S[2]}&#xFE0E; ${S[0]} · ${S[1]}</h4><div class="sub">${L.el} sign · ${L.q} · ruled by ${L.ru} ${PL[L.ru][0]}${L.ex?` · exalts ${L.ex}`:''}${L.db?` · weakens ${L.db}`:''}</div>
+          <div class="k">Sun in this sign · ${sd.year}</div>
+          <p style="margin:2px 0 4px"><b>Vedic (sidereal):</b> ${sd.sid[0]} to ${sd.sid[1]}<br><b>Western (tropical):</b> ${sd.trop[0]} to ${sd.trop[1]}</p>
+          <div class="k good">Good points</div>${li(L.good)}<div class="k bad">Watch for</div>${li(L.watch)}
+          <div class="today">${MODE==='now'?'Now':'At this time'}: house ${h} from the Lagna · ${plIn(p=>p.sign===n)}</div>`; }
+      if(t==='n'){ const L=NAK_L[n], span=360/27, a=n*span, b=a+span, sg=x=>`${SIGN[Math.floor(x/30)][0]} ${fmtDeg(x)}`, lord=NAKLORD[n%9];
+        const here=data.planets.filter(p=>p.nak===NAK[n]), moon=here.some(p=>p.k===2);
+        return `<h4>${n+1} · ${esc(NAK[n])}</h4><div class="sub">${sg(a+1e-9)} to ${(()=>{ const m=Math.round(b*60), si=Math.floor((m-1)/1800), w=m-si*1800; return `${SIGN[si][0]} ${Math.floor(w/60)}°${String(w%60).padStart(2,'0')}′`; })()} · ruled by ${lord} ${PL[lord][0]}</div>
+          <p style="margin:2px 0"><b>Deity:</b> ${esc(L.d)}<br><b>Symbol:</b> ${esc(L.sym)}<br><b>Nature:</b> ${esc(L.g)} · ${esc(L.q)}</p>
+          <div class="k good">Its capability</div>${li(L.cap)}
+          <div class="k">Good for</div><p style="margin:2px 0 4px">${esc(L.good)}</p>
+          <div class="k bad">Watch for</div><p style="margin:2px 0 4px">${esc(L.watch)}</p>
+          <div class="today">${moon?'<b style="color:var(--gold)">The Moon\'s nakshatra: the Moon is here.</b><br>':''}${MODE==='now'?'Now':'At this time'}: ${here.length?here.map(p=>`${p.k} ${p.name}${p.retro?' ◀':''} (pada ${p.pada})`).join(', '):'no planets'}${data.ascNak===NAK[n]?' · the Lagna rises here':''}</div>`; }
+      if(t==='h'){ const h=((n-data.ascSign+12)%12)+1, L=HOUSE_L[h], o=((h+5)%12)+1;
+        return `<h4>House ${h} · ${esc(L.k)}</h4><div class="sub">${L.n} · ${esc(L.t)}</div>
+          <div class="k">What it represents</div>${li(L.a)}
+          <div class="today">Opposite house ${o}: ${esc(HOUSE_L[o].k.toLowerCase())}<br>${MODE==='now'?'Now':'At this time'}: ${SIGN[n][0]} · ${plIn(p=>p.sign===n)}</div>`; }
+      if(t==='p'){ const p=data.planets.find(q=>q.k===n), L=PLANET_L[n];
+        return `<h4>${n} · ${p.name} · ${L.n}</h4><div class="sub">${esc(L.nat)} · rules ${esc(L.ru)} · exalted in ${L.ex} · weak in ${L.db}</div>
+          <div class="k">Brings · ${esc(L.k.toLowerCase())}</div>${li(L.g)}<div class="k bad">When weak or troubled</div>${li(L.w)}
+          ${p.retro && n!==4 && n!==7 ? '<div class="k bad">◀ Retrograde at this time</div><p style="margin:2px 0 4px">Its energy turns inward: a time to review, redo and revisit its matters rather than push forward.</p>' : ''}
+          <div class="today">${MODE==='now'?'Now':'At this time'}: ${p.retro?'<span class="mv-r">◀ retrograde</span>':'<span class="mv-d">moving forward ▶</span>'} · ${SIGN[p.sign][0]} ${p.deg} · ${esc(p.nak)} pada ${p.pada} · house ${p.house} (${esc(HOUSE_L[p.house].k.toLowerCase())})${inOph(p.lon)?' · in Ophiuchus':''}</div>`; }
+      return `<h4>⛎&#xFE0E; Ophiuchus · the Serpent Bearer</h4><div class="sub">The 13th constellation on the Sun's path</div>
+        ${li(['Lies between Scorpio and Sagittarius (Scorpio 13°47′ to Sagittarius 2°23′, sidereal)','The Sun passes through it about 29 Nov to 17 Dec','Linked with healing and medicine in Western myth (Asclepius)','Vedic astrology keeps 12 equal signs, so it has no house of its own'])}
+        <div class="today">${MODE==='now'?'Now':'At this time'}: ${plIn(p=>inOph(p.lon))}</div>`;
+    }
+    let popKey=null;
+    function openPop(g){
+      const key=g.dataset.pop; if(popKey===key && !pop.hidden){ closePop(); return; }
+      popKey=key; pop.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>`+popHtml(key); pop.hidden=false;
+      pop.querySelector('.x').onclick=closePop;
+      const sr=el.getBoundingClientRect(), gr=g.getBoundingClientRect(), pw=pop.offsetWidth;
+      let left=gr.left+gr.width/2-sr.left-pw/2; left=Math.max(8,Math.min(left, sr.width-pw-8));
+      pop.style.left=left+'px'; pop.style.top=(gr.bottom-sr.top+6)+'px';
+      try{ pop.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
+    }
+    function closePop(){ pop.hidden=true; popKey=null; }
+    if(!docBound){ docBound=true;
+      document.addEventListener('click',e=>{ if(POP && !POP.hidden && !POP.contains(e.target) && !e.target.closest('#todaySky [data-pop]')){ POP.hidden=true; } });
+      document.addEventListener('keydown',e=>{ if(e.key==='Escape' && POP) POP.hidden=true; }); }
+    el.querySelectorAll('.sky-ctrl [data-mode]').forEach(b=>b.addEventListener('click',()=>{ MODE=b.dataset.mode; CHOSEN=null; refresh(); }));
+    const wi=el.querySelector('#skyWhen'); wi.addEventListener('change',()=>{ const t=new Date(wi.value); if(!isNaN(t)){ MODE='chosen'; CHOSEN=t.getTime(); refresh(); } });
+    el.querySelector('#skyTable').addEventListener('toggle',e=>{ tableOpen=e.target.open; });
+    el.querySelectorAll('[data-pop]').forEach(g=>{ const o=()=>openPop(g); g.addEventListener('click',o); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o(); } }); });
+    el.querySelectorAll('.pl-btn[data-k]').forEach(g=>{ const show=()=>{ const p=data.planets.find(q=>q.k==g.dataset.k);
+      document.getElementById('skyInfo').innerHTML=`<b>${p.k} · ${esc(p.name)}</b> ${p.retro?'<span class="mv-r">◀ retrograde</span>':'<span class="mv-d">moving forward ▶</span>'} · ${SIGN[p.sign][0]} (${SIGN[p.sign][1]}) ${p.deg} · ${esc(p.nak)} pada ${p.pada} (lord ${p.nakLord} ${PL[p.nakLord][0]}) · House ${p.house} (opposite house ${((p.house+5)%12)+1}): ${HOUSE[p.house]}${inOph(p.lon)?' · <span style="color:#40C8BE">in the stretch of sky of ⛎&#xFE0E; Ophiuchus</span>':''}`; };
+      g.addEventListener('click',show); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(); } }); });
+  }
+  function whenLabel(){ const d=data.date, t=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}), ds=d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+    return MODE==='now'?`now, ${t}, ${ds}`:MODE==='midnight'?`12:00 am, ${ds}`:`${t}, ${ds}`; }
+  let POP=null, docBound=false, tableOpen=false;
+  function refresh(){ data=momentNow(); render(); }
+  // live: while showing "now", move the planets on every minute (paused while a note is open or the tab is hidden)
+  setInterval(()=>{ if(MODE==='now' && !document.hidden && (!POP||POP.hidden) && !document.activeElement?.closest?.('#todaySky .sky-ctrl')) refresh(); },60000);
+  function summaryText(){ return `The sky ${MODE==='now'?'right now':'at '+whenLabel()} (sidereal, Lahiri; Lagna for ${PLACE.name} ${SIGN[data.ascSign][0]}): `+data.planets.map(p=>`${p.name} ${p.retro?'(retrograde) ':''}in ${SIGN[p.sign][0]} ${p.deg}${inOph(p.lon)?' (in the Ophiuchus stretch of sky)':''}, ${p.nak} pada ${p.pada}, house ${p.house}`).join('; ')+'.'; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
+  return {get data(){ return data; }, compute, summaryText, render, refresh};
+})();
+</script>
+</div>
+<footer>NumberSaySo readings are guidance for reflection and growth. For a full personal reading, book a session with SharanJi.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const D={"1": {"st": "Competent leader, innovative, independent, influential, initiate change, autonomous, ambitious, innately (characteristically) extroverted charismatic, warm personality, considerate, charitable, generous, helpful, like to maintain social harmony, love to give and receive praise, achievement oriented, proving self-worth, courteous, righteous, good interpersonal skills, adaptable, idealist, good in relationship management, kinaesthetically inclined, research oriented, focus, dedicated, committed, precision with quality, driven to gain in-depth knowledge, investigative, pursue to discover new ways in doing things, visionary, trailblazer, pioneer, reliable, prioritize personal growth, refinement", "ipr": ["IDEALIST:  PERSON WITH MANY IDEAS", "A rebel, a visionary, imaginary, and envision an ideal world rather than the real one", "You strive for perfection to make the world a better place.", "You tend to pursue higher purposes and goals, though others view you to be impractical and out of touch with reality", "Very data driven intelligence", "Strong sense of justice & righteousness"], "buy": ["Prefer to buy properties for long term personal residency", "Lives long time in same place", "Whole Life Insurance Plans", "Give details, history, everything about product, property, nutrition", "Know how it come about. How it happened?"], "learn": "You are a kinesthetic learner. You learn well by doing and getting yourself involved in the actions and physical process. In the classroom, you may be considered a slow learner. The issue is not with you but the methods of teaching delivery which are not aligned to your learning style. Generally, for UC 1 people, it is best to put yourself into a learning environment where you can get yourself physically involved especially in terms of process engagement and manipulating tools. Robotic class, sculpting, and any activities that involved manual dexterity and hands-on participation will be most compatible.", "comp": {"1": "The Life Path numbers 1 and 1 individual are characterized by their challenging goals, self-focus, and natural leadership qualities. They are driven, in control, and motivated to win, making them go-getters in various aspects of life. When two Life Path 1 individuals come together, their shared traits can either lead to a powerful and dynamic partnership or result in clashes and competition.", "3": "The Life Path numbers 1 and 3 individuals share a strong compatibility rooted in their creativity, ambition, and confidence. Lifepath 1 is characterized by amazing ideas, and Lifepath 3 brings charm and magnetism to the table, elevating these ideas to the next level. The dynamic between them is one of creative synergy, where 3's expressive talents complement 1's drive, originality, and creativity.", "5": "The Life Path numbers 1 and 5 individuals share a common love for freedom, adventure, and originality. Both personalities thrive on versatility and enjoy exploring new possibilities. In a relationship between a Life Path 1 and 5, there is a potential for excitement, surprises, and constant fun and adventure.", "6": "The Life Path numbers 1 and 6 no doubt dynamic, can be challenging in a romantic relationship. Life Path 1 individuals are known for their independence, assertiveness, and drive for success. They are often go-getters, which may clash with the harmonious and nurturing nature of Life Path 6.", "7": "The Life Path numbers 1 and 7 individuals possess distinct qualities that can create both harmony and challenges in their relationship. Lifepath 1 individuals are action-oriented, extroverted, and natural leaders. They have a drive for success, are assertive, and often seek to be in control of situations.", "9": "The Life Path numbers 1 and 9 is described as a beautiful and unique connection, where the symbolism of 1 representing the beginning and 9 representing the end suggests a harmonious coming together of these life paths. Both numbers are spiritually inclined, with a direct connection to the source. Life Path 9 is characterized as super-wise, compassionate, and empathetic, possessing the energies of all numbers."}}, "2": {"st": "Competent communicator, gifted in speaking, gift of gab, eloquent, persuasive in speech, diplomatic, sweet talker, good presenter, debater, negotiator, public speaker, powerful orator, straightforward speaker, assertive in verbal expression, outgoing, sociable, soft-hearted, sympathetic, convincing, pragmatic, good in storytelling, good salesmanship, social awareness, good service provider, women are very feminine, authentic speaker, no-frill honesty, emotional1 , resourceful2 , dominant3 in conversation, influential with speech, attention seeker, innately (characteristically) extroverted, imaginative, entertaining", "ipr": ["IPR (258): Pragmatic - Seeing is believing.", "you are organized, structured, practical & goal oriented.", "You are straight forward relying on facts & logic.", "You act in response to particular situations, rather than upon", "abstract ideas & hard fixed theories.", "Argumentative with Facts and logic."], "buy": ["Investing in properties for rental returns.", "Short term endowment plans - see $$$", "Short term investment, commissions."], "learn": "You are a gustatory oriented person that gravitates toward kinesthetic learning style. You learn best by speaking and to be engaged in hands-on activity. You learn better if you can have the opportunity to recite or be able to get involved in discussion with people. Generally, UC 2 children should be given the opportunity to speak up, make oral presentations, engage in debate or provide a platform to do storytelling. You can record your learning by speaking to a voice recorder as this form of output can effectively reinforce the memory of what you have learned. In addition, you are highly stimulated by the gustatory senses.", "comp": {"1": "The Life Path numbers 2 and 1 contrasting energies, embodying the fundamental yin-yang dynamic. Lifepath 1 individuals are characterized by a strong focus on action and goals, displaying an assertive and independent nature. On the other hand, Lifepath 2 individuals lean towards the more passive and nurturing side, seeking support and interdependence.", "3": "The Life Path numbers 2 and 3 individuals can form a harmonious and complementary relationship. Lifepath 3 is characterized by creativity, charm, and magnetic allure, while Lifepath 2 is naturally drawn to the creative endeavours of Lifepath 3. The intuitive nature of Lifepath 2 serves as a supportive force for the spontaneity of Lifepath 3, creating a dynamic partnership.", "5": "The Life Path numbers 2 and 5 may encounter challenges due to their inherent differences. Life Path 5 individuals are characterized by their adventurous and change-seeking nature, thriving on risk-taking activities. However, their self-indulgence and flighty behaviour might be a turn-off for Life Path 2 individuals.", "7": "The Life Path numbers 2 and 7 share a profound connection based on their mutual interest in mysticism, the occult, and psychic abilities. Both individuals are naturally drawn to learning new things, exploring philosophy, and delving into spiritual realms that many people may not discuss openly. Their conversations are characterized by depth and exploration of topics related to religion, spirits, and mediumship.", "9": "The Life Path numbers 2 and 9 share a harmonious combination, as both individuals exhibit selflessness, compassion, and a love of the highest degree. This pairing tends to be almost void of any friction, creating a connection that is deeply rooted in mutual understanding and shared values. Both Life Paths are characterized by a strong connection to the spiritual realm."}}, "3": {"st": "Extrovert…… Socially introvert You tend to seek out social stimulation and opportunities to engage with others. In group settings you are likely to be more physically expressive, talk often and assert yourself. You gain energy from engaging in social interactions gain inspiration and excitement from talking and discussing ideas with others. Strengths", "ipr": ["IPR - (369) Realist - Love the Best of both worlds", "You prefer to rely on Facts & Past events. Promotes Realism.", "Rather than hopeful feelings and wishes to predict the future.", "You communicate realism rather than visionary thoughts.", "Do not allow others to express dreams or intangibles."], "buy": ["Investing in properties short term with the purpose of reinvesting.", "Short term endowment plans to see $$$ and reinvest in stocks & Shares. Forex", "Rely on Facts. Short & Sharp. No long story."], "learn": "You are an auditory learner. You listen well to lessons and can remember what is said. However, the teaching must be delivered in an exciting and engaging manner to capture and maintain your attention. Despite you being able to listen well, you have difficulty tolerating speech and lessons that are monotonous and boring. When this happens, you will lose interest quickly. You may be perceived by teachers and instructors of having short attention spans. Yet it must be noted, this is not your fault if the teacher and instructor cannot hold your attention if the delivery of the teaching tends to be long-winded, slow and repetitive.", "comp": {"1": "The Life Path numbers 3 and 1 share a dynamic and energetic connection, making their partnership a potentially vibrant and successful one. Lifepath 1 is brimming with innovative ideas and a natural leadership ability. On the other hand, Lifepath 3 brings charm and creativity to the table, elevating the partnership to new heights.", "3": "The Life Path numbers 3 and 3 individuals share a natural affinity for creativity, joy, and the spotlight. Both outgoing and extroverted, they thrive in social settings, cherishing the art of making unforgettable memories. In various aspects of life, including business, relationships, and friendships, their dynamic energy complements each other, creating a harmonious and vibrant connection.", "4": "The Life Path numbers 3 and 4 represent a challenging pairing due to their inherent differences in core qualities. Life Path 4 individuals are characterized by their organization, structure, and focus on stability. They diligently work towards building foundations, with a strong emphasis on financial security and leaving a legacy for future generations.", "5": "The Life Path numbers 3 and 5 share charismatic, adventurous, and intelligent qualities, making them compatible on the surface. Both are excellent communicators, making it easy for them to engage in exciting activities together, travel the world, and create memorable experiences. However, when it comes to emotions, both 3 and 5 tend to keep things superficial.", "6": "The Life Path numbers 3 and 6 share a strong potential for a beautiful and loving relationship, whether as friends, lovers, or business partners. Lifepath 6 individuals are characterized by their loving, creative, and harmonious nature. They thrive in domestic settings, finding joy in taking care of their homes and families.", "7": "The Life Path numbers 3 and 7 individuals possess distinct qualities that can either complement or clash depending on the context. Lifepath 3 individuals are characterized by intellectual wit, creativity, and a gift for self-expression, drawing others in with their charisma. They are gregarious and extroverted, showcasing high energy that may leave a 7 feeling drained.", "8": "The Life Path numbers 3 and 8 individuals possess complementary qualities that can lead to a thriving business relationship. Both are charismatic and confident, with the creativity of the 3 blending seamlessly with the drive and ambition of the 8. This combination creates a dynamic team capable of achieving success in the business world.", "9": "The Life Path numbers 3 and 9 individuals can form a dynamic and creative partnership, both in personal relationships and professional collaborations. Lifepath 3 is described as a social butterfly, charismatic, and creative. Lifepath 9 is expressive, charismatic, and creative as well."}}, "4": {"st": "STRENGTHS", "ipr": ["IDEALIST:  PERSON WITH MANY IDEAS", "A rebel, a visionary, imaginary, and envision an ideal world rather than the real one", "You strive for perfection to make the world a better place.", "You tend to pursue higher purposes and goals, though others view you to be impractical and out of touch with reality", "Very data driven intelligence", "Strong sense of justice & righteousness"], "buy": ["Prefer to buy properties for long term personal residency", "Lives long time in same place", "Whole Life Insurance Plans", "Give details, history, everything about product, property, nutrition", "Know how it come about. How it happened?"], "learn": "You are generally visual oriented. You like texts and therefore you like to read. As such, you are often considered to be excellent students of academic learning. However, it is important that you set goals or put yourself in an environment where you can apply your knowledge so you will not end up as an abstract learner with only book smarts. You are highly inclined to read often and your choice of medium for reading would mostly be through physical books rather than through reading through electronic devices. This is because UC number 4 is related to Wood elements and as such you have great affinity towards holding a book in your hand.", "comp": {"3": "The Life Path numbers 4 and 3 individuals have distinct characteristics that can both complement and challenge each other. Lifepath 3 is described as expansive, fluid, and changeable, with a carefree aura. They embrace life, focus on creating art and memories, and enjoy the present moment.", "5": "The Life Path numbers 4 and 5 exhibit significant differences in their fundamental nature,  posing both challenges and opportunities for compatibility. Lifepath 5 individuals are described as freedom seekers, highly adaptable, and adventurous. They find commitment challenging and thrive on change and fluidity.", "7": "The Life Path numbers 4 and 7 can create a harmonious and balanced partnership that bridges the gap between the material and spiritual realms. Lifepath 7 individuals are highly mental and spiritually attuned, seeking to uncover the mysteries of life. On the other hand, Lifepath 4 individuals are practical, grounded, and focused on building a stable foundation in the material world.", "9": "The Life Path numbers 4 and 9 bring distinct qualities to a relationship, and their compatibility depends on their ability to appreciate and learn from each other. Life path 9 individuals are spiritually inclined, free-spirited, and passionate about uplifting humanity. They possess wisdom accumulated through diverse experiences, making them excellent teachers."}}, "5": {"st": "Builder, developer, the ‘fix-it’ person, talented multitasker, good in improvisation, chameleon (can take on many different roles), adaptable, resourceful, likely to engage in broad-based research, gradual development, continuous improvement, adventurous, freedom, autonomy, explore and experiment, frequently seeking novelties, want varieties, like travelling, going against the mainstream, not following social conventions, non-conformist, steadfast, persistent, grounded, tenacious, highly principled, filial, being traditional, good sense of smell, high risk taker, pragmatist, seeing is believing, well informed of what is happening, ambivert, good sense of smell.", "ipr": ["IPR (258): Pragmatic - Seeing is believing.", "you are organized, structured, practical & goal oriented.", "You are straight forward relying on facts & logic.", "You act in response to particular situations, rather than upon abstract ideas & hard fixed theories.", "Argumentative with Facts and logic."], "buy": ["Investing in properties for rental returns.", "Short term endowment plans - see $$$", "Short term investment, commissions."], "learn": "You are kinesthetic learners. You like to get involved in the process of doing things in order for you to reinforce what you have learnt. You also have a keen sense of smell. You can study well with the use of fragrance such as the burning of essential oils and use a diffuser. This can be very supportive to your learning process. You are not the type of people who will sit attentively in a passive learning environment. You like to be engaged and be introduced to a multitude of subjects.", "comp": {"1": "The Life Path numbers 5 and 1 relationship is one of tantalizing compatibility. Lifepath 1 individuals are known for their love of freedom, adventurous spirit, and extroverted nature. They thrive on versatility and are innovative, creative, and courageous.", "2": "The Life Path numbers 5 and 2 is likely to be an intriguing combination of adventure and challenge. Lifepath 5 individuals are known for their adventurous and changeable nature, thriving on taking risks. However, they can sometimes be perceived as self-indulgent, which might pose a challenge for the more selfless and nurturing lifepath 2.", "3": "The Life Path numbers 5 and 3 share several common traits, making them an exciting and dynamic pair. Both individuals are charismatic, adventurous, and intelligent, with a high level of mental energy and a love for engaging conversations. They thrive on exploration and enjoy living life to the fullest.", "4": "The Life Path numbers 5 and 4 individuals possess distinct characteristics that can either complement or clash, depending on their ability to understand and appreciate each other's differences. Lifepath 5 is a free-spirited seeker who loves adventure but may find commitment challenging. They tend to be charismatic and adventurous, thriving on spontaneity and change.", "6": "The Life Path numbers 5 and 6 individuals have distinct differences in their approaches to life, making their compatibility a nuanced balance. Life Path 6 is family-oriented, loving, and nurturing. They are inclined to settle down and start a family in their early twenties, prioritizing stability and commitment.", "7": "The Life Path numbers 5 and 7 share a connection through their intellect and love for knowledge. The charismatic and intellectually expansive nature of the Lifepath 5 can be intriguing to the Lifepath 7, who values intelligence and philosophy. However, potential challenges may arise due to their differing social tendencies.", "8": "The Life Path numbers 5 and 8 individuals possess distinct characteristics that can either complement or clash with each other. Life Path 8 individuals are driven, authoritative, organized leaders who prioritize control and are grounded in their approach. On the other hand, Life Path 5 individuals are freedom seekers who despise confinement, often appearing scattered and flighty.", "9": "The Life Path numbers 5 and 9 individuals share a harmonious connection marked by a deep appreciation for each other's qualities. Both are considered old souls with multifaceted talents, and the 5's admiration for the 9's wisdom and intuition sets a solid foundation for their relationship. The 5 is known for being progressive, magnetic, and enthusiastic, traits that resonate well with the 9's zest for life and passion."}}, "6": {"st": "Money minded, family oriented, finance, security, stability, comfort, caretaker, protector, provider, nurturer, rescuer, helpful, supportive, good-looking, well-mannered, sympathetic, compassionate, sensitive, generous, friendly, amiable, kind, conservative, traditional, value social harmony, charismatic, influential, good interpersonal skills, good in relationship management, realist, righteous, religious, take good care of subordinate, innately (characteristically) introvert, domestic oriented, loving, supportive.", "ipr": ["IPR - Realist - Love the Best of both worlds", "You prefer to rely on Facts & Past events. Promotes Realism.", "Rather than hopeful feelings and wishes to predict the future.", "You communicate realism rather than visionary thoughts.", "Do not allow others to express dreams or intangibles."], "buy": ["Investing in properties short term with the purpose of reinvesting.", "Short term endowment plans to see $$$ and reinvest in stocks & Shares. Forex.", "Rely on Facts. Say Short & Sharp. No long story."], "learn": "You are a kinaesthetic learner. You learn well if you are given the opportunity to touch and feel. Therefore, it is best for you to learn through physical activities which enable you to touch and manipulate objects. When young, you may be considered as a slow learner. This may not be due to you having a learning weakness. This is more due to a mismatch of the teaching delivery and your learning style. This is because you are not so receptive in learning by mere seeing, reading and listening. You learn best by feeling and getting yourself involved with activities or being immersed in a participative process.", "comp": {"1": "The Life Path numbers 6 and 1 present an interesting dynamic due to their contrasting qualities. Life path 6 seeks harmony and equilibrium in relationships, desiring an equal partnership in giving and receiving love and attention. On the other hand, life path 1 is fiercely independent, self-focused, and not always adept at compromising.", "3": "The Life Path numbers 6 and 3 individuals share a strong foundation of love, creativity, and harmony. Both are drawn to artistic expression and can collaborate effectively on various projects, both within and outside the home. While the 6 is associated with being more rooted in the home, the 3 brings a free-spirited and outgoing nature to the relationship.", "5": "The Life Path numbers 6 and 5 represent individuals with vastly different energies and approaches to life. Lifepath 5 individuals are characterized by their adventurous, aggressive, and multitalented nature. They are free-spirited, seeking pleasure in various experiences, and may be perceived as unreliable, inconsistent, and prone to addiction.", "7": "The Life Path numbers 6 and 7 present a challenging yet potentially enriching pairing. Lifepath 6 individuals are known for their family-oriented nature, placing a strong emphasis on love, care, and service to others. In contrast, Lifepath 7 individuals are independent, inquisitive, philosophical, and contemplative, with family not being their top priority.", "8": "The Life Path numbers 6 and 8 appear to complement each other well in various aspects, creating a strong foundation for a successful partnership. Lifepath 8 individuals are characterized as dependable, driven, and self-motivated, sharing similarities with Lifepath 1. Both are focused on achieving abundance and financial success, prioritizing hard work to attain their goals.", "9": "The Life Path numbers 6 and 9 combination is a harmonious and deeply fulfilling relationship. Both individuals share a strong sense of intuition, wisdom, and a desire to serve others. They are generous, compassionate, and creative, making their connection rich with love and understanding."}}, "7": {"st": "Gregarious, charming, charismatic, warm, welcoming, sociable, friendly, large network, trouble-shooter, problem solver, diplomatic entrepreneur, vocal, innately (characteristically) introvert, idealist, gustatory orientated, have keen sense of taste, good salespeople, good in referral business, non-discriminatory, high social awareness, service-oriented provider, competent multitasker, developer of social connection1, fickle-minded2, spiritual, idealist, gentle, non-aggressive.", "ipr": ["Idealist: innovator with many ideas.", "Charismatic and always will take the lead.", "Has connected intuition from the universe.", "Idealist who Likes to reinvent the wheel and be 1st. leader who presents well and extrovert with good interporal skills.", "Person with many ideas", "A rebel, a visionary, imaginary, and envision an ideal world rather than the real one."], "buy": ["Prefer to buy properties for long term personal residency. Tend to live long in the same place.", "Rather appeals to whole life term policies. Accident. Hospitalisation/ travel.", "No 1: love to pay for meals -Happy to see ppl enjoy meals. Always giving"], "learn": "You are kinaesthetic learners. As such, you learn well if you are given the opportunity to physically participate in the learning process such as engaging in role-play or manual manipulation of a practical exercise where you can interact with a group of people. Sometimes, you may be considered slow in learning if you are put into a situation where students only engage in passive listening. If this happens, realize there is nothing wrong with you. It is merely the teaching methods that are not suited to your learning style. In addition, you are inclined to be gastronomically sensitive and have a likelihood to appreciate food.", "comp": {"1": "The Life Path numbers 7 and 1 bring together a combination of contrasting qualities that can create a dynamic and intellectually stimulating relationship. Lifepath 1 is characterized by innovation, creativity, and a strong sense of independence, embarking on a journey of self-discovery. In contrast, lifepath 7 is deeply introspective, analytical, and philosophical, serving as a valuable resource for lifepath 1 in their quest for self-discovery.", "3": "The Life Path numbers 7 and 3 represent two individuals with distinct qualities that can create both attraction and challenges in their relationship. Life Path 3 is characterized as intellectual, witty, creative, and exceptionally expressive with words. Their high energy and outgoing nature make them captivating and engaging, drawing the attention of the more introspective and contemplative Life Path 7.", "4": "The Life Path numbers 7 and 4 holds promise due to their complementary qualities. The lifepath 4 individual is characterized by practicality, roundedness, and a strong work ethic, while the lifepath 7 individual is more inclined towards the mental and spiritual realms, seeking answers to mysteries. Together, they create a harmonious balance between the material and the metaphysical.", "6": "The Life Path numbers 7 and 6 individuals approach relationships and family life with distinct priorities and styles. Lifepath 6 is deeply rooted in domesticity, placing a high emphasis on commitment and family. They are generous, nurturing, and responsible, finding fulfilment in caring for others, especially their family members.", "7": "The Life Path numbers 7 and 7 individuals share a strong compatibility based on their mutual understanding, similar interests, and appreciation for space within a relationship. Both partners enjoy delving into esoteric and occult topics, demonstrating a shared passion for the mysterious and the unknown. Their love for learning and the ability to teach each other new things further solidifies their connection.", "9": "The Life Path numbers 7 and 9 individuals share a spiritual and intellectual orientation, making their connection potentially profound and meaningful. Life Path 7 individuals are known for their analytical minds, introspection, and a deep interest in the mysteries of life. They often seek knowledge and understanding, valuing solitude and introspective pursuits."}}, "8": {"st": "Responsible, resilient, dedicated, diligent, workaholic, perseverance, strict no-nonsense disciplinarian, high endurance, highly convicted, committed in tasks, auditory oriented, commanding, will see things through, ensure one deliver the work results, reliable, thrive on stress, innately (characteristically) introvert, self-motivated, operational, task-focused, action oriented, fast, aggressive, firm, pragmatist, problem solver, love to listen music, like sports, athletic, organizational person, seek power and position, autocratic, authoritative, autocratic", "ipr": ["IPR (258): Pragmatic - (Seeing is believing)", "you are organized, structured, practical & goal oriented.", "You are straight forward relying on facts & logic.", "You act in response to particular situations, rather than upon abstract ideas & hard fixed theories.", "Argumentative with Facts and logic.", "If you want to convince them - show them."], "buy": ["Investing in properties for rental returns.", "Short term endowment plans - see $$$", "Short term investment, commissions."], "learn": "You are an auditory learner. You are a keen listener and you can effectively remember what is said by your teachers. You learn well through storytelling and as adults, you are likely to be receptive to listening to podcasts especially while you are doing your work. In a learning environment, it will be good that you are given some roles where you can take on some responsibilities. These roles do not necessarily have to be leadership roles but roles that give you opportunity to influence and help deliver some tangible results.", "comp": {"1": "The Life Path numbers 8 and 1 individual can form a dynamic and powerful partnership, particularly in the business realm. Both are driven by a desire for success, achievement, and the pursuit of goals. Their combined energy is action-oriented, persistent, and potent, making them a formidable team that can create a dynasty and conquer the world together.", "3": "The Life Path numbers 8 and 3 individuals share charismatic and confident qualities, making them naturally appealing in various social settings. Both possess talents and creativity, with the added element of ambition in Life Path 8. When combined, the result is a potent blend that thrives in business endeavors.", "5": "The Life Path numbers 8 and 5 individuals possess distinct characteristics that can either complement or challenge each other in various aspects of life. Life Path 8 individuals are known for their ambition, determination, and desire for success. They are often driven to achieve their goals and can be quite authoritative in their approach to life.", "7": "The Life Path numbers 8 and 7 individuals possess distinct characteristics that can either complement or clash, depending on their perspectives and priorities. Life Path 8 individuals are often driven by ambition, power, and material success. They are practical, goal-oriented, and have a strong desire for financial abundance.", "9": "The Life Path numbers 8 and 9 individuals share certain qualities, but their approaches to life and priorities differ significantly. Life Path 8 is characterized by a strong focus on financial success, power, and achievement. Individuals with this life path are often ambitious, practical, and goal-oriented, with a desire for material wealth and success in their personal and professional lives."}}, "9": {"st": "Enterprising, strong business acumen, creative, shrewd, perceptive, intelligent, visual-oriented, perpetual learner, like to observe, open-minded, big picture person, keen eye for opportunity, optimistic, happy-go-lucky, high appreciation for visual aesthetics, realist, altruistic, innately (characteristically) introvert, philanthropic, humanitarian, civilized, cultured, want to benefit people at large, nurturing, compassionate, magnanimous, optimistic, sanguine, not a person who hold grudges, nature lover, love pets, enjoy own company. Great copycat (but know how to change the original to become something better), creative to use what already works and make adjustments", "ipr": ["IPR - (369) Realist - (Love the Best of both worlds)", "You prefer to rely on Facts & Past events.", "Rather then hopeful feelings and wishes to predict the future.", "You communicate realism rather then visionary thoughts.", "Do not allow others to express dreams or intangibles.", "Seeing is believing."], "buy": ["Investing in properties short term with the purpose of reinvesting.", "Short term endowment plans to see $$$ and reinvest in stocks & Shares. Forex.", "Rely on Facts. Short & Sharp. No long story.", "Very calculative & careful with spending - Miser (916): Plan w Motive", "Meetings prefer place that’s more convenient to them."], "learn": "You are a visual learner and a person who learns most effectively through visual stimulation. However, instead of learning through reading, you will find learning through pictures to be more appealing. You have great affinity to colors, graphs, images, and mindmaps. You are more receptive to graphic images as compared to written texts. You often have great appreciation for objects with aesthetic design and visual beauty such as painting or innovative product designs.16 Characteristics of a Visual Learner: You understand things better when diagrams and graphic illustrations are used.", "comp": {"1": "The Life Path numbers 9 and 1 are intriguing counterparts, representing the essence of beginnings and endings coming together in a cyclical manner. Life Path 9 encompasses the energies of all previous numbers, filled with wisdom and a profound understanding of the world. It is inherently humanitarian, perceiving things through the lens of universal consciousness.", "7": "The Life Path numbers 9 and 7 share a profound compatibility rooted in their intuitive and spiritually connected nature. Both individuals possess a deep understanding of life's mysteries and are exceptional teachers, contributing to the collective evolution of consciousness. Their common goal aligns with the ongoing awakening of humanity on Earth.", "9": "The Life Path numbers 9 and 9 individuals can form a captivating and harmonious relationship characterized by a deep understanding of each other on a profound level. Both are old souls, possibly having encountered each other in previous lifetimes, which contributes to a strong spiritual connection. Their shared belief in the divine, god, spirit, or the universe serves as a foundation for their bond, fostering a sense of security and trust."}}};
+const PAIR={
+"11":"Independent and emotional. Keeps family bonds strong through change, and learns whom to trust.",
+"12":"A born specialist with a niche. Innovator, strategist, leader and communicator, protected by the five elements.",
+"13":"A fast, determined mover and a good planner. Task-oriented, and delivers what is promised.",
+"14":"A systematic, well-organised planner, traveller and risk-taker. Obstacles come, and hard work pays off.",
+"15":"Charismatic, principled and financially independent. A good negotiator who travels for work; wealth follows effort.",
+"16":"Financially independent and knows how to find money. Family-oriented, and cares about how they present themselves.",
+"17":"Luck walks with you. Naturally attracts supporters and investors; a natural entrepreneur with a growing circle.",
+"18":"Very responsible; sees the world in black and white. Read people beyond face value, and avoid standing guarantor for others.",
+"19":"A one-person show: straightforward, independent and self-reliant. Handles money, relationships and paperwork well.",
+"21":"Extremely straightforward and says the truth as it is. Soften the delivery and people follow you further.",
+"22":"Vocal, charismatic, creative and soft-hearted. Trusts easily, so build trust step by step and plan your words.",
+"23":"A fast, energetic communicator who delivers what is promised.",
+"24":"A good communicator, planner and presenter. Keep stress in check and keep agreements in writing.",
+"25":"A principled communicator who attracts supporters and investors. Say it once with clarity rather than many times.",
+"26":"Focused on money and family; practical about security and loyal to their own.",
+"27":"The charismatic cherry-blossom pair. Attracts supporters, investors and referrals; keep clear boundaries in relationships.",
+"28":"A natural salesperson: persuasive, independent and convincing. Speak with responsibility and it multiplies.",
+"29":"Career-minded with good planning skills; thrives where business means communicating with people.",
+"31":"Creative, impatient and a seeker of knowledge. Wisdom grows through patience.",
+"32":"A direct communicator who delivers, with a philosophical, kind and healing heart.",
+"33":"Highly motivated, emotional and spiritual. Money moves fast here, so invest with care and look after your heart.",
+"34":"A fast, enterprising planner and straightforward consultant who draws supporters and investors.",
+"35":"Passionate, quick and unpredictable. Money comes and goes fast; a calm temper keeps the gains.",
+"36":"The investment pair. Willing to take measured risks with a good eye, and results can be handsome.",
+"37":"Independent and hardworking with a fast-changing circle of friends. Patience protects your agreements.",
+"38":"Financially independent and vocal, with deep, old-soul knowledge. Many challenges become strengths in consulting.",
+"39":"Three big tests in life, with a stronger and better second half. Short-term business models suit you.",
+"41":"A systematic, organised planner and traveller. Guard your plans until they are ready; hard work pays off.",
+"42":"A good communicator, planner and presenter. Keep stress in check and keep agreements in writing.",
+"43":"A fast, enterprising planner and straightforward consultant who draws supporters and investors.",
+"44":"Highly intelligent, studious and a thorough planner. Choose business partners carefully before you start.",
+"45":"Focused and success-oriented, a principled planner. Plan with a good motive; what you give returns three times.",
+"46":"Financially independent and charismatic; attracts investors and friends. Spends on needs, not wants.",
+"47":"Good communicator with an entrepreneurial streak. Learns from elders and becomes a trusted consultant.",
+"48":"A busy, perfectionist planner and organiser. Balance work with family so success has someone to share it.",
+"49":"A creative, intelligent business planner who always plans for success. Give time to the people you love.",
+"51":"Charismatic, principled and financially independent. A negotiator who travels for work; wealth follows effort.",
+"52":"A principled communicator who attracts supporters and investors. Say it once with clarity.",
+"53":"Passionate, quick and unpredictable. A calm temper keeps the gains.",
+"54":"Focused, sharp and street-smart. A strong planner and networker who meets challenges head-on.",
+"55":"Independent, career-minded and full of ideas. Focus on one thing at a time; the second half of life is better.",
+"56":"Develops money and spends with care. Use other people's capital only with clear agreements.",
+"57":"Knows many rich and influential people, which brings many opportunities. Choose contacts wisely.",
+"58":"Principled, creative and deeply feeling. Nurture harmony at home.",
+"59":"Financially independent with a traditional mindset. Stay flexible and success opens up.",
+"61":"Financially independent; attracts good friends. A natural consultant who cares about appearance.",
+"62":"Money-minded and family-oriented, charming and creative.",
+"63":"The investment pair. A good eye for opportunities, and results can be handsome.",
+"64":"Financially independent and charismatic; attracts investors and friends. Nurture your relationships.",
+"65":"Witty, sociable and good with money and people; a natural for creative business.",
+"66":"Money moves like a roller coaster, and many opportunities come. Do your due diligence; success matures later.",
+"67":"Golden: straightforward, charismatic and creative. People give you money for your planning and advice.",
+"68":"A commanding, emotional builder with a never-say-die spirit. Money comes through hard work; manage stress.",
+"69":"The risk-taker pair. Take your own measured risks; the right opportunities find you.",
+"71":"A commanding builder with a never-say-die spirit. Money comes through hard work; manage stress.",
+"72":"The charismatic cherry-blossom pair. Attracts supporters, followers and referrals; keep clear boundaries.",
+"73":"Independent and hardworking with a fast-changing circle of friends.",
+"74":"Good communicator and entrepreneur; learns from elders and becomes a consultant.",
+"75":"Many opportunities come through people you know. Choose wisely and never stand guarantor.",
+"76":"Golden: people give you money, and money is never the main issue.",
+"77":"Grounded, charismatic and lucky; knows people from all walks of life. Draw clear lines.",
+"78":"Disciplined and responsible: a troubleshooter and multitasker. You work in the business.",
+"79":"Golden: business through mentors, customers and referrals. Enterprising, charismatic and lucky.",
+"81":"A career-minded workaholic, always busy. Keep paperwork and agreements clean.",
+"82":"A natural salesperson: persuasive and independent. Speak with responsibility.",
+"83":"Financially independent and vocal, with old-soul knowledge.",
+"84":"A smart worker who finds new ways to do things. Balance the pressure with rest and family.",
+"85":"Principled, creative and deeply feeling. Nurture harmony at home.",
+"86":"A commanding builder; money comes through hard work and a never-say-die attitude.",
+"87":"Golden millionaire pair: you work on the business. Delegate and outsource, and you do less but earn more.",
+"88":"Enterprising and wants the best of both worlds. Largely successful after several attempts.",
+"89":"Powerful golden multimillionaire pair. Responsible, and hard work pays off with many business openings.",
+"91":"A one-person show: independent and self-reliant. Read people beyond face value.",
+"92":"Career-minded with good planning; business that involves communicating with people.",
+"93":"Golden investment pair: short-term business models yield handsome results.",
+"94":"Courageous, energetic and a creative planner. Channel the energy into building things.",
+"95":"Financially independent, travels for work and belongs to the winner's circle.",
+"96":"Golden Midas touch: the right business opportunities appear. Wealth and success are within reach.",
+"97":"Enterprising, charismatic and lucky; success through support and referrals.",
+"98":"Golden: brings luck to friends. Responsible, with many opportunities to prosper.",
+"99":"Many business opportunities to be wealthy. Focus, don't be greedy, and follow the star of knowledge."
+};
+const NUM={
+1:{pl:"Sun",el:"Metal",kw:"leadership, originality and self-drive",arch:"Idealistic Innovator",book:"Sun"},
+2:{pl:"Moon",el:"Water",kw:"feeling, diplomacy and intuition",arch:"Pragmatic Negotiator",book:"Moon"},
+3:{pl:"Jupiter",el:"Fire",kw:"knowledge, wisdom and action",arch:"Realistic Taskmaster",book:"Jupiter"},
+4:{pl:"Rahu",el:"Wood",kw:"planning, innovation and fresh ideas",arch:"Idealistic Strategist",book:"Rahu"},
+5:{pl:"Mercury",el:"Earth",kw:"communication, development and direction",arch:"Pragmatic Architect",book:"Mercury"},
+6:{pl:"Venus",el:"Metal",kw:"love, beauty, wealth and protection",arch:"Realistic Protector",book:"Venus"},
+7:{pl:"Ketu",el:"Water",kw:"spirit, research and inner knowing",arch:"Idealistic Spiritualist",book:"Ketu"},
+8:{pl:"Saturn",el:"Fire",kw:"discipline, responsibility and endurance",arch:"Pragmatic Commander",book:"Saturn"},
+9:{pl:"Mars",el:"Wood",kw:"courage, vision and humanity",arch:"Realistic Creator",book:"Mars"}};
+const ELEM={
+Metal:{nums:"1 · 6",sense:"Kinaesthetic: feel and touch",col:"white, silver and gold",dir:"West",career:["Mechanical, machinery and civil engineering","Science and research","Banking, finance and insurance","Government, law and enforcement","Legal, internet security and transport","Jewellery and precious metals"]},
+Water:{nums:"2 · 7",sense:"Gustatory: taste and the spoken word",col:"blue and black",dir:"North",career:["Diplomacy and internet business","Food and beverage, chef","Sales and service businesses","Mathematics, money changing and forex","News, radio and reporting","Shipping, trading and travel","Freelance work"]},
+Fire:{nums:"3 · 8",sense:"Auditory: listening and hearing",col:"red, orange and purple",dir:"South",career:["Chemicals, fuel, electrical and electronics","Cosmetics, sales, branding and storefronts","Procurement, trading and wholesale","Advertising, marketing and media","Film-making and influencing","Service industries and manpower","Fast food and hot drinks"]},
+Wood:{nums:"4 · 9",sense:"Visual: seeing and reading",col:"green",dir:"East",career:["Medicine, psychology, pharmacy and TCM","Education: teacher, professor, library","Consulting and analysis","Author, artist, interior and fashion design","Woodcraft, furniture and horticulture","Administration and publishing"]},
+Earth:{nums:"5",sense:"Olfactory: smell and sense of direction",col:"yellow and brown",dir:"Centre",career:["Accounting and business","Architecture, contracting and property development","Feng shui and numerology","Gemstones, pottery and gardening","Charity work"]}};
+const CTRL={Wood:"Earth",Earth:"Water",Water:"Fire",Fire:"Metal",Metal:"Wood"};
+const FEED={Fire:"Wood",Earth:"Fire",Metal:"Earth",Water:"Metal",Wood:"Water"};
+const GOLDSET=new Set(["12","27","72","36","63","45","54","79","87","89","93","96","99"]);
+const CHAK=[
+{k:"SAH",nm:"Sahasrara",en:"Crown",th:"connection to the divine and your higher purpose",c:"#ffffff"},
+{k:"H7",nm:"Ajna",en:"Third eye",th:"intuition and inner vision",c:"#6A3FB0"},
+{k:"H1",nm:"Vishuddha",en:"Throat",th:"truth and self-expression",c:"#3b82f6"},
+{k:"H6",nm:"Anahata",en:"Heart",th:"love, compassion and balance",c:"#22c55e"},
+{k:"H5",nm:"Manipura",en:"Solar plexus",th:"willpower and confidence",c:"#facc15"},
+{k:"R",nm:"Swadhisthana",en:"Sacral",th:"creativity, pleasure and relationships",c:"#f97316"},
+{k:"H2",nm:"Muladhara",en:"Root",th:"grounding, safety and the body",c:"#ef4444"}];
+
+
+
+
+/* ---- deeper reading settings: fill these in when ready ---- */
+const DEEP={price:"",payUrl:"",calUrl:"",minutes:5};
+const WELCOME="Welcome dear traveller to the abode of Cosmic Knowledge and your personal Quantum Roadmap.";
+const DELIV={
+1:{hook:"You were never meant to follow the room - you were born to lead it. Number 1 carries the frequency of the Chariot King: bold, original, endlessly first. Your story starts at the top. Claim it.",acc:"#f2b84b",tint:"#3a2a12",tone:"bold, direct and regal",voice:"buttery",rate:1.0,look:"Black coat with gold accents, standing power shot at sunrise over the Ganga"},
+2:{hook:"You feel what others miss - and that sensitivity has never been your weakness, it's your gift. Number 2 carries the Queen's frequency: intuitive, diplomatic, quietly magnetic. Learn to lead the people you already move.",acc:"#9cc3f0",tint:"#14243f",tone:"gentle, soft and unhurried",voice:"airy",rate:.9,look:"Soft linen and red scarf, seated by the river at moonrise, listening"},
+3:{hook:"Everyone comes to you for the answer - have you ever asked yourself why? Number 3 carries the Guru's frequency: expansive, wise, magnetically persuasive. Your wisdom was never an accident.",acc:"#f0a3b5",tint:"#3a1a26",tone:"warm, wise and teacherly",voice:"rounded",rate:.95,look:"Library of books, explaining with open hands"},
+4:{hook:"You see the system nobody else can see - the grid beneath the chaos everyone else calls noise. Number 4 carries the Architect's frequency: visionary, meticulous, quietly revolutionary. See the whole design at last.",acc:"#9fd0a8",tint:"#14301f",tone:"precise, strategic and a little mysterious",voice:"glassy",rate:.95,look:"Modern study with plans spread out, city lights behind, writing"},
+5:{hook:"You were built to move - mind racing, hands busy, three steps ahead before anyone else has started. Number 5 carries the frequency of quick wit and adaptability. Your next chapter moves fast. Start it now.",acc:"#e9c27a",tint:"#33270f",tone:"quick, witty and energetic",voice:"glassy",rate:1.08,look:"Travel scene by the jeep, walking shot, relaxed and on the move"},
+6:{hook:"You are the one everyone leans on - but who steadies you when it's your turn to fall? Number 6 carries the Protector's frequency: nurturing, disciplined, quietly powerful. You've spent a lifetime giving. This one is yours.",acc:"#f3b28a",tint:"#3a2216",tone:"warm, caring and reassuring",voice:"rounded",rate:.92,look:"Riverside garden café, warm smile, rudraksha and copper bangle"},
+7:{hook:"Some truths can't be taught - they have to be sensed, long before they can be explained. Number 7 carries the Seeker's frequency: intuitive, private, deeply wise. Your inner world just found its map.",acc:"#8fb0ff",tint:"#0f1a3d",tone:"calm, spacious and spiritual, with pauses",voice:"airy",rate:.85,look:"Himalayan stillness, seated meditation, eyes closed then opening"},
+8:{hook:"Nothing you've built came easy - and somewhere along the way, that became exactly the point. Number 8 carries the Commander's frequency: disciplined, relentless, built for the long game. Your empire deserves its blueprint.",acc:"#c3a3f0",tint:"#24163d",tone:"steady, grounded and authoritative",voice:"buttery",rate:.9,look:"Ancient temple stones, black coat, calm stillness"},
+9:{hook:"You were the one who stayed when everyone else stepped back from the front line. Number 9 carries the Creator's frequency: fearless, strategic, built to finish what others only start. Your story closes the circle. Own it.",acc:"#9bd38a",tint:"#16301a",tone:"courageous, motivating and fiery",voice:"buttery",rate:1.02,look:"Mountain trail with backpack, pointing to make a point"}};
+function applyDelivery(r){
+  const d=DELIV[r],root=document.documentElement.style;
+  root.setProperty("--gold",d.acc);root.setProperty("--line",d.acc+"40");
+  document.body.style.background=`radial-gradient(ellipse at 30% 0%, ${d.tint} 0%, #0d0f24 60%) fixed, #0d0f24`;
+}
+
+const BOOKS={},WORDS=["One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+function fmt(t){
+  return '<div class="tx">'+String(t).split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>/^•/.test(l)?`<p>• ${esc(l.replace(/^•\s*/,""))}</p>`:`<p>${esc(l)}</p>`).join("")+'</div>';
+}
+function firstWords(t,n){const w=String(t).replace(/\s+/g," ").split(" ");return w.slice(0,n).join(" ")+(w.length>n?"…":"")}
+function bookSec(key,open){
+  const B=BOOKS[G&&G.R];if(!B)return '<p class="note">Opening your book…</p>';const c=B[key];if(!c)return "";
+  const body=c.teach||c.story;
+  return `<details class="book"${open?" open":""}><summary>From your book · ${esc(c.title)}</summary>${c.teach&&c.story?`<p class="story">${esc(firstWords(c.story,60))}</p>`:""}${fmt(body)}<p><a class="btn" target="_top" href="/books/${G.R}" onclick="lcPost('buy_book',{number:G.R})">Get my book</a></p></details>`;
+}
+function bookSpeak(key,n=170){const B=BOOKS[G&&G.R];if(!B||!B[key])return "";return " From your book: "+firstWords((B[key].teach||B[key].story).replace(/•/g,""),n)}
+async function loadBook(r){
+  if(BOOKS[r])return;
+  try{const res=await fetch("books/"+r+".json");if(!res.ok)throw 0;BOOKS[r]=await res.json();if(G&&G.R===r){const keep=cur;buildCH();cur=Math.min(keep,CH.length-1);chipsRender();render()}}
+  catch(e){BOOKS[r]=null}
+}
+
+
+
+function red(n){n=Math.abs(n);while(n>9)n=String(n).split("").reduce((a,b)=>a+ +b,0);return n===0?5:n}
+function dsum(s){return String(s).split("").reduce((a,b)=>a+ +b,0)}
+function matrix(d,m,y){
+  const dd=String(d).padStart(2,"0"),mm=String(m).padStart(2,"0"),yy=String(y).padStart(4,"0");
+  const L=red(dsum(dd)),M=red(dsum(mm)),N=red(dsum(yy.slice(0,2))),O=red(dsum(yy.slice(2)));
+  return build(L,M,N,O,red(dsum(mm)+dsum(yy.slice(0,2))));
+}
+function build(L,M,N,O,h7){
+  const P=red(L+M),Q=red(N+O),R=red(P+Q),S=red(L+P),T=red(M+P),U=red(N+Q),V=red(O+Q),A=red(S+T),B=red(U+V),
+  W=red(Q+R),X=red(P+R),C=red(W+X),Y=red(X+C),Z=red(W+C),F=red(Y+Z);
+  const H7=h7,H1=red(2*H7),H2=red(L+O+R),H3=red(L+M+P),H4=red(N+O+Q),H5=red(P+Q+R),H6=red(M+N+P+Q);
+  const SAH=red(H2+R+H5+H6+H1+H7+W+X+C+Y+Z+F);
+  return {L,M,N,O,P,Q,R,S,T,U,V,A,B,W,X,C,Y,Z,F,H1,H2,H3,H4,H5,H6,H7,SAH};
+}
+const ELN={1:"Metal",6:"Metal",2:"Water",7:"Water",3:"Fire",8:"Fire",4:"Wood",9:"Wood",5:"Earth"};
+function stars(g){
+  let s=0,why=[];const isG=(a,b)=>GOLDSET.has(""+a+b);
+  if(isG(g.S,g.T)){s++;why.push("golden challenge pair "+g.S+g.T)}
+  if(isG(g.U,g.V)){s++;why.push("golden strength pair "+g.U+g.V)}
+  if(isG(g.Y,g.Z)){s++;why.push("golden success code "+g.Y+g.Z+"9")}
+  const inner=[g.L,g.M,g.N,g.O,g.P,g.Q,g.R,g.H1,g.H2,g.H3,g.H4,g.H5,g.H6,g.H7];
+  [6,7,9].forEach(n=>{if(inner.includes(n)){s++;why.push(n+" present")}});
+  if(isG(g.P,g.Q)){s+=.5;why.push("golden personality pair "+g.P+g.Q)}
+  const els=new Set([g.W,g.X,g.C,g.Y,g.Z].map(n=>ELN[n]));
+  if(els.size===5){s+=.5;why.push("all five elements in your destiny circles")}
+  return {s,why};
+}
+function today(g){
+  const t=new Date(),td=matrix(t.getDate(),t.getMonth()+1,t.getFullYear());
+  return build(red(g.L+td.L),red(g.M+td.M),red(g.N+td.N),red(g.O+td.O),red(g.H7+td.H7));
+}
+function slot(){const h=new Date().getHours();return h<4?"P":h<8?"Q":h<10?"S":h<12?"T":h<14?"U":h<16?"V":h<20?"W":"X"}
+const SLOTNAME={P:"midnight to 4am",Q:"4am to 8am",S:"8am to 10am",T:"10am to noon",U:"noon to 2pm",V:"2pm to 4pm",W:"4pm to 8pm",X:"8pm to midnight"};
+
+/* ---------- matrix drawing ---------- */
+const POS={L:[108,68],M:[156,68],N:[244,68],O:[292,68],P:[170,140],Q:[230,140],S:[72,222],T:[118,222],R:[200,212],U:[282,222],V:[328,222],W:[165,296],X:[235,296],Y:[165,440],Z:[235,440]};
+const BOX={A:[22,222],B:[378,222],C:[200,368],F:[200,512]};
+const CPOS={SAH:[200,-20],H7:[200,12],H1:[200,42],H6:[200,104],H5:[200,172],H2:[200,254],H3:[72,104],H4:[328,104]};
+const YIN=new Set(["L","M","P","S","T","A"]);
+function svgMatrix(g,lit){
+  const on=k=>!lit||lit.includes(k);let s="",i=0;
+  const cl=(k)=>"ball float"+(on(k)?(lit?" lit":""):" dim");
+  for(const [k,[x,y]] of Object.entries(POS)){
+    const r=k==="R"?25:18,fill=k==="R"?"#f97316":"#1a1f48",tc=k==="R"?"#1b1630":(YIN.has(k)?"var(--rose)":"var(--gold)");
+    s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="${k==='R'?22:17}" fill="${tc}">${g[k]}</text></g>`;
+  }
+  for(const [k,[x,y]] of Object.entries(BOX)){
+    const v=k==="F"?g.F:g[k],tc=YIN.has(k)?"var(--rose)":"var(--gold)";
+    s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><rect x="${x-16}" y="${y-16}" width="32" height="32" rx="4" fill="#1a1f48" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="17" fill="${tc}">${v}</text></g>`;
+  }
+  for(const [k,[x,y]] of Object.entries(CPOS)){
+    const c=k==="H3"||k==="H4"?"#9fd3ff":CHAK.find(c=>c.k===k).c,dark=(k==="SAH"||k==="H5"||k==="H3"||k==="H4");
+    s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><circle cx="${x}" cy="${y}" r="11" fill="${c}" opacity=".95"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${dark?"#1b1630":"#fff"}">${g[k]}</text></g>`;
+  }
+  s+=`<text x="72" y="84" text-anchor="middle" font-size="9" fill="var(--muted)">Mother</text><text x="328" y="84" text-anchor="middle" font-size="9" fill="var(--muted)">Father</text>`;
+  document.getElementById("matrix").innerHTML=s;
+}
+
+/* ---------- reading chapters ---------- */
+let G=null,NAME="",CH=[],cur=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pairRow(lbl,a,b,age){
+  const k=""+a+b,gold=GOLDSET.has(k);
+  return {h:`<div class="pair"><div class="num">${a}${b}</div><div><h3>${lbl}${gold?'<span class="tag">Golden</span>':""}</h3><p class="note">${age}</p><p>${esc(PAIR[k]||"")}</p></div></div>`,t:`${lbl}, ${a} ${b}${gold?", a golden pair":""}. ${PAIR[k]||""}`};
+}
+function chapters(g){
+  const R=g.R,d=D[R],a=NUM[R],el=ELEM[a.el],nm=NAME?NAME+", ":"";
+  const st=stars(g),td=today(g),ts=stars(td),sl=slot();
+  const starStr=n=>"★".repeat(Math.floor(n))+(n%1?"½":"")+"☆".repeat(7-Math.ceil(n));
+  const out=[];
+  const DV=DELIV[R];
+  out.push({id:"welcome",t:"Welcome",lit:null,h:`<p class="eyebrow">${WELCOME}</p><h2>${NAME?esc(NAME)+"'s":"Your"} blueprint</h2><p class="story" style="font-size:1.05rem">${esc(DV.hook)}</p><p>These floating circles are your birth date, unfolded. The top four are your destiny numbers. Each pair below them adds up into the next circle, until everything meets in the last two circles and the 9 at the base. The coloured points along the centre are your seven chakras, from the red root to the white crown. The two light-blue points on either side carry your mother's and your father's lines.</p><p>Your destiny numbers are <b>${g.L} ${g.M} ${g.N} ${g.O}</b>, and your central number is <b>${R}</b>.</p><p class="note">Press Listen to hear each chapter, or Next to move on.</p>`,
+    s:`${WELCOME} ${DV.hook} These floating circles are your birth date, unfolded. Your destiny numbers are ${g.L}, ${g.M}, ${g.N} and ${g.O}, and your central number is ${R}. The coloured points are your seven chakras, from the root to the crown. Let's walk through them together.`});
+  const B=BOOKS[R];
+  out.push({id:"book1",t:"Your book",lit:["R"],h:`<p class="eyebrow">Your book · Book ${WORDS[R-1]} of Nine</p><div class="bookhead"><img src="img/book${R}.jpg" alt="Cover of The Numbers Say So, Book ${R}: The ${a.arch}"><div><h2>The ${a.arch}</h2><p><b>Harvesting the Light</b>: the Chronicle of Suryaloka and the Cosmic Blueprint of ${a.book.toUpperCase()} ${R}, by Sharan Ji Baba.</p><p><a class="btn primary" target="_top" href="/books/${R}" onclick="lcPost('buy_book',{number:${R}})">Buy my book</a></p>${B?`<p class="story">${esc(firstWords(B.prologue.story,90))}</p>`:'<p class="note">Opening your book…</p>'}</div></div>`,
+    s:`Your number ${R} has its own book: The ${a.arch}, book ${WORDS[R-1].toLowerCase()} of nine, the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")});
+  out.push({id:"archetype",t:"Character",lit:["R"],h:`<p class="eyebrow">Chapter 2 · Behaviour, personality, character</p><h2>${R} · ${a.arch}</h2><p><b>${a.pl}</b> · ${a.el} · ${a.kw}.</p><h3>Your strengths</h3><p>${esc(d.st)}.</p><h3>How you think and decide</h3><ul class="clean">${d.ipr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${bookSec("character",true)}${bookSec("social")}${bookSec("destiny")}`,
+    s:`Your central number is ${R}, ${a.arch}, ruled by ${a.pl}, element ${a.el}. It brings ${a.kw}. Your strengths: ${d.st.split(",").slice(0,10).join(",")}. ${d.ipr.slice(0,3).map(x=>x.replace(/[.\s]+$/,"")).join(". ")}.`+bookSpeak("character")});
+  const lm=pairRow("Behaviour",g.L,g.M,"Ages 0 to 9 · how you began"),no=pairRow("Behaviour",g.N,g.O,"Ages 0 to 9 · the family field around you"),pq=pairRow("Personality",g.P,g.Q,"Ages 18 to 27 · who you become");
+  out.push({id:"early",t:"Early life",lit:["L","M","N","O","P","Q"],h:`<p class="eyebrow">Chapter 3 · Reading the grid in age order</p><h2>Behaviour and personality</h2>${lm.h}${no.h}${pq.h}<p class="note">Your personality's growth area is ${g.P}, and its strength is ${g.Q}.</p>`,s:[lm.t,no.t,pq.t].join(" ")});
+  const stp=pairRow("Outcome challenges",g.S,g.T,"Ages 45 to 54 · the lessons that shape you"),uv=pairRow("Outcome strengths",g.U,g.V,"Ages 54 to 63 · your inborn strengths come through");
+  out.push({id:"outcome",t:"Outcome",lit:["S","T","U","V","A","B"],h:`<p class="eyebrow">Chapter 4 · Whole-life outcome</p><h2>Challenges and strengths</h2>${stp.h}${uv.h}`,s:stp.t+" "+uv.t});
+  const wx=pairRow("Destination",g.W,g.X,"Ages 63 to 81 · where life carries you"),yz=pairRow("Destiny success",g.Y,g.Z,"Your lifetime success code");
+  out.push({id:"destiny",t:"Destiny",lit:["W","X","C","Y","Z","F"],h:`<p class="eyebrow">Chapter 5 · Destination and destiny</p><h2>Where your path leads</h2>${wx.h}${yz.h}<p>Your base adds to <b>9</b>, completion: everything you live returns as wisdom.</p>`,s:wx.t+" "+yz.t+" Your base is 9, completion."});
+  const crows=CHAK.slice().reverse().map(c=>{const n=g[c.k];return {h:`<div class="chak"><span class="dot" style="background:${c.c}"></span><b>${c.nm}<br><span class="note">${c.en}</span></b><span class="num">${n}</span><span>${c.th[0].toUpperCase()+c.th.slice(1)}, powered by ${NUM[n].pl}: ${NUM[n].kw}.</span></div>`,t:`${c.en}, ${c.nm}: ${n}, ${NUM[n].pl}, bringing ${NUM[n].kw}.`}});
+  out.push({id:"chakras",t:"Chakras",lit:["H2","R","H5","H6","H1","H7","SAH","H3","H4"],h:`<p class="eyebrow">Chapter 6 · Chakra reading, root to crown</p><h2>Your seven energy centres</h2>${crows.map(x=>x.h).join("")}${bookSec("chakras")}<h3 style="margin-top:12px">Your hereditary line</h3><p><b>Mother's line · ${g.H3}</b>: from your mother's side you carry ${NUM[g.H3].kw}.</p><p><b>Father's line · ${g.H4}</b>: from your father's side you carry ${NUM[g.H4].kw}.</p>`,
+    s:"Let's rise through your chakras from the root to the crown. "+crows.map(x=>x.t).join(" ")+` From your mother's line you carry ${g.H3}, ${NUM[g.H3].kw}. From your father's line, ${g.H4}, ${NUM[g.H4].kw}.`});
+  out.push({id:"learning",t:"Learning",lit:["R"],h:`<p class="eyebrow">Chapter 7 · Learning style and senses</p><h2>${el.sense}</h2><p>${esc(d.learn)}</p>${bookSec("learning")}${bookSec("education")}`,s:`Your leading sense is ${el.sense}. ${d.learn}`+bookSpeak("learning",90)});
+  const own=a.el,c1=CTRL[own],c2=FEED[own],li=e=>ELEM[e].career.map(x=>`<li>${x}</li>`).join("");
+  out.push({id:"career",t:"Career & money",lit:["R","Q","U","V"],h:`<p class="eyebrow">Chapter 8 · Education, career, investments</p><h2>Where your frequencies work best</h2><h3>Natural · ${own} (${ELEM[own].nums})</h3><p class="note">Studying and working here comes easily.</p><ul class="clean">${li(own)}</ul><h3>First choice · ${c1} (${ELEM[c1].nums})</h3><p class="note">${own} directs ${c1}: new skills where you will excel.</p><ul class="clean">${li(c1)}</ul><h3>Support · ${c2} (${ELEM[c2].nums})</h3><p class="note">${c2} feeds ${own}: partners and help come from here.</p><ul class="clean">${li(c2)}</ul><h3>How you invest and buy</h3><ul class="clean">${d.buy.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${bookSec("career")}${bookSec("buying")}`,
+    s:`Your natural element is ${own}. Careers that come easily: ${ELEM[own].career.slice(0,4).join(", ")}. Your first choice to learn is ${c1}: ${ELEM[c1].career.slice(0,3).join(", ")}. Support comes from ${c2}. When you invest: ${d.buy.slice(0,3).map(x=>x.replace(/[.\s]+$/,"")).join(". ")}.`});
+  out.push({id:"love",t:"Relationships",lit:["R","H3","H4"],h:`<p class="eyebrow">Chapter 9 · Compatibility</p><h2>You and the people you love</h2><p>Enter a partner's, friend's or colleague's date of birth to see how your central numbers meet.</p><div class="dob" style="max-width:320px"><input id="pd" placeholder="DD" maxlength="2" inputmode="numeric" aria-label="Partner day"><input id="pm" placeholder="MM" maxlength="2" inputmode="numeric" aria-label="Partner month"><input id="py" placeholder="YYYY" maxlength="4" inputmode="numeric" aria-label="Partner year"><button type="button" id="pBtn">Match</button></div><div id="pOut"></div>${bookSec("compat")}`,
+    s:"Relationships. Enter the date of birth of someone close to you, and I will show how your central numbers meet."});
+  out.push({id:"element",t:"Element & stars",lit:["S","T","U","V","Y","Z","P","Q","W","X","C"],h:`<p class="eyebrow">Chapter 10 · Element, colours and stars</p><h2>${own} · ${ELEM[own].col}</h2><p>Your lucky direction is <b>${ELEM[own].dir}</b>. Wear and surround yourself with ${ELEM[own].col}.</p><h3>Your birth stars</h3><p class="stars" aria-label="${st.s} of 7 stars">${starStr(st.s)}</p><p class="note">${st.s} of 7 · ${st.why.join(" · ")||"stars grow through your daily cycles"}</p><h3>Today's stars</h3><p class="stars" aria-label="${ts.s} of 7 stars">${starStr(ts.s)}</p><p class="note">${ts.s} of 7 today · ${ts.why.join(" · ")||"a quiet day for planning"}</p><p>Right now (${SLOTNAME[sl]}) your day sits at <b>${td[sl]}</b>: ${NUM[td[sl]].kw}.</p><div class="card" style="margin-top:6px"><b>Go deeper with Sharan Ji Baba</b><p>Today shows ${ts.s} of 7 stars. A ${DEEP.minutes}-minute deeper reading adds your planets, nakshatras and timing for the months ahead.</p><div class="row"><button type="button" class="primary" onclick="openDeep()">Open my 5-minute reading</button><button type="button" onclick="goDeep()">Book a live session</button></div></div>${bookSec("strengths")}`,
+    s:`Your element is ${own}. Your colours are ${ELEM[own].col}, and your direction is ${ELEM[own].dir}. You were born with ${st.s} of 7 stars. Today you have ${ts.s} stars. Right now your energy sits at ${td[sl]}, bringing ${NUM[td[sl]].kw}.`});
+  out.push({id:"book",t:"Book a reading",lit:null,h:`<p class="eyebrow">Chapter 11 · Your next step</p><h2>Take your summary to SharanJi Baba</h2><p>Download a PDF of today's reading, then send your details on WhatsApp for a deeper session: your planets, nakshatras, timing for the years ahead, and remedies. Your place and time of birth make that reading far more precise.</p>
+${BOOKS[R]?`<details class="book" open><summary>Your remedy from the book</summary>${fmt(BOOKS[R].remedy.teach)}</details><h3>In your deeper reading with Sharan Ji Baba</h3><ul class="clean">${["vedic","houses","signs","nakshatras","grid","cycles","code"].map(k=>`<li>${esc(BOOKS[R][k].title)}</li>`).join("")}</ul>`:""}
+<form id="lead" class="form" novalidate>
+<div class="field"><label for="ldName">Full name</label><input id="ldName" required></div>
+<div class="field"><label for="ldEmail">Email</label><input id="ldEmail" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="ldCountry">Country you live in</label><select id="ldCountry"></select></div>
+<div class="field"><label for="ldPhone">WhatsApp number</label><div class="dob"><input id="ldCode" style="max-width:5.5em" aria-label="Country dialling code" inputmode="tel"><input id="ldPhone" type="tel" inputmode="tel" placeholder="9123 4567" aria-label="WhatsApp number"></div></div>
+<div class="field"><label for="ldDob">Date of birth</label><input id="ldDob" required></div>
+<div class="field"><label for="ldTime">Time of birth (if known)</label><input id="ldTime" type="time"></div>
+<div class="field full"><label for="ldPlace">Place of birth (city, country)</label><input id="ldPlace" placeholder="e.g. Ipoh, Malaysia"></div>
+<label class="full row" style="text-transform:none;letter-spacing:0;font-size:.85rem"><input type="checkbox" id="ldOk"> I agree to share these details with SharanJi Baba, and that My LifeChoices may contact me by email, phone or WhatsApp about my reading.</label>
+<label class="full row" style="text-transform:none;letter-spacing:0;font-size:.85rem"><input type="checkbox" id="ldNews"> Also send me occasional news about retreats, books and events. I can unsubscribe at any time.</label>
+<div class="full row"><button type="button" class="primary" id="pdfBtn">Download my summary (PDF)</button><button type="button" id="waBtn">Send to SharanJi on WhatsApp</button></div>
+<p class="full note" id="leadMsg">Step 1: download your PDF. Step 2: tap WhatsApp; your details are written into the message, and you attach the PDF with the paperclip before sending.</p>
+</form>
+<div class="card" id="deep" style="margin-top:12px"><b>Book your ${DEEP.minutes}-minute deeper reading${DEEP.price?" · "+esc(DEEP.price):""}</b>
+<p>Choose a preferred date and time (Singapore time). Sharan Ji Baba confirms your slot${DEEP.payUrl?"":" and sends your payment link"} on WhatsApp. After payment you receive your personal link to the deeper reading.</p>
+<div class="form"><div class="field"><label for="dpDate">Preferred date</label><input type="date" id="dpDate"></div>
+<div class="field"><label for="dpTime">Preferred time</label><select id="dpTime"><option>10:00 am</option><option>11:30 am</option><option>2:00 pm</option><option>3:30 pm</option><option>5:00 pm</option><option>7:00 pm</option><option>8:30 pm</option></select></div>
+<div class="full row"><button type="button" class="primary" id="deepBtn">Request my deeper reading</button>${DEEP.calUrl?`<a class="btn" target="_blank" rel="noopener" href="${DEEP.calUrl}">See open slots</a>`:""}${DEEP.payUrl?`<a class="btn" target="_blank" rel="noopener" href="${DEEP.payUrl}">Pay now</a>`:""}</div>
+<p class="full note" id="deepMsg">Uses the name, email and birth details above.</p></div></div><p class="note">WhatsApp: +65 8922 0656 · <a target="_blank" rel="noopener" href="https://www.my-lifechoices.com">my-lifechoices.com</a></p>`,
+    s:`Thank you ${nm}for walking through your numbers with me. To go deeper with SharanJi Baba, fill in your details, download your summary as a PDF, and send it to him on WhatsApp. Your time and place of birth let him read your planets and nakshatras precisely.`});
+  return out;
+}
+let DOBTXT="",LOG=[],DL=null;
+function render(){
+  const c=CH[cur];svgMatrix(G,c.lit);
+  document.getElementById("reading").innerHTML=c.h;if(window.lcCalm)lcCalm(document.getElementById("reading"));
+  document.querySelectorAll("#chips .chip").forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",i===cur)});
+  document.getElementById("prevBtn").disabled=cur===0;document.getElementById("nextBtn").disabled=cur===CH.length-1;updBtn();
+  setCaption(c.s);
+  const pb=document.getElementById("pBtn");if(pb)pb.onclick=match;
+  if(document.getElementById("lead"))wireLead();
+}
+function match(){
+  const d=+pd.value,m=+pm.value,y=+py.value,o=document.getElementById("pOut");
+  if(!d||!m||y<1000){o.innerHTML='<p class="note">Enter the day, month and four-digit year.</p>';return}
+  const p=matrix(d,m,y),a=G.R,b=p.R,txt=(D[a].comp[b]||(D[b].comp[a]))||null;
+  const k=""+a+b,gold=GOLDSET.has(k);
+  o.innerHTML=`<div class="pair"><div class="num">${a}·${b}</div><div><h3>${NUM[a].arch} with ${NUM[b].arch}${gold?'<span class="tag">Golden</span>':""}</h3><p>${esc(PAIR[k]||"")}</p>${txt?`<p>${esc(txt)}</p>`:""}<p class="note">Elements: ${NUM[a].el} meets ${NUM[b].el}. A full compatibility reading also merges both grids.</p></div></div>`;
+  const mt=`${NUM[a].arch} with ${NUM[b].arch}. ${PAIR[k]||""} ${txt||""}`;LOG.push({q:"Compatibility with partner born "+d+"/"+m+"/"+y,a:mt});say(mt);
+}
+function setCaption(t){document.getElementById("caption").textContent=t}
+function go(i){cur=Math.max(0,Math.min(CH.length-1,i));stopVoice();render()}
+function start(d,m,y){
+  G=matrix(d,m,y);DOBTXT=`${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y}`;
+  document.getElementById("dobLine").textContent=(NAME?NAME+" · ":"")+DOBTXT;
+  buildCH();cur=0;LOG=[];loadBook(G.R);applyDelivery(G.R);chipsRender();
+  render();
+}
+
+/* ---------- voice ---------- */
+let TTS=null,speaking=false,SAMPLE=null,DICT=null;
+const voiceSel=document.getElementById("voiceSel");
+function fillVoices(){
+  let opts=[];
+  if(TTS)opts=["buttery","airy","glassy","rounded"].map(v=>({v:"claude:"+v,l:"Guide · "+v}));
+  if(window.speechSynthesis){lcRankVoices(speechSynthesis.getVoices()).forEach(v=>opts.push({v:"web:"+v.name,l:v.name.replace(/^Microsoft |^Google /,"").replace(/ - English.*| Online \(Natural\)/,"")}))}
+  if(!opts.length)opts=[{v:"none",l:"Text only"}];
+  const keep=voiceSel.dataset.picked?voiceSel.value:(opts[0]&&opts[0].v);voiceSel.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.l)}</option>`).join("");if(keep)voiceSel.value=keep;
+}
+voiceSel.addEventListener("change",()=>{voiceSel.dataset.picked="1"});
+function lcRankVoices(list){const en=list.filter(v=>/^en/i.test(v.lang));const score=v=>{const n=v.name;if(/Google UK English Female/i.test(n))return 0;if(/(Libby|Sonia|Maisie|Natasha|Aria|Jenny|Emma|Ava|Michelle|Clara|Neerja).*(Natural|Online)/i.test(n))return 1;if(/Natural|Online/i.test(n))return 2;if(/Serena|Kate|Stephanie|Samantha|Karen|Moira|Tessa/i.test(n))return 2.5;if(/Google UK English Male/i.test(n))return 3;if(/Google US English/i.test(n))return 3.5;if(/Daniel/i.test(n))return 4;if(/Google/i.test(n))return 5;if(/David|Zira|Mark|Hazel|George|Susan|eSpeak|Fred|Albert/i.test(n))return 9;return 6};return en.map((v,i)=>[score(v),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fillVoices}
+fillVoices();
+
+let TEND=0,TID=null,TDONE=false;
+function startTimer(){
+  const mins=5;TEND=Date.now()+mins*60000;TDONE=false;clearInterval(TID);
+  TID=setInterval(()=>{const left=Math.max(0,TEND-Date.now()),m=Math.floor(left/60000),sec=Math.floor(left/1000)%60,t=document.getElementById("timer");
+    t.textContent=`${m}:${String(sec).padStart(2,"0")} left`;if(left<=0){clearInterval(TID);timeUp()}},1000);
+}
+function timeUp(){
+  if(TDONE)return;TDONE=true;clearInterval(TID);document.getElementById("timer").textContent="Time's up";
+  stopVoice();const i=CH.findIndex(c=>c.id==="book");cur=i;render();
+  setTimeout(()=>{const f=document.getElementById("lead");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.style.boxShadow="0 0 0 2px var(--gold)";document.getElementById("ldName").focus()}},60);
+  const n=NAME?", "+NAME:"";
+  say(`That's our time together for now${n}. Your full summary is ready for you. Add your name, email and WhatsApp number, then download your PDF and send it to Sharan Ji Baba to go deeper.`);
+}
+let NARR=0,STATE="idle";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function updBtn(){const b=document.getElementById("pauseBtn");b.textContent=STATE==="playing"?"⏸ Pause":STATE==="paused"?"▶ Resume":"▶ Play"}
+function speakText(text,id){
+  {const v0=voiceSel.value||"";setCaption(window.speechSynthesis&&v0!=="none"&&!v0.startsWith("claude:")?((text.match(/[^.!?]+[.!?]*/)||[text])[0]).trim():text)}const v=voiceSel.value||"";
+  if(v.startsWith("claude:")&&TTS){speaking=true;return TTS.speak(text.slice(0,2000),{voice:v.slice(7)}).catch(()=>{}).then(()=>{speaking=false})}
+  if(window.speechSynthesis&&v!=="none"){
+    return new Promise(res=>{const parts=text.match(/[^.!?]+[.!?]*/g)||[text];
+      parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());const vv=speechSynthesis.getVoices().find(x=>"web:"+x.name===v);if(vv)u.voice=vv;u.rate=1.0;
+        u.onstart=()=>{speaking=true;setCaption(p.trim())};if(i===parts.length-1){u.onend=()=>{speaking=false;res()};u.onerror=()=>{speaking=false;res()}}speechSynthesis.speak(u)})});
+  }
+  return (async()=>{const end=Date.now()+Math.max(5000,text.length*55);while(Date.now()<end){if(id!==NARR)return;await sleep(250);while(STATE==="paused"&&id===NARR)await sleep(250)}})();
+}
+function hush(){if(BABA_ON)stopBaba(false);NARR++;speaking=false;try{TTS&&TTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
+function stopVoice(){hush();STATE="idle";updBtn()}
+async function narrateFrom(i){
+  hush();const id=NARR;STATE="playing";updBtn();
+  for(let k=Math.max(0,i);k<CH.length;k++){
+    if(id!==NARR)return;
+    if(k!==cur){cur=k;render()}
+    await speakText(CH[k].s,id);
+    if(id!==NARR)return;
+    while(STATE==="paused"&&id===NARR)await sleep(250);
+    if(CH[k].id==="love"){const t0=Date.now();while(id===NARR&&(Date.now()-t0<7000||(["pd","pm","py"].includes((document.activeElement||{}).id)&&Date.now()-t0<60000)))await sleep(250)}
+    await sleep(700);
+  }
+  if(id===NARR){STATE="idle";updBtn();if(G&&!TDONE&&cur===CH.length-1)timeUp()}
+}
+async function say(text){hush();const id=NARR;STATE="playing";updBtn();await speakText(text,id);if(id===NARR){STATE="idle";updBtn()}}
+function togglePause(){
+  if(STATE==="playing"){STATE="paused";try{TTS&&TTS.pause()}catch(e){}if(window.speechSynthesis)speechSynthesis.pause()}
+  else if(STATE==="paused"){STATE="playing";try{TTS&&TTS.resume()}catch(e){}if(window.speechSynthesis)speechSynthesis.resume()}
+  else{narrateFrom(cur);return}
+  updBtn();
+}
+document.getElementById("pauseBtn").onclick=togglePause;
+document.getElementById("nextBtn").onclick=()=>narrateFrom(cur+1);
+document.getElementById("prevBtn").onclick=()=>narrateFrom(cur-1);
+document.getElementById("pdfJump").onclick=()=>{const i=CH.findIndex(c=>c.id==="book");stopVoice();cur=i;render();setTimeout(()=>{const f=document.getElementById("lead");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("ldName").focus()}},60)};
+
+/* ---------- ask the guide ---------- */
+const ROUTE=[[/career|job|work|study|educat|business|invest|money|financ|wealth/i,"career"],[/love|partner|marri|relation|wife|husband|compat|friend/i,"love"],[/chakra|energy|crown|heart|root|throat|mother|father/i,"chakras"],[/star|today|lucky|colou?r|element|direction/i,"element"],[/learn|sense|school/i,"learning"],[/future|old|destiny|destination|success/i,"destiny"],[/challenge|strength|outcome/i,"outcome"],[/child|young|personality|behaviou?r/i,"early"],[/who am i|character|archetype|strength/i,"archetype"],[/book|session|appointment|price|whatsapp|contact/i,"book"]];
+async function ask(){
+  const q=document.getElementById("askIn").value.trim();if(!q)return;
+  const note=document.getElementById("askNote");
+  if(SAMPLE){
+    note.textContent="The guide is thinking…";note.classList.add("pulse");
+    const ctx=CH.map(c=>c.t+": "+c.s).join("\n");const BK=BOOKS[G.R];
+    const lib=BK?["character","social","destiny","strengths","learning","education","career","buying","chakras","compat","vedic","houses","signs","nakshatras","cycles","code"].map(k=>"## "+BK[k].title+"\n"+(BK[k].teach||BK[k].story).slice(0,2400)).join("\n\n"):"";
+    const prompt=`You are the warm, wise NumberSaySo guide speaking for SharanJi of My LifeChoices (numerology with Vedic insight). Answer the client's question in 3 to 5 short spoken sentences using ONLY their reading and Sharan Ji Baba's own book teachings below. Speak with his warmth: grounded, kind, a little playful, like a wise elder who has travelled. For this client's number, deliver it in a ${DELIV[G.R].tone} way. Speak to them as "you". Do not predict illness, death, accidents or divorce, and give no medical, legal or financial instructions. If the question needs a deeper look (timing, planets, nakshatras, remedies), invite them to book a session with SharanJi. Plain text only.\n\nClient: ${NAME||"the client"}, born ${DOBTXT}. Grid L${G.L} M${G.M} N${G.N} O${G.O} P${G.P} Q${G.Q} R${G.R} S${G.S} T${G.T} U${G.U} V${G.V} W${G.W} X${G.X} C${G.C} Y${G.Y} Z${G.Z}. Chakras: root ${G.H2}, sacral ${G.R}, solar ${G.H5}, heart ${G.H6}, throat ${G.H1}, third eye ${G.H7}, crown ${G.SAH}; mother ${G.H3}, father ${G.H4}.\nReading:\n${ctx}\n\nSharan Ji Baba's book for this number:\n${lib}\n\nQuestion: ${q}`;
+    try{const r=await SAMPLE(prompt,{cache:false});LOG.push({q,a:r.text});note.classList.remove("pulse");note.textContent="Ask another question any time.";say(r.text);return}
+    catch(e){note.classList.remove("pulse");if(e&&e.code==="not_granted"){SAMPLE=null}note.textContent="I'll answer from your reading instead."}
+  }
+  const hit=ROUTE.find(([re])=>re.test(q));const id=hit?hit[1]:"archetype";
+  const i=CH.findIndex(c=>c.id===id);LOG.push({q,a:CH[i].s});go(i);say(CH[i].s);
+}
+document.getElementById("askBtn").onclick=ask;
+document.getElementById("askIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ask()}});
+document.getElementById("micBtn").onclick=()=>{
+  if(!DICT)return;const b=document.getElementById("micBtn"),inp=document.getElementById("askIn");
+  if(b.dataset.on){DICT.stop().catch(()=>{});return}
+  inp.value="";DICT.start().catch(()=>{});
+};
+
+/* ---------- Baba Ji's message of the day (his own face and voice) ----------
+   Baba speaks to the number of the birth date on screen (the central number R): the example at first,
+   then the visitor's own number once they press Reveal.
+   Clips: welcome, then the day's clip (Your numbers + Your guidance), then the sky and the closing namaste.
+   Baba sits in the guide panel from the start; the caption box shows what he is saying.
+   On the website the clips are in /baba/; in the artifact they are in baba/. */
+const BABA_DIR=/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname)?"/baba/":"baba/";
+const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
+const BABA_AR={1:"Idealistic Innovator",2:"Pragmatic Negotiator",3:"Realistic Taskmaster",4:"Idealistic Strategist",5:"Pragmatic Architect",6:"Realistic Protector",7:"Idealistic Spiritualist",8:"Pragmatic Commander",9:"Realistic Creator"};
+let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
+function babaCues(name){if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
+function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"welcome.mp4";v.preload="metadata"}
+/* Sharan, 2026-12-11: Baba speaks to the number of the birth date being read (the central number R, e.g. 20/10/1966 = 7, Ketu). */
+function babaNum(){const n=(typeof G!=="undefined"&&G&&G.R)||0;return n>=1&&n<=9?{n}:null}
+function babaLine(t){return "Number "+t.n+" · "+BABA_PL[t.n]+" · "+BABA_AR[t.n]}
+function babaLabel(){const t=babaNum();if(t)document.getElementById("babaNote").textContent=babaLine(t)}
+function stopBaba(runAfter){
+  const v=document.getElementById("vid");BABA_ON=false;BABA_CUES=[];document.getElementById("babaSkip").hidden=true;v.onended=null;try{v.pause()}catch(e){}babaRest();
+  const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
+}
+function playBaba(after){
+  const t=babaNum();if(!t||!BABA_OK){if(after)after();return}
+  hush();STATE="idle";updBtn();
+  const v=document.getElementById("vid"),list=["welcome","day"+t.n,"sky-closing"];let i=0;
+  document.getElementById("babaNote").textContent=babaLine(t);
+  setCaption("Number "+t.n+", "+BABA_PL[t.n]+", the "+BABA_AR[t.n]+". Here is Sharan Ji Baba's message for you.");
+  BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
+  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+c+".mp4";v.play().catch(()=>{})};
+  v.onended=next;next();
+}
+(function(){
+  const v=document.getElementById("vid"),bar=document.getElementById("babaBar"),t=babaNum();
+  v.addEventListener("error",()=>{if(v.error&&!v.currentSrc.startsWith("blob:")){BABA_OK=false;BABA_ON=false;v.style.display="none";bar.classList.add("hide");document.getElementById("avatar").style.display="block";const f=BABA_AFTER;BABA_AFTER=null;if(f)f()}},true);
+  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){v.pause();playBaba(null)}});
+  v.addEventListener("timeupdate",()=>{if(!BABA_ON||!BABA_CUES.length)return;const x=v.currentTime,q=BABA_CUES.find(c=>x>=c[0]&&x<c[1]);if(q&&document.getElementById("caption").textContent!==q[2])setCaption(q[2])});
+  document.getElementById("babaSkip").hidden=true;babaRest();v.style.display="block";document.getElementById("avatar").style.display="none";
+  bar.classList.remove("hide");if(t)document.getElementById("babaNote").textContent=babaLine(t);
+})();
+document.getElementById("babaSkip").onclick=()=>stopBaba(true);
+
+/* ---------- intro video slot ---------- */
+document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById("vid");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("avatar").style.display="none";v.play().catch(()=>{})};
+
+/* ---------- avatar: floating chakra circles ---------- */
+(function(){
+  const cv=document.getElementById("avatar"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
+  const cols=["#ef4444","#f97316","#facc15","#22c55e","#3b82f6","#6A3FB0","#ffffff"];
+  const img=new Image();img.src="img/baba.jpg";
+  const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motes=Array.from({length:40},()=>({a:Math.random()*6.28,r:150+Math.random()*120,s:.001+Math.random()*.003,z:1+Math.random()*2.5}));
+  function frame(t){
+    x.clearRect(0,0,W,H);
+    const g=x.createRadialGradient(W/2,H/2,20,W/2,H/2,W/2);g.addColorStop(0,"#2a2f6b");g.addColorStop(1,"#0d0f24");x.fillStyle=g;x.fillRect(0,0,W,H);
+    const amp=speaking?1:0,beat=speaking?(Math.sin(t/110)+1)/2:0;
+    motes.forEach(m=>{m.a+=motion?m.s:0;x.fillStyle="rgba(232,196,106,.5)";x.beginPath();x.arc(W/2+Math.cos(m.a)*m.r,H/2+Math.sin(m.a)*m.r*.9,m.z,0,6.28);x.fill()});
+    const cx=W/2,cy=H/2-10,pr=165+beat*4;
+    x.save();x.shadowColor="#e8c46a";x.shadowBlur=20+beat*40;x.beginPath();x.arc(cx,cy,pr,0,6.28);x.fillStyle="#1a1f48";x.fill();x.restore();
+    if(img.complete&&img.naturalWidth){x.save();x.beginPath();x.arc(cx,cy,pr,0,6.28);x.clip();x.drawImage(img,cx-pr,cy-pr,pr*2,pr*2);x.restore()}
+    x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--gold").trim()||"#e8c46a";x.globalAlpha=.6+beat*.4;x.lineWidth=3;x.beginPath();x.arc(cx,cy,pr,0,6.28);x.stroke();x.globalAlpha=1;
+    cols.forEach((c,i)=>{
+      const ang=-Math.PI/2+(i-3)*0.42+Math.PI+(motion?Math.sin(t/1600)*0.06:0),rr=222,px=cx+Math.cos(ang)*rr*-1,py=cy+Math.sin(ang)*rr*-1;
+      const qx=cx+Math.cos(Math.PI/2-(i-3)*0.42)*rr, qy=cy+Math.sin(Math.PI/2-(i-3)*0.42)*rr;
+      const r=15+(i===6?4:0)+beat*7*(i===4?1.6:0.6)+(motion?Math.sin(t/700+i)*1.5:0);
+      x.shadowColor=c;x.shadowBlur=18+beat*30;x.fillStyle=c;x.globalAlpha=.95;x.beginPath();x.arc(qx,qy,r,0,6.28);x.fill();
+    });
+    x.globalAlpha=1;x.shadowBlur=0;
+    x.fillStyle="rgba(236,235,247,.9)";x.font="30px Marcellus, serif";x.textAlign="center";x.fillText("Sharan Ji Baba",W/2,52);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+
+/* ---------- lead form, PDF summary, WhatsApp ---------- */
+
+const COUNTRIES=[["Singapore","+65"],["Malaysia","+60"],["India","+91"],["Indonesia","+62"],["Thailand","+66"],["Philippines","+63"],["Vietnam","+84"],["Sri Lanka","+94"],["Nepal","+977"],["Bangladesh","+880"],["Pakistan","+92"],["Hong Kong","+852"],["China","+86"],["Taiwan","+886"],["Japan","+81"],["South Korea","+82"],["Australia","+61"],["New Zealand","+64"],["United Arab Emirates","+971"],["Qatar","+974"],["Saudi Arabia","+966"],["United Kingdom","+44"],["Ireland","+353"],["Germany","+49"],["France","+33"],["Netherlands","+31"],["Switzerland","+41"],["United States","+1"],["Canada","+1"],["South Africa","+27"],["Kenya","+254"],["Other",""]];
+const TZC={"Asia/Singapore":"Singapore","Asia/Kuala_Lumpur":"Malaysia","Asia/Kuching":"Malaysia","Asia/Kolkata":"India","Asia/Calcutta":"India","Asia/Jakarta":"Indonesia","Asia/Bangkok":"Thailand","Asia/Manila":"Philippines","Asia/Ho_Chi_Minh":"Vietnam","Asia/Colombo":"Sri Lanka","Asia/Kathmandu":"Nepal","Asia/Dhaka":"Bangladesh","Asia/Karachi":"Pakistan","Asia/Hong_Kong":"Hong Kong","Asia/Shanghai":"China","Asia/Taipei":"Taiwan","Asia/Tokyo":"Japan","Asia/Seoul":"South Korea","Asia/Dubai":"United Arab Emirates","Asia/Qatar":"Qatar","Asia/Riyadh":"Saudi Arabia","Europe/London":"United Kingdom","Europe/Dublin":"Ireland","Europe/Berlin":"Germany","Europe/Paris":"France","Europe/Amsterdam":"Netherlands","Europe/Zurich":"Switzerland","Pacific/Auckland":"New Zealand","Africa/Johannesburg":"South Africa","Africa/Nairobi":"Kenya"};
+function guessCountry(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  if(TZC[tz])return TZC[tz];if(/^Australia\//.test(tz))return "Australia";if(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax)/.test(tz))return "Canada";if(/^America\//.test(tz))return "United States";return "Singapore"}
+let LEAD={};
+function wireLead(){
+  const f=id=>document.getElementById(id);
+  f("ldName").value=LEAD.name||NAME;f("ldEmail").value=LEAD.email||"";f("ldDob").value=DOBTXT;f("ldTime").value=LEAD.time||(BIRTH?BIRTH.time:"");f("ldPlace").value=LEAD.place||(BIRTH?BIRTH.place:"");f("ldOk").checked=!!LEAD.ok;
+  const cs=f("ldCountry");cs.innerHTML=COUNTRIES.map(c=>`<option>${c[0]}</option>`).join("");cs.value=LEAD.country||guessCountry();
+  const setCode=()=>{const c=COUNTRIES.find(x=>x[0]===cs.value);if(c&&c[1])f("ldCode").value=c[1]};f("ldCode").value=LEAD.code||"";if(!LEAD.code)setCode();cs.onchange=setCode;f("ldPhone").value=LEAD.phone||"";
+  f("pdfBtn").onclick=()=>{if(readLead()){lcLead("pdf");makePdf()}};
+  f("waBtn").onclick=()=>{if(readLead()){lcLead("whatsapp");sendWa()}};
+  const dd2=f("dpDate");if(dd2){const t=new Date();t.setDate(t.getDate()+1);dd2.min=t.toISOString().slice(0,10);if(!dd2.value)dd2.value=dd2.min}
+  if(f("deepBtn"))f("deepBtn").onclick=()=>{if(readLead()){const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value;if(dt)lcLead("deep_reading",dt+" "+tm+" (Singapore time)");sendDeep()}};
+}
+function readLead(){
+  const f=id=>document.getElementById(id),msg=f("leadMsg");
+  LEAD={name:f("ldName").value.trim(),email:f("ldEmail").value.trim(),dob:f("ldDob").value.trim(),time:f("ldTime").value,place:f("ldPlace").value.trim(),ok:f("ldOk").checked,country:f("ldCountry").value,code:f("ldCode").value.trim(),phone:f("ldPhone").value.trim(),news:!!(f("ldNews")&&f("ldNews").checked)};
+  LEAD.wa=(LEAD.code+" "+LEAD.phone).trim();
+  if(!LEAD.name){msg.textContent="Please enter your full name.";f("ldName").focus();return false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(LEAD.email)){msg.textContent="Please enter a valid email address.";f("ldEmail").focus();return false}
+  if((LEAD.code+LEAD.phone).replace(/\D/g,"").length<8){msg.textContent="Please add your WhatsApp number with the country code, so Sharan Ji Baba can send your thank-you and reply.";f("ldPhone").focus();return false}
+  if(!LEAD.ok){msg.textContent="Please tick the box to agree to share your details with SharanJi Baba.";return false}
+  return true;
+}
+function gridLine(g){return `L${g.L} M${g.M} N${g.N} O${g.O} | P${g.P} Q${g.Q} R${g.R} | S${g.S} T${g.T} U${g.U} V${g.V} | A${g.A} B${g.B} | W${g.W} X${g.X} C${g.C} | Y${g.Y} Z${g.Z} 9`}
+function chakLine(g){return `Root ${g.H2} · Sacral ${g.R} · Solar plexus ${g.H5} · Heart ${g.H6} · Throat ${g.H1} · Third eye ${g.H7} · Crown ${g.SAH} · Mother ${g.H3} · Father ${g.H4}`}
+async function makePdf(){
+  const msg=document.getElementById("leadMsg");
+  if(!window.jspdf){msg.textContent="The PDF maker didn't load. Check your connection and reload the page.";return}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"pt",format:"a4"}),W=doc.internal.pageSize.getWidth(),Hh=doc.internal.pageSize.getHeight(),M=48;let y=M;
+  const clean=t=>String(t).replace(/[★☆½·–—’‘“”]/g,c=>({"★":"*","☆":"-","½":".5","·":"-","–":"-","—":"-","’":"'","‘":"'","“":'"',"”":'"'}[c]));
+  const need=h=>{if(y+h>Hh-M){doc.addPage();y=M}};
+  const para=(t,size=10.5,style="normal",color=[40,40,60],gap=6)=>{doc.setFont("helvetica",style);doc.setFontSize(size);doc.setTextColor(...color);doc.splitTextToSize(clean(t),W-2*M).forEach(l=>{need(size*1.35);doc.text(l,M,y);y+=size*1.35});y+=gap};
+  doc.setFillColor(13,15,36);doc.rect(0,0,W,86,"F");const hx=DELIV[G.R].acc;doc.setFillColor(parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16));doc.rect(0,86,W,5,"F");doc.setTextColor(232,196,106);doc.setFont("times","normal");doc.setFontSize(24);doc.text("NumberSaySo",M,46);
+  doc.setFontSize(10);doc.setTextColor(200,200,225);doc.text("Welcome dear traveller to the abode of Cosmic Knowledge & your personal Quantum Roadmap",M,66);y=116;
+  para("Prepared for "+LEAD.name,15,"bold",[30,30,60],2);para(DELIV[G.R].hook,11,"italic",[90,60,140],8);
+  para(`Date of birth: ${LEAD.dob}${LEAD.time?"   Time: "+LEAD.time:""}${LEAD.place?"   Place: "+LEAD.place:""}`,10.5);
+  para("Email: "+LEAD.email+"     WhatsApp: "+LEAD.wa+"     "+LEAD.country,10.5,"normal",[90,90,110],2);para("Summary made: "+new Date().toLocaleDateString("en-GB"),10.5,"normal",[90,90,110],10);
+  if(MODE==="deep"&&DEEPSUM){para("Deeper reading: your Vedic chart",13,"bold",[150,110,20],2);para(`Born ${BIRTH.d}/${BIRTH.m}/${BIRTH.y} ${BIRTH.time}, ${BIRTH.place} (UTC${BIRTH.off>=0?"+":""}${BIRTH.off}). Lagna ${DEEPSUM.lagna}. Moon ${DEEPSUM.moon}. PN ${DEEPSUM.pn}, DN ${DEEPSUM.dn}, personal year ${DEEPSUM.py}.`);para(`Mahadasha ${DEEPSUM.md}. Antardasha ${DEEPSUM.ad}.`);DEEPSUM.table.forEach(l=>para(l,9.5,"normal",[60,60,80],0));y+=8}
+  para("Your Life Matrix",13,"bold",[150,110,20],2);para(lcGridPlain(G),10.5,"normal",[40,40,60],2);para("Chakras: "+chakLine(G),10.5,"normal",[40,40,60],10);
+  CH.forEach(c=>{para(c.t,13,"bold",[150,110,20],2);para(c.s)});
+  const BK=BOOKS[G.R];if(BK){para("Your book",13,"bold",[150,110,20],2);para(`The Numbers Say So, Book ${WORDS[G.R-1]} of Nine: The ${NUM[G.R].arch}. Harvesting the Light, by Sharan Ji Baba.`);para("Your remedy",13,"bold",[150,110,20],2);para(firstWords(BK.remedy.teach,230))}
+  if(LOG.length){para("Your questions to the guide",13,"bold",[150,110,20],2);LOG.forEach(l=>{para("Q: "+l.q,10.5,"bold",[40,40,60],2);para(l.a)})}
+  y+=6;para(`Your ${DEEP.minutes}-minute deeper reading: planets, houses, nakshatras, your Mahadasha and Antardasha timing, and personal remedies, delivered in the style of your number. Book on WhatsApp +65 8922 0656.`,10.5,"bold",[90,60,140],4);para("Next step: send this PDF to SharanJi Baba on WhatsApp +65 8922 0656 to book your deeper reading with planets, nakshatras, timing and remedies. www.my-lifechoices.com",10.5,"italic",[90,60,140]);
+  para("NumberSaySo readings are guidance for reflection and growth.",8.5,"normal",[120,120,140]);
+  const name=(MODE==="deep"?"NumberSaySo-Deeper-":"NumberSaySo-")+LEAD.name.replace(/[^A-Za-z0-9]+/g,"-").slice(0,30)+".pdf",blob=doc.output("blob");
+  if(DL){try{await DL.save({filename:name,data:blob});msg.textContent="Your PDF is saved. Send it on WhatsApp, or book your deeper reading below.";deepNudge();return}catch(e){if(e&&e.code&&/declin|cancel|abort/i.test(e.code)){msg.textContent="Download cancelled. Tap the button again when you're ready.";return}}}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  msg.innerHTML=`If the download didn't start, <a href="${u}" target="_blank" rel="noopener" download="${name}">open your PDF here</a> and save it. Then tap Send to SharanJi on WhatsApp, or book your deeper reading below.`;deepNudge();
+}
+
+function deepNudge(){const d=document.getElementById("deep");if(d){d.style.boxShadow="0 0 0 2px var(--gold)";d.scrollIntoView({behavior:"smooth",block:"center"})}}
+function goDeep(){const i=CH.findIndex(c=>c.id==="book");go(i);setTimeout(()=>{const d=document.getElementById("deep");if(d){d.scrollIntoView({behavior:"smooth",block:"center"});d.style.boxShadow="0 0 0 2px var(--gold)"}},60);say("Wonderful. Fill in your details and choose a time, and Sharan Ji Baba will confirm your deeper reading on WhatsApp.")}
+function sendDeep(){
+  const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value,msg=document.getElementById("deepMsg");
+  if(!dt){msg.textContent="Please choose a preferred date.";return}
+  const nice=new Date(dt+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const t=`Hi Sharan Ji Baba, I'd like to book a ${DEEP.minutes}-minute deeper reading.
+Preferred slot: ${nice}, ${tm} (Singapore time)
+Name: ${LEAD.name}
+Email: ${LEAD.email}
+WhatsApp: ${LEAD.wa}
+Country: ${LEAD.country}
+Date of birth: ${LEAD.dob}
+Time of birth: ${LEAD.time||"not known"}
+Place of birth: ${LEAD.place||"not given"}
+My number: ${G.R}, The ${NUM[G.R].arch}
+${DEEP.payUrl?"I will pay using your payment link.":"Please send me the payment details to confirm."}`;
+  const a=document.createElement("a");a.href="https://wa.me/6589220656?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  LOG.push({q:"Deeper reading requested",a:nice+", "+tm+" (Singapore time)"});
+  msg.textContent="WhatsApp is opening with your booking request. Press send, and Sharan Ji Baba will confirm your slot and payment.";thankYou();
+}
+
+function thankYou(){const n=(LEAD.name||"").split(" ")[0];say(`Thank you${n?", "+n:""}. Your details are on their way to Sharan Ji Baba. Watch your WhatsApp: he will reply personally to thank you and guide your next step.`)}
+function sendWa(){
+  const t=`Hi SharanJi Baba, I'd like a deeper NumberSaySo reading.
+Name: ${LEAD.name}
+Email: ${LEAD.email}
+WhatsApp: ${LEAD.wa}
+Country: ${LEAD.country}
+Date of birth: ${LEAD.dob}
+Time of birth: ${LEAD.time||"not known"}
+Place of birth: ${LEAD.place||"not given"}
+My numbers: ${gridLine(G)}
+Chakras: ${chakLine(G)}
+I'm attaching my summary PDF.`;
+  const a=document.createElement("a");a.href="https://wa.me/6589220656?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  document.getElementById("leadMsg").textContent="WhatsApp is opening with your details. Attach your PDF with the paperclip, then press send.";thankYou();
+}
+
+/* ================= 30-minute deeper reading ================= */
+const PLN=[["Sun",1],["Moon",2],["Jupiter",3],["Rahu",4],["Mercury",5],["Venus",6],["Ketu",7],["Saturn",8],["Mars",9]];
+const PNUM=Object.fromEntries(PLN);
+const SIGNS=[["Aries","Mars","courage, initiative, the pioneer"],["Taurus","Venus","stability, comfort, building value"],["Gemini","Mercury","curiosity, communication, many interests"],["Cancer","Moon","feeling, home, nurturing"],["Leo","Sun","leadership, pride, creative self-expression"],["Virgo","Mercury","detail, service, analysis"],["Libra","Venus","balance, partnership, beauty"],["Scorpio","Mars","depth, transformation, intensity"],["Sagittarius","Jupiter","wisdom, faith, the long journey"],["Capricorn","Saturn","discipline, ambition, the long game"],["Aquarius","Saturn","vision, community, the unconventional"],["Pisces","Jupiter","compassion, intuition, surrender"]];
+const HOUSES=["Self, body and how you meet the world","Wealth, family, speech and values","Courage, siblings, skills and short journeys","Home, mother, inner peace and property","Creativity, children, intelligence and romance","Work, service, daily habits and overcoming obstacles","Marriage and partnerships","Transformation, hidden matters and shared resources","Fortune, father, teachers and higher learning","Career, status and public life","Gains, friends, networks and wishes fulfilled","Letting go, spirituality, foreign lands and rest"];
+const NAK=[["Ashwini","Ketu","the healer's swift start"],["Bharani","Venus","holding life and its limits"],["Krittika","Sun","the blade that purifies"],["Rohini","Moon","growth, beauty and fertility"],["Mrigashira","Mars","the gentle seeker"],["Ardra","Rahu","the storm that clears"],["Punarvasu","Jupiter","return of the light"],["Pushya","Saturn","nourishment and care"],["Ashlesha","Mercury","coiled wisdom"],["Magha","Ketu","ancestral throne"],["Purva Phalguni","Venus","pleasure and rest"],["Uttara Phalguni","Sun","loyal partnership"],["Hasta","Moon","skilled hands"],["Chitra","Mars","the brilliant craftsman"],["Swati","Rahu","independence, the wind"],["Vishakha","Jupiter","purpose and determination"],["Anuradha","Saturn","devotion and friendship"],["Jyeshtha","Mercury","the eldest, protector"],["Mula","Ketu","the root, getting to the core"],["Purva Ashadha","Venus","invincible spirit"],["Uttara Ashadha","Sun","final victory"],["Shravana","Moon","the listener"],["Dhanishta","Mars","rhythm and abundance"],["Shatabhisha","Rahu","the hundred healers"],["Purva Bhadrapada","Jupiter","the fire of transformation"],["Uttara Bhadrapada","Saturn","depth and stillness"],["Revati","Mercury","safe journey home"]];
+const DASH=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
+const CITIES=[["Singapore",1.29,103.85,8,"my"],["Kuala Lumpur",3.14,101.69,8,"my"],["Ipoh",4.6,101.08,8,"my"],["Penang",5.41,100.33,8,"my"],["Johor Bahru",1.49,103.74,8,"my"],["Kuching",1.55,110.34,8,"my"],["Chennai",13.08,80.27,5.5],["Mumbai",19.08,72.88,5.5],["New Delhi",28.61,77.21,5.5],["Kolkata",22.57,88.36,5.5],["Bengaluru",12.97,77.59,5.5],["Hyderabad",17.39,78.49,5.5],["Amritsar",31.63,74.87,5.5],["Chandigarh",30.73,76.78,5.5],["Kochi",9.93,76.27,5.5],["Rishikesh",30.09,78.27,5.5],["Colombo",6.93,79.86,5.5],["Kathmandu",27.72,85.32,5.75],["Dhaka",23.81,90.41,6],["Karachi",24.86,67.0,5],["Lahore",31.55,74.34,5],["Jakarta",-6.2,106.85,7],["Bangkok",13.76,100.5,7],["Ho Chi Minh City",10.82,106.63,7],["Manila",14.6,120.98,8],["Hong Kong",22.32,114.17,8],["Shanghai",31.23,121.47,8],["Beijing",39.9,116.4,8],["Taipei",25.03,121.57,8],["Tokyo",35.68,139.69,9],["Seoul",37.57,126.98,9],["Perth",-31.95,115.86,8],["Sydney",-33.87,151.21,10],["Melbourne",-37.81,144.96,10],["Auckland",-36.85,174.76,12],["Dubai",25.2,55.27,4],["Doha",25.29,51.53,3],["London",51.51,-0.13,0],["Paris",48.86,2.35,1],["Berlin",52.52,13.4,1],["New York",40.71,-74.01,-5],["Toronto",43.65,-79.38,-5],["Los Angeles",34.05,-118.24,-8],["Vancouver",49.28,-123.12,-8],["Johannesburg",-26.2,28.05,2],["Nairobi",-1.29,36.82,3]];
+const norm=a=>((a%360)+360)%360,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+function cityOffset(c,y,m,d){if(c[4]==="my"){const dt=y*10000+m*100+d;return dt<19820101?7.5:8}return c[3]}
+function vedicChart(d,m,y,hh,mi,lat,lon,off){
+  const utc=new Date(Date.UTC(y,m-1,d,hh,mi)-off*3600000),t=Astronomy.MakeTime(utc),T=(t.tt)/36525;
+  const ay=23.853+0.013957*((t.tt)/365.25);
+  const tropical={};
+  ["Sun","Mercury","Venus","Mars","Jupiter","Saturn"].forEach(b=>{tropical[b]=Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon});
+  tropical.Moon=Astronomy.EclipticGeoMoon(t).lon;
+  tropical.Rahu=norm(125.04452-1934.136261*T);tropical.Ketu=norm(tropical.Rahu+180);
+  const eps=rad(23.4393-0.0130*T),ramc=rad(norm(Astronomy.SiderealTime(t)*15+lon));
+  const asc=norm(deg(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(rad(lat))*Math.sin(eps)))));
+  const sid=x=>norm(x-ay),lagna=sid(asc),ls=Math.floor(lagna/30);
+  const pl={};
+  Object.entries(tropical).forEach(([k,v])=>{const s=sid(v),sg=Math.floor(s/30),nk=Math.floor(s/(360/27));pl[k]={lon:s,sign:sg,deg:s-sg*30,house:((sg-ls+12)%12)+1,nak:nk,pada:Math.floor((s%(360/27))/(360/108))+1}});
+  return {lagna,ls,pl,utc,ay};
+}
+function transits(ls,ms){
+  const t=Astronomy.MakeTime(new Date()),T=t.tt/36525,ay=23.853+0.013957*(t.tt/365.25),o={};
+  ["Sun","Mercury","Venus","Mars","Jupiter","Saturn"].forEach(b=>o[b]=Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon);
+  o.Moon=Astronomy.EclipticGeoMoon(t).lon;o.Rahu=norm(125.04452-1934.136261*T);o.Ketu=norm(o.Rahu+180);
+  const r={};Object.entries(o).forEach(([k,v])=>{const sg=Math.floor(norm(v-ay)/30);r[k]={sign:sg,house:((sg-ls+12)%12)+1,fromMoon:((sg-ms+12)%12)+1}});return r;
+}
+function dashas(moonLon,birth){
+  const span=360/27,nk=Math.floor(moonLon/span),frac=(moonLon%span)/span;let i=nk%9;
+  const yr=365.2425*86400000;let start=new Date(birth.getTime()-frac*DASH[i][1]*yr);const out=[];
+  for(let k=0;k<10;k++){const [lord,ys]=DASH[(i+k)%9],end=new Date(start.getTime()+ys*yr),subs=[];let s2=start;
+    for(let j=0;j<9;j++){const [l2,y2]=DASH[(i+k+j)%9],e2=new Date(s2.getTime()+ys*y2/120*yr);subs.push({lord:l2,start:s2,end:e2});s2=e2}
+    out.push({lord,start,end,subs});start=end}
+  return out;
+}
+const fmtD=d=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+const WEEKNUM=[1,2,9,5,3,6,8];
+function personalYear(d,m,yr){const pn=red(d),wd=new Date(yr,m-1,d).getDay();return {n:red(pn+m+(yr%100)+WEEKNUM[wd]),wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][wd]}}
+const PLAINS=[["319","Plane of intellect","Higher learning, knowledge and social success; education is key to your rise."],["675","Plane of business and love","Business sense, partnerships and love by choice; money through enterprise."],["362","Dhan yog, plane of abundance","Wealth-building, counselling, teaching and creative media."],["178","Plane of service","Spiritual, ethical and humanitarian; success after dedicated effort."],["374","Raj yog","Out-of-the-box thinking, name, fame and steady success."],["972","Plane of courage","Success when you take the courageous step at the right time."],["954","Plane of high energy","Quick action, intuition and multiple income streams; channel the energy well."],["284","Plane of depth","Deep feeling and unconventional success through persistence."]];
+function loshu(d,m,y){const pn=red(d),dn=red(dsum(""+d+m+y));const digits=(String(d)+String(m)+String(y)).replace(/0/g,"").split("").map(Number);digits.push(pn,dn);const c={};digits.forEach(n=>c[n]=(c[n]||0)+1);return {pn,dn,c}}
+function southChart(ch){
+  const pos=[[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0],[0,0]];
+  const ab={Sun:"Su",Moon:"Mo",Mars:"Ma",Mercury:"Me",Jupiter:"Ju",Venus:"Ve",Saturn:"Sa",Rahu:"Ra",Ketu:"Ke"};let s="";
+  pos.forEach(([r,c],sg)=>{const inside=Object.entries(ch.pl).filter(([k,v])=>v.sign===sg).map(([k])=>ab[k]);const lg=sg===ch.ls;
+    s+=`<rect x="${c*100}" y="${r*80}" width="100" height="80" fill="${lg?"rgba(232,196,106,.12)":"none"}" stroke="var(--line)"/><text x="${c*100+6}" y="${r*80+14}" font-size="10" fill="var(--muted)">${SIGNS[sg][0]}</text>${lg?`<text x="${c*100+94}" y="${r*80+14}" font-size="10" text-anchor="end" fill="var(--gold)">Lagna</text>`:""}<text x="${c*100+50}" y="${r*80+48}" text-anchor="middle" font-size="14" fill="var(--ink)">${inside.join(" ")}</text>`});
+  s+=`<text x="200" y="155" text-anchor="middle" font-family="Marcellus,serif" font-size="16" fill="var(--gold)">Rashi chart</text><text x="200" y="175" text-anchor="middle" font-size="11" fill="var(--muted)">sidereal · Lahiri · whole sign</text>`;
+  return `<svg viewBox="0 0 400 320" style="width:100%;max-width:420px" role="img" aria-label="South Indian rashi chart">${s}</svg>`;
+}
+let MODE="quick",BIRTH=null;
+function deepChapters(g){
+  const b=BIRTH,ch=vedicChart(b.d,b.m,b.y,b.hh,b.mi,b.lat,b.lon,b.off),R=g.R,a=NUM[R],B=BOOKS[R];
+  const mo=ch.pl.Moon,nk=NAK[mo.nak],lag=SIGNS[ch.ls],tr=transits(ch.ls,mo.sign),ds=dashas(mo.lon,ch.utc),now=new Date();
+  const md=ds.find(x=>x.start<=now&&x.end>now)||ds[0],ad=md.subs.find(x=>x.start<=now&&x.end>now)||md.subs[0];
+  const ls=loshu(b.d,b.m,b.y),py=personalYear(b.d,b.m,now.getFullYear()),py2=personalYear(b.d,b.m,now.getFullYear()+1);
+  const has=n=>!!ls.c[n],plains=PLAINS.filter(([p])=>p.split("").every(x=>has(+x)));
+  const lit=k=>({lit:k});
+  const rows=Object.entries(ch.pl).map(([k,v])=>`<tr><td>${k} <span class="note">${PNUM[k]}</span></td><td>${SIGNS[v.sign][0]} ${v.deg.toFixed(1)}°</td><td>${v.house}</td><td>${NAK[v.nak][0]} ${v.pada}</td></tr>`).join("");
+  const bs=k=>B&&B[k]?bookSec(k):"";
+  const out=[];
+  out.push({id:"d-open",t:"Deeper welcome",lit:null,h:`<p class="eyebrow">${WELCOME}</p><h2>Your deeper reading</h2><p class="story">${esc(DELIV[R].hook)}</p><p>Born ${b.d}/${b.m}/${b.y} at ${String(b.hh).padStart(2,"0")}:${String(b.mi).padStart(2,"0")} in ${esc(b.place)} (UTC${b.off>=0?"+":""}${b.off}). Today we walk the full path: your core numbers, your rising sign and Moon nakshatra, the planets in your twelve houses, the period of life you are in now, and your remedies.</p>`,
+    s:`${WELCOME} ${DELIV[R].hook} Today we go deeper: your core numbers, your rising sign, your Moon's nakshatra, the planets in your houses, the period you are living now, and your remedies.`});
+  out.push({id:"d-core",t:"Core numbers",lit:["R","L"],h:`<p class="eyebrow">Step 1 · Sun, Moon and Mercury numbers</p><h2>PN ${ls.pn} · DN ${ls.dn} · R ${R}</h2><div class="pair"><div class="num">${ls.pn}</div><div><h3>Personality number (PN) · ${NUM[ls.pn].pl}</h3><p>How you show up day to day: ${NUM[ls.pn].kw}.</p></div></div><div class="pair"><div class="num">${ls.dn}</div><div><h3>Destiny number (DN) · ${NUM[ls.dn].pl}</h3><p>Where life is steering you: ${NUM[ls.dn].kw}.</p></div></div><div class="pair"><div class="num">${R}</div><div><h3>Central character (R) · The ${a.arch}</h3><p>Your core: ${a.kw}.</p><p class="note">${PAIR[""+ls.pn+ls.dn]?"PN with DN: "+esc(PAIR[""+ls.pn+ls.dn]):""}</p></div></div>`,
+    s:`Your personality number is ${ls.pn}, ${NUM[ls.pn].pl}: ${NUM[ls.pn].kw}. Your destiny number is ${ls.dn}, ${NUM[ls.dn].pl}: ${NUM[ls.dn].kw}. At the centre you are ${R}, the ${a.arch}. ${PAIR[""+ls.pn+ls.dn]||""}`});
+  out.push({id:"d-chart",t:"Rising & Moon",lit:null,h:`<p class="eyebrow">Step 2 · Your Vedic chart</p><h2>${lag[0]} rising · Moon in ${nk[0]}</h2>${southChart(ch)}<p><b>Lagna ${lag[0]}</b>, ruled by ${lag[1]} (${PNUM[lag[1]]}): ${lag[2]}.</p><p><b>Moon in ${SIGNS[mo.sign][0]}, ${nk[0]} pada ${mo.pada}</b>, ruled by ${nk[1]} (${PNUM[nk[1]]}): ${nk[2]}.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Planet</th><th>Sign</th><th>House</th><th>Nakshatra</th></tr></thead><tbody>${rows}</tbody></table></div>${bs("signs")}${bs("nakshatras")}`,
+    s:`You were born with ${lag[0]} rising, ruled by ${lag[1]}: ${lag[2]}. Your Moon sits in ${SIGNS[mo.sign][0]}, in the nakshatra ${nk[0]}, ruled by ${nk[1]}: ${nk[2]}.`});
+  const hl=Object.entries(ch.pl).map(([k,v])=>`<div class="pair"><div class="num">${v.house}</div><div><h3>${k} (${PNUM[k]}) in house ${v.house} · ${SIGNS[v.sign][0]}</h3><p>${HOUSES[v.house-1]}: ${k} brings ${NUM[PNUM[k]].kw} here.</p></div></div>`).join("");
+  out.push({id:"d-houses",t:"Houses",lit:null,h:`<p class="eyebrow">Step 3 · The twelve houses</p><h2>Where each planet lives in your life</h2>${hl}${bs("houses")}`,
+    s:"Here is where each planet lives in your life. "+Object.entries(ch.pl).map(([k,v])=>`${k} in house ${v.house}, ${HOUSES[v.house-1].split(",")[0]}.`).join(" ")});
+  out.push({id:"d-dasha",t:"Your timing",lit:null,h:`<p class="eyebrow">Step 4 · Mahadasha and Antardasha</p><h2>You are in ${md.lord} ${PNUM[md.lord]} · ${ad.lord} ${PNUM[ad.lord]}</h2><p><b>Mahadasha of ${md.lord}</b> (${fmtD(md.start)} to ${fmtD(md.end)}): this whole chapter of life carries ${NUM[PNUM[md.lord]].kw}. It is the frequency of Book ${PNUM[md.lord]}, The ${NUM[PNUM[md.lord]].arch}.</p><p><b>Antardasha of ${ad.lord}</b> (${fmtD(ad.start)} to ${fmtD(ad.end)}): right now the sub-theme is ${NUM[PNUM[ad.lord]].kw}.</p><p><b>Numerology personal year ${now.getFullYear()}: ${py.n}</b> (${NUM[py.n].pl}, birthday on a ${py.wd}) · next year ${py2.n} (${NUM[py2.n].pl}).</p><h3>Coming periods</h3><ul class="clean">${md.subs.filter(x=>x.end>now).slice(0,5).map(x=>`<li>${x.lord} ${PNUM[x.lord]}: ${fmtD(x.start)} to ${fmtD(x.end)}</li>`).join("")}</ul><p class="note">Following Mahadashas: ${ds.filter(x=>x.start>now).slice(0,3).map(x=>`${x.lord} from ${fmtD(x.start)}`).join(" · ")}</p>${bs("cycles")}`,
+    s:`You are living the Mahadasha of ${md.lord}, number ${PNUM[md.lord]}, until ${fmtD(md.end)}. This chapter of life carries ${NUM[PNUM[md.lord]].kw}. Inside it, the Antardasha of ${ad.lord} runs until ${fmtD(ad.end)}, bringing ${NUM[PNUM[ad.lord]].kw}. Your personal year number for ${now.getFullYear()} is ${py.n}.`});
+  const trl=Object.entries(tr).map(([k,v])=>`<li><b>${k}</b> in ${SIGNS[v.sign][0]}: your house ${v.house}, ${HOUSES[v.house-1].split(",")[0].toLowerCase()}</li>`).join("");
+  out.push({id:"d-transit",t:"Transits now",lit:null,h:`<p class="eyebrow">Step 5 · Planets moving through your chart today</p><h2>What the sky is activating</h2><ul class="clean">${trl}</ul><p><b>Saturn</b> is in your house ${tr.Saturn.house}: the area of ${HOUSES[tr.Saturn.house-1].toLowerCase()} asks for patience and structure. <b>Jupiter</b> in your house ${tr.Jupiter.house} expands ${HOUSES[tr.Jupiter.house-1].split(",")[0].toLowerCase()}.</p>`,
+    s:`Today Saturn moves through your house ${tr.Saturn.house}, asking for patience in ${HOUSES[tr.Saturn.house-1].split(",")[0].toLowerCase()}. Jupiter moves through your house ${tr.Jupiter.house}, expanding ${HOUSES[tr.Jupiter.house-1].split(",")[0].toLowerCase()}.`});
+  const grid=[[4,9,2],[3,5,7],[8,1,6]].map(r=>`<tr>${r.map(n=>`<td style="text-align:center;width:64px;height:48px;font-family:Marcellus,serif;font-size:1.2rem;color:${ls.c[n]?"var(--gold)":"var(--muted)"}">${ls.c[n]?String(n).repeat(ls.c[n]):"·"}</td>`).join("")}</tr>`).join("");
+  out.push({id:"d-plains",t:"Planes & yogas",lit:null,h:`<p class="eyebrow">Step 6 · Planes, conjunctions and yogas</p><h2>Your birth grid</h2><table class="tbl" style="width:auto">${grid}</table><p class="note">Date digits with PN ${ls.pn} and DN ${ls.dn}. Missing numbers are lessons to bring in; repeated numbers are strengths to balance.</p>${plains.length?plains.map(([p,n,t])=>`<div class="pair"><div class="num">${p}</div><div><h3>${n}</h3><p>${t}</p></div></div>`).join(""):"<p>No complete plane in your date; your strength comes through the pairs below.</p>"}${bs("grid")}${bs("code")}`,
+    s:plains.length?"Your birth grid completes these planes: "+plains.map(([p,n,t])=>`${n}. ${t}`).join(" "):"No complete plane appears in your date; your strength comes through the pairs and your timing."});
+  out.push({id:"d-vedic",t:"Your planet",lit:["R"],h:`<p class="eyebrow">Step 7 · Your ruling planet in Vedic light</p><h2>${a.pl} · ${R}</h2>${bs("vedic")}`,s:`Your ruling planet is ${a.pl}.`+bookSpeak("vedic",150)});
+  const q=QCH.find(c=>c.id==="book");
+  out.push(Object.assign({},q,{t:"Remedies & PDF",s:`Your remedies come from your planet ${a.pl}, and from your current period of ${md.lord}. Download your deeper summary as a PDF, and send it to Sharan Ji Baba on WhatsApp to go through it together.`}));
+  DEEPSUM={lagna:lag[0],moon:`${SIGNS[mo.sign][0]}, ${nk[0]} pada ${mo.pada}`,md:`${md.lord} (${fmtD(md.start)} - ${fmtD(md.end)})`,ad:`${ad.lord} (${fmtD(ad.start)} - ${fmtD(ad.end)})`,pn:ls.pn,dn:ls.dn,py:py.n,table:Object.entries(ch.pl).map(([k,v])=>`${k}: ${SIGNS[v.sign][0]} ${v.deg.toFixed(1)} deg, house ${v.house}, ${NAK[v.nak][0]} ${v.pada}`)};
+  return out;
+}
+let DEEPSUM=null;
+
+let QCH=[];
+function buildCH(){QCH=chapters(G);CH=(MODE==="deep"&&BIRTH)?deepChapters(G):QCH}
+function setMode(m){
+  MODE=m;document.getElementById("mQuick").setAttribute("aria-pressed",m==="quick");document.getElementById("mDeep").setAttribute("aria-pressed",m==="deep");
+  document.getElementById("deepFields").classList.toggle("hide",m!=="deep");
+  document.getElementById("goBtn").textContent=m==="deep"?"Open my deeper reading":"Reveal my blueprint";
+  const msg=document.getElementById("formMsg");
+  if(m==="deep"&&!BIRTH){msg.textContent="Add your time and place of birth, then open your deeper reading.";document.getElementById("bTime").focus()}
+  if(G){stopVoice();buildCH();cur=0;chipsRender();render()}
+}
+function chipsRender(){document.getElementById("chips").innerHTML=CH.map((c,i)=>`<button type="button" role="tab" class="chip" data-i="${i}">${c.t}</button>`).join("");document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>narrateFrom(+b.dataset.i))}
+(function(){const sel=document.getElementById("bCity");sel.innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("")+'<option value="other">Other (type below)</option>';
+  const fill=()=>{if(sel.value==="other")return;const c=CITIES[+sel.value],y=+document.getElementById("yy").value||2000,m=+document.getElementById("mm").value||1,d=+document.getElementById("dd").value||1;
+    document.getElementById("bLat").value=c[1];document.getElementById("bLon").value=c[2];document.getElementById("bOff").value=cityOffset(c,y,m,d)};
+  sel.onchange=fill;["yy","mm","dd"].forEach(id=>document.getElementById(id).addEventListener("change",fill));fill()})();
+document.getElementById("mQuick").onclick=()=>setMode("quick");
+document.getElementById("mDeep").onclick=()=>setMode("deep");
+function openDeep(){setMode("deep");window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- form ---------- */
+document.getElementById("dobForm").onsubmit=e=>{
+  e.preventDefault();const d=+dd.value,m=+mm.value,y=+yy.value,msg=document.getElementById("formMsg");
+  const ok=d>=1&&d<=31&&m>=1&&m<=12&&y>=1000&&y<=9999&&new Date(y,m-1,d).getDate()===d;
+  if(!ok){msg.textContent="Please enter a real date: day, month and a four-digit year.";return}
+  NAME=nm.value.trim().slice(0,30);LEAD.name=NAME;
+  if(MODE==="deep"){const tv=document.getElementById("bTime").value,lat=parseFloat(document.getElementById("bLat").value),lon=parseFloat(document.getElementById("bLon").value),off=parseFloat(document.getElementById("bOff").value);
+    if(!tv){msg.textContent="Please add your time of birth for the deeper reading.";return}
+    if(!(Math.abs(lat)<=90&&Math.abs(lon)<=180&&Math.abs(off)<=14)){msg.textContent="Please check the latitude, longitude and UTC offset.";return}
+    if(!window.Astronomy){msg.textContent="The chart engine didn't load. Check your connection and reload.";return}
+    const sel=document.getElementById("bCity");BIRTH={d,m,y,hh:+tv.slice(0,2),mi:+tv.slice(3,5),lat,lon,off,place:sel.value==="other"?`${lat}, ${lon}`:CITIES[+sel.value][0],time:tv};
+    LEAD.time=tv;LEAD.place=BIRTH.place}
+  msg.textContent=MODE==="deep"?"Your deeper reading has begun. The guide moves through each topic; use Pause or Back any time.":"Your reading has begun. The guide moves through each topic; use Pause or Back any time.";start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(()=>{startTimer();narrateFrom(0)});
+};
+start(15,8,1990);babaLabel();
+
+/* ---------- capabilities (light up when available) ---------- */
+if(window.claude&&claude.use){
+  claude.use("tts").then(t=>{if(t){TTS=t;fillVoices();voiceSel.value="claude:buttery";t.onState(({state})=>{speaking=state==="speaking"});if(G)applyDelivery(G.R)}}).catch(()=>{});
+  claude.use("downloads").then(d=>{if(d)DL=d}).catch(()=>{});
+  claude.use("sample").then(s=>{if(s)SAMPLE=s}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(!d)return;DICT=d;const b=document.getElementById("micBtn"),inp=document.getElementById("askIn");b.classList.remove("hide");
+    d.onPartial(({text})=>{inp.value=text});d.onFinal(({text})=>{inp.value=text});
+    d.onState(({state})=>{if(state==="listening"){b.dataset.on="1";b.classList.add("pulse")}else{delete b.dataset.on;b.classList.remove("pulse");if(inp.value.trim())ask()}})}).catch(()=>{});
+}
+</script>
+<script>
+/* Calmer screen (added by tools/build_numbersayso.py): keep the title, hook, circles, pictures, a few key points
+   and everything to tap; move the rest behind "Read the full text". The voice still reads the whole chapter. */
+let LC_FULL=false;
+function lcFirst(t){t=String(t||"").replace(/\s+/g," ").trim();const m=t.match(/^.{20,}?[.!?](\s|$)/);t=m?m[0].trim():t;return t.length>130?t.slice(0,127).replace(/\s\S*$/,"")+"…":t}
+function lcCalm(el){
+  if(!el)return;const kids=[...el.children],keep=[],hide=[];
+  const tappable=n=>!n.matches("details")&&(n.matches("form,.card,.dob,.bookhead,.stars")||n.querySelector("a,button,input,select,textarea"));
+  kids.forEach((n,i)=>{
+    const prev=kids[i-1];
+    if(n.matches(".eyebrow,h2,p.story,.pair,.chak")||tappable(n)||(prev&&prev.matches(".dob"))||(n.matches("p.note")&&prev&&prev.matches(".stars"))||(n.matches("h3")&&kids[i+1]&&kids[i+1].matches(".stars")))keep.push(n);else hide.push(n)});
+  if(!hide.length)return;
+  const visual=keep.some(n=>n.matches(".pair,.chak,.bookhead,form,.dob"));
+  const pts=[];
+  if(!visual)hide.forEach(n=>{if(pts.length>=3||n.matches("details,p.note,h3")||n.querySelector("svg"))return;
+    const items=n.matches("ul")?[...n.children].slice(0,2):[n];items.forEach(x=>{const t=lcFirst(x.textContent);if(t&&!/^•/.test(t)&&pts.length<3)pts.push(t)})});
+  const d=document.createElement("details");d.className="fulltext";d.open=LC_FULL;
+  d.innerHTML='<summary>Read the full text</summary><div class="ft"></div>';d.addEventListener("toggle",()=>{LC_FULL=d.open});
+  const ft=d.lastChild;hide.forEach(n=>{if(n.matches("details.book"))n.open=false;ft.appendChild(n)});
+  let anchor=[...keep].reverse().find(n=>n.matches(".eyebrow,h2,p.story,.pair,.chak,.stars,p.note"));
+  if(pts.length){const ul=document.createElement("ul");ul.className="keypts";pts.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+    if(anchor)anchor.after(ul);else el.prepend(ul);anchor=ul}
+  if(anchor&&!keep.slice(keep.indexOf(anchor)+1).length)anchor.after(d);else el.appendChild(d);
+}
+window.lcCalm=lcCalm;try{if(G)render()}catch(e){}
+</script>
+<script>
+/* ---------- website bridge (added by tools/build_numbersayso.py) ----------
+   The website page around this app (/free-reading) saves the person in the CRM, only after they tick the
+   consent box, and counts readings in Google Analytics. Outside the website this does nothing. */
+function lcGridPlain(g){return `Destiny numbers ${g.L} ${g.M} ${g.N} ${g.O} · Central number ${g.R} · Personality ${g.P}${g.Q} · Outcome ${g.S}${g.T} and ${g.U}${g.V} · Destination ${g.W}${g.X} · Success code ${g.Y}${g.Z}9`}
+function lcPost(type,data){try{if(window.parent&&window.parent!==window)window.parent.postMessage(Object.assign({source:"numbersayso",type:type},data||{}),location.origin)}catch(e){}}
+function lcLead(action,slot){
+  if(!LEAD||!LEAD.ok)return;
+  const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+}
+</script>
+</body>
+</html>
