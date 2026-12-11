@@ -1,7 +1,8 @@
 import { FiArrowUpRight, FiPlay } from 'react-icons/fi'
 import './WizTec.css'
 import { track } from '../lib/analytics'
-import { t } from '../i18n'
+import { t, LANG } from '../i18n'
+import { openWizTecEnquiry } from '../lib/wiztecEnquiry'
 
 // Pitch video: Sharan's HeyGen avatar video (portrait), served from public/wiztec/.
 // To use a YouTube video instead, clear PITCH_VIDEO_SRC and paste the YouTube id
@@ -11,6 +12,9 @@ const PITCH_VIDEO_POSTER = '/wiztec/pitch-poster.jpg'
 const PITCH_VIDEO_ID = ''
 
 const WHATSAPP = 'https://wa.me/6589220656'
+
+// "From" above a price. Its own key, because the word "From" alone already means something else elsewhere.
+const PRICE_FROM = LANG === 'en' ? 'From' : t('Price: from')
 
 const pains = [
   {
@@ -192,7 +196,13 @@ function PitchVideo() {
 }
 
 export default function WizTec() {
-  const onWhatsApp = (where) => () => track('whatsapp_click', { location: `wiztec_${where}` })
+  // WhatsApp buttons first open the short WizTec form (saved in the CRM), which then opens WhatsApp.
+  // The plain wa.me link stays as the href, so it still works without JavaScript.
+  const onWhatsApp = (where) => (e) => {
+    e.preventDefault()
+    track('whatsapp_click', { location: `wiztec_${where}` })
+    openWizTecEnquiry(where)
+  }
 
   return (
     <div className="wiztec-page">
@@ -303,13 +313,13 @@ export default function WizTec() {
           </p>
           <div className="wiztec-prices">
             <div className="wiztec-price">
-              <span className="wiztec-price-from">{t('From')}</span>
+              <span className="wiztec-price-from">{PRICE_FROM}</span>
               <span className="wiztec-price-num">SGD 3,000</span>
               <h3>{t('Proof of concept')}</h3>
               <p>{t('A working first look of your app and website, built around your business.')}</p>
             </div>
             <div className="wiztec-price">
-              <span className="wiztec-price-from">{t('From')}</span>
+              <span className="wiztec-price-from">{PRICE_FROM}</span>
               <span className="wiztec-price-num">SGD 25,000</span>
               <h3>{t('Your full business OS')}</h3>
               <p>{t('The complete system: website, avatar video, dashboard, customer records, bookings and more.')}</p>
@@ -327,6 +337,7 @@ export default function WizTec() {
           <p className="wiztec-label">{t('The pitch')}</p>
           <h2 className="wiztec-h2">{t('Hear it from Sharan.')}</h2>
           <PitchVideo />
+          {LANG !== 'en' && <p className="wiztec-video-note">{t('The video is in English.')}</p>}
         </div>
       </section>
 
