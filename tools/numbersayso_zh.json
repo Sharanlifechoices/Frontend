@@ -1205,7 +1205,11 @@
   "Email: ": "电子邮箱：",
   "Summary made: ": "摘要日期：",
   ". PN ": "。PN ",
-  ", DN ": "，DN "
+  ", DN ": "，DN ",
+  "Today's number: ": "今日数字：",
+  "Today the Moon is in ": "今天月亮位于 ",
+  ". Here is Sharan Ji Baba's message for you.": "。这是 Sharan Ji Baba 给你的讯息（英文）。",
+  "Number ": "数字 "
  },
  "html": [
   [
@@ -1359,6 +1363,14 @@
   [
    "<footer>NumberSaySo readings are guidance for reflection and growth. For a full personal reading, book a session with SharanJi.</footer>",
    "<footer>NumberSaySo 解读是供您反思与成长的指引。如需完整的个人解读，请预约 SharanJi 的咨询。</footer>"
+  ],
+  [
+   ">Skip ›</button>",
+   ">跳过 ›</button>"
+  ],
+  [
+   ">Talk with Baba Ji</button>",
+   ">与 Baba Ji 交谈</button>"
   ]
  ]
 }

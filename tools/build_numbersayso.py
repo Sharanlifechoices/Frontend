@@ -135,11 +135,19 @@ def build():
             'f("waBtn").onclick=()=>{if(readLead()){lcLead("whatsapp");sendWa()}};')
     h = rep(h, 'f("deepBtn").onclick=()=>{if(readLead())sendDeep()};',
             'f("deepBtn").onclick=()=>{if(readLead()){const dt=document.getElementById("dpDate").value,tm=document.getElementById("dpTime").value;if(dt)lcLead("deep_reading",dt+" "+tm+" (Singapore time)");sendDeep()}};')
-    h = rep(h, 'start(d,m,y);startTimer();narrateFrom(0);',
-            'start(d,m,y);startTimer();narrateFrom(0);lcPost("reading_start",{mode:MODE,number:G.R});')
+    # Sharan (2026-12-11): Talk with Baba Ji. The website shows Baba's ElevenLabs button (BabaWidget.jsx)
+    # with the visitor's first name and the number of the birth date in their blueprint.
+    h = rep(h, '<button id="babaSkip" type="button">Skip ›</button></div>',
+            '<button id="babaSkip" type="button">Skip ›</button><button id="babaTalk" type="button" class="primary">Talk with Baba Ji</button></div>')
+    h = rep(h, "</body>", '<script>document.getElementById("babaTalk").onclick=()=>{lcPost("baba_talk",{number:(typeof G!=="undefined"&&G)?G.R:null,name:NAME||""})};</script></body>')
+    h = rep(h, 'start(d,m,y);babaLabel();playBaba(',
+            'start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(')
     # Sharan (2026-12-05): clients don't need the letter labels (A B C, L-Z, 9) beside the number circles.
-    h = rep(h, '<text x="${x}" y="${y-r-5}" text-anchor="middle" font-size="9" fill="var(--muted)">${k}</text>', '')
-    h = rep(h, '<text x="${x}" y="${y+28}" text-anchor="middle" font-size="9" fill="var(--muted)">${k==="F"?"9":k}</text>', '')
+    # Since 2026-12-11 the artifact itself has no letter labels; these only apply to an older artifact.
+    for old in ['<text x="${x}" y="${y-r-5}" text-anchor="middle" font-size="9" fill="var(--muted)">${k}</text>',
+                '<text x="${x}" y="${y+28}" text-anchor="middle" font-size="9" fill="var(--muted)">${k==="F"?"9":k}</text>']:
+        if old in h:
+            h = rep(h, old, '')
     # Sharan (2026-12-05): no grid letters in what clients read or hear; sentences reworded to stay correct.
     for a, b in [
         ("The top four are your destiny numbers, L M N O. Each pair below them adds up into the next circle, until everything meets in Y, Z and the 9 at the base.",
@@ -164,7 +172,9 @@ def build():
         ("your day sits at <b>${sl} = ${td[sl]}</b>", "your day sits at <b>${td[sl]}</b>"),
         ('para(gridLine(G),10.5,', 'para(lcGridPlain(G),10.5,'),
     ]:
-        h = rep(h, a, b)
+        # Since 2026-12-11 the artifact already has these rewordings (all but the PDF line); apply what is left.
+        if a in h:
+            h = rep(h, a, b)
     # Sharan (2026-12-05): the default browser voice sounded droning and slow. Put the clearest voices first
     # (Microsoft "Natural"/"Online" neural voices, Google UK/US English, Apple Daniel/Samantha), pick the best one
     # automatically. Sharan (later 2026-12-05): use the lady's voice (Google UK English Female, else a female

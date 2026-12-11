@@ -27,6 +27,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 @media (max-width:820px){.guide{position:static}}
 #avatar{width:100%;aspect-ratio:1/1;max-width:300px;margin:0 auto;display:block;border-radius:50%}
 .vid{width:100%;border-radius:14px;display:none;background:#000}
+#babaBar{gap:8px;align-items:center;flex-wrap:wrap}
+#babaBar .note{flex:1 1 100%;min-width:0;color:var(--gold)}
 .caption{min-height:4.8em;font-size:.95rem;color:var(--ink);background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button,.btn{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -143,7 +145,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
 <main class="wrap">
   <aside class="panel guide" aria-label="您的向导">
     <canvas id="avatar" width="600" height="600" aria-label="Sharan Ji Baba，您的向导，带着脉轮光圈"></canvas>
-    <video id="vid" class="vid" controls playsinline></video>
+    <video id="vid" class="vid" controls playsinline preload="metadata"></video>
+    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">跳过 ›</button><button id="babaTalk" type="button" class="primary">与 Baba Ji 交谈</button></div>
     <div class="caption" id="caption" aria-live="polite">欢迎。我是 Sharan Ji Baba。输入您的出生日期，我会一步一步带您了解您的数字、您的脉轮和您的人生道路。</div>
     <div class="row">
       <button id="prevBtn" type="button" aria-label="返回上一个主题">‹ 返回</button>
@@ -152,7 +155,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
       <button id="pdfJump" type="button">我的PDF</button>
       <span class="note" id="timer" aria-live="polite"></span>
     </div>
-    <div class="row"><label for="voiceSel">声音</label><select id="voiceSel"></select></div>
+    <div class="row hide" aria-hidden="true"><label for="voiceSel">声音</label><select id="voiceSel"></select></div><!-- Sharan, 2026-12-11: voice picker hidden; the guide keeps its default voice -->
     <div>
       <label for="askIn">和向导聊聊</label>
       <div class="ask"><input id="askIn" placeholder="问问事业、感情、财富、脉轮…"><button id="micBtn" type="button" class="hide" aria-label="说出您的问题">🎙</button><button id="askBtn" type="button">提问</button></div>
@@ -616,6 +619,8 @@ const SLOTNAME={P:"午夜到凌晨4点",Q:"凌晨4点到早上8点",S:"早上8�
 /* ---------- matrix drawing ---------- */
 const POS={L:[108,68],M:[156,68],N:[244,68],O:[292,68],P:[170,140],Q:[230,140],S:[72,222],T:[118,222],R:[200,212],U:[282,222],V:[328,222],W:[165,296],X:[235,296],Y:[165,440],Z:[235,440]};
 const BOX={A:[22,222],B:[378,222],C:[200,368],F:[200,512]};
+/* Sharan, 2026-12-11: the left (A), right (B) and bottom (F) boxes are for us only, not shown to readers. */
+const BOX_HIDDEN=new Set(["A","B","F"]);
 const CPOS={SAH:[200,-20],H7:[200,12],H1:[200,42],H6:[200,104],H5:[200,172],H2:[200,254],H3:[72,104],H4:[328,104]};
 const YIN=new Set(["L","M","P","S","T","A"]);
 function svgMatrix(g,lit){
@@ -626,6 +631,7 @@ function svgMatrix(g,lit){
     s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="${k==='R'?22:17}" fill="${tc}">${g[k]}</text></g>`;
   }
   for(const [k,[x,y]] of Object.entries(BOX)){
+    if(BOX_HIDDEN.has(k))continue;
     const v=k==="F"?g.F:g[k],tc=YIN.has(k)?"var(--rose)":"var(--gold)";
     s+=`<g class="${cl(k)}" style="animation-delay:${-(i++*0.7)}s"><rect x="${x-16}" y="${y-16}" width="32" height="32" rx="4" fill="#1a1f48" stroke="rgba(232,196,106,.55)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Marcellus,serif" font-size="17" fill="${tc}">${v}</text></g>`;
   }
@@ -766,7 +772,7 @@ function speakText(text,id){text=ZT(text);
   }
   return (async()=>{const end=Date.now()+Math.max(5000,text.length*55);while(Date.now()<end){if(id!==NARR)return;await sleep(250);while(STATE==="paused"&&id===NARR)await sleep(250)}})();
 }
-function hush(){NARR++;speaking=false;try{TTS&&TTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
+function hush(){if(BABA_ON)stopBaba(false);NARR++;speaking=false;try{TTS&&TTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
 function stopVoice(){hush();STATE="idle";updBtn()}
 async function narrateFrom(i){
   hush();const id=NARR;STATE="playing";updBtn();
@@ -816,6 +822,46 @@ document.getElementById("micBtn").onclick=()=>{
   if(b.dataset.on){DICT.stop().catch(()=>{});return}
   inp.value="";DICT.start().catch(()=>{});
 };
+
+/* ---------- Baba Ji's message of the day (his own face and voice) ----------
+   Baba speaks to the number of the birth date on screen (the central number R): the example at first,
+   then the visitor's own number once they press Reveal.
+   Clips: welcome, then the day's clip (Your numbers + Your guidance), then the sky and the closing namaste.
+   Baba sits in the guide panel from the start; the caption box shows what he is saying.
+   On the website the clips are in /baba/; in the artifact they are in baba/. */
+const BABA_DIR=(/\/numbersayso\//.test(location.pathname)||/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname))?"/baba/":"baba/";
+const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
+const BABA_AR={1:"理想型创新者",2:"务实型谈判者",3:"现实型执行者",4:"理想型策略家",5:"务实型建筑师",6:"现实型守护者",7:"理想型灵性者",8:"务实型统帅",9:"现实型创造者"};
+let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
+function babaCues(name){if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
+function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"welcome.mp4";v.preload="metadata"}
+/* Sharan, 2026-12-11: Baba speaks to the number of the birth date being read (the central number R, e.g. 20/10/1966 = 7, Ketu). */
+function babaNum(){const n=(typeof G!=="undefined"&&G&&G.R)||0;return n>=1&&n<=9?{n}:null}
+function babaLine(t){return "数字 "+t.n+" · "+BABA_PL[t.n]+" · "+BABA_AR[t.n]}
+function babaLabel(){const t=babaNum();if(t)document.getElementById("babaNote").textContent=babaLine(t)}
+function stopBaba(runAfter){
+  const v=document.getElementById("vid");BABA_ON=false;BABA_CUES=[];document.getElementById("babaSkip").hidden=true;v.onended=null;try{v.pause()}catch(e){}babaRest();
+  const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
+}
+function playBaba(after){
+  const t=babaNum();if(!t||!BABA_OK){if(after)after();return}
+  hush();STATE="idle";updBtn();
+  const v=document.getElementById("vid"),list=["welcome","day"+t.n,"sky-closing"];let i=0;
+  document.getElementById("babaNote").textContent=babaLine(t);
+  setCaption("数字 "+t.n+", "+BABA_PL[t.n]+"，"+BABA_AR[t.n]+"。这是 Sharan Ji Baba 给你的讯息（英文）。");
+  BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
+  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+c+".mp4";v.play().catch(()=>{})};
+  v.onended=next;next();
+}
+(function(){
+  const v=document.getElementById("vid"),bar=document.getElementById("babaBar"),t=babaNum();
+  v.addEventListener("error",()=>{if(v.error&&!v.currentSrc.startsWith("blob:")){BABA_OK=false;BABA_ON=false;v.style.display="none";bar.classList.add("hide");document.getElementById("avatar").style.display="block";const f=BABA_AFTER;BABA_AFTER=null;if(f)f()}},true);
+  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){v.pause();playBaba(null)}});
+  v.addEventListener("timeupdate",()=>{if(!BABA_ON||!BABA_CUES.length)return;const x=v.currentTime,q=BABA_CUES.find(c=>x>=c[0]&&x<c[1]);if(q&&document.getElementById("caption").textContent!==q[2])setCaption(q[2])});
+  document.getElementById("babaSkip").hidden=true;babaRest();v.style.display="block";document.getElementById("avatar").style.display="none";
+  bar.classList.remove("hide");if(t)document.getElementById("babaNote").textContent=babaLine(t);
+})();
+document.getElementById("babaSkip").onclick=()=>stopBaba(true);
 
 /* ---------- intro video slot ---------- */
 document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById("vid");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("avatar").style.display="none";v.play().catch(()=>{})};
@@ -1061,9 +1107,9 @@ document.getElementById("dobForm").onsubmit=e=>{
     if(!window.Astronomy){msg.textContent="星盘引擎没有加载。请检查网络连接并重新载入。";return}
     const sel=document.getElementById("bCity");BIRTH={d,m,y,hh:+tv.slice(0,2),mi:+tv.slice(3,5),lat,lon,off,place:sel.value==="other"?`${lat}, ${lon}`:CITIES[+sel.value][0],time:tv};
     LEAD.time=tv;LEAD.place=BIRTH.place}
-  msg.textContent=MODE==="deep"?"您的深度解读已经开始。向导会逐一讲解每个主题；随时可以暂停或返回。":"您的解读已经开始。向导会逐一讲解每个主题；随时可以暂停或返回。";start(d,m,y);startTimer();narrateFrom(0);lcPost("reading_start",{mode:MODE,number:G.R});
+  msg.textContent=MODE==="deep"?"您的深度解读已经开始。向导会逐一讲解每个主题；随时可以暂停或返回。":"您的解读已经开始。向导会逐一讲解每个主题；随时可以暂停或返回。";start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(()=>{startTimer();narrateFrom(0)});
 };
-start(15,8,1990);
+start(15,8,1990);babaLabel();
 
 /* ---------- capabilities (light up when available) ---------- */
 if(window.claude&&claude.use){
@@ -1075,7 +1121,7 @@ if(window.claude&&claude.use){
     d.onState(({state})=>{if(state==="listening"){b.dataset.on="1";b.classList.add("pulse")}else{delete b.dataset.on;b.classList.remove("pulse");if(inp.value.trim())ask()}})}).catch(()=>{});
 }
 </script>
-<script>
+<script>document.getElementById("babaTalk").onclick=()=>{lcPost("baba_talk",{number:(typeof G!=="undefined"&&G)?G.R:null,name:NAME||""})};</script><script>
 /* Calmer screen (added by tools/build_numbersayso.py): keep the title, hook, circles, pictures, a few key points
    and everything to tap; move the rest behind "Read the full text". The voice still reads the whole chapter. */
 let LC_FULL=false;
