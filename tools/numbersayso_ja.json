@@ -1205,7 +1205,11 @@
   "Email: ": "メール：",
   "Summary made: ": "まとめ作成日：",
   ". PN ": "。PN ",
-  ", DN ": "、DN "
+  ", DN ": "、DN ",
+  "Today's number: ": "今日の数字：",
+  "Today the Moon is in ": "今日の月は ",
+  ". Here is Sharan Ji Baba's message for you.": "。シャラン・ジ・ババからあなたへのメッセージです（英語）。",
+  "Number ": "数字 "
  },
  "html": [
   [
@@ -1359,6 +1363,14 @@
   [
    "<footer>NumberSaySo readings are guidance for reflection and growth. For a full personal reading, book a session with SharanJi.</footer>",
    "<footer>NumberSaySo のリーディングは、内省と成長のための指針です。くわしい個人リーディングは、SharanJi のセッションをご予約ください。</footer>"
+  ],
+  [
+   ">Skip ›</button>",
+   ">スキップ ›</button>"
+  ],
+  [
+   ">Talk with Baba Ji</button>",
+   ">ババ・ジと話す</button>"
   ]
  ]
 }

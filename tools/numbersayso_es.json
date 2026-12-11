@@ -1205,7 +1205,11 @@
   "Spiritual, ethical and humanitarian; success after dedicated effort.": "Espiritual, ético y humanitario; éxito tras un esfuerzo dedicado.",
   "Raj yog": "Raj yog",
   "Out-of-the-box thinking, name, fame and steady success.": "Pensamiento original, nombre, fama y éxito constante.",
-  "Plane of courage": "Plano del valor"
+  "Plane of courage": "Plano del valor",
+  "Today's number: ": "Número de hoy: ",
+  "Today the Moon is in ": "Hoy la Luna está en ",
+  ". Here is Sharan Ji Baba's message for you.": ". Este es el mensaje de Sharan Ji Baba para ti (en inglés).",
+  "Number ": "Número "
  },
  "html": [
   [
@@ -1359,6 +1363,14 @@
   [
    "<footer>NumberSaySo readings are guidance for reflection and growth. For a full personal reading, book a session with SharanJi.</footer>",
    "<footer>Las lecturas de NumberSaySo son una guía para la reflexión y el crecimiento. Para una lectura personal completa, reserva una sesión con SharanJi.</footer>"
+  ],
+  [
+   ">Skip ›</button>",
+   ">Saltar ›</button>"
+  ],
+  [
+   ">Talk with Baba Ji</button>",
+   ">Hablar con Baba Ji</button>"
   ]
  ]
 }
