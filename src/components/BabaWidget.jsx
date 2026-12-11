@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { LANG } from '../i18n'
 
 // Baba Ji, Sharan's own voice (ElevenLabs voice clone "Sharan Ji Baba") as a conversation agent.
 // Shown on /free-reading only, after the visitor presses "Talk with Baba Ji" in the app.
@@ -9,6 +10,11 @@ import { useEffect, useRef } from 'react'
 const BABA_AGENT_ID = import.meta.env.VITE_BABA_AGENT_ID || 'agent_4601m9hzq6a0f40beap0dr8hyx4q'
 // Same pinned widget version as Mira (MiraWidget.jsx).
 const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.28.1/dist/index.js'
+
+// On the Spanish, Japanese and Chinese pages Baba starts in that language (the agent has these
+// languages and its "Agent language" override on). English pages keep English; visitors can still
+// pick another language from the widget.
+const BABA_LANGS = ['es', 'ja', 'zh']
 
 const TEXT = JSON.stringify({
   main_label: "Namaste, I'm Baba Ji.",
@@ -70,6 +76,7 @@ export default function BabaWidget({ name, number }) {
       avatar-image-url="/baba/poster.jpg"
       text-contents={TEXT}
       dynamic-variables={vars}
+      override-language={BABA_LANGS.includes(LANG) ? LANG : undefined}
     ></elevenlabs-convai>
   )
 }
