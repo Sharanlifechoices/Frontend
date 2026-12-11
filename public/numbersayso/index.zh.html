@@ -155,7 +155,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
       <button id="pdfJump" type="button">我的PDF</button>
       <span class="note" id="timer" aria-live="polite"></span>
     </div>
-    <div class="row"><label for="voiceSel">声音</label><select id="voiceSel"></select></div>
+    <div class="row hide" aria-hidden="true"><label for="voiceSel">声音</label><select id="voiceSel"></select></div><!-- Sharan, 2026-12-11: voice picker hidden; the guide keeps its default voice -->
     <div>
       <label for="askIn">和向导聊聊</label>
       <div class="ask"><input id="askIn" placeholder="问问事业、感情、财富、脉轮…"><button id="micBtn" type="button" class="hide" aria-label="说出您的问题">🎙</button><button id="askBtn" type="button">提问</button></div>

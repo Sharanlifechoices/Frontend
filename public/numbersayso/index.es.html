@@ -155,7 +155,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
       <button id="pdfJump" type="button">Mi PDF</button>
       <span class="note" id="timer" aria-live="polite"></span>
     </div>
-    <div class="row"><label for="voiceSel">Voz</label><select id="voiceSel"></select></div>
+    <div class="row hide" aria-hidden="true"><label for="voiceSel">Voz</label><select id="voiceSel"></select></div><!-- Sharan, 2026-12-11: voice picker hidden; the guide keeps its default voice -->
     <div>
       <label for="askIn">Habla con la guía</label>
       <div class="ask"><input id="askIn" placeholder="Pregunta sobre trabajo, amor, dinero, chakras…"><button id="micBtn" type="button" class="hide" aria-label="Di tu pregunta en voz alta">🎙</button><button id="askBtn" type="button">Preguntar</button></div>
