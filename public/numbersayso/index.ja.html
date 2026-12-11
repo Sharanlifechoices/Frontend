@@ -146,7 +146,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
   <aside class="panel guide" aria-label="あなたのガイド">
     <canvas id="avatar" width="600" height="600" aria-label="Sharan Ji Baba、あなたのガイドとチャクラの円"></canvas>
     <video id="vid" class="vid" controls playsinline preload="metadata"></video>
-    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">私のリーディングへ ›</button></div>
+    <div class="row hide" id="babaBar"><span class="note" id="babaNote"></span><button id="babaSkip" type="button">スキップ ›</button></div>
     <div class="caption" id="caption" aria-live="polite">ようこそ。Sharan Ji Baba です。生年月日を入れてください。あなたの数字、チャクラ、人生の道を、一歩ずつご案内します。</div>
     <div class="row">
       <button id="prevBtn" type="button" aria-label="前のテーマに戻る">‹ 戻る</button>
@@ -824,27 +824,38 @@ document.getElementById("micBtn").onclick=()=>{
    The day's number is the planet that rules the nakshatra the Moon is in right now,
    read from the same engine as the planetary grid. Everyone sees the same message that day.
    Clips: welcome, then the day's clip (Your numbers + Your guidance), then the sky and the closing namaste.
-   On the website the clips are in /baba/; inside claude.ai they are fetched from the website. */
-const BABA_DIR=/(^|\.)my-lifechoices\.com$|vercel\.app$|^localhost$|^127\./.test(location.hostname)?"/baba/":"https://my-lifechoices.com/baba/";
+   Baba sits in the guide panel from the start; the caption box shows what he is saying.
+   On the website the clips are in /baba/; in the artifact they are in baba/. */
+const BABA_DIR=/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname)?"/baba/":"baba/";
 const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
-let BABA_ON=false,BABA_AFTER=null;
+const BABA_AR={1:"理想型イノベーター",2:"実務型ネゴシエーター",3:"現実型タスクマスター",4:"理想型ストラテジスト",5:"実務型アーキテクト",6:"現実型プロテクター",7:"理想型スピリチュアリスト",8:"実務型コマンダー",9:"現実型クリエイター"};
+let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
 function babaToday(){try{const d=TodaySky.compute(Date.now(),false),mo=d.planets.find(p=>p.k===2);return mo?{n:mo.nakLord,nak:mo.nak}:null}catch(e){return null}}
+function babaCues(name){if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
+function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"welcome.mp4";v.preload="metadata"}
+function babaLine(t){return "今日の数字："+t.n+" · "+BABA_PL[t.n]+" · "+BABA_AR[t.n]}
 function stopBaba(runAfter){
-  const v=document.getElementById("vid");BABA_ON=false;v.onended=null;v.onerror=null;try{v.pause()}catch(e){}v.removeAttribute("src");v.load();
-  v.style.display="none";document.getElementById("avatar").style.display="block";document.getElementById("babaBar").classList.add("hide");
+  const v=document.getElementById("vid");BABA_ON=false;BABA_CUES=[];document.getElementById("babaSkip").hidden=true;v.onended=null;try{v.pause()}catch(e){}babaRest();
   const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
 }
 function playBaba(after){
-  const t=babaToday();if(!t){after();return}
+  const t=babaToday();if(!t||!BABA_OK){if(after)after();return}
   hush();STATE="idle";updBtn();
-  const v=document.getElementById("vid"),list=["welcome.mp4","day"+t.n+".mp4","sky-closing.mp4"];let i=0;
-  document.getElementById("babaNote").textContent="今日の数字："+t.n+" · "+BABA_PL[t.n]+" · "+t.nak;
+  const v=document.getElementById("vid"),list=["welcome","day"+t.n,"sky-closing"];let i=0;
+  document.getElementById("babaNote").textContent=babaLine(t);
   setCaption("今日の月は "+t.nak+"、支配星は"+BABA_PL[t.n]+"。シャラン・ジ・ババからあなたへのメッセージです（英語）。");
-  BABA_ON=true;BABA_AFTER=after;
-  v.style.display="block";document.getElementById("avatar").style.display="none";document.getElementById("babaBar").classList.remove("hide");
-  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}v.src=BABA_DIR+list[i++];v.play().catch(()=>{})};
-  v.onended=next;v.onerror=()=>stopBaba(true);next();
+  BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
+  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+c+".mp4";v.play().catch(()=>{})};
+  v.onended=next;next();
 }
+(function(){
+  const v=document.getElementById("vid"),bar=document.getElementById("babaBar"),t=babaToday();
+  v.addEventListener("error",()=>{if(v.error&&!v.currentSrc.startsWith("blob:")){BABA_OK=false;BABA_ON=false;v.style.display="none";bar.classList.add("hide");document.getElementById("avatar").style.display="block";const f=BABA_AFTER;BABA_AFTER=null;if(f)f()}},true);
+  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){v.pause();playBaba(null)}});
+  v.addEventListener("timeupdate",()=>{if(!BABA_ON||!BABA_CUES.length)return;const x=v.currentTime,q=BABA_CUES.find(c=>x>=c[0]&&x<c[1]);if(q&&document.getElementById("caption").textContent!==q[2])setCaption(q[2])});
+  document.getElementById("babaSkip").hidden=true;babaRest();v.style.display="block";document.getElementById("avatar").style.display="none";
+  if(t){document.getElementById("babaNote").textContent=babaLine(t);bar.classList.remove("hide")}
+})();
 document.getElementById("babaSkip").onclick=()=>stopBaba(true);
 
 /* ---------- intro video slot ---------- */
