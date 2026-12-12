@@ -130,7 +130,7 @@ export default function NumerologyFinder({ heading = null, style }) {
                       <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
                     </div>
                   ) : (
-                    <Link to={`/books/${num}`} className="btn btn-primary">{t('See your book')}</Link>
+                    <Link to={`/books/${num}`} className="btn btn-primary"><span>{t('See your book')}</span></Link>
                   )}
                 </div>
               </div>
