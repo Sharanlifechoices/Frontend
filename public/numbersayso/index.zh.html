@@ -189,7 +189,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
     <div class="chapters" id="chips" role="tablist" aria-label="章节"></div>
     <div class="blue" style="margin-top:14px">
       <div>
-        <svg id="matrix" viewBox="0 -44 400 590" role="img" aria-label="生命矩阵：漂浮的数字圆圈和脉轮点"></svg>
+        <svg id="matrix" viewBox="0 -96 400 642" role="img" aria-label="生命矩阵：漂浮的数字圆圈和脉轮点"></svg>
         <p class="note" style="text-align:center" id="dobLine"></p>
       </div>
       <article class="reading" id="reading"></article>
@@ -660,9 +660,12 @@ function svgMatrix(g,lit){
    (Vishuddha), the 12 signs around the green heart (Anahata), and the 9 numbered grahas around the yellow solar
    plexus (Manipura). Box C stays plain. */
 const COS={items:[],t0:performance.now(),raf:0};
-const RINGS={stars:{cx:200,cy:12,rx:186,ry:17,turn:160,dir:1},houses:{cx:200,cy:42,rx:128,ry:12,turn:120,dir:-1},
-  signs:{cx:200,cy:104,rx:112,ry:13,turn:100,dir:1},planets:{cx:200,cy:172,rx:126,ry:14,turn:80,dir:-1},
-  compass:{cx:200,cy:368,rx:150,ry:22.5,turn:120,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
+/* Sharan, 2026-12-12 (later): stars, houses and nakshatras lifted to the crown and above, so the grid itself stays clear;
+   every layer turns slowly so it does not pull the eye from the reading. */
+const RINGS={stars:{cx:200,cy:-60,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-36,rx:150,ry:9,turn:280,dir:-1},
+  naks:{cx:200,cy:-2,rx:170,ry:8,turn:300,dir:1},
+  signs:{cx:200,cy:104,rx:112,ry:13,turn:240,dir:1},planets:{cx:200,cy:172,rx:126,ry:14,turn:220,dir:-1},
+  compass:{cx:200,cy:368,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function ringPt(R,deg,k=1){const a=deg*Math.PI/180;return {x:R.cx+R.rx*k*Math.sin(a),y:R.cy-R.ry*k*Math.cos(a),z:-Math.cos(a)}}
@@ -699,8 +702,8 @@ function cosmosBuild(){
   const ring=(R,col,op)=>back.appendChild(el("ellipse",{cx:R.cx,cy:R.cy,rx:R.rx,ry:R.ry,fill:"none",stroke:col,"stroke-opacity":op,"stroke-width":".7"}));
   // no ring lines (Sharan, 2026-12-12): everything floats in the air
   // a 360-degree compass dial flat around box C, as wide as the star ring, turning clockwise like time (Sharan, 2026-12-12)
-  {const C={cx:200,cy:368,r:186,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
-    dial.append(el("circle",{r:C.r,fill:"rgba(124,92,255,.05)",stroke:"#e8c46a","stroke-opacity":".75","stroke-width":"1.4","vector-effect":"non-scaling-stroke"}),
+  {const C={cx:200,cy:368,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
+    dial.append(el("circle",{r:C.r,fill:"rgba(124,92,255,.05)",stroke:"none"}),
       el("circle",{r:C.r-16,fill:"none",stroke:"#e8c46a","stroke-opacity":".4","vector-effect":"non-scaling-stroke"}),
       el("circle",{r:C.r-62,fill:"none",stroke:"#e8c46a","stroke-opacity":".25","stroke-dasharray":"3 5","vector-effect":"non-scaling-stroke"}));
     for(let d=0;d<360;d+=5){const a=d*Math.PI/180,L=d%30===0?14:(d%10===0?9:5),x=Math.sin(a),y=-Math.cos(a);
@@ -719,7 +722,7 @@ function cosmosBuild(){
     t.textContent=h;const ti=el("title",{});ti.textContent=`宫位 ${h}`;g.append(ti,c,t);add(RINGS.houses,(h-1)*30,g,{c,t,r:5.5,k:1})}
   const LORDS=[7,6,1,2,9,4,3,8,5],LN={1:"Sun",2:"Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
   NAKS.forEach((nm,i)=>{const lord=LORDS[i%9],g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"3.2",fill:`url(#cosG${lord})`,stroke:"rgba(255,255,255,.6)","stroke-width":".4"}),ti=el("title",{});
-    ti.textContent=`Nakshatra ${i+1}: ${nm} (ruled by ${LN[lord]})`;g.append(ti,c);add(RINGS.houses,i*360/27+6.7,g,{c,r:3.2,k:.74})});
+    ti.textContent=`Nakshatra ${i+1}: ${nm} (ruled by ${LN[lord]})`;g.append(ti,c);add(RINGS.naks,i*360/27+6.7,g,{c,r:3.2,k:1})});
   // the 12 signs around the heart
   COS_SIGNS.forEach((g0,i)=>{const g=el("g",{}),c=el("circle",{r:"6",fill:"#0b2a1c",stroke:"#59e08f","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"7",fill:"#b8ffd9","font-family":SYM}),ti=el("title",{});
     ti.textContent=COS_SIGN_N[i];t.textContent=g0+"︎";g.append(ti,c,t);add(RINGS.signs,i*30,g,{c,t,r:6,k:1})});
@@ -730,19 +733,19 @@ function cosmosBuild(){
   // N E S W ride the dial as upright letters, and a fixed gold marker at the front shows the passing moment
   [["N",0],["E",90],["S",180],["W",270]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"6.5",fill:l==="N"?"#ff5a3c":"#120f35",stroke:"#ffd678","stroke-width":".8"}),
     t=el("text",{"text-anchor":"middle","font-size":"7.5","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"});t.textContent=l;g.append(c,t);add(RINGS.compass,d,g,{c,t,r:6.5,k:1})});
-  front.appendChild(el("path",{id:"cosNow",d:"M200 397l-4.5 8h9z",fill:"#ffd678"}));
+  front.appendChild(el("path",{id:"cosNow",d:"M200 399l-4.5 8h9z",fill:"#ffd678"}));
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
 function cosmosFrame(now){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return false;
   const sec=COS_STILL?0:(now-COS.t0)/1000;
-  if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*3)%360).toFixed(2)})`); // one clockwise turn every 2 minutes
+  if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*1.5)%360).toFixed(2)})`); // one clockwise turn every 4 minutes
   for(const it of COS.items){const R=it.R,p=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
-    if(it.shape==="cons"){const k=1.55+0.75*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.62).toFixed(3)})`)}
+    if(it.shape==="cons"){const k=1.35+0.55*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.62).toFixed(3)})`)}
     else{const r=it.r*s;it.c.setAttribute("cx",p.x);it.c.setAttribute("cy",p.y);it.c.setAttribute("r",r.toFixed(2));
       if(it.t){it.t.setAttribute("x",p.x);it.t.setAttribute("y",(p.y+r*0.4).toFixed(2));it.t.setAttribute("font-size",(r*1.15).toFixed(2))}}
-    it.g.setAttribute("opacity",(0.55+0.45*(p.z+1)/2).toFixed(2));
+    it.g.setAttribute("opacity",(0.4+0.5*(p.z+1)/2).toFixed(2));
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
   return true;
 }
