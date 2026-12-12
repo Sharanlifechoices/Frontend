@@ -29,3 +29,15 @@
   .nf-form { padding: 20px; }
 }
 .nf-label { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-top: 6px; }
+
+/* One slide with the page title (Numerology page hero) */
+.nf-hero { padding: 130px 0 70px; min-height: 100vh; position: relative; }
+.nf-hero .nf-grid { margin-top: 0; align-items: center; }
+.nf-hero .nf-right { gap: 18px; }
+.nf-title { margin: 0; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.05; }
+.nf-sub { margin: 0; color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; max-width: 34rem; }
+.nf-find { margin: 8px 0 0; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+@media (max-width: 860px) {
+  .nf-hero { padding: 110px 0 50px; min-height: 0; }
+  .nf-hero .nf-right { order: -1; }
+}

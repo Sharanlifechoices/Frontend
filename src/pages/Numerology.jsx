@@ -25,19 +25,21 @@ const faqItems = [
 export default function Numerology() {
   return (
     <>
-      <section className="page-hero" style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.55), rgba(5,5,20,0.55)), url(https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609386/site/backgrounds/bg3.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="container hero-content">
-          <h1 className="fade-in">
-            <span className="gradient-text">{t('Numerology')}</span>
-          </h1>
-          <p className="fade-in fade-in-delay-1">
-            {t('What if your birthdate held the clues to your career, relationships and life purpose?')}
-          </p>
-        </div>
-      </section>
+      {/* One slide (Sharan, 2026-12-12): the spinning grid on the left; the page title and Find your number on the right */}
+      <NumerologyFinder
+        style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.55), rgba(5,5,20,0.55)), url(https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609386/site/backgrounds/bg3.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        heading={
+          <>
+            <h1 className="nf-title fade-in"><span className="gradient-text">{t('Numerology')}</span></h1>
+            <p className="nf-sub fade-in fade-in-delay-1">
+              {t('What if your birthdate held the clues to your career, relationships and life purpose?')}
+            </p>
+          </>
+        }
+      />
 
       {/* Spinning flat earth with the 9 planets and the zodiac */}
-      <section style={{ padding: '80px 0 20px', background: 'rgba(5,5,20,0.70)' }}>
+      <section style={{ padding: '80px 0', background: 'rgba(5,5,20,0.70)' }}>
         <div className="container">
           <h2 className="section-title">{t('The 9 planets of')} <span className="gold-text">{t('your numbers')}</span></h2>
           <p className="section-subtitle">{t('Every number from 1 to 9 has its own planet. Tap a planet to meet its number and its book.')}</p>
@@ -46,7 +48,6 @@ export default function Numerology() {
           </div>
         </div>
       </section>
-      <NumerologyFinder />
 
       {/* Main content */}
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
