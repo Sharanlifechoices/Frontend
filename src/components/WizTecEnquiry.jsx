@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FaWhatsapp, FaTimes, FaCommentDots } from 'react-icons/fa'
+import { FaWhatsapp, FaTimes } from 'react-icons/fa'
 import { WHATSAPP_NUMBER } from '../whatsapp'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { track } from '../lib/analytics'
@@ -70,8 +70,7 @@ export default function WizTecEnquiry({ fab = false }) {
     <>
       {fab && (
         <button className="contact-fab" onClick={() => openWizTecEnquiry('fab')} aria-label={t('Contact us')}>
-          <FaCommentDots className="contact-fab-icon" />
-          <span>{t('Contact Us')}</span>
+          <FaWhatsapp className="contact-fab-icon" />
         </button>
       )}
 

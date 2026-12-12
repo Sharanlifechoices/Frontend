@@ -13,7 +13,6 @@ export default function RetreatsContact() {
         onClick={() => track('email_click', { location: 'retreats' })}
       >
         <FaEnvelope className="mail-us-fab-icon" />
-        <span>{t('Mail Us')}</span>
       </a>
       <a
         href="https://wa.me/message/G6YFDMJ6RZJXN1"
@@ -24,7 +23,6 @@ export default function RetreatsContact() {
         onClick={() => track('whatsapp_click', { location: 'retreats' })}
       >
         <FaWhatsapp className="contact-fab-icon" />
-        <span>{t('Contact Us')}</span>
       </a>
     </>
   )

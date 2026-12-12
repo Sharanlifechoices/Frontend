@@ -98,7 +98,7 @@ export default function NumerologyFinder({ heading = null, style }) {
           </form>
         </div>
 
-        {/* the grid and the 9:16 video side by side, the same height, in one screen */}
+        {/* widget grid far left, the 9:16 video beside it, the visitor's book far right: one screen */}
         <div className="nf-stage">
           <iframe ref={frame} className="nf-frame" src={GRID_SRC} title={t('Your NumberSaySo grid')} loading="lazy" />
           <div className="nf-video">
@@ -114,27 +114,35 @@ export default function NumerologyFinder({ heading = null, style }) {
                 title={t('NumberSaySo books')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             )}
           </div>
-        </div>
-
-        {num && book && (
-          <div className="nf-result" aria-live="polite">
-            <p className="nf-number"><span>{num}</span> {first ? t('{name}, your number is', { name: first }) : t('Your number is')} {num} - {t(book.numberLabel.split(' - ')[1] || '')}</p>
-            <div className="nf-book">
-              <img src={book.cover} alt={`${book.title} - ${t(book.subtitle)}`} loading="lazy" />
-              <div>
-                <p className="nf-book-title">{t('Your book')}: {book.title} {num} - {t(book.subtitle)}</p>
-                {item ? (
-                  <div className="nf-buy">
-                    <AddToCartButton item={item} buyNow label={t('Buy now')} />
-                    <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
-                  </div>
-                ) : (
-                  <Link to={`/books/${num}`} className="btn btn-primary">{t('See your book')}</Link>
-                )}
+          <div className="nf-panel" aria-live="polite">
+          {num && book ? (
+            <>
+              <p className="nf-number"><span>{num}</span> {first ? t('{name}, your number is', { name: first }) : t('Your number is')} {num} - {t(book.numberLabel.split(' - ')[1] || '')}</p>
+              <div className="nf-bookrow">
+                <img className="nf-cover" src={book.cover} alt={`${book.title} - ${t(book.subtitle)}`} loading="lazy" />
+                <div className="nf-blurb">
+                  <p className="nf-book-title">{t('Your book')}: {book.title} {num} - {t(book.subtitle)}</p>
+                  {/* the book's own write-up, the same words as its book page */}
+                  <p className="nf-desc">{t(book.description)}</p>
+                  {item ? (
+                    <div className="nf-buy">
+                      <AddToCartButton item={item} buyNow label={t('Buy now')} />
+                      <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
+                    </div>
+                  ) : (
+                    <Link to={`/books/${num}`} className="btn btn-primary"><span>{t('See your book')}</span></Link>
+                  )}
+                </div>
               </div>
+            </>
+          ) : (
+            <div className="nf-wait">
+              <img className="nf-cover" src="/covers/books-spread.jpg" alt="" aria-hidden="true" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+              <p>{t('Reveal your number to open your book here.')}</p>
             </div>
+          )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   )
