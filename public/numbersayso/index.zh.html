@@ -670,6 +670,10 @@ const RINGS={stars:{cx:200,cy:-80,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy
   compass:{cx:200,cy:285,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* houses ride a square: 12 evenly spaced points along its sides, 3 per side, corners left empty */
+const HSQ=0.78,HLOC=[[0,-1],[2/3,-1],[1,-2/3],[1,0],[1,2/3],[2/3,1],[0,1],[-2/3,1],[-1,2/3],[-1,0],[-1,-2/3],[-2/3,-1]];
+function sqPt(R,loc,deg){const a=deg*Math.PI/180,S=HSQ*R.rx,u=loc[0]*S,v=loc[1]*S,uu=u*Math.cos(a)-v*Math.sin(a),vv=u*Math.sin(a)+v*Math.cos(a);
+  return {x:R.cx+uu,y:R.cy+vv*(R.ry/R.rx),z:Math.max(-1,Math.min(1,-vv/S))*-1}}
 function ringPt(R,deg,k=1){const a=deg*Math.PI/180;return {x:R.cx+R.rx*k*Math.sin(a),y:R.cy-R.ry*k*Math.cos(a),z:-Math.cos(a)}}
 const COS_SIGNS=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"],COS_SIGN_N=["白羊座","金牛座","双子座","巨蟹座","狮子座","处女座","天秤座","天蝎座","射手座","摩羯座","水瓶座","双鱼座"];
 /* The nine grahas in their traditional Vedic colours, brightened: glyph, colour, glow, ink */
@@ -716,8 +720,8 @@ function cosmosBuild(){
     outer.appendChild(dial);back.appendChild(outer);COS.dial=dial}
   // the 12 houses on a flat gold dial like the compass of time (Sharan, 2026-12-12), turning with the house numbers
   {const R=RINGS.houses,r=R.rx+8,outer=el("g",{transform:`translate(${R.cx} ${R.cy}) scale(1 ${(R.ry/R.rx).toFixed(4)})`}),dial=el("g",{});
-    // no ticks or rays, just one thin gold circle line through the houses (Sharan, 2026-12-12)
-    dial.appendChild(el("circle",{r:R.rx,fill:"none",stroke:"#e8c46a","stroke-opacity":".8","stroke-width":".8","vector-effect":"non-scaling-stroke"}));
+    // a thin gold square, the house numbers sitting along its sides between the corners (Sharan, 2026-12-12)
+    const S=HSQ*R.rx;dial.appendChild(el("rect",{x:-S,y:-S,width:2*S,height:2*S,fill:"none",stroke:"#e8c46a","stroke-opacity":".8","stroke-width":".8","vector-effect":"non-scaling-stroke"}));
     outer.appendChild(dial);back.appendChild(outer);COS.hdial=dial}
   COS.items=[];const add=(R,deg,g,parts)=>COS.items.push({R,deg,g,...parts});
   // constellations around the third eye: star dots joined by thin lines
@@ -727,7 +731,7 @@ function cosmosBuild(){
     const ti=el("title",{});ti.textContent=COS_SIGN_N[i];g.appendChild(ti);add(RINGS.stars,i*30+15,g,{shape:"cons"})});
   // houses 1-12 and the 27 nakshatras around the throat
   for(let h=1;h<=12;h++){const g=el("g",{}),c=el("circle",{r:"6",fill:"none",stroke:"none"}),sq=el("rect",{fill:"#120f35",stroke:h>6?"#3ddc6e":"#ff3b2f","stroke-width":".9",rx:".6"}),t=el("text",{"text-anchor":"middle","font-size":"7","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"});
-    t.textContent=h;const ti=el("title",{});ti.textContent=`宫位 ${h}`;g.append(ti,c,sq,t);add(RINGS.houses,(h-1)*30,g,{c,sq,t,r:6,k:1})}
+    t.textContent=h;const ti=el("title",{});ti.textContent=`宫位 ${h}`;g.append(ti,c,sq,t);add(RINGS.houses,0,g,{c,sq,t,r:6,k:1,loc:HLOC[h-1]})}
   const LORDS=[7,6,1,2,9,4,3,8,5],LN={1:"Sun",2:"Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
   NAKS.forEach((nm,i)=>{const lord=LORDS[i%9],g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"3.2",fill:`url(#cosG${lord})`,stroke:"rgba(255,255,255,.6)","stroke-width":".4"}),ti=el("title",{});
     ti.textContent=`Nakshatra ${i+1}: ${nm} (ruled by ${LN[lord]})`;g.append(ti,c);add(RINGS.naks,i*360/27+6.7,g,{c,r:3.2,k:1})});
@@ -752,7 +756,7 @@ function cosmosFrame(now){
   const sec=COS_STILL?0:(now-COS.t0)/1000;
   if(COS.hdial)COS.hdial.setAttribute("transform",`rotate(${((sec*(360/RINGS.houses.turn)*RINGS.houses.dir)%360).toFixed(2)})`);
   if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*1.5)%360).toFixed(2)})`); // one clockwise turn every 4 minutes
-  for(const it of COS.items){const R=it.R,p=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
+  for(const it of COS.items){const R=it.R,p=it.loc?sqPt(R,it.loc,sec*(360/R.turn)*R.dir):ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
     if(it.shape==="cons"){const k=1.35+0.55*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.95).toFixed(3)})`)}
     else if(it.shape==="img"){const r=it.r*s,w=2*r*it.w;it.im.setAttribute("x",(p.x-w/2).toFixed(2));it.im.setAttribute("y",(p.y-r).toFixed(2));
       it.im.setAttribute("width",w.toFixed(2));it.im.setAttribute("height",(2*r).toFixed(2));
