@@ -139,7 +139,7 @@ def build():
     # with the visitor's first name and the number of the birth date in their blueprint.
     h = rep(h, '<button id="babaSkip" type="button">Skip ›</button></div>',
             '<button id="babaSkip" type="button">Skip ›</button><button id="babaTalk" type="button" class="primary">Talk with Baba Ji</button></div>')
-    h = rep(h, "</body>", '<script>document.getElementById("babaTalk").onclick=()=>{lcPost("baba_talk",{number:(typeof G!=="undefined"&&G)?G.R:null,name:NAME||""})};</script></body>')
+    h = rep(h, "</body>", '<script>{const bt=document.getElementById("babaTalk");if(bt)bt.onclick=()=>{lcPost("baba_talk",{number:(typeof G!=="undefined"&&G)?G.R:null,name:NAME||""})};}</script></body>')
     h = rep(h, 'start(d,m,y);babaLabel();playBaba(',
             'start(d,m,y);babaLabel();lcPost("reading_start",{mode:MODE,number:G.R});playBaba(')
     # Sharan (2026-12-05): clients don't need the letter labels (A B C, L-Z, 9) beside the number circles.
@@ -247,8 +247,7 @@ ZH_BEFORE = [
     ('the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")', 'the cosmic blueprint of ${a.book}。`'),
     ('function bookSpeak(key,n=170){', 'function bookSpeak(key,n=170){return "";'),
     # deeper reading word order
-    ('${b.y} at ${String(b.hh)', '${b.y} ${String(b.hh)'),
-    ('.padStart(2,"0")} in ${esc(b.place)} (UTC', '.padStart(2,"0")}，${esc(b.place)} (UTC'),
+    ('${b.y} at ${esc(b.tlabel)} in ${esc(b.place)} (UTC', '${b.y} ${esc(b.tlabel)}，${esc(b.place)} (UTC'),
     ('${k} brings ${NUM[PNUM[k]].kw} here.', '${k}把${NUM[PNUM[k]].kw} here.'),
     ('${x.lord} from ${fmtD(x.start)}', '${x.lord}，始于 ${fmtD(x.start)}'),
     ('for ${now.getFullYear()} is ${py.n}.', 'for ${now.getFullYear()}）是 ${py.n}。'),
@@ -348,8 +347,7 @@ JA_BEFORE = [
     ('t.textContent=`${m}:${String(sec).padStart(2,"0")} left`', 't.textContent=`残り ${m}:${String(sec).padStart(2,"0")}`'),
     ('the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")', 'the cosmic blueprint of ${a.book}。`'),
     ('function bookSpeak(key,n=170){', 'function bookSpeak(key,n=170){return "";'),
-    ('${b.y} at ${String(b.hh)', '${b.y} ${String(b.hh)'),
-    ('.padStart(2,"0")} in ${esc(b.place)} (UTC', '.padStart(2,"0")}、${esc(b.place)} (UTC'),
+    ('${b.y} at ${esc(b.tlabel)} in ${esc(b.place)} (UTC', '${b.y} ${esc(b.tlabel)}、${esc(b.place)} (UTC'),
     ('${k} brings ${NUM[PNUM[k]].kw} here.', '${k}は${NUM[PNUM[k]].kw} here.'),
     ('${x.lord} from ${fmtD(x.start)}', '${x.lord}（${fmtD(x.start)}から）'),
     ('for ${now.getFullYear()} is ${py.n}.', 'for ${now.getFullYear()}年）は ${py.n} です。'),
@@ -387,8 +385,7 @@ ES_BEFORE = [
     ('the cosmic blueprint of ${a.book}. `+(B?firstWords(B.prologue.story,80):"")', 'the cosmic blueprint of ${a.book}. `'),
     ('function bookSpeak(key,n=170){', 'function bookSpeak(key,n=170){return "";'),
     ('<b>Book your ${DEEP.minutes}-minute deeper reading${', '<b>Book your ${"lectura profunda de "+DEEP.minutes+" minutos"}${'),
-    ('${b.y} at ${String(b.hh)', '${b.y} a las ${String(b.hh)'),
-    ('.padStart(2,"0")} in ${esc(b.place)} (UTC', '.padStart(2,"0")} en ${esc(b.place)} (UTC'),
+    ('${b.y} at ${esc(b.tlabel)} in ${esc(b.place)} (UTC', '${b.y}, ${esc(b.tlabel)}, en ${esc(b.place)} (UTC'),
     ('${x.lord} from ${fmtD(x.start)}', '${x.lord} desde ${fmtD(x.start)}'),
     ('${PNUM[md.lord]}, The ${NUM[PNUM[md.lord]].arch}', '${PNUM[md.lord]}, El ${NUM[PNUM[md.lord]].arch}'),
     ('for ${now.getFullYear()} is ${py.n}.', 'for ${now.getFullYear()} es ${py.n}.'),
@@ -449,6 +446,12 @@ def build_lang(h, L):
         h = rep(h, a, b)
     for a, b in cjk_after(L):
         h = rep(h, a, b)
+    # Baba's clips in this language (HeyGen Video Translate, Sharan 2026-12-11), in /baba/<code>/.
+    # Their captions are already on the picture, so no English caption cues here.
+    c = L["code"]
+    h = rep(h, 'function babaCues(name){', 'function babaCues(name){return Promise.resolve([]);')
+    h = rep(h, 'v.src=BABA_DIR+"welcome.mp4"', f'v.src=BABA_DIR+"{c}/welcome.mp4"')
+    h = rep(h, 'v.src=BABA_DIR+c+".mp4"', f'v.src=BABA_DIR+"{c}/"+c+".mp4"')
     h = h.replace('href="/books/', f'href="/{L["code"]}/books/')
     js = CJK_JS.replace("__NAME__", L["name"]).replace("__MAP__", L["map"]).replace("__CHAK__", L["chak"]).replace("__ROUTE__", L["route"])
     h = rep(h, "</body>", js + "</body>")

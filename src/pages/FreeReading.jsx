@@ -4,7 +4,7 @@ import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
 import { track } from '../lib/analytics'
-import { LANG, t } from '../i18n'
+import { LANG, LANGUAGES, switchLanguage, t } from '../i18n'
 import BabaWidget from '../components/BabaWidget'
 import './FreeReading.css'
 
@@ -58,6 +58,21 @@ export default function FreeReading() {
     <div className="free-reading">
       <div className="free-reading-bar">
         <Link to="/" className="free-reading-back"><HiArrowLeft aria-hidden="true" /> My LifeChoices</Link>
+        {/* Language buttons (Sharan, 2026-12-11): switch the app and the whole website, choice remembered (lc_lang). */}
+        <div className="free-reading-langs" role="group" aria-label={t('Language')}>
+          {LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              lang={l.html}
+              aria-pressed={l.code === LANG}
+              className={l.code === LANG ? 'active' : ''}
+              onClick={() => switchLanguage(l.code, '/free-reading')}
+            >
+              {l.short}
+            </button>
+          ))}
+        </div>
         <span className="free-reading-title">{t('Free NumberSaySo Reading')} · <span className="free-reading-limited">{t('Limited period only')}</span></span>
       </div>
       <iframe
