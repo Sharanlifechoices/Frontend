@@ -664,7 +664,7 @@ function svgMatrix(g,lit){
 const COS={items:[],t0:performance.now(),raf:0};
 /* Sharan, 2026-12-12 (later): stars, houses and nakshatras lifted to the crown and above, so the grid itself stays clear;
    every layer turns slowly so it does not pull the eye from the reading. */
-const RINGS={stars:{cx:200,cy:-69,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-44,rx:150,ry:16,turn:280,dir:-1},
+const RINGS={stars:{cx:200,cy:-69,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-29,rx:150,ry:16,turn:280,dir:-1},
   naks:{cx:200,cy:13,rx:170,ry:8,turn:300,dir:1},
   signs:{cx:200,cy:66,rx:180,ry:20,turn:240,dir:1},planets:{cx:200,cy:134,rx:172,ry:22,turn:220,dir:-1},
   compass:{cx:200,cy:312,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
@@ -710,7 +710,7 @@ function cosmosBuild(){
     for(let d=0;d<360;d+=5){const a=d*Math.PI/180,L=d%30===0?14:(d%10===0?9:5),x=Math.sin(a),y=-Math.cos(a);
       dial.appendChild(el("line",{x1:x*C.r,y1:y*C.r,x2:x*(C.r-L),y2:y*(C.r-L),stroke:"#e8c46a","stroke-opacity":d%30===0?".95":".55","stroke-width":d%30===0?"1.4":".8","vector-effect":"non-scaling-stroke"}))}
     for(let d=0;d<360;d+=45){const a=d*Math.PI/180,x=Math.sin(a),y=-Math.cos(a),r0=d%90===0?C.r-24:C.r-40;
-      dial.appendChild(el("line",{x1:x*36,y1:y*36,x2:x*r0,y2:y*r0,stroke:d%90===0?"#ff3b2f":"#e8c46a","stroke-opacity":d%90===0?".85":".25","stroke-width":d%90===0?"1.3":".8","vector-effect":"non-scaling-stroke"}))}
+      dial.appendChild(el("line",{x1:x*36,y1:y*36,x2:x*r0,y2:y*r0,stroke:"#e8c46a","stroke-opacity":d%90===0?".6":".25","stroke-width":d%90===0?"1.3":".8","vector-effect":"non-scaling-stroke"}))}
     // red arrow tips on the 4 main rays (Sharan, 2026-12-12)
     for(let d=0;d<360;d+=90){const r0=C.r-24;dial.appendChild(el("path",{d:`M0 ${-(r0+22)}L-9 ${-r0+4}L0 ${-r0-2}L9 ${-r0+4}Z`,fill:"#ff3b2f",stroke:"#ffd678","stroke-width":".6","vector-effect":"non-scaling-stroke",transform:`rotate(${d})`}))}
     outer.appendChild(dial);back.appendChild(outer);COS.dial=dial}
@@ -744,7 +744,7 @@ function cosmosBuild(){
     b=el("circle",{r:"4.6",fill:"#120f35",stroke:c0,"stroke-width":".8"}),t=el("text",{"text-anchor":"middle","font-size":"6","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"}),ti=el("title",{});
     t.textContent=n;ti.textContent=`${name} · ${n} ${glyph}`;g.append(ti,im,b,t);add(RINGS.planets,i*40,g,{shape:"img",im,b,t,r:20,w:n===8?1.6:1,k:1})});
   // N E S W ride the dial as upright letters, and a fixed gold marker at the front shows the passing moment
-  [["N",0],["E",90],["S",180],["W",270]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"8",fill:"none",stroke:"none"}),
+  [["N",0]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"8",fill:"none",stroke:"none"}),
     t=el("text",{"text-anchor":"middle","font-size":"7.5","font-weight":"700",fill:"#ffd678",stroke:"#5a3e08","stroke-width":".3","font-family":"Marcellus,serif"});t.textContent=l;g.append(c,t);add(RINGS.compass,d,g,{c,t,r:8,k:1})});
   front.appendChild(el("path",{id:"cosNow",d:"M200 343l-4.5 8h9z",fill:"#ffd678"}));
   cosmosFrame(performance.now());
