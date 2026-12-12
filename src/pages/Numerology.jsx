@@ -1,4 +1,5 @@
 import FAQ from '../components/FAQ'
+import NumerologyFinder from '../components/NumerologyFinder'
 import { TbNumbers, TbBriefcase, TbHeart, TbCompass, TbUsers } from 'react-icons/tb'
 import './ServicePage.css'
 import { t } from '../i18n'
@@ -33,6 +34,8 @@ export default function Numerology() {
           </p>
         </div>
       </section>
+
+      <NumerologyFinder />
 
       {/* Main content */}
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
