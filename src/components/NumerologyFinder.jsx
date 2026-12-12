@@ -25,7 +25,7 @@ function videoFor(n) {
   return { kind: 'file', src: `/baba/${APP_LANGS.includes(LANG) ? `${LANG}/` : ''}day${n}.mp4` }
 }
 
-export default function NumerologyFinder() {
+export default function NumerologyFinder({ heading = null, style }) {
   const frame = useRef(null)
   const video = useRef(null)
   const [ready, setReady] = useState(false)
@@ -67,15 +67,23 @@ export default function NumerologyFinder() {
   const first = name.trim().split(/\s+/)[0]
 
   return (
-    <section className="nf-section">
+    <section className={`nf-section${heading ? ' nf-hero' : ''}`} style={style}>
       <div className="container">
-        <p className="section-label">{t('Your NumberSaySo number')}</p>
-        <h2 className="section-title">{t('Find your')} <span className="gold-text">{t('number')}</span></h2>
+        {!heading && (
+          <>
+            <p className="section-label">{t('Your NumberSaySo number')}</p>
+            <h2 className="section-title">{t('Find your')} <span className="gold-text">{t('number')}</span></h2>
+          </>
+        )}
         <div className="nf-grid">
           <div className="nf-left">
             <iframe ref={frame} className="nf-frame" src={GRID_SRC} title={t('Your NumberSaySo grid')} loading="lazy" />
           </div>
           <div className="nf-right">
+            {heading}
+            {heading && (
+              <h2 className="nf-find">{t('Find your')} <span className="gold-text">{t('number')}</span></h2>
+            )}
             <form className="nf-form" onSubmit={reveal} noValidate>
               <label className="nf-label" htmlFor="nf-name">{t('Your first name')}</label>
               <input id="nf-name" className="nf-input" value={name} maxLength={60} autoComplete="given-name"
