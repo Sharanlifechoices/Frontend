@@ -51,6 +51,7 @@ export default {
   "Date of Birth": "生年月日",
   "Send on WhatsApp": "WhatsApp で送信",
   "Cookie choice": "Cookie の設定",
+  "We count visits with Google Analytics cookies. No advertising.": "Google Analytics の Cookie で訪問数を数えています。広告はありません。",
   "We use Google Analytics cookies to count visits and see which pages help people most. No advertising, and we never share your name or email with it.": "Google アナリティクスの Cookie を使って訪問数を数え、どのページが皆さまのお役に立っているかを確認しています。広告には使用せず、お名前やメールアドレスを共有することもありません。",
   "No thanks": "使用しない",
   "Accept": "同意する",

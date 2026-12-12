@@ -51,6 +51,7 @@ export default {
   "Date of Birth": "Fecha de nacimiento",
   "Send on WhatsApp": "Enviar por WhatsApp",
   "Cookie choice": "Preferencias de cookies",
+  "We count visits with Google Analytics cookies. No advertising.": "Contamos las visitas con cookies de Google Analytics. Sin publicidad.",
   "We use Google Analytics cookies to count visits and see which pages help people most. No advertising, and we never share your name or email with it.": "Usamos cookies de Google Analytics para contar las visitas y ver qué páginas ayudan más a la gente. Sin publicidad, y nunca compartimos tu nombre ni tu correo con ellas.",
   "No thanks": "No, gracias",
   "Accept": "Aceptar",

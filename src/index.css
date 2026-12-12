@@ -497,3 +497,20 @@ section {
   .modal-content { padding: 36px 20px 24px; }
   input, select, textarea { font-size: 16px !important; }
 }
+
+/* Small floating buttons (Sharan, 2026-12-12): about half the old size; Contact Us is just the green WhatsApp
+   logo, Mail Us (retreats) just the envelope. "body" raises these above the components' own rules. */
+body .book-session-fab { bottom: 18px; right: 18px; padding: 7px 13px; gap: 6px; font-size: 0.72rem; }
+body .book-session-fab .fab-icon { font-size: 0.8rem; }
+body .contact-fab { bottom: 64px; right: 18px; width: 44px; height: 44px; gap: 0; background: #25d366; color: #fff;
+  border: none; box-shadow: 0 3px 14px rgba(37, 211, 102, 0.35), 0 2px 8px rgba(0, 0, 0, 0.35); }
+body .contact-fab:hover { background: #1ebe5b; transform: translateY(-2px); }
+body .contact-fab .contact-fab-icon { font-size: 1.45rem; }
+body .mail-us-fab { bottom: 118px; right: 18px; width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+body .mail-us-fab .mail-us-fab-icon { font-size: 1.1rem; }
+@media (max-width: 480px) {
+  body .book-session-fab { bottom: 12px; right: 12px; padding: 6px 11px; font-size: 0.68rem; }
+  body .contact-fab { bottom: 52px; right: 12px; width: 40px; height: 40px; }
+  body .contact-fab .contact-fab-icon { font-size: 1.3rem; }
+  body .mail-us-fab { bottom: 100px; right: 12px; width: 40px; height: 40px; }
+}

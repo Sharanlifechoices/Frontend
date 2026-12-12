@@ -53,6 +53,7 @@ export default {
   "Date of Birth": "出生日期",
   "Send on WhatsApp": "通过 WhatsApp 发送",
   "Cookie choice": "Cookie 选择",
+  "We count visits with Google Analytics cookies. No advertising.": "我们用 Google Analytics 的 Cookie 统计访问量，不做广告。",
   "We use Google Analytics cookies to count visits and see which pages help people most. No advertising, and we never share your name or email with it.": "我们使用 Google Analytics 的 Cookie 统计访问量，了解哪些页面对大家最有帮助。不用于广告，也绝不会与其分享您的姓名或电子邮箱。",
   "No thanks": "不用了",
   "Accept": "接受",
