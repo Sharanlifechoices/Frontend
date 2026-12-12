@@ -716,11 +716,8 @@ function cosmosBuild(){
     outer.appendChild(dial);back.appendChild(outer);COS.dial=dial}
   // the 12 houses on a flat gold dial like the compass of time (Sharan, 2026-12-12), turning with the house numbers
   {const R=RINGS.houses,r=R.rx+8,outer=el("g",{transform:`translate(${R.cx} ${R.cy}) scale(1 ${(R.ry/R.rx).toFixed(4)})`}),dial=el("g",{});
-    dial.appendChild(el("circle",{r,fill:"rgba(232,196,106,.05)",stroke:"none"}));
-    for(let d=0;d<360;d+=5){const a=d*Math.PI/180,L=d%30===15?16:(d%10===5?9:5),x=Math.sin(a),y=-Math.cos(a);
-      dial.appendChild(el("line",{x1:x*r,y1:y*r,x2:x*(r-L),y2:y*(r-L),stroke:"#e8c46a","stroke-opacity":d%30===15?".95":".55","stroke-width":d%30===15?"1.4":".8","vector-effect":"non-scaling-stroke"}))}
-    for(let d=15;d<360;d+=30){const a=d*Math.PI/180,x=Math.sin(a),y=-Math.cos(a);
-      dial.appendChild(el("line",{x1:x*30,y1:y*30,x2:x*(r-22),y2:y*(r-22),stroke:"#e8c46a","stroke-opacity":".3","stroke-width":".8","vector-effect":"non-scaling-stroke"}))}
+    // no ticks or rays, just one thin gold circle line through the houses (Sharan, 2026-12-12)
+    dial.appendChild(el("circle",{r:R.rx,fill:"none",stroke:"#e8c46a","stroke-opacity":".8","stroke-width":".8","vector-effect":"non-scaling-stroke"}));
     outer.appendChild(dial);back.appendChild(outer);COS.hdial=dial}
   COS.items=[];const add=(R,deg,g,parts)=>COS.items.push({R,deg,g,...parts});
   // constellations around the third eye: star dots joined by thin lines
