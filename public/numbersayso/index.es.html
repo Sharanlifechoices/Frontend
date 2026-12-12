@@ -665,9 +665,9 @@ const COS={items:[],t0:performance.now(),raf:0};
 /* Sharan, 2026-12-12 (later): stars, houses and nakshatras lifted to the crown and above, so the grid itself stays clear;
    every layer turns slowly so it does not pull the eye from the reading. */
 const RINGS={stars:{cx:200,cy:-80,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-29,rx:150,ry:16,turn:280,dir:-1},
-  naks:{cx:200,cy:13,rx:170,ry:8,turn:300,dir:1},
+  naks:{cx:200,cy:21,rx:170,ry:8,turn:300,dir:1},
   signs:{cx:200,cy:66,rx:180,ry:20,turn:240,dir:1},planets:{cx:200,cy:134,rx:172,ry:22,turn:220,dir:-1},
-  compass:{cx:200,cy:293,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
+  compass:{cx:200,cy:285,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function ringPt(R,deg,k=1){const a=deg*Math.PI/180;return {x:R.cx+R.rx*k*Math.sin(a),y:R.cy-R.ry*k*Math.cos(a),z:-Math.cos(a)}}
@@ -704,7 +704,7 @@ function cosmosBuild(){
   const ring=(R,col,op)=>back.appendChild(el("ellipse",{cx:R.cx,cy:R.cy,rx:R.rx,ry:R.ry,fill:"none",stroke:col,"stroke-opacity":op,"stroke-width":".7"}));
   // no ring lines (Sharan, 2026-12-12): everything floats in the air
   // a 360-degree compass dial flat around box C, as wide as the star ring, turning clockwise like time (Sharan, 2026-12-12)
-  {const C={cx:200,cy:293,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
+  {const C={cx:200,cy:285,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
     dial.append(el("circle",{r:C.r,fill:"rgba(124,92,255,.05)",stroke:"none"}),
       );
     for(let d=0;d<360;d+=5){const a=d*Math.PI/180,L=d%30===0?14:(d%10===0?9:5),x=Math.sin(a),y=-Math.cos(a);
@@ -729,7 +729,7 @@ function cosmosBuild(){
     pts.forEach(([x,y],j)=>g.appendChild(el("circle",{cx:x,cy:y,r:j%3===0?1.25:.95,fill:"#fff"})));
     const ti=el("title",{});ti.textContent=COS_SIGN_N[i];g.appendChild(ti);add(RINGS.stars,i*30+15,g,{shape:"cons"})});
   // houses 1-12 and the 27 nakshatras around the throat
-  for(let h=1;h<=12;h++){const g=el("g",{}),c=el("circle",{r:"6",fill:"none",stroke:"none"}),sq=el("rect",{fill:"#120f35",stroke:"#ff3b2f","stroke-width":".9",rx:".6"}),t=el("text",{"text-anchor":"middle","font-size":"7","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"});
+  for(let h=1;h<=12;h++){const g=el("g",{}),c=el("circle",{r:"6",fill:"none",stroke:"none"}),sq=el("rect",{fill:"#120f35",stroke:h>6?"#3ddc6e":"#ff3b2f","stroke-width":".9",rx:".6"}),t=el("text",{"text-anchor":"middle","font-size":"7","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"});
     t.textContent=h;const ti=el("title",{});ti.textContent=`Casa ${h}`;g.append(ti,c,sq,t);add(RINGS.houses,(h-1)*30,g,{c,sq,t,r:6,k:1})}
   const LORDS=[7,6,1,2,9,4,3,8,5],LN={1:"Sun",2:"Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
   NAKS.forEach((nm,i)=>{const lord=LORDS[i%9],g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"3.2",fill:`url(#cosG${lord})`,stroke:"rgba(255,255,255,.6)","stroke-width":".4"}),ti=el("title",{});
@@ -746,7 +746,7 @@ function cosmosBuild(){
   // N E S W ride the dial as upright letters, and a fixed gold marker at the front shows the passing moment
   [["N",0]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"8",fill:"none",stroke:"none"}),
     t=el("text",{"text-anchor":"middle","font-size":"7.5","font-weight":"700",fill:"#ffd678",stroke:"#5a3e08","stroke-width":".3","font-family":"Marcellus,serif"});t.textContent=l;g.append(c,t);add(RINGS.compass,d,g,{c,t,r:8,k:1})});
-  front.appendChild(el("path",{id:"cosNow",d:"M200 324l-4.5 8h9z",fill:"#ffd678"}));
+  front.appendChild(el("path",{id:"cosNow",d:"M200 316l-4.5 8h9z",fill:"#ffd678"}));
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
