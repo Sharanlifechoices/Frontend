@@ -661,7 +661,8 @@ function svgMatrix(g,lit){
    plexus (Manipura). Box C stays plain. */
 const COS={items:[],t0:performance.now(),raf:0};
 const RINGS={stars:{cx:200,cy:12,rx:186,ry:17,turn:160,dir:1},houses:{cx:200,cy:42,rx:128,ry:12,turn:120,dir:-1},
-  signs:{cx:200,cy:104,rx:112,ry:13,turn:100,dir:1},planets:{cx:200,cy:172,rx:126,ry:14,turn:80,dir:-1}};
+  signs:{cx:200,cy:104,rx:112,ry:13,turn:100,dir:1},planets:{cx:200,cy:172,rx:126,ry:14,turn:80,dir:-1},
+  compass:{cx:200,cy:368,rx:74,ry:17,turn:60,dir:1}}; /* the compass of time around box C: one clockwise turn a minute */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function ringPt(R,deg,k=1){const a=deg*Math.PI/180;return {x:R.cx+R.rx*k*Math.sin(a),y:R.cy-R.ry*k*Math.cos(a),z:-Math.cos(a)}}
@@ -716,6 +717,16 @@ function cosmosBuild(){
   COS_PL.forEach(([n,name,glyph,,,ink],i)=>{const g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"7",fill:`url(#cosG${n})`,stroke:"rgba(255,255,255,.85)","stroke-width":".6"}),
     t=el("text",{"text-anchor":"middle","font-size":"8","font-weight":"700",fill:ink,"font-family":"Marcellus,serif"}),ti=el("title",{});
     t.textContent=n;ti.textContent=`${name} · ${n} ${glyph}`;g.append(ti,c,t);add(RINGS.planets,i*40,g,{c,t,r:7,k:1})});
+  // the compass of time around box C (Sharan, 2026-12-12): a gold bezel, a tick every 10 degrees, N E S W, turning clockwise
+  const CR=RINGS.compass;
+  back.appendChild(el("ellipse",{cx:CR.cx,cy:CR.cy,rx:CR.rx*1.06,ry:CR.ry*1.06,fill:"rgba(232,196,106,.05)",stroke:"rgba(255,214,120,.75)","stroke-width":".9"}));
+  back.appendChild(el("ellipse",{cx:CR.cx,cy:CR.cy,rx:CR.rx*.78,ry:CR.ry*.78,fill:"none",stroke:"rgba(255,214,120,.3)","stroke-width":".5"}));
+  for(let d=0;d<360;d+=10){const major=d%90===0,mid=d%30===0,g=el("g",{}),ln=el("line",{stroke:major?"#ffd678":"rgba(255,214,120,.8)","stroke-width":major?"1.3":mid?".9":".5","stroke-linecap":"round"});
+    g.appendChild(ln);add(CR,d,g,{shape:"tick",ln,k0:major?.8:mid?.86:.92})}
+  [["N",0],["E",90],["S",180],["W",270]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"5",fill:l==="N"?"#ff5a3c":"#120f35",stroke:"#ffd678","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"6",fill:l==="N"?"#fff":"#ffd678","font-weight":"700","font-family":"Marcellus,serif"});
+    t.textContent=l;g.append(c,t);add(CR,d,g,{c,t,r:5,k:1.2})});
+  // a fixed gold marker at the front shows the passing moment
+  front.appendChild(el("path",{id:"cosNow",d:`M${CR.cx} ${CR.cy+CR.ry*1.06+1}l-3.5 6h7z`,fill:"#ffd678"}));
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
@@ -723,7 +734,9 @@ function cosmosFrame(now){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return false;
   const sec=COS_STILL?0:(now-COS.t0)/1000;
   for(const it of COS.items){const R=it.R,p=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
-    if(it.shape==="cons"){const k=1.55+0.75*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.62).toFixed(3)})`)}
+    if(it.shape==="tick"){const q=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k0),o=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,1);
+      it.ln.setAttribute("x1",q.x.toFixed(2));it.ln.setAttribute("y1",q.y.toFixed(2));it.ln.setAttribute("x2",o.x.toFixed(2));it.ln.setAttribute("y2",o.y.toFixed(2))}
+    else if(it.shape==="cons"){const k=1.55+0.75*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.62).toFixed(3)})`)}
     else{const r=it.r*s;it.c.setAttribute("cx",p.x);it.c.setAttribute("cy",p.y);it.c.setAttribute("r",r.toFixed(2));
       if(it.t){it.t.setAttribute("x",p.x);it.t.setAttribute("y",(p.y+r*0.4).toFixed(2));it.t.setAttribute("font-size",(r*1.15).toFixed(2))}}
     it.g.setAttribute("opacity",(0.55+0.45*(p.z+1)/2).toFixed(2));
