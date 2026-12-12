@@ -20,13 +20,18 @@
 .nf-video iframe, .nf-video video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
 .nf-panel { flex: 1; min-width: 260px; max-height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; gap: 12px; padding: 20px; border-radius: 16px; background: rgba(18, 15, 53, 0.55); border: 1px solid rgba(232, 196, 106, 0.2); align-self: stretch; }
-.nf-number { margin: 0; }
-.nf-number span { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+.nf-number { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--accent-gold); font-weight: 600; font-size: 1.1rem; text-align: left; }
+.nf-number span { flex: none; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   background: #f97316; color: #1b1630; font-family: Marcellus, serif; font-size: 1.6rem; }
 .nf-hello { margin: 0; color: var(--accent-gold); font-weight: 600; font-size: 1.1rem; }
 .nf-cover { width: auto; max-width: 100%; max-height: calc(var(--h) * 0.48); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
 .nf-book-title { margin: 0; color: var(--text-primary); font-weight: 600; }
 .nf-buy { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.nf-bookrow { display: flex; gap: 20px; align-items: center; text-align: left; min-height: 0; }
+.nf-bookrow .nf-cover { max-height: calc(var(--h) * 0.6); max-width: 42%; flex: none; }
+.nf-blurb { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.nf-desc { margin: 0; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; max-height: calc(var(--h) * 0.42); overflow-y: auto; }
+.nf-blurb .nf-buy { justify-content: flex-start; }
 .nf-wait { display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--text-secondary); }
 .nf-wait p { margin: 0; }
 
@@ -46,4 +51,8 @@
   .nf-video { width: min(100%, 340px); height: auto; }
   .nf-panel { width: 100%; max-height: none; }
   .nf-cover { max-height: 340px; }
+  .nf-bookrow { flex-direction: column; text-align: center; }
+  .nf-bookrow .nf-cover { max-width: 70%; }
+  .nf-desc { max-height: none; }
+  .nf-blurb .nf-buy { justify-content: center; }
 }

@@ -117,18 +117,23 @@ export default function NumerologyFinder({ heading = null, style }) {
           <div className="nf-panel" aria-live="polite">
           {num && book ? (
             <>
-              <p className="nf-number"><span>{num}</span></p>
-              <p className="nf-hello">{first ? t('{name}, your number is', { name: first }) : t('Your number is')} {num} - {t(book.numberLabel.split(' - ')[1] || '')}</p>
-              <img className="nf-cover" src={book.cover} alt={`${book.title} - ${t(book.subtitle)}`} loading="lazy" />
-              <p className="nf-book-title">{t('Your book')}: {book.title} {num} - {t(book.subtitle)}</p>
-              {item ? (
-                <div className="nf-buy">
-                  <AddToCartButton item={item} buyNow label={t('Buy now')} />
-                  <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
+              <p className="nf-number"><span>{num}</span> {first ? t('{name}, your number is', { name: first }) : t('Your number is')} {num} - {t(book.numberLabel.split(' - ')[1] || '')}</p>
+              <div className="nf-bookrow">
+                <img className="nf-cover" src={book.cover} alt={`${book.title} - ${t(book.subtitle)}`} loading="lazy" />
+                <div className="nf-blurb">
+                  <p className="nf-book-title">{t('Your book')}: {book.title} {num} - {t(book.subtitle)}</p>
+                  {/* the book's own write-up, the same words as its book page */}
+                  <p className="nf-desc">{t(book.description)}</p>
+                  {item ? (
+                    <div className="nf-buy">
+                      <AddToCartButton item={item} buyNow label={t('Buy now')} />
+                      <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
+                    </div>
+                  ) : (
+                    <Link to={`/books/${num}`} className="btn btn-primary">{t('See your book')}</Link>
+                  )}
                 </div>
-              ) : (
-                <Link to={`/books/${num}`} className="btn btn-primary">{t('See your book')}</Link>
-              )}
+              </div>
             </>
           ) : (
             <div className="nf-wait">
