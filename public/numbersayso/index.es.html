@@ -189,7 +189,7 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
     <div class="chapters" id="chips" role="tablist" aria-label="Capítulos"></div>
     <div class="blue" style="margin-top:14px">
       <div>
-        <svg id="matrix" viewBox="0 -128 400 548" role="img" aria-label="Matriz de vida: círculos de números flotantes con puntos de chakras"></svg>
+        <svg id="matrix" viewBox="0 -108 400 510" role="img" aria-label="Matriz de vida: círculos de números flotantes con puntos de chakras"></svg>
         <p class="note" style="text-align:center" id="dobLine"></p>
       </div>
       <article class="reading" id="reading"></article>
@@ -664,10 +664,10 @@ function svgMatrix(g,lit){
 const COS={items:[],t0:performance.now(),raf:0};
 /* Sharan, 2026-12-12 (later): stars, houses and nakshatras lifted to the crown and above, so the grid itself stays clear;
    every layer turns slowly so it does not pull the eye from the reading. */
-const RINGS={stars:{cx:200,cy:-92,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-36,rx:150,ry:9,turn:280,dir:-1},
+const RINGS={stars:{cx:200,cy:-69,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-36,rx:150,ry:9,turn:280,dir:-1},
   naks:{cx:200,cy:-2,rx:170,ry:8,turn:300,dir:1},
   signs:{cx:200,cy:104,rx:112,ry:13,turn:240,dir:1},planets:{cx:200,cy:172,rx:172,ry:22,turn:220,dir:-1},
-  compass:{cx:200,cy:368,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
+  compass:{cx:200,cy:350,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function ringPt(R,deg,k=1){const a=deg*Math.PI/180;return {x:R.cx+R.rx*k*Math.sin(a),y:R.cy-R.ry*k*Math.cos(a),z:-Math.cos(a)}}
@@ -704,7 +704,7 @@ function cosmosBuild(){
   const ring=(R,col,op)=>back.appendChild(el("ellipse",{cx:R.cx,cy:R.cy,rx:R.rx,ry:R.ry,fill:"none",stroke:col,"stroke-opacity":op,"stroke-width":".7"}));
   // no ring lines (Sharan, 2026-12-12): everything floats in the air
   // a 360-degree compass dial flat around box C, as wide as the star ring, turning clockwise like time (Sharan, 2026-12-12)
-  {const C={cx:200,cy:368,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
+  {const C={cx:200,cy:350,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
     dial.append(el("circle",{r:C.r,fill:"rgba(124,92,255,.05)",stroke:"none"}),
       );
     for(let d=0;d<360;d+=5){const a=d*Math.PI/180,L=d%30===0?14:(d%10===0?9:5),x=Math.sin(a),y=-Math.cos(a);
@@ -735,7 +735,7 @@ function cosmosBuild(){
   // N E S W ride the dial as upright letters, and a fixed gold marker at the front shows the passing moment
   [["N",0],["E",90],["S",180],["W",270]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"6.5",fill:l==="N"?"#ff5a3c":"#120f35",stroke:"#ffd678","stroke-width":".8"}),
     t=el("text",{"text-anchor":"middle","font-size":"7.5","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"});t.textContent=l;g.append(c,t);add(RINGS.compass,d,g,{c,t,r:6.5,k:1})});
-  front.appendChild(el("path",{id:"cosNow",d:"M200 399l-4.5 8h9z",fill:"#ffd678"}));
+  front.appendChild(el("path",{id:"cosNow",d:"M200 381l-4.5 8h9z",fill:"#ffd678"}));
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
