@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DateInput } from './auth/AuthParts'
 import { books } from '../data/booksData'
-import { numberVideoIds } from '../data/numberVideos'
+import { numberVideoIds, introVideoId } from '../data/numberVideos'
 import { useCart } from '../context/cart-context'
 import { catalogIdFor } from '../lib/catalog'
 import AddToCartButton from './commerce/AddToCartButton'
@@ -12,10 +12,10 @@ import '../pages/auth/Auth.css'
 import '../components/commerce/Commerce.css'
 import './NumerologyFinder.css'
 
-// Numerology page (Sharan, 2026-12-12): the spinning NumberSaySo grid on the left (the free-reading app in
-// grid-only mode, so the calculation is exactly the app's), and on the right the visitor's name and date of
-// birth. The grid redraws for their date and returns the central number R = their NumberSaySo book; that
-// number's video plays and their book is offered.
+// Numerology page (Sharan, 2026-12-12): name and date of birth across the top; below, the spinning NumberSaySo
+// widget grid (the free-reading app in grid-only mode, so the calculation is exactly the app's) with the
+// Gallery's 9:16 video for the visitor's number beside it, the same height. The grid returns the central
+// number R = their NumberSaySo book; that number's Gallery video plays and their book is offered below.
 const APP_LANGS = ['zh', 'ja', 'es']
 const GRID_SRC = `/numbersayso/${APP_LANGS.includes(LANG) ? `index.${LANG}.html` : 'index.html'}?grid=1`
 
@@ -75,58 +75,66 @@ export default function NumerologyFinder({ heading = null, style }) {
             <h2 className="section-title">{t('Find your')} <span className="gold-text">{t('number')}</span></h2>
           </>
         )}
-        <div className="nf-grid">
-          <div className="nf-left">
-            <iframe ref={frame} className="nf-frame" src={GRID_SRC} title={t('Your NumberSaySo grid')} loading="lazy" />
-          </div>
-          <div className="nf-right">
-            {heading}
+        <div className="nf-top">
+          {heading}
+          <form className="nf-form" onSubmit={reveal} noValidate>
             {heading && (
               <h2 className="nf-find">{t('Find your')} <span className="gold-text">{t('number')}</span></h2>
             )}
-            <form className="nf-form" onSubmit={reveal} noValidate>
+            <div className="nf-field">
               <label className="nf-label" htmlFor="nf-name">{t('Your first name')}</label>
               <input id="nf-name" className="nf-input" value={name} maxLength={60} autoComplete="given-name"
                 placeholder={t('e.g. Maya')} onChange={(e) => setName(e.target.value)} />
+            </div>
+            <div className="nf-field">
               <label className="nf-label">{t('Date of birth (DD/MM/YYYY)')}</label>
               <DateInput className="nf-input" value={dob} max={new Date().toISOString().slice(0, 10)} autoComplete="bday"
                 onChange={(v) => { setDob(v); setError('') }} />
-              {error && <p className="nf-error" role="alert">{error}</p>}
-              <button type="submit" className="btn btn-primary nf-go" disabled={!ready}>
-                <span>{ready ? t('Reveal my number') : t('Loading the grid…')}</span>
-              </button>
-            </form>
+            </div>
+            <button type="submit" className="btn btn-primary nf-go" disabled={!ready}>
+              <span>{ready ? t('Reveal my number') : t('Loading the grid…')}</span>
+            </button>
+            {error && <p className="nf-error" role="alert">{error}</p>}
+          </form>
+        </div>
 
-            {num && book && (
-              <div className="nf-result" aria-live="polite">
-                <p className="nf-hello">{first ? t('{name}, your number is', { name: first }) : t('Your number is')}</p>
-                <p className="nf-number"><span>{num}</span> {t(book.numberLabel.split(' - ')[1] || '')}</p>
-                <div className="nf-video">
-                  {vid.kind === 'youtube' ? (
-                    <iframe key={vid.src} src={vid.src} title={t('Your NumberSaySo video')}
-                      allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-                  ) : (
-                    <video key={vid.src} ref={video} src={vid.src} poster="/baba/poster.jpg" controls playsInline />
-                  )}
-                </div>
-                <div className="nf-book">
-                  <img src={book.cover} alt={`${book.title} - ${t(book.subtitle)}`} loading="lazy" />
-                  <div>
-                    <p className="nf-book-title">{t('Your book')}: {book.title} {num} - {t(book.subtitle)}</p>
-                    {item ? (
-                      <div className="nf-buy">
-                        <AddToCartButton item={item} buyNow label={t('Buy now')} />
-                        <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
-                      </div>
-                    ) : (
-                      <Link to={`/books/${num}`} className="btn btn-primary">{t('See your book')}</Link>
-                    )}
-                  </div>
-                </div>
-              </div>
+        {/* the grid and the 9:16 video side by side, the same height, in one screen */}
+        <div className="nf-stage">
+          <iframe ref={frame} className="nf-frame" src={GRID_SRC} title={t('Your NumberSaySo grid')} loading="lazy" />
+          <div className="nf-video">
+            {vid ? (
+              vid.kind === 'youtube' ? (
+                <iframe key={vid.src} src={vid.src} title={t('Your NumberSaySo video')}
+                  allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+              ) : (
+                <video key={vid.src} ref={video} src={vid.src} poster="/baba/poster.jpg" controls playsInline />
+              )
+            ) : (
+              <iframe src={`https://www.youtube-nocookie.com/embed/${introVideoId}?playsinline=1&rel=0`}
+                title={t('NumberSaySo books')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             )}
           </div>
         </div>
+
+        {num && book && (
+          <div className="nf-result" aria-live="polite">
+            <p className="nf-number"><span>{num}</span> {first ? t('{name}, your number is', { name: first }) : t('Your number is')} {num} - {t(book.numberLabel.split(' - ')[1] || '')}</p>
+            <div className="nf-book">
+              <img src={book.cover} alt={`${book.title} - ${t(book.subtitle)}`} loading="lazy" />
+              <div>
+                <p className="nf-book-title">{t('Your book')}: {book.title} {num} - {t(book.subtitle)}</p>
+                {item ? (
+                  <div className="nf-buy">
+                    <AddToCartButton item={item} buyNow label={t('Buy now')} />
+                    <Link to={`/books/${num}`} className="btn btn-outline">{t('Read more')}</Link>
+                  </div>
+                ) : (
+                  <Link to={`/books/${num}`} className="btn btn-primary">{t('See your book')}</Link>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )
