@@ -17,7 +17,7 @@ import './NumerologyFinder.css'
 // Gallery's 9:16 video for the visitor's number beside it, the same height. The grid returns the central
 // number R = their NumberSaySo book; that number's Gallery video plays and their book is offered below.
 const APP_LANGS = ['zh', 'ja', 'es']
-const GRID_SRC = `/numbersayso/${APP_LANGS.includes(LANG) ? `index.${LANG}.html` : 'index.html'}?grid=1`
+const GRID_SRC = `/numbersayso/${APP_LANGS.includes(LANG) ? `widget.${LANG}.html` : 'widget.html'}?grid=1`
 
 function videoFor(n) {
   const id = numberVideoIds[n]
