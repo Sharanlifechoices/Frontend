@@ -53,6 +53,7 @@ Personal sign-in: website email + password, then a 6-digit code emailed to that 
 
 ### Other
 Static marketing pages, Cloudinary-hosted images and backgrounds are unchanged. The public Gallery and Retreats pages read `GET /gallery`. `server/send-whatsapp-thankyou.php` is a leftover WhatsApp thank-you script that is no longer called by the site (porting it into the backend is optional); the old birthday PHP script was replaced by the backend's daily job.
+- `/numerology` shows `components/FlatEarthCosmos.jsx` right after its opening Find your number slide (Sharan's pick 2026-12-10): a flat earth with ice ring and dome, the 9 planets (tap one to open `/books/<n>`) and 12 zodiac signs circling. Pure SVG + one requestAnimationFrame loop (off-screen and reduced-motion stop it, hover pauses it).
 
 ## Gotchas
 - Backend contract changes must be made in both repos. The cart/orders/admin response shapes are consumed directly by `src/pages/Cart.jsx`, `src/pages/auth/Profile.jsx` and `src/pages/admin/*`.
