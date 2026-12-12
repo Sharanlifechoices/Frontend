@@ -11,21 +11,24 @@
 .nf-go:disabled { opacity: 0.6; cursor: wait; }
 .nf-error { color: #fca5a5; font-size: 0.85rem; margin: 0; flex-basis: 100%; text-align: center; }
 
-/* grid and 9:16 video, same height, side by side in one screen */
-.nf-stage { --h: clamp(420px, calc(100vh - 330px), 680px); display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 16px; }
-.nf-frame { height: var(--h); aspect-ratio: 400 / 480; max-width: 62%; border: 0; background: transparent; display: block; }
+/* widget grid far left, 9:16 video beside it, the book far right - one screen */
+.nf-hero .container { max-width: 1680px; }
+.nf-stage { --h: clamp(380px, calc(100vh - 315px), 680px); display: flex; align-items: center; gap: 24px; margin-top: 16px; }
+.nf-frame { height: var(--h); aspect-ratio: 400 / 480; max-width: 42%; border: 0; background: transparent; display: block; flex: none; }
 .nf-video { height: var(--h); aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; flex: none;
   border: 1px solid rgba(232, 196, 106, 0.35); box-shadow: 0 0 40px rgba(124, 92, 255, 0.25); }
 .nf-video iframe, .nf-video video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
-
-.nf-result { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 26px; }
-.nf-number { margin: 0; font-size: 1.2rem; color: var(--accent-gold); font-weight: 600; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.nf-number span { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-  background: #f97316; color: #1b1630; font-family: Marcellus, serif; font-size: 1.5rem; flex: none; }
-.nf-book { display: flex; gap: 16px; align-items: center; }
-.nf-book img { width: 90px; border-radius: 8px; flex: none; }
-.nf-book-title { margin: 0 0 10px; color: var(--text-primary); font-weight: 600; }
-.nf-buy { display: flex; gap: 10px; flex-wrap: wrap; }
+.nf-panel { flex: 1; min-width: 260px; max-height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 12px; padding: 20px; border-radius: 16px; background: rgba(18, 15, 53, 0.55); border: 1px solid rgba(232, 196, 106, 0.2); align-self: stretch; }
+.nf-number { margin: 0; }
+.nf-number span { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: #f97316; color: #1b1630; font-family: Marcellus, serif; font-size: 1.6rem; }
+.nf-hello { margin: 0; color: var(--accent-gold); font-weight: 600; font-size: 1.1rem; }
+.nf-cover { width: auto; max-width: 100%; max-height: calc(var(--h) * 0.48); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.nf-book-title { margin: 0; color: var(--text-primary); font-weight: 600; }
+.nf-buy { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.nf-wait { display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--text-secondary); }
+.nf-wait p { margin: 0; }
 
 /* One slide with the page title (Numerology page hero) */
 .nf-hero { padding: 100px 0 40px; min-height: 100vh; position: relative; }
@@ -41,5 +44,6 @@
   .nf-stage { flex-direction: column; --h: auto; }
   .nf-frame { width: 100%; max-width: 100%; height: auto; }
   .nf-video { width: min(100%, 340px); height: auto; }
-  .nf-book { flex-direction: column; text-align: center; }
+  .nf-panel { width: 100%; max-height: none; }
+  .nf-cover { max-height: 340px; }
 }
