@@ -696,17 +696,19 @@ function cosmosBuild(){
     const f=el("filter",{id:"cosGlow",x:"-60%",y:"-60%",width:"220%",height:"220%"});f.append(el("feGaussianBlur",{stdDeviation:"1.6",result:"b"}));const m=el("feMerge",{});m.append(el("feMergeNode",{in:"b"}),el("feMergeNode",{in:"SourceGraphic"}));f.appendChild(m);d.appendChild(f);
     svg.insertBefore(d,svg.firstChild)}
   const ring=(R,col,op)=>back.appendChild(el("ellipse",{cx:R.cx,cy:R.cy,rx:R.rx,ry:R.ry,fill:"none",stroke:col,"stroke-opacity":op,"stroke-width":".7"}));
-  ring(RINGS.stars,"#c8d2ff",".35");ring(RINGS.houses,"#7fb3ff",".55");ring(RINGS.signs,"#59e08f",".55");ring(RINGS.planets,"#ffd21f",".6");
+  // no ring lines (Sharan, 2026-12-12): everything floats in the air
   COS.items=[];const add=(R,deg,g,parts)=>COS.items.push({R,deg,g,...parts});
   // constellations around the third eye: star dots joined by thin lines
   COS_CONS.forEach(([pts,lines],i)=>{const g=el("g",{});
     lines.forEach(([a,b])=>g.appendChild(el("line",{x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],stroke:"rgba(210,220,255,.75)","stroke-width":".5","vector-effect":"non-scaling-stroke"})));
-    pts.forEach(([x,y],j)=>g.appendChild(el("circle",{cx:x,cy:y,r:j%3===0?1.2:.9,fill:"#fff"})));
+    pts.forEach(([x,y],j)=>g.appendChild(el("circle",{cx:x,cy:y,r:j%3===0?1.25:.95,fill:"#fff"})));
     const ti=el("title",{});ti.textContent=COS_SIGN_N[i];g.appendChild(ti);add(RINGS.stars,i*30+15,g,{shape:"cons"})});
   // houses 1-12 and the 27 nakshatras around the throat
   for(let h=1;h<=12;h++){const g=el("g",{}),c=el("circle",{r:"5.5",fill:"#0d1640",stroke:"#7fb3ff","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"6.5",fill:"#cfe0ff","font-family":"Marcellus,serif"});
     t.textContent=h;const ti=el("title",{});ti.textContent=`House ${h}`;g.append(ti,c,t);add(RINGS.houses,(h-1)*30,g,{c,t,r:5.5,k:1})}
-  NAKS.forEach((nm,i)=>{const g=el("g",{}),c=el("circle",{r:"1.3",fill:"#9fd3ff"}),ti=el("title",{});ti.textContent=`Nakshatra ${i+1}: ${nm}`;g.append(ti,c);add(RINGS.houses,i*360/27+6.7,g,{c,r:1.3,k:.72})});
+  const LORDS=[7,6,1,2,9,4,3,8,5],LN={1:"Sun",2:"Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
+  NAKS.forEach((nm,i)=>{const lord=LORDS[i%9],g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"3.2",fill:`url(#cosG${lord})`,stroke:"rgba(255,255,255,.6)","stroke-width":".4"}),ti=el("title",{});
+    ti.textContent=`Nakshatra ${i+1}: ${nm} (ruled by ${LN[lord]})`;g.append(ti,c);add(RINGS.houses,i*360/27+6.7,g,{c,r:3.2,k:.74})});
   // the 12 signs around the heart
   COS_SIGNS.forEach((g0,i)=>{const g=el("g",{}),c=el("circle",{r:"6",fill:"#0b2a1c",stroke:"#59e08f","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"7",fill:"#b8ffd9","font-family":SYM}),ti=el("title",{});
     ti.textContent=COS_SIGN_N[i];t.textContent=g0+"︎";g.append(ti,c,t);add(RINGS.signs,i*30,g,{c,t,r:6,k:1})});
@@ -721,7 +723,7 @@ function cosmosFrame(now){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return false;
   const sec=COS_STILL?0:(now-COS.t0)/1000;
   for(const it of COS.items){const R=it.R,p=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
-    if(it.shape==="cons"){it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(s*0.85).toFixed(3)} ${(s*0.6).toFixed(3)})`)}
+    if(it.shape==="cons"){const k=1.55+0.75*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.62).toFixed(3)})`)}
     else{const r=it.r*s;it.c.setAttribute("cx",p.x);it.c.setAttribute("cy",p.y);it.c.setAttribute("r",r.toFixed(2));
       if(it.t){it.t.setAttribute("x",p.x);it.t.setAttribute("y",(p.y+r*0.4).toFixed(2));it.t.setAttribute("font-size",(r*1.15).toFixed(2))}}
     it.g.setAttribute("opacity",(0.55+0.45*(p.z+1)/2).toFixed(2));
