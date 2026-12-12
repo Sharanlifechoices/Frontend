@@ -1,14 +1,18 @@
 // The NumberSaySo video for each book number on the Numerology page (Sharan, 2026-12-12).
-// Paste the 11-character YouTube Shorts id of that number's video from the Gallery (the part after /shorts/).
+// These are the same YouTube Shorts as the Gallery ("Book 1" to "Book 9" in src/data/shorts.js), so the
+// Numerology page plays the Gallery's own video for the visitor's number.
 // A number left empty plays Sharan Ji Baba's own message for that number from public/baba/ instead.
 export const numberVideoIds = {
-  1: '',
-  2: '',
-  3: '',
-  4: '',
-  5: '',
-  6: '',
-  7: '',
-  8: '',
-  9: '',
+  1: 'JlKs2ri1nmk',
+  2: '08ZVUOzVlug',
+  3: 'RV89klW2bwE',
+  4: '2jVObBf2NZA',
+  5: '91SiefFDzIY',
+  6: 'w6peHGaAEo8',
+  7: 'OQ08y185ciI',
+  8: '0DFZgZ0cTGY',
+  9: 'i-gUw3JgHFs',
 }
+
+// Shown beside the grid before a number is revealed: the Gallery's "Books" short.
+export const introVideoId = 'REeJhK_Lvr0'
