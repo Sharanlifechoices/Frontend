@@ -734,8 +734,8 @@ function cosmosBuild(){
     ti.textContent=`Nakshatra ${i+1}: ${nm} (ruled by ${LN[lord]})`;g.append(ti,c);add(RINGS.naks,i*360/27+6.7,g,{c,r:3.2,k:1})});
   // the 12 signs around the heart
   // big gold glyphs with no circles, on a wider ring (Sharan, 2026-12-12)
-  COS_SIGNS.forEach((g0,i)=>{const g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"26",fill:"none",stroke:"none"}),t=el("text",{"text-anchor":"middle","font-size":"30",fill:"#ffd678",stroke:"#8a6414","stroke-width":".4","font-family":SYM}),ti=el("title",{});
-    ti.textContent=COS_SIGN_N[i];t.textContent=g0+"︎";g.append(ti,c,t);add(RINGS.signs,i*30,g,{c,t,r:26,k:1})});
+  COS_SIGNS.forEach((g0,i)=>{const g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"13",fill:"none",stroke:"none"}),t=el("text",{"text-anchor":"middle","font-size":"15",fill:"#ffd678",stroke:"#8a6414","stroke-width":".3","font-family":SYM}),ti=el("title",{});
+    ti.textContent=COS_SIGN_N[i];t.textContent=g0+"︎";g.append(ti,c,t);add(RINGS.signs,i*30,g,{c,t,r:13,k:1})});
   // the nine grahas, numbered, around the solar plexus
   // Sharan's own planet artwork (2026-12-12; Rahu and Ketu as the horse-headed serpents), bigger, with a small number badge
   COS_PL.forEach(([n,name,glyph,c0],i)=>{const g=el("g",{filter:"url(#cosGlow)"}),im=el("image",{href:`img/graha${n}.webp`,preserveAspectRatio:"xMidYMid meet"}),
