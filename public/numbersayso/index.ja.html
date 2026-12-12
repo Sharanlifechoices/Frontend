@@ -666,7 +666,7 @@ const COS={items:[],t0:performance.now(),raf:0};
    every layer turns slowly so it does not pull the eye from the reading. */
 const RINGS={stars:{cx:200,cy:-92,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-36,rx:150,ry:9,turn:280,dir:-1},
   naks:{cx:200,cy:-2,rx:170,ry:8,turn:300,dir:1},
-  signs:{cx:200,cy:104,rx:112,ry:13,turn:240,dir:1},planets:{cx:200,cy:172,rx:126,ry:14,turn:220,dir:-1},
+  signs:{cx:200,cy:104,rx:112,ry:13,turn:240,dir:1},planets:{cx:200,cy:172,rx:172,ry:22,turn:220,dir:-1},
   compass:{cx:200,cy:368,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -728,9 +728,10 @@ function cosmosBuild(){
   COS_SIGNS.forEach((g0,i)=>{const g=el("g",{}),c=el("circle",{r:"6",fill:"#0b2a1c",stroke:"#59e08f","stroke-width":".7"}),t=el("text",{"text-anchor":"middle","font-size":"7",fill:"#b8ffd9","font-family":SYM}),ti=el("title",{});
     ti.textContent=COS_SIGN_N[i];t.textContent=g0+"︎";g.append(ti,c,t);add(RINGS.signs,i*30,g,{c,t,r:6,k:1})});
   // the nine grahas, numbered, around the solar plexus
-  COS_PL.forEach(([n,name,glyph,,,ink],i)=>{const g=el("g",{filter:"url(#cosGlow)"}),c=el("circle",{r:"7",fill:`url(#cosG${n})`,stroke:"rgba(255,255,255,.85)","stroke-width":".6"}),
-    t=el("text",{"text-anchor":"middle","font-size":"8","font-weight":"700",fill:ink,"font-family":"Marcellus,serif"}),ti=el("title",{});
-    t.textContent=n;ti.textContent=`${name} · ${n} ${glyph}`;g.append(ti,c,t);add(RINGS.planets,i*40,g,{c,t,r:7,k:1})});
+  // Sharan's own planet artwork (2026-12-12; Rahu and Ketu as the horse-headed serpents), bigger, with a small number badge
+  COS_PL.forEach(([n,name,glyph,c0],i)=>{const g=el("g",{filter:"url(#cosGlow)"}),im=el("image",{href:`img/graha${n}.webp`,preserveAspectRatio:"xMidYMid meet"}),
+    b=el("circle",{r:"4.6",fill:"#120f35",stroke:c0,"stroke-width":".8"}),t=el("text",{"text-anchor":"middle","font-size":"6","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"}),ti=el("title",{});
+    t.textContent=n;ti.textContent=`${name} · ${n} ${glyph}`;g.append(ti,im,b,t);add(RINGS.planets,i*40,g,{shape:"img",im,b,t,r:20,w:n===8?1.6:1,k:1})});
   // N E S W ride the dial as upright letters, and a fixed gold marker at the front shows the passing moment
   [["N",0],["E",90],["S",180],["W",270]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"6.5",fill:l==="N"?"#ff5a3c":"#120f35",stroke:"#ffd678","stroke-width":".8"}),
     t=el("text",{"text-anchor":"middle","font-size":"7.5","font-weight":"700",fill:"#ffd678","font-family":"Marcellus,serif"});t.textContent=l;g.append(c,t);add(RINGS.compass,d,g,{c,t,r:6.5,k:1})});
@@ -744,9 +745,12 @@ function cosmosFrame(now){
   if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*1.5)%360).toFixed(2)})`); // one clockwise turn every 4 minutes
   for(const it of COS.items){const R=it.R,p=ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
     if(it.shape==="cons"){const k=1.35+0.55*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.95).toFixed(3)})`)}
+    else if(it.shape==="img"){const r=it.r*s,w=2*r*it.w;it.im.setAttribute("x",(p.x-w/2).toFixed(2));it.im.setAttribute("y",(p.y-r).toFixed(2));
+      it.im.setAttribute("width",w.toFixed(2));it.im.setAttribute("height",(2*r).toFixed(2));
+      const by=p.y+r*0.92;it.b.setAttribute("cx",p.x);it.b.setAttribute("cy",by.toFixed(2));it.t.setAttribute("x",p.x);it.t.setAttribute("y",(by+2.1).toFixed(2))}
     else{const r=it.r*s;it.c.setAttribute("cx",p.x);it.c.setAttribute("cy",p.y);it.c.setAttribute("r",r.toFixed(2));
       if(it.t){it.t.setAttribute("x",p.x);it.t.setAttribute("y",(p.y+r*0.4).toFixed(2));it.t.setAttribute("font-size",(r*1.15).toFixed(2))}}
-    it.g.setAttribute("opacity",(0.4+0.5*(p.z+1)/2).toFixed(2));
+    it.g.setAttribute("opacity",((it.shape==="img"?0.7:0.4)+(it.shape==="img"?0.3:0.5)*(p.z+1)/2).toFixed(2));
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
   return true;
 }
