@@ -26,7 +26,6 @@ export default function Numerology() {
     <>
       {/* One slide (Sharan, 2026-12-12): the spinning grid on the left; the page title and Find your number on the right */}
       <NumerologyFinder
-        style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.55), rgba(5,5,20,0.55)), url(https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609386/site/backgrounds/bg3.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         heading={
           <>
             <h1 className="nf-title fade-in"><span className="gradient-text">{t('Numerology')}</span></h1>
