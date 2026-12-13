@@ -50,6 +50,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>&copy; {t('2026 My LifeChoices by Sharan. All rights reserved. Your order will be processed in accordance with Singapore law.')}</p>
+          <p className="footer-no-copy">{t('Our books, readings, videos and artwork may not be copied, scraped or used to train AI without written permission.')}</p>
           {GA_ID && <button type="button" className="footer-cookie-link" onClick={reopenCookieChoice}>{t('Cookie settings')}</button>}
         </div>
       </div>
