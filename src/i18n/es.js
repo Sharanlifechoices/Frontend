@@ -615,4 +615,8 @@ export default {
   "See the book set": "Ver el set de libros",
   "The Maharishi Formula": "The Maharishi Formula",
   "Christmas gift": "Regalo de Navidad",
+  "Christmas gifts from Baba Ji": "Regalos de Navidad de Baba Ji",
+  "Instant download by email after payment.": "Descarga inmediata por correo tras el pago.",
+  "Ask on WhatsApp": "Pregunta por WhatsApp",
+  "Six books written with a wink and a lifetime of living: Ayurveda, savings and forex, the Vedic gods, the Vedic sages, Claude, and love by numbers. Each comes with a free companion booklet and arrives by email the moment it is paid, so it is never too late to give one.": "Seis libros escritos con un guiño y toda una vida vivida: Ayurveda, ahorro y forex, los dioses védicos, los sabios védicos, Claude y el amor por los números. Cada uno incluye un librito de regalo y llega por correo en cuanto se paga, así que nunca es tarde para regalar uno.",
 }

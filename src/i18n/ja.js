@@ -615,4 +615,8 @@ export default {
   "See the book set": "ブックセットを見る",
   "The Maharishi Formula": "The Maharishi Formula",
   "Christmas gift": "クリスマスギフト",
+  "Christmas gifts from Baba Ji": "Baba Ji からのクリスマスギフト",
+  "Instant download by email after payment.": "お支払い後すぐにメールでダウンロードできます。",
+  "Ask on WhatsApp": "WhatsApp で質問",
+  "Six books written with a wink and a lifetime of living: Ayurveda, savings and forex, the Vedic gods, the Vedic sages, Claude, and love by numbers. Each comes with a free companion booklet and arrives by email the moment it is paid, so it is never too late to give one.": "ユーモアと人生経験を込めて書いた6冊：アーユルヴェーダ、貯蓄とFX、ヴェーダの神々、ヴェーダの聖者、Claude、そして数字で見る愛。どれも無料の小冊子付きで、お支払いと同時にメールで届くので、贈り物に遅すぎることはありません。",
 }

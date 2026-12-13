@@ -615,4 +615,8 @@ export default {
   "See the book set": "查看整套书",
   "The Maharishi Formula": "The Maharishi Formula",
   "Christmas gift": "圣诞礼物",
+  "Christmas gifts from Baba Ji": "Baba Ji 的圣诞礼物",
+  "Instant download by email after payment.": "付款后立即通过电子邮件下载。",
+  "Ask on WhatsApp": "WhatsApp 咨询",
+  "Six books written with a wink and a lifetime of living: Ayurveda, savings and forex, the Vedic gods, the Vedic sages, Claude, and love by numbers. Each comes with a free companion booklet and arrives by email the moment it is paid, so it is never too late to give one.": "六本书，带着幽默和一生的阅历写成：阿育吠陀、储蓄与外汇、吠陀诸神、吠陀圣贤、Claude，以及数字里的爱。每本都附赠一本小册子，付款后立刻通过电子邮件送达，所以送礼永远不嫌晚。",
 }

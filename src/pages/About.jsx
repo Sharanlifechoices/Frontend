@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
 import { TbNumbers, TbGeometry, TbYoga, TbEye, TbWorld } from 'react-icons/tb'
+import OldFartsShowcase from '../components/OldFartsShowcase'
 import './ServicePage.css'
 import { t } from '../i18n'
 
@@ -15,6 +16,8 @@ const sessionHelps = [
 export default function About() {
   return (
     <>
+      <OldFartsShowcase />
+
       {/* Hero Image */}
       <section className="about-hero-image">
         <div className="container">
