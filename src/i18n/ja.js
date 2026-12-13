@@ -611,4 +611,7 @@ export default {
   "Your book": "あなたの本",
   "Read more": "詳しく見る",
   "See your book": "あなたの本を見る",
+  "Ask Mira": "Mira に聞く",
+  "See the book set": "ブックセットを見る",
+  "The Maharishi Formula": "The Maharishi Formula",
 }

@@ -43,6 +43,8 @@ const THEME_CSS = `
 }
 /* Her artwork already shows her face, so drop the small round avatar on the closed card. */
 .rounded-sheet.cursor-pointer .min-w-60 > :first-child:not(:only-child) { display: none; }
+/* Smaller closed card (Sharan, 2026-12-13): the whole card scaled down so it does not cover the page. */
+.rounded-sheet.cursor-pointer { zoom: 0.62; }
 @media (max-width: 640px) {
   .rounded-sheet.cursor-pointer { --mira-w: min(260px, calc(100vw - 48px)); }
 }
