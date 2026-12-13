@@ -611,4 +611,7 @@ export default {
   "Your book": "Tu libro",
   "Read more": "Leer más",
   "See your book": "Ver tu libro",
+  "Ask Mira": "Pregunta a Mira",
+  "See the book set": "Ver el set de libros",
+  "The Maharishi Formula": "The Maharishi Formula",
 }

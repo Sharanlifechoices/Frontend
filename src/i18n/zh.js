@@ -611,4 +611,7 @@ export default {
   "Your book": "您的书",
   "Read more": "了解更多",
   "See your book": "查看您的书",
+  "Ask Mira": "问 Mira",
+  "See the book set": "查看整套书",
+  "The Maharishi Formula": "The Maharishi Formula",
 }

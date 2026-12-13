@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { api } from '../lib/api'
 import RetreatEnquiryForm from '../components/RetreatEnquiryForm'
+import RetreatShowcase from '../components/RetreatShowcase'
 import { programme, euros, PROGRAMME_CURRENCY } from '../data/programmes'
 import './ServicePage.css'
 import './Gallery.css'
@@ -20,19 +21,12 @@ export default function Retreats() {
 
   return (
     <>
-      <section className="page-hero" style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.3), rgba(5,5,20,0.3)), url("https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609883/site/backgrounds/rishikesh.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="container hero-content">
-          <h1 className="fade-in">
-            <span className="gradient-text">{t('Reset Your Life')}</span>
-          </h1>
-          <p className="fade-in fade-in-delay-1">
-            {t('A 10-day immersive yoga and life clarity retreat in Rishikesh, India.')}
-          </p>
-          <p className="fade-in fade-in-delay-2" style={{ marginTop: '16px', color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.8 }}>
-            {t(retreat.dates)}
-          </p>
-        </div>
-      </section>
+      <RetreatShowcase heading={(
+        <>
+          <h1><span className="gradient-text">{t('Reset Your Life')}</span></h1>
+          <p>{t('A 10-day immersive yoga and life clarity retreat in Rishikesh, India.')} {t(retreat.dates)}</p>
+        </>
+      )} />
 
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
         <div className="container">
