@@ -8,7 +8,8 @@ import AddToCartButton from './commerce/AddToCartButton'
 import { LANG, t } from '../i18n'
 import './OldFartsShowcase.css'
 
-// About page, first screen (Sharan, 2026-12-13), the Numerology formula for the Christmas crowd: the title
+// About page, first screen (Sharan, 2026-12-13), the Numerology formula for the Christmas crowd (not worded as
+// gifts from Baba Ji, by Sharan's choice): the title
 // and a short write-up on top, then Sharan's NumberSaySo intro video from the Gallery (the "Books" short, the
 // first id in src/data/shorts.js) beside his six Old Fart's Guides, each with Buy now. Paid books are emailed
 // by the backend as usual; "Ask on WhatsApp" opens the Contact Us form (consent first, then WhatsApp).
@@ -40,9 +41,9 @@ export default function OldFartsShowcase() {
     <section className="of-hero">
       <div className="container of-wrap">
         <div className="of-top">
-          <p className="of-gift">{t('Christmas gifts from Baba Ji')}</p>
+          <p className="of-gift">{t('Christmas favourites')}</p>
           <h1>{t('The Old Fart’s')} <span className="gradient-text">{t('Guides')}</span></h1>
-          <p className="of-lead">{t('Six books written with a wink and a lifetime of living: Ayurveda, savings and forex, the Vedic gods, the Vedic sages, Claude, and love by numbers. Each comes with a free companion booklet and arrives by email the moment it is paid, so it is never too late to give one.')}</p>
+          <p className="of-lead">{t('Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with a free companion booklet and downloads by email the moment it is paid - for yourself, or as an easy, thoughtful gift.')}</p>
         </div>
 
         <div className="of-stage">
@@ -56,6 +57,7 @@ export default function OldFartsShowcase() {
             </div>
             <div className="of-help">
               <span>{LANG !== 'en' ? t('These books are written in English.') : t('Instant download by email after payment.')}</span>
+              <Link to="/shop" className="btn btn-primary of-shop"><span>{t('Visit the Shop')}</span></Link>
               <button type="button" className="btn btn-outline of-wa" onClick={() => window.dispatchEvent(new Event('open-contact'))}>
                 <FaWhatsapp aria-hidden="true" /> <span>{t('Ask on WhatsApp')}</span>
               </button>

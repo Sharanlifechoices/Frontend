@@ -22,6 +22,7 @@
 .of-price { color: var(--accent-gold); font-weight: 700; font-size: 0.9rem; }
 .of-buy .btn { padding: 6px 14px; font-size: 0.8rem; }
 .of-help { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; gap: 16px; color: var(--text-secondary); font-size: 0.85rem; }
+.of-shop { padding: 7px 18px; font-size: 0.85rem; }
 .of-wa { padding: 7px 16px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
 .of-wa svg { color: #25d366; }
 

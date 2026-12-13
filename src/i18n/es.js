@@ -615,8 +615,9 @@ export default {
   "See the book set": "Ver el set de libros",
   "The Maharishi Formula": "The Maharishi Formula",
   "Christmas gift": "Regalo de Navidad",
-  "Christmas gifts from Baba Ji": "Regalos de Navidad de Baba Ji",
   "Instant download by email after payment.": "Descarga inmediata por correo tras el pago.",
   "Ask on WhatsApp": "Pregunta por WhatsApp",
-  "Six books written with a wink and a lifetime of living: Ayurveda, savings and forex, the Vedic gods, the Vedic sages, Claude, and love by numbers. Each comes with a free companion booklet and arrives by email the moment it is paid, so it is never too late to give one.": "Seis libros escritos con un guiño y toda una vida vivida: Ayurveda, ahorro y forex, los dioses védicos, los sabios védicos, Claude y el amor por los números. Cada uno incluye un librito de regalo y llega por correo en cuanto se paga, así que nunca es tarde para regalar uno.",
+  "Christmas favourites": "Favoritos de Navidad",
+  "Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with a free companion booklet and downloads by email the moment it is paid - for yourself, or as an easy, thoughtful gift.": "Sabiduría de la vida real, en palabras sencillas. Seis guías prácticas para quien quiere sentirse mejor, gastar y ahorrar con más cabeza, entender la sabiduría eterna de la India o simplemente reírse un poco más de la vida: Ayurveda para la salud diaria, ahorro y forex, los dioses védicos, los sabios védicos, Claude para gente con cabeza pero sin botones, y el amor por los números. Cada guía incluye un librito de regalo y se descarga por correo en cuanto se paga - para ti, o como un regalo fácil y con cariño.",
+  "Visit the Shop": "Visita la tienda",
 }
