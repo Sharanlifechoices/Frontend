@@ -1,4 +1,5 @@
 import FAQ from '../components/FAQ'
+import FlatEarthCosmos from '../components/FlatEarthCosmos'
 import NumerologyFinder from '../components/NumerologyFinder'
 import { TbNumbers, TbBriefcase, TbHeart, TbCompass, TbUsers } from 'react-icons/tb'
 import './ServicePage.css'
@@ -35,6 +36,17 @@ export default function Numerology() {
           </>
         }
       />
+
+      {/* Spinning flat earth with the 9 planets and the zodiac */}
+      <section style={{ padding: '80px 0', background: 'rgba(5,5,20,0.70)' }}>
+        <div className="container">
+          <h2 className="section-title">{t('The 9 planets of')} <span className="gold-text">{t('your numbers')}</span></h2>
+          <p className="section-subtitle">{t('Every number from 1 to 9 has its own planet. Tap a planet to meet its number and its book.')}</p>
+          <div style={{ maxWidth: 960, margin: '40px auto 0' }}>
+            <FlatEarthCosmos />
+          </div>
+        </div>
+      </section>
 
       {/* Main content */}
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>
