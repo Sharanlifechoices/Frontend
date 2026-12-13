@@ -1,0 +1,40 @@
+/* About page first screen: intro video beside the six Old Fart's Guides (Sharan, 2026-12-13) */
+.of-hero { padding: 96px 0 32px; min-height: 100vh; background: rgba(8, 8, 24, 0.7); }
+.of-wrap { max-width: 1680px; }
+.of-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.of-gift { margin: 0; display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+  background: linear-gradient(90deg, #c0392b, #e74c3c); color: #fff; box-shadow: 0 0 14px rgba(231, 76, 60, 0.5); }
+.of-top h1 { margin: 4px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.05; }
+.of-lead { margin: 2px 0 0; max-width: 62rem; color: var(--text-secondary); font-size: 0.98rem; line-height: 1.5; }
+.of-stage { --h: clamp(400px, calc(100vh - 330px), 640px); display: flex; gap: 24px; margin-top: 16px; align-items: stretch; }
+.of-video { height: var(--h); aspect-ratio: 9 / 16; flex: none; border-radius: 16px; overflow: hidden; background: #000;
+  border: 1px solid rgba(232, 196, 106, 0.35); box-shadow: 0 0 40px rgba(124, 92, 255, 0.25); }
+.of-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.of-side { flex: 1; min-width: 0; height: var(--h); display: flex; flex-direction: column; gap: 10px; }
+.of-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px; }
+.of-card { min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 10px 10px; border-radius: 12px;
+  background: rgba(18, 15, 53, 0.65); border: 1px solid rgba(232, 196, 106, 0.22); overflow: hidden; }
+.of-cover-link { flex: 1; min-height: 0; display: block; }
+.of-cover { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+.of-title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.98rem; line-height: 1.2; flex-shrink: 0; }
+.of-sub { margin: 0; color: var(--text-secondary); font-size: 0.78rem; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.of-buy { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+.of-price { color: var(--accent-gold); font-weight: 700; font-size: 0.9rem; }
+.of-buy .btn { padding: 6px 14px; font-size: 0.8rem; }
+.of-help { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; gap: 16px; color: var(--text-secondary); font-size: 0.85rem; }
+.of-shop { padding: 7px 18px; font-size: 0.85rem; }
+.of-wa { padding: 7px 16px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
+.of-wa svg { color: #25d366; }
+
+@media (max-width: 1100px) {
+  .of-stage { flex-direction: column; --h: auto; }
+  .of-video { width: min(100%, 340px); height: auto; margin: 0 auto; }
+  .of-side { height: auto; }
+  .of-grid { grid-template-rows: none; grid-template-columns: repeat(2, 1fr); }
+  .of-cover { aspect-ratio: 3 / 2; height: auto; }
+}
+@media (max-width: 560px) {
+  .of-hero { padding: 92px 0 24px; min-height: 0; }
+  .of-grid { grid-template-columns: 1fr; }
+  .of-help { flex-direction: column; }
+}

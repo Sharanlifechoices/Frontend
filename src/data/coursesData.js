@@ -75,7 +75,7 @@ export const courses = [
     tagline: 'Study · Practise · Read with confidence',
     cover: '/covers/course-tarot.jpg',
     label: 'Tarot',
-    description: 'A complete guide to study, practise and become a confident reader: the 78 cards of the Rider-Waite tarot, joined with the Vedic wisdom of the nine planets and Sharan Ji Baba’s NumberSaySo method. Three books: the Course Syllabus, the Student Workbook and, free, the Question Techniques booklet on asking the cards the right question.',
-    includes: [item('Tarot Course Syllabus', 'The 78 cards, symbols, planets and reading methods'), item('Tarot Student Workbook', 'Practice pages, spreads and reading records'), item('Tarot Question Techniques', 'Free booklet: the reader’s art of asking the cards')],
+    description: 'A complete guide to study, practise and become a confident reader: the 78 cards of the Rider-Waite tarot, joined with the Vedic wisdom of the nine planets and Sharan Ji Baba’s NumberSaySo method. Three books: the Course Syllabus, the Student Workbook and the Question Techniques booklet on asking the cards the right question.',
+    includes: [item('Tarot Course Syllabus', 'The 78 cards, symbols, planets and reading methods'), item('Tarot Student Workbook', 'Practice pages, spreads and reading records'), item('Tarot Question Techniques', 'Companion booklet: the reader’s art of asking the cards')],
   },
 ]
