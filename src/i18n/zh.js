@@ -614,4 +614,5 @@ export default {
   "Ask Mira": "问 Mira",
   "See the book set": "查看整套书",
   "The Maharishi Formula": "The Maharishi Formula",
+  "Christmas gift": "圣诞礼物",
 }
