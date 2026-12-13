@@ -618,6 +618,7 @@ export default {
   "Instant download by email after payment.": "お支払い後すぐにメールでダウンロードできます。",
   "Ask on WhatsApp": "WhatsApp で質問",
   "Christmas favourites": "クリスマスのおすすめ",
-  "Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with a free companion booklet and downloads by email the moment it is paid - for yourself, or as an easy, thoughtful gift.": "暮らしの知恵を、やさしい言葉で。もっと元気に、もっと賢くお金を使って貯めたい人、インドの時を超えた知恵を知りたい人、人生をもう少し笑って楽しみたい人のための6冊の実用ガイド：毎日の健康のためのアーユルヴェーダ、貯蓄とFX、ヴェーダの神々、ヴェーダの聖者、頭はあるけどボタンは苦手な人のための Claude、そして数字で見る愛。どれも無料の小冊子付きで、お支払いと同時にメールでダウンロードできます - 自分のために、または気の利いたギフトにも。",
+  "Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with its own companion booklet and arrives by email the moment your order is confirmed - for yourself, or as a thoughtful gift.": "暮らしの知恵を、やさしい言葉で。もっと元気に、もっと賢くお金を使って貯めたい人、インドの時を超えた知恵を知りたい人、人生をもう少し笑って楽しみたい人のための6冊の実用ガイド：毎日の健康のためのアーユルヴェーダ、貯蓄とFX、ヴェーダの神々、ヴェーダの聖者、頭はあるけどボタンは苦手な人のための Claude、そして数字で見る愛。どれも専用の小冊子付きで、ご注文の確認と同時にメールでお届けします - 自分のために、または心のこもったギフトにも。",
   "Visit the Shop": "ショップへ",
+  "Delivered by email as soon as your order is confirmed.": "ご注文の確認後すぐにメールでお届けします。",
 }

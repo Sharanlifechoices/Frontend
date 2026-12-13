@@ -43,7 +43,7 @@ export default function OldFartsShowcase() {
         <div className="of-top">
           <p className="of-gift">{t('Christmas favourites')}</p>
           <h1>{t('The Old Fart’s')} <span className="gradient-text">{t('Guides')}</span></h1>
-          <p className="of-lead">{t('Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with a free companion booklet and downloads by email the moment it is paid - for yourself, or as an easy, thoughtful gift.')}</p>
+          <p className="of-lead">{t('Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with its own companion booklet and arrives by email the moment your order is confirmed - for yourself, or as a thoughtful gift.')}</p>
         </div>
 
         <div className="of-stage">
@@ -56,7 +56,7 @@ export default function OldFartsShowcase() {
               {GUIDES.map((b) => <Guide key={b.id} book={b} />)}
             </div>
             <div className="of-help">
-              <span>{LANG !== 'en' ? t('These books are written in English.') : t('Instant download by email after payment.')}</span>
+              <span>{LANG !== 'en' ? t('These books are written in English.') : t('Delivered by email as soon as your order is confirmed.')}</span>
               <Link to="/shop" className="btn btn-primary of-shop"><span>{t('Visit the Shop')}</span></Link>
               <button type="button" className="btn btn-outline of-wa" onClick={() => window.dispatchEvent(new Event('open-contact'))}>
                 <FaWhatsapp aria-hidden="true" /> <span>{t('Ask on WhatsApp')}</span>

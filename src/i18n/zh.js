@@ -618,6 +618,7 @@ export default {
   "Instant download by email after payment.": "付款后立即通过电子邮件下载。",
   "Ask on WhatsApp": "WhatsApp 咨询",
   "Christmas favourites": "圣诞精选",
-  "Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with a free companion booklet and downloads by email the moment it is paid - for yourself, or as an easy, thoughtful gift.": "生活智慧，平实道来。六本实用指南，写给想让自己更健康、花钱存钱更聪明、读懂印度古老智慧，或只是想对生活多笑一笑的人：日常健康的阿育吠陀、储蓄与外汇、吠陀诸神、吠陀圣贤、给有头脑但不会按按钮的人的 Claude，以及数字里的爱。每本都附赠一本小册子，付款后立即通过电子邮件下载 - 自己读，或作为一份简单又贴心的礼物。",
+  "Real-life wisdom in plain words. Six practical guides for anyone who wants to feel better, spend and save smarter, understand the timeless wisdom of India, or simply laugh at life a little more: Ayurveda for everyday health, savings and forex, the Vedic gods, the Vedic sages, Claude for people with brains but not the buttons, and love by numbers. Every guide comes with its own companion booklet and arrives by email the moment your order is confirmed - for yourself, or as a thoughtful gift.": "生活智慧，平实道来。六本实用指南，写给想让自己更健康、花钱存钱更聪明、读懂印度古老智慧，或只是想对生活多笑一笑的人：日常健康的阿育吠陀、储蓄与外汇、吠陀诸神、吠陀圣贤、给有头脑但不会按按钮的人的 Claude，以及数字里的爱。每本都配有专属的配套小册子，订单确认后立即通过电子邮件送达 - 自己读，或作为一份贴心的礼物。",
   "Visit the Shop": "访问商店",
+  "Delivered by email as soon as your order is confirmed.": "订单确认后立即通过电子邮件送达。",
 }

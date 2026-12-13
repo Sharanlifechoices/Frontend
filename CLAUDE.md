@@ -58,6 +58,7 @@ Personal sign-in: website email + password, then a 6-digit code emailed to that 
 Static marketing pages, Cloudinary-hosted images and backgrounds are unchanged. The public Gallery and Retreats pages read `GET /gallery`. `server/send-whatsapp-thankyou.php` is a leftover WhatsApp thank-you script that is no longer called by the site (porting it into the backend is optional); the old birthday PHP script was replaced by the backend's daily job.
 
 ## Gotchas
+- Brand rule (Sharan, 2026-12-13): nothing from the shop is ever described or given as free. My LifeChoices is a luxury brand that makes offers and provides the service; never write "free", "free gift" or "free booklet" about products (companion booklets are "its own companion booklet", "included").
 - Backend contract changes must be made in both repos. The cart/orders/admin response shapes are consumed directly by `src/pages/Cart.jsx`, `src/pages/auth/Profile.jsx` and `src/pages/admin/*`.
 - `/checkout/verify` returns `confirmation_email` (`sent_to`, `search_for`, `from`) for orders with a book; `Cart.jsx` shows it so buyers can find the book mail if Gmail files it under Spam/Promotions. The book email subject must keep containing `search_for` (backend `BOOK_SUBJECT_SEARCH`).
 - Do not store tokens, the admin token or the admin secret anywhere except where described above.
