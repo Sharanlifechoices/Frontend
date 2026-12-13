@@ -71,6 +71,7 @@ export default {
   "Get In Touch": "お問い合わせ",
   "- We Re-Incarnate You on the Web": "- ウェブであなたを生まれ変わらせます",
   "2026 My LifeChoices by Sharan. All rights reserved. Your order will be processed in accordance with Singapore law.": "2026 My LifeChoices by Sharan。無断転載を禁じます。ご注文はシンガポールの法律に従って処理されます。",
+  "Our books, readings, videos and artwork may not be copied, scraped or used to train AI without written permission.": "当サイトの書籍・リーディング・動画・アート作品を、書面による許可なく複製、収集（スクレイピング）、またはAIの学習に使用することを禁じます。",
   "Cookie settings": "Cookie 設定",
   "Free NumberSaySo reading": "無料の NumberSaySo リーディング",
   "Free NumberSaySo Reading": "無料の NumberSaySo リーディング",
