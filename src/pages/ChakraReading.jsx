@@ -1,4 +1,5 @@
 import { TbEye, TbBrain, TbFeather, TbBolt } from 'react-icons/tb'
+import ChakraShowcase from '../components/ChakraShowcase'
 import './ServicePage.css'
 import { t } from '../i18n'
 
@@ -19,16 +20,12 @@ const clientLeaves = [
 export default function ChakraReading() {
   return (
     <>
-      <section className="page-hero" style={{ backgroundImage: 'linear-gradient(rgba(5,5,20,0.55), rgba(5,5,20,0.55)), url(https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609389/site/backgrounds/bg4.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="container hero-content">
-          <h1 className="fade-in">
-            {t('Chakra')} <span className="gradient-text">{t('Reading')}</span>
-          </h1>
-          <p className="fade-in fade-in-delay-1">
-            {t('Discover the blueprint to your emotional strength, inner balance, and personal power.')}
-          </p>
-        </div>
-      </section>
+      <ChakraShowcase heading={(
+        <>
+          <h1>{t('Chakra')} <span className="gradient-text">{t('Reading')}</span></h1>
+          <p>{t('Discover the blueprint to your emotional strength, inner balance, and personal power.')}</p>
+        </>
+      )} />
 
       {/* Intro */}
       <section style={{ padding: '100px 0', background: 'rgba(8,8,24,0.60)' }}>

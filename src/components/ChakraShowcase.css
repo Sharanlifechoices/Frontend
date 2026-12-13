@@ -1,0 +1,37 @@
+/* Chakra Reading first screen: Tantra and Tarot sets, chakra widget on the right (Sharan, 2026-12-13) */
+.cs-hero { padding: 100px 0 36px; min-height: 100vh; position: relative;
+  background: linear-gradient(rgba(5, 5, 20, 0.8), rgba(5, 5, 20, 0.9)),
+    url("https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609389/site/backgrounds/bg4.png") center / cover; }
+.cs-wrap { max-width: 1680px; }
+.cs-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cs-top h1 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
+.cs-top p { margin: 0; color: var(--text-secondary); }
+.cs-stage { --h: clamp(400px, calc(100vh - 290px), 660px); display: flex; align-items: stretch; gap: 24px; margin-top: 20px; }
+.cs-sets { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-width: 0; }
+.cs-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; border-radius: 16px; max-height: var(--h);
+  background: rgba(18, 15, 53, 0.65); border: 1px solid rgba(232, 196, 106, 0.25); overflow-y: auto; }
+.cs-card > * { flex-shrink: 0; }
+.cs-gift { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  background: linear-gradient(90deg, #c0392b, #e74c3c); color: #fff; box-shadow: 0 0 14px rgba(231, 76, 60, 0.5); }
+.cs-cover { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; max-height: calc(var(--h) * 0.42); }
+.cs-title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; }
+.cs-tagline { margin: 0; color: var(--accent-gold); font-size: 0.9rem; font-style: italic; }
+.cs-desc { margin: 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5; }
+.cs-note { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+.cs-buy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.cs-buy .btn { padding: 9px 18px; font-size: 0.88rem; }
+.cs-widget { flex: none; height: var(--h); aspect-ratio: 400 / 520; display: grid; place-items: center; }
+.cw-svg { width: 100%; height: 100%; overflow: visible; }
+.cw-flow { animation: cw-rise 2.4s linear infinite; }
+@keyframes cw-rise { to { stroke-dashoffset: 26; } }
+@media (prefers-reduced-motion: reduce) { .cw-flow { animation: none; } }
+
+@media (max-width: 1100px) {
+  .cs-stage { flex-direction: column-reverse; --h: auto; }
+  .cs-widget { width: min(100%, 420px); height: auto; margin: 0 auto; }
+  .cs-card { max-height: none; }
+}
+@media (max-width: 640px) {
+  .cs-hero { padding: 96px 0 30px; min-height: 0; }
+  .cs-sets { grid-template-columns: 1fr; }
+}
