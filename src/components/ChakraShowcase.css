@@ -1,4 +1,4 @@
-/* Chakra Reading first screen: Tantra and Tarot sets, chakra widget on the right (Sharan, 2026-12-13) */
+/* Chakra Reading first screen: chakra widget on the left, Tantra and Tarot sets (Sharan, 2026-12-13) */
 .cs-hero { padding: 100px 0 36px; min-height: 100vh; position: relative;
   background: linear-gradient(rgba(5, 5, 20, 0.8), rgba(5, 5, 20, 0.9)),
     url("https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609389/site/backgrounds/bg4.png") center / cover; }
@@ -27,7 +27,7 @@
 @media (prefers-reduced-motion: reduce) { .cw-flow { animation: none; } }
 
 @media (max-width: 1100px) {
-  .cs-stage { flex-direction: column-reverse; --h: auto; }
+  .cs-stage { flex-direction: column; --h: auto; }
   .cs-widget { width: min(100%, 420px); height: auto; margin: 0 auto; }
   .cs-card { max-height: none; }
 }

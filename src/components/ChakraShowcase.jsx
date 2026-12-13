@@ -8,7 +8,7 @@ import { LANG, t } from '../i18n'
 import './ChakraShowcase.css'
 
 // Chakra Reading page, first screen (Sharan, 2026-12-13), the Numerology formula: the title on top, then in
-// one screen the Tantra and Tarot book sets (Christmas gifts) and, on the right, the chakra widget.
+// one screen the chakra widget on the left (Sharan moved it there) and the Tantra and Tarot book sets (Christmas gifts).
 const SETS = ['tantra', 'tarot'].map((slug) => courses.find((c) => c.slug === slug)).filter(Boolean)
 
 function SetCard({ course }) {
@@ -36,10 +36,10 @@ export default function ChakraShowcase({ heading }) {
       <div className="container cs-wrap">
         <div className="cs-top">{heading}</div>
         <div className="cs-stage">
+          <div className="cs-widget"><ChakraWidget /></div>
           <div className="cs-sets">
             {SETS.map((c) => <SetCard key={c.slug} course={c} />)}
           </div>
-          <div className="cs-widget"><ChakraWidget /></div>
         </div>
       </div>
     </section>
