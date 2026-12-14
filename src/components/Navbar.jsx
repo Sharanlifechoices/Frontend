@@ -13,6 +13,7 @@ const mainL = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w
 const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/numerology', label: 'Numerology' },
+  { path: '/soulmate-sketch', label: 'Soulmate Sketch' },
   // { path: '/biogeometry', label: 'BioGeometry' }, // TODO: re-enable when BioGeometry is back
   { path: '/meditation-breathwork', label: 'Meditation & Yogic Breathwork' },
   { path: '/chakra-reading', label: 'Chakra Reading' },

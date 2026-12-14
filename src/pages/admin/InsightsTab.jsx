@@ -248,6 +248,7 @@ function Insights({ data, openTab }) {
           </Kpi>
         )}
         {k.wiztec_leads && <Kpi label="WizTec enquiries" value={n(k.wiztec_leads.value)}><Change {...k.wiztec_leads} /></Kpi>}
+        {k.soulmate_sketch_leads && <Kpi label="Soulmate Sketch" value={n(k.soulmate_sketch_leads.value)}><Change {...k.soulmate_sketch_leads} /></Kpi>}
         <Kpi label="Paid orders" value={n(k.paid_orders.value)}><Change {...k.paid_orders} /></Kpi>
         {(data.revenue.length ? data.revenue : [{ currency: 'SGD', minor: 0, previous_minor: 0 }]).map((r) => (
           <Kpi key={r.currency} label={`Sales (${r.currency})`} value={money(r.minor, r.currency).replace(`${r.currency} `, '')}>
