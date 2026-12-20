@@ -667,7 +667,7 @@ const COS={items:[],t0:performance.now(),raf:0};
 const RINGS={stars:{cx:200,cy:-80,rx:176,ry:12,turn:320,dir:1},houses:{cx:200,cy:-25,rx:150,ry:16,turn:280,dir:-1},
   naks:{cx:200,cy:21,rx:170,ry:8,turn:300,dir:1},
   signs:{cx:200,cy:66,rx:180,ry:20,turn:240,dir:1},planets:{cx:200,cy:160,rx:182,ry:26,turn:220,dir:-1},
-  compass:{cx:200,cy:285,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
+  compass:{cx:200,cy:293,rx:164,ry:24.6,turn:240,dir:1}}; /* N E S W on the compass dial around box C (turns with it) */
 const NAKS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const COS_STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* houses ride a square: 12 evenly spaced points along its sides, 3 per side, corners left empty */
@@ -708,7 +708,7 @@ function cosmosBuild(){
   const ring=(R,col,op)=>back.appendChild(el("ellipse",{cx:R.cx,cy:R.cy,rx:R.rx,ry:R.ry,fill:"none",stroke:col,"stroke-opacity":op,"stroke-width":".7"}));
   // no ring lines (Sharan, 2026-12-12): everything floats in the air
   // a 360-degree compass dial flat around box C, as wide as the star ring, turning clockwise like time (Sharan, 2026-12-12)
-  {const C={cx:200,cy:285,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
+  {const C={cx:200,cy:293,r:198,flat:0.15},outer=el("g",{transform:`translate(${C.cx} ${C.cy}) scale(1 ${C.flat})`}),dial=el("g",{});
     dial.append(el("circle",{r:C.r,fill:"rgba(124,92,255,.05)",stroke:"none"}),
       );
     for(let d=0;d<360;d+=5){const a=d*Math.PI/180,L=d%30===0?14:(d%10===0?9:5),x=Math.sin(a),y=-Math.cos(a);
@@ -771,7 +771,7 @@ function cosmosBuild(){
   // N E S W ride the dial as upright letters, and a fixed gold marker at the front shows the passing moment
   [["N",0]].forEach(([l,d])=>{const g=el("g",{}),c=el("circle",{r:"8",fill:"none",stroke:"none"}),
     t=el("text",{"text-anchor":"middle","font-size":"7.5","font-weight":"700",fill:"#ffd678",stroke:"#5a3e08","stroke-width":".3","font-family":"Marcellus,serif"});t.textContent=l;g.append(c,t);add(RINGS.compass,d,g,{c,t,r:8,k:1})});
-  front.appendChild(el("path",{id:"cosNow",d:"M200 316l-4.5 8h9z",fill:"#ffd678"}));
+  front.appendChild(el("path",{id:"cosNow",d:"M200 324l-4.5 8h9z",fill:"#ffd678"}));
   cosmosFrame(performance.now());
   if(!COS_STILL&&!COS.raf)COS.raf=requestAnimationFrame(cosmosLoop);
 }
