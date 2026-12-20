@@ -718,6 +718,20 @@ function cosmosBuild(){
     // red arrow tips on the 4 main rays (Sharan, 2026-12-12)
     for(let d=0;d<360;d+=90){const r0=C.r-24;dial.appendChild(el("path",{d:`M0 ${-(r0+22)}L-9 ${-r0+4}L0 ${-r0-2}L9 ${-r0+4}Z`,fill:"#ff3b2f",stroke:"#ffd678","stroke-width":".6","vector-effect":"non-scaling-stroke",transform:`rotate(${d})`}))}
     outer.appendChild(dial);back.appendChild(outer);COS.dial=dial}
+  // Hartmann-Curry grid (Sharan, 2026-12-19): a flat plane floating just above the compass of time, blue Hartmann
+  // lines on N-S / E-W and green Curry lines on the diagonals, locked to the compass so it turns with it, with a gentle wave
+  {const G={cx:200,cy:262,h:120,step:40,flat:0.2,amp:2.2},g=el("g",{"pointer-events":"none"}),lines=[],nodes=[];
+    const defs=el("defs",{}),f=el("filter",{id:"hcGlow",x:"-50%",y:"-50%",width:"200%",height:"200%"});
+    f.append(el("feGaussianBlur",{stdDeviation:"1.6",result:"b"}));const m=el("feMerge",{});m.append(el("feMergeNode",{in:"b"}),el("feMergeNode",{in:"SourceGraphic"}));f.append(m);defs.append(f);g.append(defs);
+    const seg=(x1,y1,x2,y2,col,op,w)=>{const pts=[];for(let i=0;i<=14;i++){const t=i/14;pts.push([x1+(x2-x1)*t,y1+(y2-y1)*t])}
+      const pl=el("polyline",{fill:"none",stroke:col,"stroke-opacity":op,"stroke-width":w,"stroke-linecap":"round",filter:"url(#hcGlow)"});g.append(pl);lines.push({pl,pts})};
+    const H=G.h;
+    for(let v=-H;v<=H+0.1;v+=G.step){seg(v,-H,v,H,"#3fa9ff",".85",".9");seg(-H,v,H,v,"#3fa9ff",".85",".9")}
+    // Curry diagonals, clipped to the square
+    for(let c=-2*H+G.step*2;c<2*H;c+=G.step*2){
+      const a=[Math.max(-H,c-H),Math.min(H,c+H)];if(a[1]-a[0]>4){seg(a[0],a[0]-c,a[1],a[1]-c,"#3dff8a",".7",".8");seg(a[0],c-a[0],a[1],c-a[1],"#3dff8a",".7",".8")}}
+    for(let x=-H;x<=H+0.1;x+=G.step)for(let y=-H;y<=H+0.1;y+=G.step){const c=el("circle",{r:"1.5",fill:"#c9f2ff",filter:"url(#hcGlow)"});g.append(c);nodes.push({c,x,y})}
+    back.appendChild(g);COS.grid={G,lines,nodes}}
   // the 12 houses on a flat gold dial like the compass of time (Sharan, 2026-12-12), turning with the house numbers
   {const R=RINGS.houses,r=R.rx+8,outer=el("g",{transform:`translate(${R.cx} ${R.cy}) scale(1 ${(R.ry/R.rx).toFixed(4)})`}),dial=el("g",{});
     // a thin gold square, the house numbers sitting along its sides between the corners (Sharan, 2026-12-12)
@@ -755,7 +769,11 @@ function cosmosFrame(now){
   const back=document.getElementById("cosBack"),front=document.getElementById("cosFront");if(!back||!front)return false;
   const sec=COS_STILL?0:(now-COS.t0)/1000;
   if(COS.hdial)COS.hdial.setAttribute("transform",`rotate(${((sec*(360/RINGS.houses.turn)*RINGS.houses.dir)%360).toFixed(2)})`);
-  if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*1.5)%360).toFixed(2)})`); // one clockwise turn every 4 minutes
+  if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*1.5)%360).toFixed(2)})`);
+  if(COS.grid){const {G,lines,nodes}=COS.grid,a=((sec*1.5)%360)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),
+      P=(x,y)=>{const X=x*ca-y*sa,Y=x*sa+y*ca,w=COS_STILL?0:G.amp*Math.sin(sec*1.1+X*0.035+Y*0.02);return [G.cx+X,G.cy+Y*G.flat+w]};
+    for(const L of lines)L.pl.setAttribute("points",L.pts.map(([x,y])=>P(x,y).map(v=>v.toFixed(1)).join(",")).join(" "));
+    for(const n of nodes){const [x,y]=P(n.x,n.y);n.c.setAttribute("cx",x.toFixed(1));n.c.setAttribute("cy",y.toFixed(1))}} // one clockwise turn every 4 minutes
   for(const it of COS.items){const R=it.R,p=it.loc?sqPt(R,it.loc,sec*(360/R.turn)*R.dir):ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
     if(it.shape==="cons"){const k=1.35+0.55*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.95).toFixed(3)})`)}
     else if(it.shape==="img"){const r=it.r*s,w=2*r*it.w;it.im.setAttribute("x",(p.x-w/2).toFixed(2));it.im.setAttribute("y",(p.y-r).toFixed(2));
