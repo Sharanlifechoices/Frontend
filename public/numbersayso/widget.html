@@ -718,11 +718,12 @@ function cosmosBuild(){
     // red arrow tips on the 4 main rays (Sharan, 2026-12-12)
     for(let d=0;d<360;d+=90){const r0=C.r-24;dial.appendChild(el("path",{d:`M0 ${-(r0+22)}L-9 ${-r0+4}L0 ${-r0-2}L9 ${-r0+4}Z`,fill:"#ff3b2f",stroke:"#ffd678","stroke-width":".6","vector-effect":"non-scaling-stroke",transform:`rotate(${d})`}))}
     outer.appendChild(dial);back.appendChild(outer);COS.dial=dial}
-  // Hartmann-Curry grid (Sharan, 2026-12-20): a still, square, horizontal plane with no outline, floating just above the
+  // Hartmann-Curry grid (Sharan, 2026-12-20, from the "Cosmic Hartmann-Curry Grid Map"): a still, square plane with no outline,
+  // tilted like the map (N top-left, E top-right, S bottom-right, W bottom-left), with a Z axis and gold N E S W, floating just above the
   // compass of time; blue Hartmann lines N-S / E-W and green Curry lines on the diagonals (Sharan's colours). An invisible
   // ball moves below it in a figure 8 (one lap North-South, the next East-West, looping out to the corners) with a soft
   // light, lifting a gentle wave of energy that travels across the plane. Still when the visitor prefers reduced motion.
-  {const G={cx:200,cy:262,h:120,step:30,flat:0.2,amp:7,sig:40,period:26},g=el("g",{"pointer-events":"none"}),lines=[],nodes=[];
+  {const G={cx:200,cy:274,h:144,step:24,flat:0.15,rot:-32,amp:6,sig:40,period:26},g=el("g",{"pointer-events":"none"}),lines=[],nodes=[];
     const defs=el("defs",{}),f=el("filter",{id:"hcGlow",x:"-50%",y:"-50%",width:"200%",height:"200%"});
     f.append(el("feGaussianBlur",{stdDeviation:"1.6",result:"b"}));const m=el("feMerge",{});m.append(el("feMergeNode",{in:"b"}),el("feMergeNode",{in:"SourceGraphic"}));f.append(m);
     const rg=el("radialGradient",{id:"hcLight"});rg.append(el("stop",{offset:"0","stop-color":"#eafcff","stop-opacity":".55"}),el("stop",{offset:"1","stop-color":"#7fe8ff","stop-opacity":"0"}));
@@ -733,11 +734,14 @@ function cosmosBuild(){
     const H=G.h,S=G.step;
     // Curry diagonals through every other Hartmann crossing, clipped to the square
     for(let c=-2*H+2*S;c<2*H-0.1;c+=2*S){const a=Math.max(-H,c-H),b=Math.min(H,c+H);
-      if(b-a>S*0.6){seg(a,a-c,b,b-c,"#3dff8a",".75",".8");seg(a,c-a,b,c-b,"#3dff8a",".75",".8")}}
+      if(b-a>S*0.6){seg(a,a-c,b,b-c,"#3dff8a",".9","1.1");seg(a,c-a,b,c-b,"#3dff8a",".9","1.1")}}
     // Hartmann lines, inner lines only so the square has no outline
-    for(let v=-H+S;v<H-0.1;v+=S){seg(v,-H,v,H,"#3fa9ff",".9",".9");seg(-H,v,H,v,"#3fa9ff",".9",".9")}
-    for(let x=-H+S;x<H-0.1;x+=S)for(let y=-H+S;y<H-0.1;y+=S){const c=el("circle",{r:"1.5",fill:"#c9f2ff",filter:"url(#hcGlow)"});g.append(c);nodes.push({c,x,y})}
-    back.appendChild(g);COS.grid={G,lines,nodes,light}}
+    for(let v=-H+S;v<H-0.1;v+=S){seg(v,-H,v,H,"#3fa9ff",".95","1.2");seg(-H,v,H,v,"#3fa9ff",".95","1.2")}
+    for(let x=-H+S;x<H-0.1;x+=S)for(let y=-H+S;y<H-0.1;y+=S){const c=el("circle",{r:"2",fill:"#e6fbff",filter:"url(#hcGlow)"});g.append(c);nodes.push({c,x,y})}
+    const zc=G.cx,zl=el("line",{x1:zc,x2:zc,y1:G.cy+G.h*G.flat*1.25,y2:G.cy-G.h*G.flat*1.9,stroke:"#7cc4ff","stroke-opacity":".7","stroke-width":".9",filter:"url(#hcGlow)"});
+    const za=el("path",{d:`M${zc-3} ${G.cy-G.h*G.flat*1.9+5}L${zc} ${G.cy-G.h*G.flat*1.9}L${zc+3} ${G.cy-G.h*G.flat*1.9+5}`,fill:"none",stroke:"#7cc4ff","stroke-width":".9"});g.append(zl,za);
+    const lab=[];for(const [t,x,y] of [["N",0,-1],["E",1,0],["S",0,1],["W",-1,0]]){const e=el("text",{"font-size":"11","font-family":"Marcellus,serif",fill:"#f3c969","text-anchor":"middle","dominant-baseline":"middle"});e.textContent=t;g.append(e);lab.push({e,x:x*G.h*1.15,y:y*G.h*1.15})}
+    back.appendChild(g);COS.grid={G,lines,nodes,light,lab}}
   // the 12 houses on a flat gold dial like the compass of time (Sharan, 2026-12-12), turning with the house numbers
   {const R=RINGS.houses,r=R.rx+8,outer=el("g",{transform:`translate(${R.cx} ${R.cy}) scale(1 ${(R.ry/R.rx).toFixed(4)})`}),dial=el("g",{});
     // a thin gold square, the house numbers sitting along its sides between the corners (Sharan, 2026-12-12)
@@ -776,14 +780,15 @@ function cosmosFrame(now){
   const sec=COS_STILL?0:(now-COS.t0)/1000;
   if(COS.hdial)COS.hdial.setAttribute("transform",`rotate(${((sec*(360/RINGS.houses.turn)*RINGS.houses.dir)%360).toFixed(2)})`);
   if(COS.dial)COS.dial.setAttribute("transform",`rotate(${((sec*1.5)%360).toFixed(2)})`);
-  if(COS.grid){const {G,lines,nodes,light}=COS.grid,R=G.h*0.82,ph=sec/G.period*2*Math.PI,ew=Math.floor(ph/(2*Math.PI))%2,
+  if(COS.grid){const {G,lines,nodes,light,lab}=COS.grid,ra=G.rot*Math.PI/180,rc=Math.cos(ra),rs=Math.sin(ra),R=G.h*0.82,ph=sec/G.period*2*Math.PI,ew=Math.floor(ph/(2*Math.PI))%2,
       s1=Math.sin(ph),s2=Math.sin(2*ph)*0.9,bx=ew?R*s1:R*s2,by=ew?R*s2:-R*s1,K=2*G.sig*G.sig,
       Z=(x,y)=>{if(COS_STILL)return 0;const dx=x-bx,dy=y-by,d2=dx*dx+dy*dy,d=Math.sqrt(d2);return G.amp*Math.exp(-d2/K)+0.8*Math.sin(d*0.09-sec*2.2)*Math.exp(-d/70)},
-      P=(x,y)=>[G.cx+x,G.cy+y*G.flat-Z(x,y)];
+      P=(x,y)=>[G.cx+x*rc-y*rs,G.cy+(x*rs+y*rc)*G.flat-Z(x,y)];
     for(const L of lines)L.pl.setAttribute("points",L.pts.map(([x,y])=>P(x,y).map(v=>v.toFixed(1)).join(",")).join(" "));
     for(const n of nodes){const [x,y]=P(n.x,n.y),dx=n.x-bx,dy=n.y-by;n.c.setAttribute("cx",x.toFixed(1));n.c.setAttribute("cy",y.toFixed(1));
       n.c.setAttribute("r",COS_STILL?"1.5":(1.4+1.2*Math.exp(-(dx*dx+dy*dy)/K)).toFixed(2))}
-    light.setAttribute("cx",(G.cx+bx).toFixed(1));light.setAttribute("cy",(G.cy+by*G.flat+3).toFixed(1));light.setAttribute("opacity",COS_STILL?"0":"1")} // one clockwise turn every 4 minutes
+    const [lx,ly]=P(bx,by);light.setAttribute("cx",lx.toFixed(1));light.setAttribute("cy",(ly+3+Z(bx,by)).toFixed(1));
+    if(!COS.grid.labDone){for(const L of lab){const [x,y]=P(L.x,L.y);L.e.setAttribute("x",x.toFixed(1));L.e.setAttribute("y",(y+Z(L.x,L.y)).toFixed(1))}COS.grid.labDone=1}light.setAttribute("opacity",COS_STILL?"0":"1")} // one clockwise turn every 4 minutes
   for(const it of COS.items){const R=it.R,p=it.loc?sqPt(R,it.loc,sec*(360/R.turn)*R.dir):ringPt(R,it.deg+sec*(360/R.turn)*R.dir,it.k||1),s=0.75+0.35*(p.z+1)/2;
     if(it.shape==="cons"){const k=1.35+0.55*(p.z+1)/2;it.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${k.toFixed(3)} ${(k*0.95).toFixed(3)})`)}
     else if(it.shape==="img"){const r=it.r*s,w=2*r*it.w;it.im.setAttribute("x",(p.x-w/2).toFixed(2));it.im.setAttribute("y",(p.y-r).toFixed(2));
