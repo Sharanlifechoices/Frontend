@@ -1,27 +1,28 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noai, noimageai"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" }
       ]
     },
     {
       "source": "/numbersayso/books/(.*)",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noai, noimageai"
-        }
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai" }
+      ]
+    },
+    {
+      "source": "/secretadmin(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai" },
+        { "key": "Cache-Control", "value": "no-store" }
       ]
     }
   ]

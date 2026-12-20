@@ -12,6 +12,8 @@ There is no frontend test suite. Backend tests live in the backend repo.
 
 ## Architecture
 
+Whole-system map (front, back, junctions, guards, fallbacks, how a change goes live): `docs/ECOSYSTEM.md` (same file in the backend repo; keep both in step).
+
 "My LifeChoices" (Sharan) is a Vite + React 19 + `react-router-dom` v7 SPA on **Vercel**, talking to a separate **FastAPI backend on Render** (repo: `Sharanlifechoices/Backend`, local `../sharan backend`) backed by **Supabase** (Postgres + auth). Email goes through Resend (sender domain on Zoho). Payments are Razorpay, with the **server** creating orders and verifying signatures. There is no Firebase and no EmailJS any more.
 
 - API base URL: `VITE_API_URL` (see `.env.example`; defaults to `http://localhost:8000` in dev; set it on Vercel).
