@@ -723,7 +723,7 @@ function cosmosBuild(){
   // compass of time; blue Hartmann lines N-S / E-W and green Curry lines on the diagonals (Sharan's colours). An invisible
   // ball moves below it in a figure 8 (one lap North-South, the next East-West, looping out to the corners) with a soft
   // light, lifting a gentle wave of energy that travels across the plane. Still when the visitor prefers reduced motion.
-  {const G={cx:200,cy:274,h:144,step:24,flat:0.15,rot:-32,amp:6,sig:40,period:26},g=el("g",{"pointer-events":"none"}),lines=[],nodes=[];
+  {const G={cx:200,cy:268,h:144,step:36,flat:0.19,rot:-32,amp:6,sig:44,period:26},g=el("g",{"pointer-events":"none"}),lines=[],nodes=[];
     const defs=el("defs",{}),f=el("filter",{id:"hcGlow",x:"-50%",y:"-50%",width:"200%",height:"200%"});
     f.append(el("feGaussianBlur",{stdDeviation:"1.6",result:"b"}));const m=el("feMerge",{});m.append(el("feMergeNode",{in:"b"}),el("feMergeNode",{in:"SourceGraphic"}));f.append(m);
     const rg=el("radialGradient",{id:"hcLight"});rg.append(el("stop",{offset:"0","stop-color":"#eafcff","stop-opacity":".55"}),el("stop",{offset:"1","stop-color":"#7fe8ff","stop-opacity":"0"}));
