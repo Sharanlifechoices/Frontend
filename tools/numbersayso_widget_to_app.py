@@ -9,5 +9,5 @@ def block(t):
 wi,wj=block(w); si,sj=block(s)
 s=s[:si]+w[wi:wj]+s[sj:]
 VA='<svg id="matrix" viewBox="0 -44 400 512"'; VB='<svg id="matrix" viewBox="0 -108 400 472"'
-assert s.count(VA)==1; s=s.replace(VA,VB)
+s=s.replace(VA,VB); assert s.count(VB)==1
 open(p,'w',encoding='utf-8').write(s); print('ok',p)
