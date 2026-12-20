@@ -113,8 +113,9 @@ def build():
         (OUT / "books" / f.name).write_text(json.dumps(short, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # The free reading app (index.html) and, when the artifact has it, the Numerology page's widget grid
-    # (widget.html, Sharan 2026-12-12: the widget design is only for the Numerology page; the free reading
-    # app keeps its own grid). Both go through the same steps and languages.
+    # (widget.html). Both go through the same steps and languages. Sharan 2026-12-20: the free reading app shows
+    # the same widget sky as the Numerology page ("keep everything consistent"), so after both are built the
+    # widget's sky block is copied into each app file (tools/numbersayso_widget_to_app.py).
     def make(stem):
         h = (SRC / f"{stem}.html").read_text(encoding="utf-8")
         # Site link and "Buy my book" stay on the website.
@@ -233,6 +234,10 @@ function lcLead(action,slot){
     make("index")
     if (SRC / "widget.html").exists():
         make("widget")
+        import subprocess
+        for sfx in ("", ".zh", ".ja", ".es"):
+            subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("numbersayso_widget_to_app.py")),
+                            str(OUT / f"widget{sfx}.html"), str(OUT / f"index{sfx}.html")], check=True)
     print("built", OUT)
 
 
