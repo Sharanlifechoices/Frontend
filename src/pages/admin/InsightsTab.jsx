@@ -353,7 +353,7 @@ function Insights({ data, openTab }) {
         {ga.configured && !ga.error && (
           <Card title="Website visitors by channel" note="From Google Analytics (only visitors who allowed cookies, where we ask).">
             <Bars rows={(ga.channels || []).slice(0, 8).map((r) => ({ label: r.channel, value: r.sessions, cls: 'ins-c4' }))} valueLabel={(v) => `${n(v)} visits`} />
-            {ga.events && <p className="ins-muted">Clicks and actions: WhatsApp {n(ga.events.whatsapp_click)} · email {n(ga.events.email_click)} · sign-ups {n(ga.events.sign_up)} · enquiries and Contact Us {n(ga.events.generate_lead)} · added to cart {n(ga.events.add_to_cart)}</p>}
+            {ga.events && <p className="ins-muted">Clicks and actions: WhatsApp {n(ga.events.whatsapp_click)} · email {n(ga.events.email_click)} · sign-ups {n(ga.events.sign_up)} · enquiries and Contact Us {n(ga.events.generate_lead)} · added to cart {n(ga.events.add_to_cart)}{ga.events.karmic_calculate !== undefined && ` · karmic numbers calculated ${n(ga.events.karmic_calculate)}`}</p>}
           </Card>
         )}
 
