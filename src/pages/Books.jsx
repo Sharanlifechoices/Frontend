@@ -6,6 +6,7 @@ import BooksGrid from '../components/commerce/BooksGrid'
 import { useAuth } from '../context/auth-context'
 import { niceDate } from '../lib/dates'
 import { calcKarmic, karmicFromDob } from '../lib/karmic'
+import { track } from '../lib/analytics'
 import './ServicePage.css'
 import './auth/Auth.css'
 import { t } from '../i18n'
@@ -64,7 +65,9 @@ function KarmicCalculator({ first }) {
       return
     }
     setError('')
-    setKarmic(calcKarmic(date))
+    const number = calcKarmic(date)
+    setKarmic(number)
+    track('karmic_calculate', { karmic_number: number, from_page: first ? 'calculator' : 'books' }) // the number only, never the date
   }
 
   return (
