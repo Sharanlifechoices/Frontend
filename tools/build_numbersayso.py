@@ -3,8 +3,8 @@
 Usage:  python3 -I tools/build_numbersayso.py <folder with the artifact's index.html, books/, img/>
 
 What it changes, so the app can live on www.my-lifechoices.com:
-- Book chapters are kept in full (Sharan chose this on 2026-12-05, knowing the chapter text is then public).
-  To show only a preview instead, set PREVIEW_ONLY = True.
+- Book chapters show only a preview (about 70-90 words each), so the full books can't be copied from the site
+  (Sharan, 2026-12-23, security fixes; earlier, 2026-12-05, they were shown in full). PREVIEW_ONLY = False shows them in full.
 - "Buy my book" and the site link open the website's own pages instead of WhatsApp / a new tab.
 - The details form uses the same consent wording as the backend and adds the optional news tick box.
 - A small bridge tells the surrounding page (/free-reading) what happened, so the website can save the
@@ -26,7 +26,7 @@ from pathlib import Path
 
 SRC = Path(sys.argv[1])
 OUT = Path(__file__).resolve().parent.parent / "public" / "numbersayso"
-PREVIEW_ONLY = False
+PREVIEW_ONLY = True
 CALM = True
 STORY_WORDS, TEACH_WORDS = 70, 90
 
