@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { FaTrash, FaRegCalendarAlt } from 'react-icons/fa'
 import { useAuth } from '../context/auth-context'
 import { useCart } from '../context/cart-context'
-import { checkoutCart } from '../lib/checkout'
+import { checkoutCart, checkoutGuest } from '../lib/checkout'
 import { niceDate } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { trackBeginCheckout, trackPurchase } from '../lib/analytics'
 import AddToCartButton from '../components/commerce/AddToCartButton'
 import ScheduleModal from '../components/commerce/ScheduleModal'
+import { Field } from '../components/auth/AuthParts'
 import '../components/commerce/Commerce.css'
+import './auth/Auth.css'
 import './Cart.css'
 
 const REC_TITLES = {
@@ -66,8 +68,41 @@ function MailHint({ sentTo, searchFor = BOOK_MAIL_SEARCH, from = BOOK_MAIL_FROM 
   )
 }
 
+const EMAIL_RE = /^\S+@\S+\.\S+$/
+const PHONE_RE = /^\+?[0-9][0-9 ()-]{6,19}$/
+
+function guestErrors({ email, full_name: name, phone }, needsName) {
+  const errors = {}
+  if (!EMAIL_RE.test(email.trim())) errors.email = 'Enter a valid email address.'
+  if (needsName && name.trim().length < 2) errors.full_name = 'Please enter your name.'
+  if (needsName && phone.trim() && !PHONE_RE.test(phone.trim())) errors.phone = 'Enter a valid phone number (7-20 digits, may start with +).'
+  return errors
+}
+
+/** Paying without an account. Books need only an email; a session also needs a name. */
+function GuestDetails({ guest, onEdit, errors, needsName, hasDownload, disabled }) {
+  const bind = (key) => ({ value: guest[key], disabled, onChange: (e) => onEdit(key, e.target.value) })
+  return (
+    <div className="cart-guest">
+      <Field label="Your email" error={errors.email} hint={hasDownload ? 'Your download links and receipt go to this address.' : 'Your receipt goes to this address.'}>
+        {(id) => <input id={id} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="you@example.com" {...bind('email')} />}
+      </Field>
+      {needsName && (
+        <>
+          <Field label="Your name" error={errors.full_name} hint="So we know who the session is for.">
+            {(id) => <input id={id} type="text" autoComplete="name" maxLength={80} {...bind('full_name')} />}
+          </Field>
+          <Field label="WhatsApp or phone (optional)" error={errors.phone}>
+            {(id) => <input id={id} type="tel" autoComplete="tel" maxLength={20} {...bind('phone')} />}
+          </Field>
+        </>
+      )}
+    </div>
+  )
+}
+
 function Receipt({ result }) {
-  const { status, order } = result
+  const { status, order, guest } = result
   const mail = order?.confirmation_email
   const hasBook = order?.items.some((i) => i.pdf_url)
   return (
@@ -95,13 +130,15 @@ function Receipt({ result }) {
           ) : (
             <>
               <h1>Payment received</h1>
-              <p>We could not confirm it with our server just now, but your payment went through. We are finishing your order and you will get an email shortly. You can also check <Link to="/profile">your purchases</Link> in a few minutes.</p>
+              <p>We could not confirm it with our server just now, but your payment went through. We are finishing your order and you will get an email shortly. {guest ? <>It goes to <strong>{guest.email}</strong>. Please do not pay again.</> : <>You can also check <Link to="/profile">your purchases</Link> in a few minutes.</>}</p>
               <MailHint />
-
             </>
           )}
+          {guest && <p className="cm-muted">Want your purchases kept in one place? Create an account with this same email and they will be waiting there.</p>}
           <div className="cm-actions">
-            <Link to="/profile" className="btn-primary"><span>View my purchases</span></Link>
+            {guest
+              ? <Link to="/signup" state={{ from: '/profile', email: guest.email, name: guest.full_name }} className="btn-primary"><span>Create my account</span></Link>
+              : <Link to="/profile" className="btn-primary"><span>View my purchases</span></Link>}
             <Link to="/books" className="btn-outline"><span>Keep browsing</span></Link>
           </div>
         </div>
@@ -111,21 +148,28 @@ function Receipt({ result }) {
 }
 
 export default function Cart() {
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const { items, total_minor: total, currency, notice, dismissNotice, removeItem, updateSchedule, refresh, recommendations } = useCart()
+  const { user, ready } = useAuth()
+  const { items, total_minor: total, currency, notice, dismissNotice, removeItem, clearPurchased, updateSchedule, refresh, recommendations } = useCart()
   const [recs, setRecs] = useState([])
   const [editing, setEditing] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [rowError, setRowError] = useState('')
   const [result, setResult] = useState(null)
+  const [guest, setGuest] = useState({ email: '', full_name: '', phone: '' })
+  const [fieldErrors, setFieldErrors] = useState({})
+  const needsName = items.some((i) => i.requires_schedule)
 
   useEffect(() => {
     let alive = true
     recommendations().then((r) => alive && setRecs(r)).catch(() => {})
     return () => { alive = false }
   }, [recommendations])
+
+  const editGuest = (key, value) => {
+    setGuest((g) => ({ ...g, [key]: value }))
+    setFieldErrors((errors) => ({ ...errors, [key]: undefined }))
+  }
 
   const remove = async (id) => {
     setRowError('')
@@ -145,26 +189,31 @@ export default function Cart() {
     }
   }
 
-  const pay = async () => {
-    if (!user) {
-      navigate('/login', { state: { from: '/cart' } })
-      return
-    }
+  const pay = async (e) => {
+    e.preventDefault()
+    if (busy || !ready) return
+    // Only what is on screen is sent: a name typed for a session that was then removed stays here.
+    const buyer = user ? null : { email: guest.email.trim(), full_name: needsName ? guest.full_name.trim() : '', phone: needsName ? guest.phone.trim() : '' }
+    const found = buyer ? guestErrors(guest, needsName) : {}
+    setFieldErrors(found)
+    if (Object.keys(found).length) return
     setBusy(true)
     setError('')
     trackBeginCheckout(items, total, currency)
     try {
-      const outcome = await checkoutCart()
+      const outcome = await (buyer ? checkoutGuest(buyer, items) : checkoutCart())
       if (outcome.status === 'dismissed') {
         setError(outcome.error ? `Payment was not completed: ${outcome.error}` : 'Payment was not completed. Your cart is unchanged.')
       } else {
         trackPurchase({ order: outcome.order, items, totalMinor: total, currency })
-        setResult(outcome)
+        setResult({ ...outcome, guest: buyer })
+        if (buyer) clearPurchased(items.map((i) => i.id))
         refresh().catch(() => {})
       }
-    } catch (e) {
-      setError(e.paymentId ? `We could not verify your payment (reference ${e.paymentId}). If you were charged, please contact us with this reference.` : e.message)
-      if (e.status === 400 || e.status === 409) refresh().catch(() => {})
+    } catch (err) {
+      if (err.status === 422 && err.fieldErrors) setFieldErrors(err.fieldErrors)
+      setError(err.paymentId ? `We could not verify your payment (reference ${err.paymentId}). If you were charged, please contact us with this reference.` : err.message)
+      if (err.status === 400 || err.status === 409) refresh().catch(() => {})
     } finally {
       setBusy(false)
     }
@@ -214,15 +263,21 @@ export default function Cart() {
             </ul>
             {rowError && <p className="cm-error" role="alert">{rowError}</p>}
 
-            <div className="cart-summary">
+            <form className="cart-summary" onSubmit={pay} noValidate>
               <p className="cart-total-line"><span>Total</span><strong>{formatMoney(total, currency)}</strong></p>
-              {!user && <p className="cm-muted">Sign in or create a free account to check out. Your cart will be waiting.</p>}
+              {ready && !user && (
+                <GuestDetails
+                  guest={guest} onEdit={editGuest} errors={fieldErrors} needsName={needsName} disabled={busy}
+                  hasDownload={items.some((i) => i.type === 'book' || i.type === 'course')}
+                />
+              )}
               {error && <p className="cm-error" role="alert">{error}</p>}
-              <button type="button" className="btn-primary cart-pay" onClick={pay} disabled={busy}>
-                <span>{busy ? 'Please wait…' : user ? `Pay ${formatMoney(total, currency)}` : 'Sign in to check out'}</span>
+              <button type="submit" className="btn-primary cart-pay" disabled={busy || !ready}>
+                <span>{busy ? 'Please wait…' : `Pay ${formatMoney(total, currency)}`}</span>
               </button>
               <p className="cm-muted cart-secure">Payments are processed securely by Razorpay.</p>
-            </div>
+              {ready && !user && <p className="cm-muted cart-secure">No account needed. Already have one? <Link to="/login" state={{ from: '/cart' }} className="cm-link">Sign in</Link></p>}
+            </form>
           </>
         )}
 
