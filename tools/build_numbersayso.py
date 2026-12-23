@@ -238,6 +238,10 @@ function lcLead(action,slot){
         for sfx in ("", ".zh", ".ja", ".es"):
             subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("numbersayso_widget_to_app.py")),
                             str(OUT / f"widget{sfx}.html"), str(OUT / f"index{sfx}.html")], check=True)
+    # Sharan 2026-12-23: the optional "Are you a twin?" question beside the birth time (tools/numbersayso_twin.py).
+    for lang, sfx in (("en", ""), ("zh", ".zh"), ("ja", ".ja"), ("es", ".es")):
+        subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("numbersayso_twin.py")),
+                        str(OUT / f"index{sfx}.html"), lang], check=True)
     print("built", OUT)
 
 

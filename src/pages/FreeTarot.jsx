@@ -45,6 +45,8 @@ export default function FreeTarot() {
           tarot: {
             number: intIn(d.number, 1, 9), birth_card: intIn(d.birth_card, 0, 21),
             question: String(d.question || '').slice(0, 200),
+            birth_time: /^([01]?\d|2[0-3]):[0-5]\d$/.test(d.birth_time || '') ? d.birth_time : '',
+            twin: typeof d.twin === 'boolean' ? d.twin : null,
           },
           attribution: getAttribution(),
         }, { auth: false }).catch(() => saved.current.delete(key))

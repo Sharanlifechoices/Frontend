@@ -248,10 +248,12 @@ details.more .sb{padding:4px 16px 16px;display:grid;gap:14px}
   <div class="field"><label for="dob">Date of birth</label><input type="text" id="dob" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" autocomplete="off"></div>
   <div class="field"><label for="btime">Birth time <span class="opt">if known</span></label><input type="text" id="btime" placeholder="hh:mm, 24-hour" inputmode="numeric" maxlength="5" autocomplete="off"></div>
   <div class="field"><label for="bplace">Birth place <span class="opt">if known</span></label><input type="text" id="bplace" list="placeList" placeholder="Start typing a city" autocomplete="off"><datalist id="placeList"></datalist></div>
+  <div class="field"><label for="twin">Are you a twin? <span class="opt">optional</span></label><select id="twin"><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></div>
   <div class="field q"><label for="question">Your question</label><input type="text" id="question" placeholder="e.g. What do I need to know about my new business?"></div>
   <div class="field"><label for="focus">Area of life</label>
     <select id="focus"><option value="g">General</option><option value="l">Love</option><option value="w">Work &amp; purpose</option><option value="f">Money</option><option value="b">Body &amp; wellbeing</option><option value="sp">Spirit</option><option value="s">Self &amp; growth</option></select></div>
   <label class="check"><input type="checkbox" id="reversals"> Allow reversed cards</label>
+  <p class="note" id="twinNote" hidden style="grid-column:1/-1;margin:0">Twins share a birth date, but the time of birth sets each twin apart, and twins often show opposite sides of the same numbers. Add your birth time if you know it - Baba Ji looks at both charts and does his best for you.</p>
 </section>
 
 <section class="stars" id="stars" aria-label="Baba Ji's welcome and your stars">
@@ -1463,11 +1465,13 @@ function localStory(){
       const blob=await buildReport({name,dob,email}); const a=document.createElement('a'); const safe=name.replace(/[^\w\s-]/g,'').trim()||'reading';
       a.href=URL.createObjectURL(blob); a.download=`Tarot reading - ${safe} - ${new Date().toISOString().slice(0,10)}.pdf`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },4000);
       $('status').textContent=`Your reading has been saved, ${name}.`;
-      if($('dConsent').checked){ const v=vedicNow(); toParent({type:'lead',lead:{name,email,dob,marketing_consent:true,details:{action:'pdf',number:v?v.R:undefined,birth_card:v?v.bc.card:undefined,question:$('question').value.trim().slice(0,200)}}}); }
+      if($('dConsent').checked){ const v=vedicNow(); toParent({type:'lead',lead:{name,email,dob,marketing_consent:true,details:{action:'pdf',number:v?v.R:undefined,birth_card:v?v.bc.card:undefined,question:$('question').value.trim().slice(0,200),birth_time:(/^([01]?\d|2[0-3]):[0-5]\d$/.test($('btime').value.trim())?$('btime').value.trim():''),twin:$('twin').value?$('twin').value==='yes':undefined}}}); }
     }catch(e){ $('status').textContent=e?.code==='nolib'?"The PDF maker couldn't load. Check your internet connection and try again.":'Something went wrong. Please try again.'; }
     finally{ btn.disabled=state.open.size!==10; }
   },true);
 })();
+// Twins: show the gentle note when the reader says they are a twin.
+$('twin').addEventListener('change',()=>{ $('twinNote').hidden=$('twin').value!=='yes'; });
 // Tell the website page what happened (numbers only, never personal details) for its visitor counts.
 $('shuffleBtn').addEventListener('click',()=>{ const v=vedicNow(); if(v) toParent({type:'reading_start',number:v.R}); });
 

@@ -182,6 +182,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
         <div class="field geo hide"><label for="bLat">Latitud</label><input id="bLat" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bLon">Longitud</label><input id="bLon" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bOff">Diferencia con UTC (horas)</label><input id="bOff" inputmode="decimal"></div>
+        <div class="field"><label for="bTwin">¿Eres gemelo o gemela? (opcional)</label><select id="bTwin"><option value="">Elige</option><option value="0">No</option><option value="1">Sí</option></select></div>
+        <p class="note full hide" id="twinNote" style="margin:0">Los gemelos comparten fecha de nacimiento, pero la hora de nacimiento distingue a cada uno, y a menudo muestran lados opuestos de los mismos números. Añade tu hora de nacimiento si la sabes - Sharan Ji Baba mira las dos cartas y hace lo mejor que puede por ti.</p>
         <p class="note full" style="margin:0">¿No sabes tu hora de nacimiento? Déjala en blanco: leemos la carta a medianoche al final del día de tu nacimiento, y es lo bastante cercano. Elige la ciudad más cercana, u Otro para escribir la latitud, la longitud y la diferencia UTC.</p>
       </div>
       <div class="full row"><button class="primary" type="submit" id="goBtn">Revelar mi mapa</button><span class="note" id="formMsg">Ejemplo: 15 · 08 · 1990</span></div>
@@ -1316,7 +1318,7 @@ function lcLead(action,slot){
   if(!LEAD||!LEAD.ok)return;
   const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
-    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||"",twin:(document.getElementById("bTwin")||{}).value?document.getElementById("bTwin").value==="1":null}}});
 }
 </script>
 <script>
@@ -1333,5 +1335,6 @@ let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFram
 zWalk();
 ROUTE.unshift([/trabajo|carrera|profesi|estudi|educaci|negocio|invers|dinero|finanz/i,"career"],[/amor|pareja|matrimonio|casad|espos|novi|relaci|amig|compatib/i,"love"],[/chakra|energ|madre|padre/i,"chakras"],[/estrella|hoy|suerte|color|elemento|direcci/i,"element"],[/futuro|destino|[eé]xito|vejez/i,"destiny"],[/desaf|fortalez/i,"outcome"],[/personalidad|car[aá]cter|qui[eé]n soy/i,"archetype"],[/reserv|cita|consulta|precio|libro|contact/i,"book"]);
 </script>
+<script>{const t=document.getElementById("bTwin"),n=document.getElementById("twinNote");if(t&&n)t.onchange=()=>n.classList.toggle("hide",t.value!=="1");}</script>
 </body>
 </html>
