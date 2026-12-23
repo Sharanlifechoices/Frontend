@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { FaShoppingCart } from 'react-icons/fa'
 import { useCart } from '../../context/cart-context'
 import { trackAddToCart } from '../../lib/analytics'
-import AuthPrompt from './AuthPrompt'
 import ScheduleModal from './ScheduleModal'
 import './Commerce.css'
 import { t } from '../../i18n'
@@ -11,15 +10,13 @@ import { t } from '../../i18n'
 /**
  * Adds a catalog item to the cart.
  * - Sessions first ask for a preferred date and time.
- * - A guest is then asked to sign in or sign up; their cart is merged afterwards.
+ * - No account is needed: guests pay with just an email in the cart.
  * - `buyNow` goes straight to the cart (and checkout) after adding.
  */
 export default function AddToCartButton({ item, label, buyNow = false, variant = 'primary' }) {
   const { addItem } = useCart()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
   const [scheduling, setScheduling] = useState(false)
-  const [prompt, setPrompt] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [added, setAdded] = useState(false)
@@ -31,11 +28,10 @@ export default function AddToCartButton({ item, label, buyNow = false, variant =
     setBusy(true)
     setError('')
     try {
-      const { guest } = await addItem(item.id, schedule)
+      await addItem(item.id, schedule)
       trackAddToCart(item)
       setScheduling(false)
-      if (guest) setPrompt(true)
-      else if (buyNow) navigate('/cart')
+      if (buyNow) navigate('/cart')
       else {
         setAdded(true)
         timer.current = setTimeout(() => setAdded(false), 4000)
@@ -65,7 +61,6 @@ export default function AddToCartButton({ item, label, buyNow = false, variant =
           onConfirm={add} onClose={() => { setScheduling(false); setError('') }}
         />
       )}
-      {prompt && <AuthPrompt from={buyNow ? '/cart' : pathname} onClose={() => setPrompt(false)} />}
     </>
   )
 }

@@ -112,6 +112,15 @@ export function CartProvider({ children }) {
     })
   }, [userId])
 
+  /** After a guest has paid: drop only what was bought, so it is not paid for twice or merged into an account later. */
+  const clearPurchased = useCallback((ids) => {
+    setGuestLines((prev) => {
+      const next = prev.filter((l) => !ids.includes(lineKey(l)))
+      writeGuest(next)
+      return next
+    })
+  }, [])
+
   const updateSchedule = useCallback(async (id, { date, time }) => {
     if (userId) {
       setServerCart(await api.patch(`/cart/items/${id}`, { preferred_date: date, preferred_time: time }))
@@ -136,9 +145,9 @@ export function CartProvider({ children }) {
   const value = useMemo(
     () => ({
       items, count: items.length, total_minor, currency, catalog, notice, dismissNotice: () => setNotice(null),
-      hasGuestItems: !userId && guestLines.length > 0, addItem, removeItem, updateSchedule, refresh, recommendations,
+      hasGuestItems: !userId && guestLines.length > 0, addItem, removeItem, clearPurchased, updateSchedule, refresh, recommendations,
     }),
-    [items, total_minor, currency, catalog, notice, userId, guestLines.length, addItem, removeItem, updateSchedule, refresh, recommendations],
+    [items, total_minor, currency, catalog, notice, userId, guestLines.length, addItem, removeItem, clearPurchased, updateSchedule, refresh, recommendations],
   )
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
