@@ -4,7 +4,7 @@ import './Tarot.css'
 
 // The Tarot page (Sharan, 2026-12-20, from the claude.ai artifact "Tarot page - preview"): Free Vedic Tarot for a
 // limited period. Like the Numerology page, Sharan's logo is the way in: the logo here (and the navbar logo on
-// this page) opens /free-tarot, the "Tarot with Baba Ji" reading game (public/tarot-app/, tools/build_tarot.py).
+// this page) opens /free-tarot, the Free Vedic Tarot 12 Houses game (public/tarot-app/, tools/build_vedic_tarot.py).
 const logo = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609743/site/brand/logo.png'
 
 const steps = [
