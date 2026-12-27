@@ -146,9 +146,14 @@ def js_literal(text, quote):
     return quote + body + quote
 
 
-def swap_strings(text: str, words: dict, i: int, name: str) -> tuple[str, int]:
+def _load(name):
+    path = ROOT / "tools" / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def swap_strings(text: str, words: dict, name: str, skip=None) -> tuple[str, int]:
     """Replace whole JavaScript strings (positions from tools/numbersayso_strings.cjs, which reads <script> blocks
-    of an HTML file; a .js file is wrapped in one for it)."""
+    of an HTML file; a .js file is wrapped in one for it). skip: a (start, end) character range left alone."""
     is_js = name.endswith(".js")
     wrapped = f"<script>{text}</script>" if is_js else text
     off = len("<script>") if is_js else 0
@@ -157,21 +162,103 @@ def swap_strings(text: str, words: dict, i: int, name: str) -> tuple[str, int]:
     frags = json.loads(subprocess.run(["node", str(ROOT / "tools" / "numbersayso_strings.cjs"), str(tmp)],
                                       check=True, capture_output=True, text=True).stdout)
     tmp.unlink()
+    if skip:  # character offsets -> UTF-16 offsets
+        skip = tuple(len(wrapped[:x].encode("utf-16-le")) // 2 for x in skip)
     hb, done = wrapped.encode("utf-16-le"), 0
     for f in sorted(frags, key=lambda f: f["start"], reverse=True):
         tr = words.get(f["text"])
-        if tr is None:
+        if tr is None or (skip and skip[0] <= f["start"] < skip[1]):
             continue
-        new = js_literal(tr[i], f["quote"]) if f["kind"] == "s" else tr[i].replace("`", "'").replace("${", "$ {")
+        new = js_literal(tr, f["quote"]) if f["kind"] == "s" else tr.replace("`", "'").replace("${", "$ {")
         hb = hb[: 2 * f["start"]] + new.encode("utf-16-le") + hb[2 * f["end"]:]
         done += 1
     out = hb.decode("utf-16-le")
     return (out[off:-len("</script>")] if is_js else out), done
 
 
+NAME_RE = r"(\bCARDS\[[^\]]+\]|\.idx\]|\bcc|\bc|\bbc|\bbase)\.name\b"
+
+
+def translate_cards(html: str, vh: str, code: str) -> tuple[str, str]:
+    """The card data in this language: every display field (tools/tarot_reading_<code>.json, shared with the
+    Celtic Cross game). name, img, arc and id stay English because the code looks cards up by them; dn / dn_l are
+    the shown names and astro_en keeps the English astrology for cardNumber()."""
+    reading = _load(f"tarot_reading_{code}.json")
+    names = i18n.CARD_NAMES.get(code)
+    if not reading or not names:
+        return html, vh
+    m = re.search(r"^const CARDS = (\[.*\]);$", html, re.M)
+    if not m:
+        sys.exit("build_vedic_tarot: the CARDS line was not found")
+    missing = set()
+
+    def tr_val(v, key=None):
+        if key in ("name", "img", "arc", "id"):
+            return v
+        if isinstance(v, str):
+            if v in reading:
+                return reading[v]
+            if re.search(r"[A-Za-z]{3}", v):
+                missing.add(v)
+            return v
+        if isinstance(v, list):
+            return [tr_val(x) for x in v]
+        if isinstance(v, dict):
+            return {k: tr_val(x, k) for k, x in v.items()}
+        return v
+    out = []
+    for c in json.loads(m.group(1)):
+        t = tr_val(c)
+        t["astro_en"] = c["astro"]
+        t["dn_l"] = names(c["name"])
+        t["dn"] = t["dn_l"][:1].upper() + t["dn_l"][1:]
+        out.append(t)
+    html = html[: m.start(1)] + json.dumps(out, ensure_ascii=False) + html[m.end(1):]
+    print(f"build_vedic_tarot: {code}: card text, {len(missing)} strings still English")
+    html = apply(html, [
+        ("function cardName(c){ if(c.name.startsWith('The ')) return 'the '+c.name.slice(4); return (c.arc!=='Major' || c.name==='Wheel of Fortune') ? 'the '+c.name : c.name; }",
+         "function cardName(c){ return c.dn_l; }"),
+        ("const m=/\\b(Sun|Moon|Jupiter|Rahu|Uranus|Mercury|Venus|Ketu|Neptune|Saturn|Mars)\\b/.exec(c.astro);",
+         "const m=/\\b(Sun|Moon|Jupiter|Rahu|Uranus|Mercury|Venus|Ketu|Neptune|Saturn|Mars)\\b/.exec(c.astro_en);")],
+        f"index.{code}.html")
+    ce = re.search(r"^const CARDS = .*$", html, re.M).end()
+    html = html[:ce] + re.sub(NAME_RE, r"\1.dn", html[ce:])
+    vh = re.sub(NAME_RE, r"\1.dn", vh)
+    # the suit is read from the English name
+    vh = apply(vh, [("(/(Wands|Cups|Swords|Pentacles)/.exec(c.dn)", "(/(Wands|Cups|Swords|Pentacles)/.exec(c.name)")],
+               f"vh.{code}.js")
+    return html, vh
+
+
+def display_names(vh: str, html: str, code: str) -> tuple[str, str]:
+    """Show planet and sign names, and dates, in the page's language (the English names stay as keys)."""
+    eng = "const ENG=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];"
+    pn = json.dumps(i18n.PLANETS[code], ensure_ascii=False)
+    for old, new in [
+        (eng, "const ENG=" + json.dumps(i18n.SIGNS[code], ensure_ascii=False) + ";\n  const PN=n=>(" + pn + ")[n]||n;"),
+        (".map(p=>p.name); }", ".map(p=>PN(p.name)); }"),        # natalIn
+        ("===h); }", "===h).map(PN); }"),                          # nowIn
+        ("(${p.md}–${p.ad})", "(${PN(p.md)}–${PN(p.ad)})"),        # dasha names
+        ("(${c.g})</b>", "(${PN(c.g)})</b>"),                      # the card's planet
+        ("Your ${c.g}, the planet", "Your ${PN(c.g)}, the planet"),
+        ("ruled by ${g}, the same", "ruled by ${PN(g)}, the same"),
+    ]:
+        if vh.count(old) != 1:
+            sys.exit(f"build_vedic_tarot ({code}): expected exactly one of {old[:60]!r}, found {vh.count(old)}")
+        vh = vh.replace(old, new)
+    for en, tr in i18n.PLANETS[code].items():  # the numbers grid (NUMS) in index.html
+        old = f'planet:"{en}"'
+        if html.count(old) != 1:
+            sys.exit(f"build_vedic_tarot ({code}): expected exactly one of {old!r}")
+        html = html.replace(old, f'planet:"{tr}"')
+    loc = f"toLocaleDateString('{i18n.LOCALE[code]}',"
+    return vh.replace("toLocaleDateString(undefined,", loc), html.replace("toLocaleDateString(undefined,", loc)
+
+
 def build_lang(html: str, vh: str, code: str, L: dict) -> tuple[str, str]:
-    """The game in another language: screens, buttons, forms and messages (see tools/vedic_tarot_i18n.py)."""
+    """The game in another language (see tools/vedic_tarot_i18n.py)."""
     i = L["index"]
+    html, vh = translate_cards(html, vh, code)
     parts = re.split(r"(<script[\s\S]*?</script>)", html)
     for n in range(0, len(parts), 2):
         seg = parts[n]
@@ -181,13 +268,19 @@ def build_lang(html: str, vh: str, code: str, L: dict) -> tuple[str, str]:
                 seg = seg.replace(f'{attr}="{en}"', f'{attr}="{tr[i]}"')
         parts[n] = seg
     html = "".join(parts)
-    html, n1 = swap_strings(html, i18n.CODE, i, f"{code}.html")
-    vh, n2 = swap_strings(vh, i18n.CODE, i, f"{code}.vh.js")
-    for old, new in i18n.TEMPLATE_PATCHES.get(code, []):
+    vh, html = display_names(vh, html, code)  # before the swap: it looks for the English code
+    words = {en: tr[i] for en, tr in i18n.CODE.items()}
+    words.update(_load(f"vedic_tarot_glue_{code}.json"))  # the reading text in the scripts
+    cl = re.search(r"^const CARDS = .*$", html, re.M)
+    html, n1 = swap_strings(html, words, f"{code}.html", skip=cl.span() if cl else None)
+    vh, n2 = swap_strings(vh, words, f"{code}.vh.js")
+    for old, new in i18n.TEMPLATE_PATCHES.get(code, []) + L.get("patches", []):
         if vh.count(old) == 1:
             vh = vh.replace(old, new)
         elif html.count(old) == 1:
             html = html.replace(old, new)
+        elif new in vh or new in html:
+            pass  # already done by the glue
         else:
             sys.exit(f"build_vedic_tarot ({code}): expected exactly one of {old[:60]!r}")
     for old, new in [('<html lang="en">', f'<html lang="{L["html"]}">'),
