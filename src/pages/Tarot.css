@@ -1,0 +1,75 @@
+/* Tarot page (Sharan, 2026-12-20): royal blue velvet, gold and crimson, like the Tarot with Baba Ji reading room */
+.tarot-page { --tp-bg: #0E1F5C; --tp-bg2: #0B1846; --tp-band: #1A3392; --tp-soft: #C9D3F2; --tp-gold: #E6B93D; --tp-red: #E8463F; --tp-line: #3B54A8;
+  position: relative; z-index: 1; color: #fff; }
+.tarot-page h1, .tarot-page h2, .tarot-page h3 { margin: 0; line-height: 1.1; font-family: var(--font-heading); color: var(--tp-gold); }
+.tarot-page h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); text-shadow: 0 0 18px rgba(230, 185, 61, 0.4); }
+.tarot-page h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.tarot-page h3 { font-size: 1.15rem; }
+.tarot-page p { margin: 0; }
+.tp-band { padding: 64px 0; background: radial-gradient(circle at 20px 20px, rgba(230, 185, 61, 0.08) 0 3px, transparent 4px) 0 0 / 40px 40px,
+  linear-gradient(160deg, rgba(26, 51, 146, 0.92), rgba(14, 31, 92, 0.94) 60%); }
+.tp-band.tp-alt { background: rgba(11, 24, 70, 0.95); }
+#free.tp-band { padding-top: 120px; }
+.tp-in { max-width: 1240px; margin: 0 auto; padding: 0 max(3vw, 16px); display: flex; flex-direction: column; gap: 22px; }
+.tp-lead { font-size: 1.15rem; color: var(--tp-soft); max-width: 62ch; line-height: 1.6; }
+.tp-note { font-size: 0.88rem; color: var(--tp-soft); }
+.tp-eyebrow { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tp-soft); }
+.tp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 22px; border-radius: 999px;
+  border: 1px solid var(--tp-gold); background: transparent; color: var(--tp-gold); font: 600 0.95rem var(--font-body); text-decoration: none; cursor: pointer; }
+.tp-btn.tp-go { background: linear-gradient(180deg, #F2CF63, #C99A20); color: #0B1846; border-color: #F2CF63; box-shadow: 0 0 16px rgba(230, 185, 61, 0.4); }
+.tp-btn.tp-big { min-height: 56px; font-size: 1.05rem; padding: 12px 30px; }
+.tp-btn:focus-visible, .tp-logo-door:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.tp-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.tp-copy { display: flex; flex-direction: column; gap: 16px; }
+.tp-tag { align-self: flex-start; font: 600 0.8rem var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--tp-red); border-radius: 20px; padding: 5px 12px; }
+.tp-ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 1.05rem; }
+.tp-ticks li::before { content: "\2726  "; color: var(--tp-gold); }
+
+/* the logo doorway: Sharan's logo glowing in front of three cards */
+.tp-logo-door { position: relative; display: grid; place-items: center; height: clamp(320px, 36vw, 460px); text-decoration: none; border-radius: 24px; }
+.tp-fan { position: absolute; inset: 0; }
+.tp-fan img { position: absolute; width: 34%; aspect-ratio: 600 / 1000; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 2px var(--tp-gold), 0 20px 50px rgba(0, 0, 0, 0.6); }
+.tp-fan img:nth-child(1) { left: 8%; top: 10%; transform: rotate(-14deg); }
+.tp-fan img:nth-child(2) { left: 33%; top: 0; }
+.tp-fan img:nth-child(3) { left: 58%; top: 10%; transform: rotate(14deg); }
+.tp-logo-ring { position: relative; z-index: 2; width: clamp(130px, 14vw, 180px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin-top: 30%;
+  background: radial-gradient(circle, #13286E 55%, #0B1846); border: 2px solid var(--tp-gold); animation: tp-glow 2.4s ease-in-out infinite; transition: transform 0.2s; }
+.tp-logo-ring img { width: 78%; height: auto; }
+.tp-logo-door:hover .tp-logo-ring { transform: scale(1.06); }
+.tp-logo-cap { position: absolute; z-index: 2; bottom: 0; left: 0; right: 0; text-align: center; font: 600 0.95rem var(--font-body); color: var(--tp-gold); letter-spacing: 0.04em; }
+@keyframes tp-glow { 50% { box-shadow: 0 0 30px 8px rgba(230, 185, 61, 0.6); } }
+
+.tp-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tp-step { border-top: 3px solid var(--tp-gold); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.tp-step b { font: 600 1.05rem var(--font-heading); }
+.tp-step p { color: var(--tp-soft); line-height: 1.55; }
+
+.tp-books { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; }
+.tp-books > img { width: 100%; border-radius: 12px; box-shadow: 0 0 0 2px var(--tp-gold), 0 24px 60px rgba(0, 0, 0, 0.5); }
+.tp-books h2 { margin: 6px 0 8px; }
+.tp-bk { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--tp-line); }
+.tp-bk i { font: 700 1.6rem var(--font-heading); font-style: normal; color: var(--tp-gold); }
+.tp-bk p { grid-column: 2; color: var(--tp-soft); line-height: 1.55; }
+
+.tp-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tp-offer { background: rgba(8, 18, 54, 0.8); border: 1px solid var(--tp-gold); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: inset 0 0 0 4px var(--tp-bg2), inset 0 0 0 5px rgba(232, 70, 63, 0.5); }
+.tp-offer p { color: var(--tp-soft); flex: 1; line-height: 1.55; }
+.tp-offer .tp-btn { align-self: flex-start; }
+
+.tp-honest { border: 1px solid var(--tp-red); border-radius: 16px; padding: 20px 22px; background: rgba(232, 70, 63, 0.08); font-size: 1.05rem; line-height: 1.6; }
+.tp-honest b { font-family: var(--font-heading); color: var(--tp-gold); }
+.tp-faq { border-bottom: 1px solid var(--tp-line); padding: 12px 0; }
+.tp-faq summary { cursor: pointer; font: 600 1.05rem var(--font-heading); }
+.tp-faq p { margin-top: 8px; color: var(--tp-soft); line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .tp-hero, .tp-books { grid-template-columns: minmax(0, 1fr); }
+  .tp-offers { grid-template-columns: minmax(0, 1fr); }
+  .tp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #free.tp-band { padding-top: 100px; }
+}
+@media (max-width: 560px) { .tp-steps { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .tp-logo-ring { animation: none; } }
