@@ -1,24 +1,19 @@
 import { useCallback, useState } from 'react'
 import { admin } from '../../lib/adminApi'
-import { Badge, Status } from './shared'
+import FollowUp from './FollowUp'
+import { STEPS, STEP_TONE, toEnquiryStatus, toStep, whatsappLink } from './leads'
+import { Badge, NumberTag, Status } from './shared'
 import { useAdminLoad, when } from './utils'
 
 // Retreat enquiries (the CRM list). Website enquiries arrive by themselves; WhatsApp, email and phone
 // enquiries are logged here by hand with "Log an enquiry". Mira and Make.com will later add to the same list.
 const PAGE = 50
-const STATUSES = ['new', 'replied', 'booked', 'closed']
-const TONE = { new: 'warn', replied: 'muted', booked: 'ok', closed: 'bad' }
 const ROOM = { twin: 'Twin share', private: 'Private room', unsure: 'Not sure yet' }
 const SOURCE = { website: 'Website', whatsapp: 'WhatsApp', email: 'Email', phone: 'Phone', mira: 'Mira', make: 'Make.com', other: 'Other' }
 const MANUAL_SOURCES = ['whatsapp', 'email', 'phone', 'other']
 const EMPTY = { name: '', email: '', phone: '', country: '', preferred_dates: '', guests: '', room: '', message: '', source: 'whatsapp', admin_notes: '', send_acknowledgement: false }
 
-function whatsappLink(e) {
-  const digits = (e.phone || '').replace(/\D/g, '')
-  if (!digits) return null
-  const text = `Namaste ${(e.name || '').split(' ')[0]}, this is Sharan's team, thank you for your enquiry about the Rishikesh retreat.`
-  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
-}
+const greeting = (e) => `Namaste ${(e.name || '').split(' ')[0]}, this is Sharan's team, thank you for your enquiry about the Rishikesh retreat.`
 
 function mailLink(e) {
   if (!e.email) return null
@@ -80,23 +75,7 @@ function LogEnquiry({ onSaved, onCancel }) {
 }
 
 function EnquiryCard({ e, onChanged, onError }) {
-  const [notes, setNotes] = useState(e.admin_notes || '')
-  const [saving, setSaving] = useState(false)
-  const dirty = notes !== (e.admin_notes || '')
-
-  const patch = async (body) => {
-    onError('')
-    setSaving(true)
-    try {
-      await admin.patch(`/admin/retreat-enquiries/${e.id}`, body)
-      onChanged()
-    } catch (err) {
-      onError(err.message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
+  const step = toStep(e.status)
   const details = [
     e.preferred_dates && `When: ${e.preferred_dates}`,
     e.guests && `${e.guests} ${e.guests === 1 ? 'person' : 'people'}`,
@@ -107,8 +86,8 @@ function EnquiryCard({ e, onChanged, onError }) {
   return (
     <article className="ad-card">
       <div className="ad-card-top">
-        <strong>{e.name}</strong>
-        <Badge tone={TONE[e.status]}>{e.status}</Badge>
+        <strong><NumberTag number={e.number} /> {e.name}</strong>
+        <Badge tone={STEP_TONE[step]}>{step}</Badge>
       </div>
       <p className="ad-muted">{e.email}{e.email && e.phone ? ' · ' : ''}{e.phone}</p>
       {details.length > 0 && <p>{details.join(' · ')}</p>}
@@ -118,17 +97,11 @@ function EnquiryCard({ e, onChanged, onError }) {
         {e.marketing_consent ? ' · wants news' : ''}
         {e.source === 'website' && !e.acknowledged_at ? ' · thank-you email not confirmed' : ''}
       </p>
-      {e.status_changed_by && e.status !== 'new' && <p className="ad-muted">Marked {e.status} by {e.status_changed_by} {when(e.status_changed_at)}</p>}
-      <textarea className="ad-input" rows={2} placeholder="Private notes" value={notes} onChange={(ev) => setNotes(ev.target.value)} maxLength={5000} />
-      <div className="ad-card-actions">
-        {dirty && <button className="ad-btn ad-btn--primary" disabled={saving} onClick={() => patch({ admin_notes: notes })}>Save notes</button>}
-        {STATUSES.filter((s) => s !== e.status).map((s) => (
-          <button key={s} className="ad-btn" disabled={saving} onClick={() => patch({ status: s })}>Mark {s}</button>
-        ))}
-      </div>
+      {e.status_changed_by && e.status !== 'new' && <p className="ad-muted">Marked {step} by {e.status_changed_by} {when(e.status_changed_at)}</p>}
+      <FollowUp kind="enquiry" id={e.id} step={step} notes={e.admin_notes || ''} onChanged={onChanged} onError={onError} />
       <div className="ad-card-actions">
         {mailLink(e) && <a className="ad-btn" href={mailLink(e)}>Email</a>}
-        {whatsappLink(e) && <a className="ad-btn" href={whatsappLink(e)} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+        {whatsappLink(e.phone, greeting(e)) && <a className="ad-btn" href={whatsappLink(e.phone, greeting(e))} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
       </div>
     </article>
   )
@@ -143,7 +116,7 @@ export default function EnquiriesTab() {
   const [error, setError] = useState('')
 
   const loader = useCallback(
-    () => admin.get(`/admin/retreat-enquiries?limit=${PAGE * pages}${status ? `&status=${status}` : ''}${search ? `&q=${encodeURIComponent(search)}` : ''}`),
+    () => admin.get(`/admin/retreat-enquiries?limit=${PAGE * pages}${status ? `&status=${toEnquiryStatus(status)}` : ''}${search ? `&q=${encodeURIComponent(search)}` : ''}`),
     [status, search, pages],
   )
   const { data, loading, error: loadError, reload } = useAdminLoad(loader)
@@ -152,10 +125,10 @@ export default function EnquiriesTab() {
   return (
     <div className="ad-section">
       <div className="ad-toolbar">
-        {[...STATUSES, ''].map((s) => (
+        {[...STEPS, ''].map((s) => (
           <button key={s || 'all'} className={`ad-btn ${status === s ? 'ad-btn--primary' : ''}`} onClick={() => { setStatus(s); setPages(1) }}>
             {s ? `${s[0].toUpperCase()}${s.slice(1)}` : 'All'}
-            {counts && s ? ` (${counts[s]})` : ''}
+            {counts && s ? ` (${counts[toEnquiryStatus(s)]})` : ''}
           </button>
         ))}
         <form className="ad-toolbar ad-grow" onSubmit={(ev) => { ev.preventDefault(); setSearch(q.trim()); setPages(1) }}>

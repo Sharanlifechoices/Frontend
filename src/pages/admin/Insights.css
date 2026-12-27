@@ -87,3 +87,11 @@
   .ins-health li { grid-template-columns: 18px 1fr auto; }
   .ins-h-detail { grid-column: 2 / -1; }
 }
+
+/* Leads by number: two bars per number (people, buyers). */
+.ins-pairs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.ins-pair { display: grid; gap: 4px; justify-items: center; font-size: 0.78rem; color: #b0adc8; }
+.ins-pair-bars { display: flex; align-items: flex-end; gap: 3px; height: 110px; }
+.ins-pair-bars > span { display: grid; align-content: end; justify-items: center; height: 100%; }
+.ins-pair-bars i { display: block; width: clamp(8px, 2vw, 16px); border-radius: 3px 3px 0 0; }
+.ins-pair strong { color: #f0cc73; }
