@@ -90,6 +90,11 @@ def main(src: pathlib.Path) -> None:
     print(f"build_tarot: wrote {OUT.relative_to(ROOT)} ({len(cards)} cards, EN + {', '.join(tarot_i18n.LANGS)})")
 
 
+def _load(name):
+    path = ROOT / "tools" / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def js_literal(text, quote):
     body = text.replace("\\", "\\\\").replace("\n", "\\n").replace(quote, "\\" + quote)
     return quote + body + quote
@@ -98,6 +103,54 @@ def js_literal(text, quote):
 def build_lang(html: str, code: str, L: dict) -> str:
     """The game in another language (Sharan, 2026-12-27): see tools/tarot_i18n.py for what is translated."""
     i = L["index"]
+    reading = _load(f"tarot_reading_{code}.json")  # card meanings: English -> this language
+    glue = _load(f"tarot_glue_{code}.json")        # the rest of the reading text in the scripts
+    names = tarot_i18n.CARD_NAMES.get(code)
+    # 0. The card data: every display field in this language. name, img, arc and id stay English (the code looks
+    #    cards up by them); dn / dn_l are the shown names and astro_en keeps the English astrology for cardNumber().
+    m = re.search(r"^const CARDS = (\[.*\]);$", html, re.M)
+    if not m:
+        sys.exit("build_tarot: the CARDS line was not found")
+    cards, missing = json.loads(m.group(1)), set()
+
+    def tr_val(v, key=None):
+        if key in ("name", "img", "arc", "id"):
+            return v
+        if isinstance(v, str):
+            if v in reading:
+                return reading[v]
+            if reading and re.search(r"[A-Za-z]{3}", v):
+                missing.add(v)
+            return v
+        if isinstance(v, list):
+            return [tr_val(x) for x in v]
+        if isinstance(v, dict):
+            return {k: tr_val(x, k) for k, x in v.items()}
+        return v
+    out = []
+    for c in cards:
+        t = tr_val(c)
+        if names:
+            t["astro_en"] = c["astro"]
+            t["dn_l"] = names(c["name"])
+            t["dn"] = t["dn_l"][:1].upper() + t["dn_l"][1:]
+        out.append(t)
+    html = html[: m.start(1)] + json.dumps(out, ensure_ascii=False) + html[m.end(1):]
+    if reading:
+        print(f"build_tarot: {code}: card text {len(missing)} strings still English")
+    if names:
+        # shown card names in this language; lookups keep the English name
+        for old, new in [
+            ("function cardName(c){ if(c.name.startsWith('The ')) return 'the '+c.name.slice(4); return (c.arc!=='Major' || c.name==='Wheel of Fortune') ? 'the '+c.name : c.name; }",
+             "function cardName(c){ return c.dn_l; }"),
+            ("const m=/\\b(Sun|Moon|Jupiter|Rahu|Uranus|Mercury|Venus|Ketu|Neptune|Saturn|Mars)\\b/.exec(c.astro);",
+             "const m=/\\b(Sun|Moon|Jupiter|Rahu|Uranus|Mercury|Venus|Ketu|Neptune|Saturn|Mars)\\b/.exec(c.astro_en);")]:
+            if html.count(old) != 1:
+                sys.exit(f"build_tarot ({code}): expected exactly one of {old[:60]!r}, found {html.count(old)}")
+            html = html.replace(old, new)
+        cs, ce = re.search(r"^const CARDS = .*$", html, re.M).span()
+        rest = re.sub(r"(\bCARDS\[[^\]]+\]|\.idx\]|\bc|\bbc|\bbase)\.name\b", r"\1.dn", html[ce:])
+        html = html[:ce] + rest
     # 1. Text in the page's markup (outside the scripts).
     parts = re.split(r"(<script[\s\S]*?</script>)", html)
     for n in range(0, len(parts), 2):
@@ -109,24 +162,27 @@ def build_lang(html: str, code: str, L: dict) -> str:
         parts[n] = seg
     html = "".join(parts)
     # 2. Text inside the scripts, as whole JavaScript strings (positions from tools/numbersayso_strings.cjs).
-    words = {**tarot_i18n.CODE, **tarot_i18n.READING}
+    words = {en: tr[i] for en, tr in {**tarot_i18n.CODE, **tarot_i18n.READING}.items()}
+    words.update(glue)
     tmp = OUT / f"_{code}_tmp.html"
     tmp.write_text(html, encoding="utf-8")
     frags = json.loads(subprocess.run(["node", str(ROOT / "tools" / "numbersayso_strings.cjs"), str(tmp)],
                                       check=True, capture_output=True, text=True).stdout)
     tmp.unlink()
     hb, done = html.encode("utf-16-le"), 0
+    cs, ce = re.search(r"^const CARDS = .*$", html, re.M).span()
+    cs, ce = len(html[:cs].encode("utf-16-le")) // 2, len(html[:ce].encode("utf-16-le")) // 2
     for f in sorted(frags, key=lambda f: f["start"], reverse=True):
         tr = words.get(f["text"])
-        if tr is None:
+        if tr is None or cs <= f["start"] < ce:  # the card data is done above (its names are lookups)
             continue
-        new = js_literal(tr[i], f["quote"]) if f["kind"] == "s" else tr[i].replace("`", "'").replace("${", "$ {")
+        new = js_literal(tr, f["quote"]) if f["kind"] == "s" else tr.replace("`", "'").replace("${", "$ {")
         hb = hb[: 2 * f["start"]] + new.encode("utf-16-le") + hb[2 * f["end"]:]
         done += 1
     html = hb.decode("utf-16-le")
     # 3. Baba Ji speaks this language (public/baba/<lang>/, HeyGen Video Translate); his captions are already
     #    in the picture, so no English caption cues.
-    for old, new in [("vid.src=`/baba/${name}.mp4`", f"vid.src=`/baba/{code}/${{name}}.mp4`"),
+    for old, new in L.get("patches", []) + [("vid.src=`/baba/${name}.mp4`", f"vid.src=`/baba/{code}/${{name}}.mp4`"),
                      ("fetch(`/baba/${name}.json`)", "Promise.resolve({ok:false})"),
                      ('<html lang="en">', f'<html lang="{L['html']}">'),
                      ("<title>Tarot with Baba Ji - My LifeChoices</title>", f"<title>{L['title']}</title>")]:

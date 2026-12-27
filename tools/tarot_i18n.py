@@ -159,8 +159,38 @@ CODE = {
 # Reading sentences (card meanings, positions, the story) go here as they are translated, in the same shape.
 READING = {}
 
+# Shown card names (the code keeps looking cards up by their English name). Each function gives the name as it
+# reads inside a sentence, with its article ("el Nueve de Bastos"); the build capitalises it for titles.
+_ES_MAJOR = {"The Fool": "el Loco", "The Magician": "el Mago", "The High Priestess": "la Sacerdotisa",
+             "The Empress": "la Emperatriz", "The Emperor": "el Emperador", "The Hierophant": "el Hierofante",
+             "The Lovers": "los Enamorados", "The Chariot": "el Carro", "Strength": "la Fuerza",
+             "The Hermit": "el Ermitaño", "Wheel of Fortune": "la Rueda de la Fortuna", "Justice": "la Justicia",
+             "The Hanged Man": "el Colgado", "Death": "la Muerte", "Temperance": "la Templanza",
+             "The Devil": "el Diablo", "The Tower": "la Torre", "The Star": "la Estrella", "The Moon": "la Luna",
+             "The Sun": "el Sol", "Judgement": "el Juicio", "The World": "el Mundo"}
+_ES_RANK = {"Ace": "el As", "Two": "el Dos", "Three": "el Tres", "Four": "el Cuatro", "Five": "el Cinco",
+            "Six": "el Seis", "Seven": "el Siete", "Eight": "el Ocho", "Nine": "el Nueve", "Ten": "el Diez",
+            "Page": "la Sota", "Knight": "el Caballero", "Queen": "la Reina", "King": "el Rey"}
+_ES_SUIT = {"Wands": "Bastos", "Cups": "Copas", "Swords": "Espadas", "Pentacles": "Oros"}
+
+
+def _es_name(name):
+    if name in _ES_MAJOR:
+        return _ES_MAJOR[name]
+    rank, suit = name.split(" of ")
+    return f"{_ES_RANK[rank]} de {_ES_SUIT[suit]}"
+
+
+CARD_NAMES = {"es": _es_name}
+
+# The PDF keeps only plain letters (asc()); Spanish needs its accents, which jsPDF's own fonts can print.
+_ES_PATCHES = [
+    ("replace(/[^\\x20-\\x7E\\n]/g,'');", "replace(/[^\\x20-\\x7E\\xA0-\\xFF\\n]/g,'');"),
+    ("${name?name+', y':'Y'}us cartas", "${name?name+', t':'T'}us cartas"),
+]
+
 LANGS = {
     "zh": {"index": 0, "html": "zh-Hans", "title": "与 Baba Ji 读塔罗 - My LifeChoices"},
     "ja": {"index": 1, "html": "ja", "title": "Baba Ji とタロット - My LifeChoices"},
-    "es": {"index": 2, "html": "es", "title": "Tarot con Baba Ji - My LifeChoices"},
+    "es": {"index": 2, "html": "es", "title": "Tarot con Baba Ji - My LifeChoices", "patches": _ES_PATCHES},
 }
