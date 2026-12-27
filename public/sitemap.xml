@@ -1025,4 +1025,68 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/courses/tarot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/courses/tarot"/>
   </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/zh/tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/ja/tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/es/tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/free-tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/free-tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/zh/free-tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/free-tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/ja/free-tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/free-tarot"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/es/free-tarot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/free-tarot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/free-tarot"/>
+  </url>
 </urlset>
