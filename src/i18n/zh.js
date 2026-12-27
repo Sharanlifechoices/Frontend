@@ -73,6 +73,7 @@ export default {
   "Get In Touch": "联系我们",
   "- We Re-Incarnate You on the Web": "- 让您在网络上焕然新生",
   "2026 My LifeChoices by Sharan. All rights reserved. Your order will be processed in accordance with Singapore law.": "2026 My LifeChoices by Sharan。版权所有。您的订单将依照新加坡法律处理。",
+  "Our books, readings, videos and artwork may not be copied, scraped or used to train AI without written permission.": "本网站的书籍、解读、视频和艺术作品未经书面许可，不得复制、抓取或用于训练人工智能。",
   "Cookie settings": "Cookie 设置",
   "Free NumberSaySo reading": "免费 NumberSaySo 解读",
   "My LifeChoices - open your free NumberSaySo reading": "My LifeChoices - 打开您的免费 NumberSaySo 解读",
