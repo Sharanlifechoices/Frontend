@@ -16,8 +16,8 @@ const isoDob = (s) => {
 const APP_LANGS = ['zh', 'ja', 'es']
 const intIn = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : undefined)
 
-// Sharan's "Tarot with Baba Ji" reading game (Free Vedic Tarot, limited period) runs full screen in a frame from
-// public/tarot-app/, built by tools/build_tarot.py. It opens from the logo on the /tarot page. The game tells
+// Sharan's Free Vedic Tarot game (the 12 Houses, limited period) runs full screen in a frame from
+// public/tarot-app/, built by tools/build_vedic_tarot.py (Sharan, 2026-12-27: it replaces the Celtic Cross game). It opens from the logo on the /tarot page. The game tells
 // this page what happened:
 // - "lead": the person asked for their PDF and ticked the consent box. We save them as a Contact Us lead
 //   (form "tarot_app") so Sharan sees them in the admin panel.
