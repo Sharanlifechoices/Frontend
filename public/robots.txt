@@ -40,3 +40,5 @@ Disallow: /secretadmin
 Disallow: /cart
 Disallow: /profile
 Allow: /
+
+Sitemap: https://www.my-lifechoices.com/sitemap.xml
