@@ -4,7 +4,7 @@ import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
 import { track } from '../lib/analytics'
-import { t } from '../i18n'
+import { LANG, LANGUAGES, switchLanguage, t } from '../i18n'
 import './FreeReading.css'
 
 // "dd/mm/yyyy" from the game -> "yyyy-mm-dd" for the server (anything else is left out).
@@ -12,6 +12,8 @@ const isoDob = (s) => {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s || '').trim())
   return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined
 }
+// The game in Chinese, Japanese and Spanish (Sharan, 2026-12-27): public/tarot-app/index.<lang>.html.
+const APP_LANGS = ['zh', 'ja', 'es']
 const intIn = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : undefined)
 
 // Sharan's "Tarot with Baba Ji" reading game (Free Vedic Tarot, limited period) runs full screen in a frame from
@@ -61,12 +63,26 @@ export default function FreeTarot() {
     <div className="free-reading">
       <div className="free-reading-bar">
         <Link to="/tarot" className="free-reading-back"><HiArrowLeft aria-hidden="true" /> {t('Tarot')}</Link>
+        <div className="free-reading-langs" role="group" aria-label={t('Language')}>
+          {LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              lang={l.html}
+              aria-pressed={l.code === LANG}
+              className={l.code === LANG ? 'active' : ''}
+              onClick={() => switchLanguage(l.code, '/free-tarot')}
+            >
+              {l.short}
+            </button>
+          ))}
+        </div>
         <span className="free-reading-title">{t('Free Vedic Tarot')} · <span className="free-reading-limited">{t('Limited period only')}</span></span>
       </div>
       <iframe
         ref={frame}
         className="free-reading-frame"
-        src="/tarot-app/index.html"
+        src={APP_LANGS.includes(LANG) ? `/tarot-app/index.${LANG}.html` : '/tarot-app/index.html'}
         title={t('Tarot with Baba Ji - your free Vedic Tarot reading')}
         allow="autoplay; clipboard-write"
       />

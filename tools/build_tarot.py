@@ -15,9 +15,15 @@ What changes from the artifact (the game itself is unchanged):
 - The tick box in the PDF form shows the consent wording the backend stores (TAROT_CONSENT_TEXT, Backend
   app/modules/leads/router.py); keep the two the same.
 """
+import json
 import pathlib
+import re
 import shutil
+import subprocess
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import tarot_i18n  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "tarot-app"
@@ -79,7 +85,56 @@ def main(src: pathlib.Path) -> None:
         shutil.copy2(c, OUT / "cards" / c.name)
     shutil.copy2(src / "cover.jpg", OUT / "cover.jpg")
     (OUT / "index.html").write_text(html, encoding="utf-8")
-    print(f"build_tarot: wrote {OUT.relative_to(ROOT)} ({len(cards)} cards)")
+    for code, L in tarot_i18n.LANGS.items():
+        (OUT / f"index.{code}.html").write_text(build_lang(html, code, L), encoding="utf-8")
+    print(f"build_tarot: wrote {OUT.relative_to(ROOT)} ({len(cards)} cards, EN + {', '.join(tarot_i18n.LANGS)})")
+
+
+def js_literal(text, quote):
+    body = text.replace("\\", "\\\\").replace("\n", "\\n").replace(quote, "\\" + quote)
+    return quote + body + quote
+
+
+def build_lang(html: str, code: str, L: dict) -> str:
+    """The game in another language (Sharan, 2026-12-27): see tools/tarot_i18n.py for what is translated."""
+    i = L["index"]
+    # 1. Text in the page's markup (outside the scripts).
+    parts = re.split(r"(<script[\s\S]*?</script>)", html)
+    for n in range(0, len(parts), 2):
+        seg = parts[n]
+        for en, tr in tarot_i18n.PAGE.items():
+            seg = re.sub(r">(\s*)" + re.escape(en) + r"(\s*)<", lambda m: ">" + m.group(1) + tr[i] + m.group(2) + "<", seg)
+            for attr in ("placeholder", "aria-label", "title", "alt"):
+                seg = seg.replace(f'{attr}="{en}"', f'{attr}="{tr[i]}"')
+        parts[n] = seg
+    html = "".join(parts)
+    # 2. Text inside the scripts, as whole JavaScript strings (positions from tools/numbersayso_strings.cjs).
+    words = {**tarot_i18n.CODE, **tarot_i18n.READING}
+    tmp = OUT / f"_{code}_tmp.html"
+    tmp.write_text(html, encoding="utf-8")
+    frags = json.loads(subprocess.run(["node", str(ROOT / "tools" / "numbersayso_strings.cjs"), str(tmp)],
+                                      check=True, capture_output=True, text=True).stdout)
+    tmp.unlink()
+    hb, done = html.encode("utf-16-le"), 0
+    for f in sorted(frags, key=lambda f: f["start"], reverse=True):
+        tr = words.get(f["text"])
+        if tr is None:
+            continue
+        new = js_literal(tr[i], f["quote"]) if f["kind"] == "s" else tr[i].replace("`", "'").replace("${", "$ {")
+        hb = hb[: 2 * f["start"]] + new.encode("utf-16-le") + hb[2 * f["end"]:]
+        done += 1
+    html = hb.decode("utf-16-le")
+    # 3. Baba Ji speaks this language (public/baba/<lang>/, HeyGen Video Translate); his captions are already
+    #    in the picture, so no English caption cues.
+    for old, new in [("vid.src=`/baba/${name}.mp4`", f"vid.src=`/baba/{code}/${{name}}.mp4`"),
+                     ("fetch(`/baba/${name}.json`)", "Promise.resolve({ok:false})"),
+                     ('<html lang="en">', f'<html lang="{L['html']}">'),
+                     ("<title>Tarot with Baba Ji - My LifeChoices</title>", f"<title>{L['title']}</title>")]:
+        if html.count(old) != 1:
+            sys.exit(f"build_tarot ({code}): expected exactly one of {old[:60]!r}, found {html.count(old)}")
+        html = html.replace(old, new)
+    print(f"build_tarot: {code}: {done} script strings translated")
+    return html
 
 
 if __name__ == "__main__":
