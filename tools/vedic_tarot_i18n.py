@@ -246,3 +246,52 @@ SIGNS = {
            "山羊座", "水瓶座", "魚座"],
 }
 LOCALE = {"es": "es", "zh": "zh-CN", "ja": "ja"}
+
+# Chinese and Japanese: whole English templates whose word order changes, swapped before the word swap.
+_CJK_PRE = {
+    "zh": [
+        ("const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');", "const ord=n=>'第'+n;"),
+        ("refName: lagna?'Lagna (rising sign)':'Moon'", "refName: lagna?'上升点':'月亮'"),
+        ("`The card's sign${signs.length>1?'s':''} ", "`这张牌的星座："),
+        ("${g.majors.length} Major card${g.majors.length>1?'s':''} – ", "${g.majors.length} 张大阿卡纳 – "),
+        ("${name?name+', y':'Y'}our cards and your numbers", "${name?name+'，':''}our cards and your numbers"),
+    ],
+    "ja": [
+        ("const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');", "const ord=n=>'第'+n;"),
+        ("refName: lagna?'Lagna (rising sign)':'Moon'", "refName: lagna?'ラグナ':'月'"),
+        ("`The card's sign${signs.length>1?'s':''} ", "`このカードのサイン："),
+        ("${g.majors.length} Major card${g.majors.length>1?'s':''} – ", "${g.majors.length} 枚の大アルカナ – "),
+        ("${name?name+', y':'Y'}our cards and your numbers", "${name?name+'さん、':''}our cards and your numbers"),
+    ],
+}
+for _c, _p in _CJK_PRE.items():
+    LANGS[_c]["pre_patches"] = _p
+for _c in ("zh", "ja"):  # these two whole templates must go in before the word swap breaks them up
+    LANGS[_c]["pre_patches"] += [p for p in TEMPLATE_PATCHES[_c] if p[0].startswith("`")]
+
+# Chinese and Japanese PDF: jsPDF's own fonts have no Chinese or Japanese letters, so any line that holds them is
+# drawn on a canvas with the browser's fonts and placed as a picture; plain English lines stay real text.
+_CJK_PDF = r"""const { jsPDF } = window.jspdf; const doc = new jsPDF({unit:'pt',format:'a4'});
+  { const CJK=/[^\x00-\xFF]/, K=2.5, cv=document.createElement('canvas'), cx=cv.getContext('2d'), _t=doc.text.bind(doc), _s=doc.splitTextToSize.bind(doc);
+    const fam=()=>{ const f=doc.getFont(); return (/bold/.test(f.fontStyle)?'bold ':'')+(/italic/.test(f.fontStyle)?'italic ':'')+(doc.getFontSize()*K)+'px '+(f.fontName==='times'?'"Noto Serif CJK SC","Noto Serif SC","Songti SC","SimSun","Noto Serif JP","Yu Mincho",serif':'"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif'); };
+    doc.splitTextToSize=(t,w,o)=>{ const s=String(t); if(!CJK.test(s)) return _s(s,w,o); cx.font=fam(); const out=[];
+      for(const para of s.split('\n')){ let ln=''; for(const tok of para.match(/[\x21-\x7E\xA0-\xFF]+|\s+|[^\s]/g)||['']){
+        if(ln && cx.measureText(ln+tok).width/K>w){ out.push(ln.trimEnd()); ln=/^\s+$/.test(tok)?'':tok; } else ln+=tok; } out.push(ln.trimEnd()); }
+      return out; };
+    doc.text=(t,x,y,o={})=>{ const arr=Array.isArray(t)?t:[t]; if(!arr.some(s=>CJK.test(String(s)))) return _t(t,x,y,o);
+      const fs=doc.getFontSize(), lh=fs*doc.getLineHeightFactor(), col=doc.getTextColor();
+      arr.forEach((s,i)=>{ s=String(s); if(!s.trim()) return; cx.font=fam(); const wpx=Math.ceil(cx.measureText(s).width)+4, hpx=Math.ceil(fs*1.5*K);
+        cv.width=wpx; cv.height=hpx; cx.font=fam(); cx.fillStyle=col; cx.textBaseline='alphabetic'; cx.fillText(s,2,Math.round(fs*1.15*K));
+        const w=wpx/K, x0=o.align==='center'?x-w/2:o.align==='right'?x-w:x;
+        doc.addImage(cv.toDataURL('image/png'),'PNG',x0-2/K,y+i*lh-fs*1.15,w,hpx/K,undefined,'FAST'); });
+      return doc; }; }"""
+
+for _c in ("zh", "ja"):
+    LANGS[_c]["pre_patches"] += [
+        ("const { jsPDF } = window.jspdf; const doc = new jsPDF({unit:'pt',format:'a4'});", _CJK_PDF),
+        ("replace(/[^\\x20-\\x7E\\n]/g,'');", "replace(/[\\x00-\\x09\\x0B-\\x1F]/g,'');"),
+        ("name.replace(/[^\\w\\s-]/g,'')", "name.replace(/[^\\p{L}\\p{N}\\s-]/gu,'')"),
+    ]
+
+LANGS["zh"]["pre_patches"].append(("`Tarot reading${name?' for '+name:''}  -  ${date}`", "`塔罗解读${name?' - '+name:''}  -  ${date}`"))
+LANGS["ja"]["pre_patches"].append(("`Tarot reading${name?' for '+name:''}  -  ${date}`", "`タロットリーディング${name?' - '+name+'さん':''}  -  ${date}`"))

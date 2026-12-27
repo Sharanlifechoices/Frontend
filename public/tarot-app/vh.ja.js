@@ -1,4 +1,4 @@
-window.__VHDATA={"CV": [{"g": "Rahu", "s": [10]}, {"g": "Mercury", "s": [2, 5]}, {"g": "Moon", "s": [3]}, {"g": "Venus", "s": [1, 6]}, {"g": "Mars", "s": [0]}, {"g": "Venus", "s": [1]}, {"g": "Mercury", "s": [2]}, {"g": "Moon", "s": [3]}, {"g": "Sun", "s": [4]}, {"g": "Mercury", "s": [5]}, {"g": "Jupiter", "s": [8, 11]}, {"g": "Venus", "s": [6]}, {"g": "Ketu", "s": [11]}, {"g": "Mars", "s": [7]}, {"g": "Jupiter", "s": [8]}, {"g": "Saturn", "s": [9]}, {"g": "Mars", "s": [0, 7]}, {"g": "Saturn", "s": [10]}, {"g": "Jupiter", "s": [11]}, {"g": "Sun", "s": [4]}, {"g": "Ketu", "s": [7]}, {"g": "Saturn", "s": [9, 10]}, {"g": null, "s": [0, 4, 8], "el": "Wands"}, {"g": "Mars", "t": [0, 10]}, {"g": "Sun", "t": [10, 20]}, {"g": "Venus", "t": [20, 30]}, {"g": "Saturn", "t": [120, 130]}, {"g": "Jupiter", "t": [130, 140]}, {"g": "Mars", "t": [140, 150]}, {"g": "Mercury", "t": [240, 250]}, {"g": "Moon", "t": [250, 260]}, {"g": "Saturn", "t": [260, 270]}, {"g": null, "s": [0, 4, 8], "el": "Wands"}, {"g": "Jupiter", "t": [230, 260]}, {"g": "Mars", "t": [350, 380]}, {"g": "Sun", "t": [110, 140]}, {"g": null, "s": [3, 7, 11], "el": "Cups"}, {"g": "Venus", "t": [90, 100]}, {"g": "Mercury", "t": [100, 110]}, {"g": "Moon", "t": [110, 120]}, {"g": "Mars", "t": [210, 220]}, {"g": "Sun", "t": [220, 230]}, {"g": "Venus", "t": [230, 240]}, {"g": "Saturn", "t": [330, 340]}, {"g": "Jupiter", "t": [340, 350]}, {"g": "Mars", "t": [350, 360]}, {"g": null, "s": [3, 7, 11], "el": "Cups"}, {"g": "Jupiter", "t": [320, 350]}, {"g": "Moon", "t": [80, 110]}, {"g": "Mars", "t": [200, 230]}, {"g": null, "s": [6, 10, 2], "el": "Swords"}, {"g": "Moon", "t": [180, 190]}, {"g": "Saturn", "t": [190, 200]}, {"g": "Jupiter", "t": [200, 210]}, {"g": "Venus", "t": [300, 310]}, {"g": "Mercury", "t": [310, 320]}, {"g": "Moon", "t": [320, 330]}, {"g": "Jupiter", "t": [60, 70]}, {"g": "Mars", "t": [70, 80]}, {"g": "Sun", "t": [80, 90]}, {"g": null, "s": [6, 10, 2], "el": "Swords"}, {"g": "Mercury", "t": [50, 80]}, {"g": "Venus", "t": [170, 200]}, {"g": "Saturn", "t": [290, 320]}, {"g": null, "s": [9, 1, 5], "el": "Pentacles"}, {"g": "Jupiter", "t": [270, 280]}, {"g": "Mars", "t": [280, 290]}, {"g": "Sun", "t": [290, 300]}, {"g": "Mercury", "t": [30, 40]}, {"g": "Moon", "t": [40, 50]}, {"g": "Saturn", "t": [50, 60]}, {"g": "Sun", "t": [150, 160]}, {"g": "Venus", "t": [160, 170]}, {"g": "Mercury", "t": [170, 180]}, {"g": null, "s": [9, 1, 5], "el": "Pentacles"}, {"g": "Mercury", "t": [140, 170]}, {"g": "Saturn", "t": [260, 290]}, {"g": "Venus", "t": [20, 50]}], "G": {"Sun": ["Surya", "soul, father, ego, government, vitality, eyes", "Sunday", "red / orange", "ruby", "wheat, jaggery, copper", "Om Suryaya Namah (or Gayatri)", "Surya / Rama", "Aries", "Libra", "Leo", "wake before sunrise, offer water to the rising sun, respect father and bosses", 1], "Moon": ["Chandra", "mind, mother, emotions, sleep, water, public", "Monday", "white / silver", "pearl", "rice, milk, white cloth", "Om Chandraya Namah", "Shiva / Parvati", "Taurus", "Scorpio", "Cancer", "sleep on time, drink water, call or care for mother, sit by water", 2], "Mars": ["Mangala", "energy, courage, brothers, land, blood, surgery", "Tuesday", "red", "red coral", "red lentils (masoor), jaggery", "Om Angarakaya Namah (or Hanuman Chalisa)", "Hanuman / Murugan", "Capricorn", "Cancer", "Aries, Scorpio", "exercise daily, cool the temper, avoid rash driving and arguments", 9], "Mercury": ["Budha", "intellect, speech, trade, writing, skin, nerves", "Wednesday", "green", "emerald", "green moong, green grass for cows", "Om Budhaya Namah", "Ganesha / Vishnu", "Virgo", "Pisces", "Gemini, Virgo", "read, write, keep accounts honest, speak kindly, learn something new", 5], "Jupiter": ["Guru (Brihaspati)", "wisdom, teachers, children, wealth, dharma, liver", "Thursday", "yellow", "yellow sapphire", "turmeric, chana dal, bananas, books", "Om Brihaspataye Namah (or Om Gurave Namah)", "Vishnu / Dakshinamurti", "Cancer", "Capricorn", "Sagittarius, Pisces", "teach or mentor, respect gurus and elders, keep promises, study scripture", 3], "Venus": ["Shukra", "love, spouse, beauty, arts, comfort, vehicles", "Friday", "white / pastel", "diamond or white sapphire", "white sweets, rice, perfume, white flowers", "Om Shukraya Namah", "Lakshmi", "Pisces", "Virgo", "Taurus, Libra", "keep home clean and beautiful, enjoy music or art, respect your partner, don't overspend", 6], "Saturn": ["Shani", "karma, discipline, delay, workers, elders, bones", "Saturday", "black / dark blue", "blue sapphire (only after a careful chart check)", "black sesame, mustard oil, iron, blankets", "Om Sham Shanaishcharaya Namah", "Shani / Hanuman", "Libra", "Aries", "Capricorn, Aquarius", "be punctual, serve the elderly and workers, finish duties, no shortcuts", 8], "Rahu": ["Rahu", "desire, obsession, foreign, technology, illusion, sudden rise", "Saturday", "smoky / dark blue", "hessonite (gomed)", "blankets, coconut in flowing water", "Om Rahave Namah", "Durga", "Taurus (some say Gemini)", "Scorpio", "Aquarius (co-lord)", "digital detox, avoid shortcuts and intoxicants, check facts twice", 4], "Ketu": ["Ketu", "detachment, moksha, past karma, intuition, sudden loss", "Tuesday", "grey / multicolour", "cat's eye", "feed street dogs, multicolour blanket", "Om Ketave Namah", "Ganesha", "Scorpio (some say Sagittarius)", "Taurus", "Scorpio (co-lord)", "meditate, let go of what is finished, spiritual practice, no blind risks", 7]}};
+window.__VHDATA={"CV": [{"g": "Rahu", "s": [10]}, {"g": "Mercury", "s": [2, 5]}, {"g": "Moon", "s": [3]}, {"g": "Venus", "s": [1, 6]}, {"g": "Mars", "s": [0]}, {"g": "Venus", "s": [1]}, {"g": "Mercury", "s": [2]}, {"g": "Moon", "s": [3]}, {"g": "Sun", "s": [4]}, {"g": "Mercury", "s": [5]}, {"g": "Jupiter", "s": [8, 11]}, {"g": "Venus", "s": [6]}, {"g": "Ketu", "s": [11]}, {"g": "Mars", "s": [7]}, {"g": "Jupiter", "s": [8]}, {"g": "Saturn", "s": [9]}, {"g": "Mars", "s": [0, 7]}, {"g": "Saturn", "s": [10]}, {"g": "Jupiter", "s": [11]}, {"g": "Sun", "s": [4]}, {"g": "Ketu", "s": [7]}, {"g": "Saturn", "s": [9, 10]}, {"g": null, "s": [0, 4, 8], "el": "Wands"}, {"g": "Mars", "t": [0, 10]}, {"g": "Sun", "t": [10, 20]}, {"g": "Venus", "t": [20, 30]}, {"g": "Saturn", "t": [120, 130]}, {"g": "Jupiter", "t": [130, 140]}, {"g": "Mars", "t": [140, 150]}, {"g": "Mercury", "t": [240, 250]}, {"g": "Moon", "t": [250, 260]}, {"g": "Saturn", "t": [260, 270]}, {"g": null, "s": [0, 4, 8], "el": "Wands"}, {"g": "Jupiter", "t": [230, 260]}, {"g": "Mars", "t": [350, 380]}, {"g": "Sun", "t": [110, 140]}, {"g": null, "s": [3, 7, 11], "el": "Cups"}, {"g": "Venus", "t": [90, 100]}, {"g": "Mercury", "t": [100, 110]}, {"g": "Moon", "t": [110, 120]}, {"g": "Mars", "t": [210, 220]}, {"g": "Sun", "t": [220, 230]}, {"g": "Venus", "t": [230, 240]}, {"g": "Saturn", "t": [330, 340]}, {"g": "Jupiter", "t": [340, 350]}, {"g": "Mars", "t": [350, 360]}, {"g": null, "s": [3, 7, 11], "el": "Cups"}, {"g": "Jupiter", "t": [320, 350]}, {"g": "Moon", "t": [80, 110]}, {"g": "Mars", "t": [200, 230]}, {"g": null, "s": [6, 10, 2], "el": "Swords"}, {"g": "Moon", "t": [180, 190]}, {"g": "Saturn", "t": [190, 200]}, {"g": "Jupiter", "t": [200, 210]}, {"g": "Venus", "t": [300, 310]}, {"g": "Mercury", "t": [310, 320]}, {"g": "Moon", "t": [320, 330]}, {"g": "Jupiter", "t": [60, 70]}, {"g": "Mars", "t": [70, 80]}, {"g": "Sun", "t": [80, 90]}, {"g": null, "s": [6, 10, 2], "el": "Swords"}, {"g": "Mercury", "t": [50, 80]}, {"g": "Venus", "t": [170, 200]}, {"g": "Saturn", "t": [290, 320]}, {"g": null, "s": [9, 1, 5], "el": "Pentacles"}, {"g": "Jupiter", "t": [270, 280]}, {"g": "Mars", "t": [280, 290]}, {"g": "Sun", "t": [290, 300]}, {"g": "Mercury", "t": [30, 40]}, {"g": "Moon", "t": [40, 50]}, {"g": "Saturn", "t": [50, 60]}, {"g": "Sun", "t": [150, 160]}, {"g": "Venus", "t": [160, 170]}, {"g": "Mercury", "t": [170, 180]}, {"g": null, "s": [9, 1, 5], "el": "Pentacles"}, {"g": "Mercury", "t": [140, 170]}, {"g": "Saturn", "t": [260, 290]}, {"g": "Venus", "t": [20, 50]}], "G": {"Sun": ["Surya", "soul, father, ego, government, vitality, eyes", "日曜日", "red / orange", "ruby", "wheat, jaggery, copper", "オーム・スーリヤーヤ・ナマハ（またはガーヤトリー）", "Surya / Rama", "Aries", "Libra", "Leo", "日の出前に起き、昇る太陽に水を捧げ、父や上司を敬う", 1], "Moon": ["Chandra", "mind, mother, emotions, sleep, water, public", "月曜日", "white / silver", "pearl", "米、牛乳、白い布", "Om Chandraya Namah", "Shiva / Parvati", "Taurus", "Scorpio", "Cancer", "決まった時間に寝て、水を飲み、母に電話するか世話をし、水辺に座る", 2], "Mars": ["Mangala", "energy, courage, brothers, land, blood, surgery", "火曜日", "red", "赤珊瑚", "赤レンズ豆（マスール）、ジャガリー", "オーム・アンガーラカーヤ・ナマハ（またはハヌマーン・チャリーサー）", "Hanuman / Murugan", "Capricorn", "Cancer", "牡羊座、蠍座", "毎日運動し、短気を冷まし、荒い運転と口論を避ける", 9], "Mercury": ["Budha", "intellect, speech, trade, writing, skin, nerves", "水曜日", "green", "emerald", "緑豆（ムング）、牛のための青草", "Om Budhaya Namah", "Ganesha / Vishnu", "Virgo", "Pisces", "双子座、乙女座", "読み、書き、正直に帳簿をつけ、優しく話し、何か新しいことを学ぶ", 5], "Jupiter": ["Guru (Brihaspati)", "wisdom, teachers, children, wealth, dharma, liver", "木曜日", "yellow", "イエローサファイア", "ターメリック、チャナ豆、バナナ、本", "オーム・ブリハスパタイェー・ナマハ（またはオーム・グラヴェー・ナマハ）", "Vishnu / Dakshinamurti", "Cancer", "Capricorn", "射手座、魚座", "教えたり導いたりし、グルと年長者を敬い、約束を守り、聖典を学ぶ", 3], "Venus": ["Shukra", "love, spouse, beauty, arts, comfort, vehicles", "金曜日", "white / pastel", "ダイヤモンドまたはホワイトサファイア", "白いお菓子、米、香水、白い花", "Om Shukraya Namah", "Lakshmi", "Pisces", "Virgo", "牡牛座、天秤座", "家を清潔で美しく保ち、音楽や芸術を楽しみ、パートナーを敬い、使いすぎない", 6], "Saturn": ["Shani", "karma, discipline, delay, workers, elders, bones", "土曜日", "黒 / 濃い青", "ブルーサファイア（チャートを慎重に確かめてからのみ）", "黒ごま、マスタードオイル、鉄、毛布", "Om Sham Shanaishcharaya Namah", "Shani / Hanuman", "Libra", "Aries", "山羊座、水瓶座", "時間を守り、お年寄りや働く人に奉仕し、務めを果たし、近道をしない", 8], "Rahu": ["Rahu", "欲望、執着、外国、テクノロジー、幻想、突然の上昇", "土曜日", "スモーク / 濃い青", "hessonite (gomed)", "毛布、流れる水にココナッツを", "Om Rahave Namah", "Durga", "牡牛座（双子座とする説も）", "Scorpio", "水瓶座（共同支配）", "デジタルデトックス、近道と酔わせるものを避け、事実は二度確かめる", 4], "Ketu": ["Ketu", "執着しないこと、モクシャ、過去のカルマ、直感、突然の損失", "火曜日", "grey / multicolour", "cat's eye", "野良犬に餌を、色とりどりの毛布", "Om Ketave Namah", "Ganesha", "蠍座（射手座とする説も）", "Taurus", "蠍座（共同支配）", "瞑想し、終わったものを手放し、霊的な修行をし、むやみな危険を冒さない", 7]}};
 (function(){
   const css=`
 .houses{position:relative;display:grid;gap:10px;padding:34px 16px 40px;border-radius:18px;border:2px solid var(--gold);
@@ -94,22 +94,22 @@ const VH = (function(){
   const LORD=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
   const EXALT={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6,Rahu:1,Ketu:7};
   const OWN={Sun:[4],Moon:[3],Mars:[0,7],Mercury:[2,5],Jupiter:[8,11],Venus:[1,6],Saturn:[9,10],Rahu:[10],Ketu:[7]};
-  const SHORT={Sun:'self-confidence and recognition',Moon:'feelings and peace of mind',Mars:'energy and courage',Mercury:'thinking and speaking',Jupiter:'wisdom, luck and growth',Venus:'love, beauty and comfort',Saturn:'patience, duty and karma',Rahu:'ambition and desire',Ketu:'letting go and spirit'};
+  const SHORT={Sun:'自信と評価',Moon:'感情と心の平安',Mars:'エネルギーと勇気',Mercury:'考えることと話すこと',Jupiter:'知恵、幸運、成長',Venus:'愛、美、心地よさ',Saturn:'忍耐、務め、カルマ',Rahu:'野心と欲望',Ketu:'手放すことと魂'};
   const HOUSES=[
-    {n:1,sk:'Tanu',name:'Self',mean:'You, your body, health and how you come across.',lead:'In your house of self'},
-    {n:2,sk:'Dhana',name:'Wealth & family',mean:'Money you hold, family, food and the words you speak.',lead:'In your house of wealth and family'},
-    {n:3,sk:'Sahaja',name:'Courage & effort',mean:'Courage, skills, siblings, short trips and messages.',lead:'In your house of courage and effort'},
-    {n:4,sk:'Sukha',name:'Home & mother',mean:'Home, mother, property, vehicles and inner peace.',lead:'In your house of home and inner peace'},
-    {n:5,sk:'Putra',name:'Children & creativity',mean:'Children, creativity, romance, study and past good karma.',lead:'In your house of creativity and children'},
-    {n:6,sk:'Ripu',name:'Work & health',mean:'Daily work, health, debts, rivals and service.',lead:'In your house of daily work and health'},
-    {n:7,sk:'Kalatra',name:'Partners',mean:'Marriage, partners, contracts and the public.',lead:'In your house of partners'},
-    {n:8,sk:'Ayu',name:'Change & hidden things',mean:'Sudden change, shared money, secrets, inheritance and transformation.',lead:'In your house of transformation'},
-    {n:9,sk:'Dharma',name:'Luck & faith',mean:'Fortune, father, guru, faith and long journeys.',lead:'In your house of luck and faith'},
-    {n:10,sk:'Karma',name:'Career',mean:'Career, status, reputation and your actions in the world.',lead:'In your house of career'},
-    {n:11,sk:'Labha',name:'Gains & friends',mean:'Income, gains, friends, networks and wishes fulfilled.',lead:'In your house of gains and wishes'},
-    {n:12,sk:'Vyaya',name:'Letting go & spirit',mean:'Expenses, rest, foreign lands, spiritual life and release.',lead:'In your house of rest and spirit'}];
-  const ROWS=['Me – who I am and what I have','My base – home, joy and daily life','Others – partners and what we share','The world – career, friends and spirit'];
-  const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
+    {n:1,sk:'Tanu',name:'自分',mean:'あなた自身、体、健康、人からの見え方。',lead:'あなたの自分のハウスに'},
+    {n:2,sk:'Dhana',name:'富と家族',mean:'持っているお金、家族、食べ物、口にする言葉。',lead:'あなたの富と家族のハウスに'},
+    {n:3,sk:'Sahaja',name:'勇気と努力',mean:'勇気、技能、きょうだい、短い旅、知らせ。',lead:'あなたの勇気と努力のハウスに'},
+    {n:4,sk:'Sukha',name:'家庭と母',mean:'家庭、母、不動産、乗り物、心の平安。',lead:'あなたの家庭と心の平安のハウスに'},
+    {n:5,sk:'Putra',name:'子どもと創造性',mean:'子ども、創造性、恋愛、学び、過去の良いカルマ。',lead:'あなたの創造性と子どものハウスに'},
+    {n:6,sk:'Ripu',name:'仕事と健康',mean:'日々の仕事、健康、借金、ライバル、奉仕。',lead:'あなたの日々の仕事と健康のハウスに'},
+    {n:7,sk:'Kalatra',name:'パートナー',mean:'結婚、パートナー、契約、人々。',lead:'あなたのパートナーのハウスに'},
+    {n:8,sk:'Ayu',name:'変化と隠れたもの',mean:'突然の変化、共有のお金、秘密、相続、変容。',lead:'あなたの変容のハウスに'},
+    {n:9,sk:'Dharma',name:'幸運と信仰',mean:'幸運、父、グル、信仰、長い旅。',lead:'あなたの幸運と信仰のハウスに'},
+    {n:10,sk:'Karma',name:'仕事',mean:'仕事、地位、評判、世の中でのあなたの行い。',lead:'あなたの仕事のハウスに'},
+    {n:11,sk:'Labha',name:'利益と友人',mean:'収入、利益、友人、ネットワーク、かなう願い。',lead:'あなたの利益と願いのハウスに'},
+    {n:12,sk:'Vyaya',name:'手放すことと魂',mean:'出費、休息、外国、霊的な生活、解放。',lead:'あなたの休息と魂のハウスに'}];
+  const ROWS=['私 – 私は誰で、何を持っているか','私の土台 – 家庭、喜び、日々の暮らし','ほかの人 – パートナーと分かち合うもの','世界 – 仕事、友人、魂'];
+  const ord=n=>'第'+n;
   const st={key:'', sky:null, now:null, houses:[], hopen:new Set(), hclar:[], hsel:null};
 
   // ---------- skies ----------
@@ -132,7 +132,7 @@ const VH = (function(){
     const P={}; data.planets.forEach(p=>P[p.name]=p);
     const moonSign=P.Moon.sign, edge=(P.Moon.lon%30);
     let lagna=null; if(bi){ const jd=utc/86400000+2440587.5; const a=ascSid(jd,bi.lat,bi.lon); lagna={sign:Math.floor(a/30),deg:a}; }
-    st.key=key; st.sky={P, moonSign, ref: lagna?lagna.sign:moonSign, refName: lagna?'Lagna (rising sign)':'Moon', lagna, timed:!!bi, birth:utc, moonEdge: !bi && (edge<6.6||edge>23.4), moonLon:P.Moon.lon};
+    st.key=key; st.sky={P, moonSign, ref: lagna?lagna.sign:moonSign, refName: lagna?'ラグナ':'月', lagna, timed:!!bi, birth:utc, moonEdge: !bi && (edge<6.6||edge>23.4), moonLon:P.Moon.lon};
     return st.sky;
   }
   // ---------- Vimshottari dasha (timing) ----------
@@ -150,8 +150,8 @@ const VH = (function(){
   const houseFromMoon=(sign,sky)=>((sign-sky.moonSign+12)%12)+1;
   function ayan(){ const jd=Date.now()/86400000+2440587.5; return 23.857+(jd-2451545)/365.25*0.0139685; }
   function cardSigns(idx){ const c=CV[idx]; if(c.s) return c.s; const a=ayan(); const s0=Math.floor((((c.t[0]-a)%360+360)%360)/30), s1=Math.floor((((c.t[1]-a-0.01)%360+360)%360)/30); return s0===s1?[s0]:[s0,s1]; }
-  function strength(g,s){ if(EXALT[g]===s) return 'exalted (very strong)'; if((EXALT[g]+6)%12===s) return 'debilitated (asks for effort)'; if((OWN[g]||[]).includes(s)) return 'in its own sign (comfortable)'; return ''; }
-  function transitsIn(sign){ const n=nowSky(); if(!n) return []; return ['Saturn','Jupiter','Rahu','Ketu','Mars','Sun','Venus','Mercury'].filter(k=>n.P[k].sign===sign).map(k=>(G[k]?G[k][0]:k)+(n.P[k].retro&&k!=='Rahu'&&k!=='Ketu'?' (retrograde)':'')); }
+  function strength(g,s){ if(EXALT[g]===s) return '高揚（とても強い）'; if((EXALT[g]+6)%12===s) return '減衰（努力が必要）'; if((OWN[g]||[]).includes(s)) return '自分のサイン（居心地がよい）'; return ''; }
+  function transitsIn(sign){ const n=nowSky(); if(!n) return []; return ['Saturn','Jupiter','Rahu','Ketu','Mars','Sun','Venus','Mercury'].filter(k=>n.P[k].sign===sign).map(k=>(G[k]?G[k][0]:k)+(n.P[k].retro&&k!=='Rahu'&&k!=='Ketu'?' （逆行）':'')); }
 
   // ---------- the link for one card ----------
   function link(idx){
@@ -161,39 +161,39 @@ const VH = (function(){
     if(c.g){
       const p=sky.P[c.g], h=houseOf(p.sign,sky), H=HOUSES[h-1], str=strength(c.g,p.sign);
       out.house=h;
-      out.parts.push(`<b>${G[c.g][0]} (${PN(c.g)})</b> rules this card. In ${esc(name)}'s birth sky it sits in <b>${RASHI[p.sign]}</b> (${ENG[p.sign]}) ${p.deg}, nakshatra ${p.nak}, the <b>${ord(h)} house from the ${sky.refName}</b> – ${H.sk}: ${H.mean.toLowerCase()}${str?` It is ${str}.`:''}${p.retro&&c.g!=='Rahu'&&c.g!=='Ketu'?' It was retrograde at birth – this energy works inwardly first.':''}`);
-      out.say=`Your ${PN(c.g)}, the planet of ${SHORT[c.g]}, sits in your house of ${H.name.toLowerCase()}, so this card's message will show up through ${H.mean.replace(/\.$/,'').toLowerCase()}.`;
-      const g=G[c.g]; out.upaya=`${g[2]} · ${g[3]} · chant ${g[6]} · ${g[11]}`;
+      out.parts.push(`<b>${G[c.g][0]} (${PN(c.g)}）</b> がこのカードを支配します。${esc(name)} の生まれた日の空で、この惑星は <b>${RASHI[p.sign]}</b> (${ENG[p.sign]}) ${p.deg}, nakshatra ${p.nak}、<b>${ord(h)}ハウス、起点は${sky.refName}</b> – ${H.sk}：${H.mean.toLowerCase()}${str?` この惑星は${str}。`:''}${p.retro&&c.g!=='Rahu'&&c.g!=='Ketu'?' 生まれたとき逆行していました – このエネルギーはまず内側で働きます。':''}`);
+      out.say=`あなたの${PN(c.g)}（${SHORT[c.g]}の惑星）は、あなたの「${H.name.toLowerCase()}」のハウスにあります。だからこのカードのメッセージは、次のことを通して現れます：${H.mean.replace(/[.。]$/,'').toLowerCase()}。`;
+      const g=G[c.g]; out.upaya=`${g[2]} · ${g[3]} · 唱える ${g[6]} · ${g[11]}`;
     } else {
-      out.parts.push(`This card is the <b>${c.el==='Wands'?'Agni (fire)':c.el==='Cups'?'Jala (water)':c.el==='Swords'?'Vayu (air)':'Prithvi (earth)'}</b> element itself, without one ruling graha.`);
+      out.parts.push(`このカードは <b>${c.el==='Wands'?'アグニ（火）':c.el==='Cups'?'ジャラ（水）':c.el==='Swords'?'ヴァーユ（風）':'プリトヴィー（地）'}</b> の元素そのもので、一つの支配グラハを持ちません。`);
     }
     const hs=signs.map(s=>houseOf(s,sky));
-    out.parts.push(`The card's sign${signs.length>1?'s':''} ${signs.map((s,i)=>`<b>${RASHI[s]}</b> = your ${ord(hs[i])} house (${HOUSES[hs[i]-1].name.toLowerCase()})`).join(', ')}.`);
-    const tr=signs.flatMap(s=>{ const t=transitsIn(s); return t.length?[`${t.join(', ')} now passing through ${RASHI[s]}`]:[]; });
-    if(tr.length) out.parts.push(`<b>Gochar now:</b> ${tr.join('; ')} – this card is "switched on" in the present sky.`);
-    if(!out.say){ const h=hs[0]; out.say=`This card falls in your house of ${HOUSES[h-1].name.toLowerCase()}, so its energy shows up in ${HOUSES[h-1].mean.replace(/\.$/,'').toLowerCase()}.`; }
-    if(tr.length) out.say+=' The planets are moving through this part of your chart right now, so expect it soon.';
+    out.parts.push(`このカードのサイン：${signs.map((s,i)=>`<b>${RASHI[s]}</b> = あなたの ${ord(hs[i])}ハウス（${HOUSES[hs[i]-1].name.toLowerCase()})`).join('、')}。`);
+    const tr=signs.flatMap(s=>{ const t=transitsIn(s); return t.length?[`${t.join('、')} が今通っているのは ${RASHI[s]}`]:[]; });
+    if(tr.length) out.parts.push(`<b>今のゴーチャラ：</b> ${tr.join('；')} – このカードは今の空で「スイッチが入って」います。`);
+    if(!out.say){ const h=hs[0]; out.say=`このカードはあなたの「${HOUSES[h-1].name.toLowerCase()}」のハウスにあり、そのエネルギーは次のことに現れます：${HOUSES[h-1].mean.replace(/[.。]$/,'').toLowerCase()}。`; }
+    if(tr.length) out.say+=' 惑星が今あなたのチャートのこの部分を通っているので、近いうちに感じられるでしょう。';
     return out;
   }
   function linkHTML(idx){ const l=link(idx); if(!l) return ''; const sky=birthSky();
-    return `<div class="posbox vlink"><h3>Your stars in this card · Vedic</h3>${l.parts.map(x=>`<p>${x}</p>`).join('')}
+    return `<div class="posbox vlink"><h3>このカードに映るあなたの星 · ヴェーダ</h3>${l.parts.map(x=>`<p>${x}</p>`).join('')}
       <p class="say">“${esc(l.say)}”</p>${l.upaya?`<p class="note"><b>Upaya:</b> ${esc(l.upaya)}</p>`:''}
-      <p class="note">${sky.timed?`Lagna chart from the time and place of birth (rising sign ${RASHI[sky.lagna.sign]}), Lahiri.`:'Moon chart (Chandra lagna) from the date of birth, Lahiri.'}${sky.moonEdge?' The Moon was near the edge of a sign that day – a birth time would confirm the houses.':''}</p></div>`; }
+      <p class="note">${sky.timed?`生まれた時刻と場所からのラグナチャート（アセンダント ${RASHI[sky.lagna.sign]}), Lahiri.`:'生年月日からの月のチャート（チャンドラ・ラグナ）、ラヒリ。'}${sky.moonEdge?' その日、月はサインの境目の近くにありました – 出生時刻があればハウスを確かめられます。':''}</p></div>`; }
   function linkText(idx){ const l=link(idx); if(!l) return ''; return l.parts.join(' ').replace(/<[^>]+>/g,'')+' '+l.say; }
   function skyProfile(){ const sky=birthSky(); if(!sky) return ''; const n=nowSky();
     const sat=n?houseFromMoon(n.P.Saturn.sign,sky):0, D=dasha();
-    return `Vedic birth sky of the client (sidereal, Lahiri; ${sky.timed?`Lagna chart from time and place of birth – rising sign ${ENG[sky.lagna.sign]} (${RASHI[sky.lagna.sign]})`:'Moon chart, because only the date of birth is known'}): Moon in ${ENG[sky.moonSign]} (${RASHI[sky.moonSign]}), nakshatra ${sky.P.Moon.nak}. Planets: ${Object.values(sky.P).map(p=>`${p.name} in ${ENG[p.sign]} (house ${houseOf(p.sign,sky)} from the ${sky.refName})`).join('; ')}.`+
-      (D?` Vimshottari dasha${D.approx?' (approximate, no birth time)':''}: now running ${dname(D.cur)} from ${fdate(D.cur.s)} to ${fdate(D.cur.e)}; before it ${dname(D.prev)}; next ${dname(D.next)} from ${fdate(D.next.s)}.`:'')+
-      (n?` Today Saturn transits their ${ord(sat)} house from the Moon${[12,1,2].includes(sat)?' – Sade Sati is running':[4,8].includes(sat)?' – Shani Dhaiya':''}; Jupiter their ${ord(houseOf(n.P.Jupiter.sign,sky))}; Rahu their ${ord(houseOf(n.P.Rahu.sign,sky))}, Ketu their ${ord(houseOf(n.P.Ketu.sign,sky))}.`:''); }
+    return `Vedic birth sky of the client (sidereal, Lahiri; ${sky.timed?`生まれた時刻と場所からのラグナチャート – アセンダント ${ENG[sky.lagna.sign]} (${RASHI[sky.lagna.sign]})`:'月のチャート（生年月日しかわからないため）'}）：月 ${ENG[sky.moonSign]} (${RASHI[sky.moonSign]}), nakshatra ${sky.P.Moon.nak}. Planets: ${Object.values(sky.P).map(p=>`${p.name} in ${ENG[p.sign]} (house ${houseOf(p.sign,sky)} 起点 ${sky.refName})`).join('；')}。`+
+      (D?` ヴィムショッタリ・ダシャー${D.approx?' （おおよそ、出生時刻なし）':''}: now running ${dname(D.cur)} 開始 ${fdate(D.cur.s)} to ${fdate(D.cur.e)}; before it ${dname(D.prev)}；次は ${dname(D.next)} 開始 ${fdate(D.next.s)}。`:'')+
+      (n?` 今日、土星が通っているのはその人の ${ord(sat)}ハウス（月から）${[12,1,2].includes(sat)?' – サーデー・サーティ中':[4,8].includes(sat)?' – Shani Dhaiya':''}；木星はその人の ${ord(houseOf(n.P.Jupiter.sign,sky))}；ラーフはその人の ${ord(houseOf(n.P.Rahu.sign,sky))}、ケートゥはその人の ${ord(houseOf(n.P.Ketu.sign,sky))}。`:''); }
 
   // ---------- the 12 Houses game (the only game) ----------
   st.mode='houses';
   // which part of each card's message speaks for each house (card text keys: s self, f money, l love, w work, b body, sp spirit)
-  const HF={1:['s','Self & growth'],2:['f','Money'],3:['s','Self & growth'],4:['b','Body & wellbeing'],5:['l','Love'],6:['w','Work & purpose'],7:['l','Love'],8:['f','Money'],9:['sp','Spirit'],10:['w','Work & purpose'],11:['f','Money'],12:['sp','Spirit']};
+  const HF={1:['s','自分と成長'],2:['f','お金'],3:['s','自分と成長'],4:['b','体と健康'],5:['l','恋愛'],6:['w','仕事と目的'],7:['l','恋愛'],8:['f','お金'],9:['sp','スピリット'],10:['w','仕事と目的'],11:['f','お金'],12:['sp','スピリット']};
   // the houses that answer each area of life the client asks about
   const KEY={g:[1,10],l:[5,7],w:[6,10],f:[2,11],b:[1,6],sp:[9,12],s:[1,5]};
   const keyHouses=()=>KEY[$('focus').value]||KEY.g;
-  const ELEM={Wands:'Fire – action, drive and passion',Cups:'Water – feelings, love and intuition',Swords:'Air – thoughts, decisions and words',Pentacles:'Earth – money, body and practical life'};
+  const ELEM={Wands:'火 – 行動、推進力、情熱',Cups:'水 – 感情、愛、直感',Swords:'風 – 考え、決断、言葉',Pentacles:'地 – お金、体、現実の暮らし'};
   const suitOf=c=>c.arc==='Major'?'Major':(/(Wands|Cups|Swords|Pentacles)/.exec(c.name)||[])[1];
   function natalIn(h){ const sky=birthSky(); if(!sky) return []; return Object.values(sky.P).filter(p=>houseOf(p.sign,sky)===h).map(p=>PN(p.name)); }
   function nowIn(h){ const sky=birthSky(), n=nowSky(); if(!sky||!n) return []; return ['Saturn','Jupiter','Rahu','Ketu','Mars'].filter(k=>houseOf(n.P[k].sign,sky)===h).map(PN); }
@@ -201,29 +201,29 @@ const VH = (function(){
   function areaLine(h,c){ const [k]=HF[h]; return c.cl[k]||''; }
   function houseSay(h, e){ const H=HOUSES[h-1], c=CARDS[e.idx], k=c.cl, name=readClient().name;
     const core=e.rev?(k.r.length<70?c.rev_t:k.r):k.m; const nat=natalIn(h), now=nowIn(h);
-    let s=`${h===1&&name?name+', in':'In'} your house of ${H.name.toLowerCase()} you have ${cardName(c)}${e.rev?', reversed':''}. ${core}`;
-    const al=areaLine(h,c); if(al && !e.rev) s+=` Here, in this part of your life: ${al}`;
-    if(nat.length) s+=` Your ${nat.join(' and ')} ${nat.length>1?'live':'lives'} in this house from birth, so this is a part of life you feel strongly.`;
-    if(now.length) s+=` ${now.join(' and ')} ${now.length>1?'are':'is'} moving through it now, so this house is active at the moment.`;
+    let s=`${h===1&&name?name+'、':''}あなたの「${H.name.toLowerCase()}」のハウスにあるのは、${cardName(c)}${e.rev?'、逆位置':''}。${core}`;
+    const al=areaLine(h,c); if(al && !e.rev) s+=` 人生のこの分野では：${al}`;
+    if(nat.length) s+=` あなたの${nat.join('と')} ${nat.length>1?'':''}は生まれたときからこのハウスにあるので、ここはあなたが強く感じる人生の分野です。`;
+    if(now.length) s+=` ${now.join('と')} ${now.length>1?'':''}が今ここを通っているので、このハウスは今活発です。`;
     return s; }
   const clarLeft=()=>2-st.hclar.length; // (kept for old references)
   const hHas=h=>st.hclar.some(x=>x.h===h), pHas=j=>st.pclar.some(x=>x.j===j);
   const MAR=idx=>`mar/${idx}.jpg`;
   async function marImage(idx, rev){ const res=await fetch(MAR(idx)); const bmp=await createImageBitmap(await res.blob()); const w=240, h=Math.round(bmp.height*240/bmp.width), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const cx=cv.getContext('2d'); if(rev){ cx.translate(w,h); cx.rotate(Math.PI); } cx.filter='saturate(1.35) brightness(1.06) contrast(1.08)'; cx.drawImage(bmp,0,0,w,h); return {data:cv.toDataURL('image/jpeg',0.85), ratio:h/w}; }
   const allOpen=()=>st.houses.length===12 && st.hopen.size===12 && st.ppf.length===3 && st.popen.size===3;
-  const PPF=[{n:'Past',lead:'What has shaped you',mean:'The story you are coming from – what built you and what you still carry.',dk:'prev'},
-             {n:'Present',lead:'How you show up now',mean:'Your energy right now – how you show up in this reading and in your life.',dk:'cur'},
-             {n:'Future',lead:'Where you are heading',mean:'The next chapter opening for you, if you keep walking this path.',dk:'next'}];
+  const PPF=[{n:'過去',lead:'あなたを形づくったもの',mean:'あなたが来た物語 – あなたを築いたもの、今も抱えているもの。',dk:'prev'},
+             {n:'現在',lead:'今のあなたの現れ方',mean:'今のあなたのエネルギー – このリーディングと人生で、あなたがどう現れているか。',dk:'cur'},
+             {n:'未来',lead:'向かっている先',mean:'この道を歩き続けたときに開く、次の章。',dk:'next'}];
   st.ppf=[]; st.popen=new Set();
   function ppfTiming(j, idx){ const D=dasha(); if(!D) return null; const p=D[PPF[j].dk]; const g=CV[idx].g;
-    const when = j===0?`${fdate(p.s)} – ${fdate(p.e)}`: j===1?`${fdate(p.s)} – ${fdate(p.e)}`:`from ${fdate(p.s)}`;
-    const match = g && (g===p.md||g===p.ad) ? ` The card is ruled by ${PN(g)}, the same planet that rules this period – a strong confirmation.`:'';
-    return {p, when, text:`${j===0?'This is the':j===1?'You are now in the':'Next comes the'} ${dname(p)} period (${when}): ${SHORT[p.ad]} within a chapter of ${SHORT[p.md]}.${match}`, approx:D.approx}; }
+    const when = j===0?`${fdate(p.s)} – ${fdate(p.e)}`: j===1?`${fdate(p.s)} – ${fdate(p.e)}`:`開始 ${fdate(p.s)}`;
+    const match = g && (g===p.md||g===p.ad) ? ` このカードを支配するのは ${PN(g)} で、この時期を支配するのと同じ惑星です – 力強い裏づけです。`:'';
+    return {p, when, text:`${j===0?'これは':j===1?'あなたが今いるのは':'次に来るのは'} ${dname(p)} 期 (${when}): ${SHORT[p.ad]}、大きな章は：${SHORT[p.md]}。${match}`, approx:D.approx}; }
   function ppfSay(j,e){ const c=CARDS[e.idx], k=c.cl, name=readClient().name; const core=e.rev?(k.r.length<70?c.rev_t:k.r):k.m;
-    let s=`${j===1&&name?name+', ':''}${PPF[j].lead}${j===1&&name?'':''}: ${cardName(c)}${e.rev?', reversed':''}. ${core}`; if(!e.rev && k.s) s+=` For you as a person: ${k.s}`;
+    let s=`${j===1&&name?name+'、':''}${PPF[j].lead}${j===1&&name?'':''}：${cardName(c)}${e.rev?'、逆位置':''}。${core}`; if(!e.rev && k.s) s+=` あなた自身にとっては：${k.s}`;
     const t=ppfTiming(j,e.idx); if(t) s+=' '+t.text; return s; }
   function pslot(j){ return $('pslot'+(j+1)); }
-  function ppfEl(j){ const e=st.ppf[j]; const el=cardEl(e,'P'+(j+1),'dealt'); el.setAttribute('aria-label',`${PPF[j].n}: face-down card. Press to turn.`);
+  function ppfEl(j){ const e=st.ppf[j]; const el=cardEl(e,'P'+(j+1),'dealt'); el.setAttribute('aria-label',`${PPF[j].n}：裏向きのカード。押すとめくれます。`);
     const go=()=>tapPPF(j); el.onclick=go; el.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); go(); } }; return el; }
   st.pclar=[];
   function tapPPF(j){
@@ -231,22 +231,22 @@ const VH = (function(){
     st.lastTap={i:'p'+j,t:now,wasOpen:st.popen.has(j)};
     if(dbl && st.popen.has(j)){ st.lastTap=null; if(st.pclar.some(x=>x.j===j)) showPSheet(j); else clarifyPPF(j); return; }
     if(st.popen.has(j) && st.pclar.some(x=>x.j===j)) showPSheet(j);
-    if(!st.popen.has(j)){ const el=pslot(j).querySelector('.card'); el.classList.add('open'); st.popen.add(j); el.setAttribute('aria-label',`${PPF[j].n}: ${CARDS[st.ppf[j].idx].name}`); if(allOpen()) finished(); updateBadge(); renderScript(); }
+    if(!st.popen.has(j)){ const el=pslot(j).querySelector('.card'); el.classList.add('open'); st.popen.add(j); el.setAttribute('aria-label',`${PPF[j].n}：${CARDS[st.ppf[j].idx].dn}`); if(allOpen()) finished(); updateBadge(); renderScript(); }
     document.querySelectorAll('.card.sel').forEach(x=>x.classList.remove('sel')); pslot(j).querySelector('.card')?.classList.add('sel'); renderPPF(j); }
   function renderPPF(j){ const e=st.ppf[j], c=CARDS[e.idx], k=c.cl, t=ppfTiming(j,e.idx);
-    $('p-card').innerHTML=`<div class="detail"><img src="${c.img}" class="${e.rev?'rev':''}" alt="${esc(c.name)}"><div class="body">
-      <div class="posbox"><h3>Your journey · ${PPF[j].n} · ${esc(PPF[j].lead)}</h3><p class="note">${esc(PPF[j].mean)} This column belongs to the "Me" row: it shows how you arrive at this reading.</p></div>
-      <h2>${esc(c.name)}${e.rev?' <span style="color:var(--red);font-size:.8em">reversed</span>':''}</h2><p class="note">${esc(c.astro)}</p>
+    $('p-card').innerHTML=`<div class="detail"><img src="${c.img}" class="${e.rev?'rev':''}" alt="${esc(c.dn)}"><div class="body">
+      <div class="posbox"><h3>あなたの旅 · ${PPF[j].n} · ${esc(PPF[j].lead)}</h3><p class="note">${esc(PPF[j].mean)} この列は「私」の行に属し、あなたがこのリーディングにどうたどり着いたかを示します。</p></div>
+      <h2>${esc(c.dn)}${e.rev?' <span style="color:var(--red);font-size:.8em">逆位置</span>':''}</h2><p class="note">${esc(c.astro)}</p>
       <p>${esc(c.look)}</p>
-      <div class="pair"><div class="up ${e.rev?'':'on'}"><h3>Upright</h3><p><b>${esc(c.up)}</b></p><p>${esc(c.up_t)}</p></div><div class="rv ${e.rev?'on':''}"><h3>Reversed</h3><p><b>${esc(c.rev)}</b></p><p>${esc(c.rev_t)}</p></div></div>
-      ${t?`<div class="posbox vlink"><h3>Timing · Vimshottari dasha</h3><p>${esc(t.text)}</p><p class="note">${t.approx?'Approximate – add the time and place of birth for exact dates.':'From the time and place of birth.'}</p></div>`:''}
-      <div class="posbox"><h3>What the card says to you</h3><p class="say">“${esc(ppfSay(j,e))}”</p><p class="note"><b>Advice:</b> ${esc(k.a)}</p></div>
+      <div class="pair"><div class="up ${e.rev?'':'on'}"><h3>正位置</h3><p><b>${esc(c.up)}</b></p><p>${esc(c.up_t)}</p></div><div class="rv ${e.rev?'on':''}"><h3>逆位置</h3><p><b>${esc(c.rev)}</b></p><p>${esc(c.rev_t)}</p></div></div>
+      ${t?`<div class="posbox vlink"><h3>タイミング · ヴィムショッタリ・ダシャー</h3><p>${esc(t.text)}</p><p class="note">${t.approx?'おおよそ – 生まれた時刻と場所を入れると正確な日付になります。':'生まれた時刻と場所から。'}</p></div>`:''}
+      <div class="posbox"><h3>カードからあなたへ</h3><p class="say">“${esc(ppfSay(j,e))}”</p><p class="note"><b>アドバイス：</b> ${esc(k.a)}</p></div>
       ${linkHTML(e.idx)}
-      ${st.pclar.filter(x=>x.j===j).map(x=>{ const cc=CARDS[x.idx]; return `<div class="posbox mclar"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(cc.name)} – Marseille deck"><div><h3>Clarifier · ${esc(cc.name)}${x.rev?' (reversed)':''}</h3><p class="note">Drawn from a fresh Marseille deck, read with our Rider-Waite meaning.</p><p><b>${esc(x.rev?cc.rev:cc.up)}</b></p><p class="say">“${esc(x.rev?cc.cl.r:cc.cl.m)} ${esc(cc.cl.a)}”</p></div></div>`; }).join('')}
-      ${st.popen.has(j)&&!pHas(j)?'<p class="note">Double-tap this card on the table to drop two Marseille clarifiers onto it.</p>':''}
+      ${st.pclar.filter(x=>x.j===j).map(x=>{ const cc=CARDS[x.idx]; return `<div class="posbox mclar"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(cc.dn)} – マルセイユ版"><div><h3>補助カード · ${esc(cc.dn)}${x.rev?' （逆位置）':''}</h3><p class="note">新しいマルセイユ版のデッキから引き、ライダー・ウェイト版の意味で読みます。</p><p><b>${esc(x.rev?cc.rev:cc.up)}</b></p><p class="say">“${esc(x.rev?cc.cl.r:cc.cl.m)} ${esc(cc.cl.a)}”</p></div></div>`; }).join('')}
+      ${st.popen.has(j)&&!pHas(j)?'<p class="note">テーブルのこのカードをダブルタップすると、マルセイユ版の補助カードが二枚のります。</p>':''}
       ${studyBook(c)}${babaBox(e.idx)}</div></div>`; showTab('card'); }
   function slotFor(i){ return $('hslot'+(i+1)); }
-  function houseEl(i){ const e=st.houses[i]; const el=cardEl(e,'H'+(i+1),'dealt'); el.setAttribute('aria-label',`House ${i+1}, ${HOUSES[i].name}: face-down card. Press to turn.`);
+  function houseEl(i){ const e=st.houses[i]; const el=cardEl(e,'H'+(i+1),'dealt'); el.setAttribute('aria-label',`ハウス ${i+1}、${HOUSES[i].name}：裏向きのカード。押すとめくれます。`);
     const go=()=>tapHouse(i); el.onclick=go; el.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); go(); } }; return el; }
   function markKeys(){ const k=keyHouses(); document.querySelectorAll('.hcell').forEach(c=>c.classList.toggle('key',k.includes(+c.dataset.h))); }
   function buildGrid(){
@@ -273,7 +273,7 @@ const VH = (function(){
     $('deck').classList.add('shuffling'); $('status').textContent='あなたの質問を心に、シャッフルしています…'; await wait(1500); $('deck').classList.remove('shuffling');
     $('status').textContent='まずは、あなたの旅：過去、現在、未来…';
     for(let j=0;j<3;j++){ const e=drawOne(); st.ppf[j]=e; pslot(j).appendChild(ppfEl(j)); updateCount(); await wait(220); }
-    await wait(300); for(let j=0;j<3;j++){ const el=pslot(j).querySelector('.card'); el.classList.add('open'); st.popen.add(j); el.setAttribute('aria-label',`${PPF[j].n}: ${CARDS[st.ppf[j].idx].name}. Press to read; press twice quickly for clarifiers.`); await wait(260); }
+    await wait(300); for(let j=0;j<3;j++){ const el=pslot(j).querySelector('.card'); el.classList.add('open'); st.popen.add(j); el.setAttribute('aria-label',`${PPF[j].n}：${CARDS[st.ppf[j].idx].dn}. Press to read; press twice quickly for clarifiers.`); await wait(260); }
     renderPPF(1);
     $('status').textContent='次に12のハウスを、1列ずつ…';
     for(let i=0;i<12;i++){ const e=drawOne(); st.houses[i]=e; slotFor(i).appendChild(houseEl(i)); updateCount(); await wait(170); }
@@ -284,10 +284,10 @@ const VH = (function(){
   }
   function linkGrid(){ if(typeof TodaySky==='undefined'||!TodaySky.setClient) return; const sky=birthSky(); if(!sky) return; const bi=birthInfo(), who=readClient();
     const dl=new Date(sky.birth+(bi?bi.tz:8)*3600000), ds=dl.toLocaleDateString('ja',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
-    TodaySky.setClient({name:who.name||'Client', utc:sky.birth, place:bi?{name:bi.city,lat:bi.lat,lon:bi.lon}:null, timed:!!bi, ref:sky.ref, label: bi?`${ds}, ${bi.t}, ${bi.city==='other'?'birthplace':bi.city}`:`${ds} (no birth time – Moon chart)`}); }
+    TodaySky.setClient({name:who.name||'相談者', utc:sky.birth, place:bi?{name:bi.city,lat:bi.lat,lon:bi.lon}:null, timed:!!bi, ref:sky.ref, label: bi?`${ds}、${bi.t}、${bi.city==='other'?'birthplace':bi.city}`:`${ds} （出生時刻なし – 月のチャート）`}); }
   function updateBadge(){ const b=$('hbadge'); if(!b) return;
     if(!st.houses.length){ b.textContent=''; return; }
-    const parts=[]; if(!allOpen()) parts.push(`${15-st.hopen.size-st.popen.size} to turn`);
+    const parts=[]; if(!allOpen()) parts.push(`${15-st.hopen.size-st.popen.size} でめくる`);
     parts.push('めくったカードをダブルタップすると、マルセイユの補足カードが2枚置かれます');
     const nc=new Set(st.hclar.map(x=>'h'+x.h)).size+new Set(st.pclar.map(x=>'p'+x.j)).size; if(nc) parts.push(`${nc} card${nc>1?'s':''} clarified`);
     if(st.bdeal) parts.push(st.bottom?'底流をめくりました':'山札の横の隠れた底流をタップ');
@@ -299,33 +299,33 @@ const VH = (function(){
     if(dbl){ st.lastTap=null; if(st.hclar.some(x=>x.h===i+1)) showSheet(i); else clarifyBoth(i); return; }
     selectHouse(i); if(st.hclar.some(x=>x.h===i+1)) showSheet(i); }
   function turnHouse(i, quiet){ const el=slotFor(i).querySelector('.card'); if(!el) return; el.classList.add('open'); st.hopen.add(i);
-    const c=CARDS[st.houses[i].idx]; el.setAttribute('aria-label',`House ${i+1}, ${HOUSES[i].name}: ${c.name}${st.houses[i].rev?' reversed':''}. Press twice quickly to draw the two clarifiers.`);
+    const c=CARDS[st.houses[i].idx]; el.setAttribute('aria-label',`ハウス ${i+1}、${HOUSES[i].name}：${c.dn}${st.houses[i].rev?' 逆位置':''}. Press twice quickly to draw the two clarifiers.`);
     if(!quiet){ selectHouse(i); renderScript(); }
     if(allOpen()) finished();
     updateBadge(); }
   function finished(){ $('storyBtn').disabled=false; $('pdfBtn').disabled=false; deckGlow(true);
     $('status').textContent='12のハウスがすべてめくられました。補足したいハウスをダブルタップし、「ストーリー」で「ひと目でわかる」を読み、山札の横の隠れた底流のカードをタップしてください。'; }
-  function deckGlow(on){ const d=$('deck'); if(on && !st.bottom && state.deck.length){ d.classList.add('ready'); d.setAttribute('role','button'); d.tabIndex=0; d.setAttribute('aria-label','Turn over the bottom card of the deck: the hidden undercurrent'); } else { d.classList.remove('ready'); d.removeAttribute('role'); d.removeAttribute('tabindex'); } }
+  function deckGlow(on){ const d=$('deck'); if(on && !st.bottom && state.deck.length){ d.classList.add('ready'); d.setAttribute('role','button'); d.tabIndex=0; d.setAttribute('aria-label','デッキの一番下のカードをめくる：隠れた底流'); } else { d.classList.remove('ready'); d.removeAttribute('role'); d.removeAttribute('tabindex'); } }
   // the hidden undercurrent: the bottom card of the deck, laid face down beside the deck at the deal
   st.uclar=[];
   function placeUnder(){ if(!state.deck.length) return; const idx=state.deck.shift(); st.bdeal={idx, rev:$('reversals').checked && rnd(2)===1}; updateCount();
     const slot=$('slot11'); slot.hidden=false; slot.querySelector('.num').textContent='隠れた底流'; slot.querySelectorAll('.card,.hclarcard').forEach(x=>x.remove());
-    const el=cardEl(st.bdeal,11,'dealt'); el.setAttribute('aria-label','The hidden undercurrent: face-down card. Press to turn.'); slot.appendChild(el);
+    const el=cardEl(st.bdeal,11,'dealt'); el.setAttribute('aria-label','隠れた底流：裏向きのカード。押すとめくれます。'); slot.appendChild(el);
     el.onclick=()=>tapUnder(); el.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); tapUnder(); } }; slot.querySelector('.num').onclick=()=>tapUnder(); }
-  function openUnder(){ if(!st.bdeal||st.bottom) return; st.bottom=st.bdeal; const el=$('slot11').querySelector('.card'); el.classList.add('open'); el.setAttribute('aria-label',`The hidden undercurrent: ${CARDS[st.bottom.idx].name}. Press twice quickly for clarifiers.`); updateBadge(); renderScript(); }
+  function openUnder(){ if(!st.bdeal||st.bottom) return; st.bottom=st.bdeal; const el=$('slot11').querySelector('.card'); el.classList.add('open'); el.setAttribute('aria-label',`隠れた底流：${CARDS[st.bottom.idx].dn}. Press twice quickly for clarifiers.`); updateBadge(); renderScript(); }
   function tapUnder(){
     const now=Date.now(), dbl=st.lastTap && st.lastTap.i==='u' && now-st.lastTap.t<450 && st.lastTap.wasOpen;
     st.lastTap={i:'u',t:now,wasOpen:!!st.bottom};
-    if(!st.bottom){ openUnder(); renderBottom(); $('status').textContent=`The hidden undercurrent is ${CARDS[st.bottom.idx].name}${st.bottom.rev?' (reversed)':''}.`; return; }
+    if(!st.bottom){ openUnder(); renderBottom(); $('status').textContent=`隠れた底流は ${CARDS[st.bottom.idx].dn}${st.bottom.rev?' （逆位置）':''}。`; return; }
     if(dbl){ st.lastTap=null; if(st.uclar.length) showUSheet(); else clarifyUnder(); return; }
     renderBottom(); if(st.uclar.length) showUSheet(); }
   function turnBottom(){ tapUnder(); }
-  function showUSheet(){ if(!st.uclar.length) return; const b=st.bottom, bc=CARDS[b.idx]; sheet(`Clarifying the hidden undercurrent — <b>${esc(bc.name)}${b.rev?' (reversed)':''}</b>`, st.uclar); }
+  function showUSheet(){ if(!st.uclar.length) return; const b=st.bottom, bc=CARDS[b.idx]; sheet(`隠れた底流の補助 – <b>${esc(bc.dn)}${b.rev?' （逆位置）':''}</b>`, st.uclar); }
   async function clarifyUnder(){
     if(st.busy||st.uclar.length) return; st.busy=true; if(!st.cdeck||!st.cdeck.length) st.cdeck=shuffled([...CARDS.keys()]);
     $('status').textContent='隠れた底流のために、新しいマルセイユ・デッキをシャッフルしています…'; st.cdeck=shuffled(st.cdeck); await wait(600);
     while(st.uclar.length<2){ const e={idx:st.cdeck.pop(), rev:$('reversals').checked && rnd(2)===1}; st.uclar.push(e); const c=CARDS[e.idx];
-      const m=document.createElement('div'); m.className='hclarcard dealt'+(st.uclar.length>1?' second':''); m.tabIndex=0; m.setAttribute('role','button'); m.setAttribute('aria-label',`Clarifier for the undercurrent: ${c.name}${e.rev?' reversed':''}. Press to read.`);
+      const m=document.createElement('div'); m.className='hclarcard dealt'+(st.uclar.length>1?' second':''); m.tabIndex=0; m.setAttribute('role','button'); m.setAttribute('aria-label',`底流の補助カード：${c.dn}${e.rev?' 逆位置':''}. Press to read.`);
       m.innerHTML=`<img src="${MAR(e.idx)}" class="${e.rev?'rev':''}" alt="">`; m.onclick=ev=>{ ev.stopPropagation(); showUSheet(); }; m.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); showUSheet(); } };
       $('slot11').appendChild(m); await wait(350); }
     $('status').textContent='隠れた底流のためのマルセイユ補足カード2枚。'; updateBadge(); renderBottom(); renderScript(); st.busy=false; showUSheet(); }
@@ -336,57 +336,57 @@ const VH = (function(){
     if(st.busy) return;
     const h=i+1; if(hHas(h)){ showSheet(i); return; } st.busy=true;
     if(!st.cdeck||!st.cdeck.length) st.cdeck=shuffled([...CARDS.keys()]);
-    $('status').textContent=`Shuffling the fresh Marseille deck for house ${h}…`; st.cdeck=shuffled(st.cdeck); await wait(600);
+    $('status').textContent=`新しいマルセイユ版をシャッフル中、ハウス ${h}…`; st.cdeck=shuffled(st.cdeck); await wait(600);
     while(st.hclar.filter(x=>x.h===h).length<2){
       const e={idx:st.cdeck.pop(), rev:$('reversals').checked && rnd(2)===1}; st.hclar.push({h,...e});
       const n=st.hclar.filter(x=>x.h===h).length, c=CARDS[e.idx];
-      const m=document.createElement('div'); m.className='hclarcard dealt'+(n>1?' second':''); m.tabIndex=0; m.setAttribute('role','button'); m.setAttribute('aria-label',`Clarifier for house ${h}: ${c.name}${e.rev?' reversed':''}. Press to read.`);
+      const m=document.createElement('div'); m.className='hclarcard dealt'+(n>1?' second':''); m.tabIndex=0; m.setAttribute('role','button'); m.setAttribute('aria-label',`補助カード、ハウス ${h}：${c.dn}${e.rev?' 逆位置':''}. Press to read.`);
       m.innerHTML=`<img src="${MAR(e.idx)}" class="${e.rev?'rev':''}" alt="">`; m.onclick=ev=>{ ev.stopPropagation(); showSheet(i); }; m.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); showSheet(i); } };
       slotFor(i).appendChild(m); await wait(350);
     }
-    $('status').textContent=`Two Marseille clarifiers for house ${h} (${HOUSES[i].name}).`;
+    $('status').textContent=`マルセイユ版の補助カード二枚、ハウス ${h} (${HOUSES[i].name}).`;
     updateBadge(); selectHouse(i); renderScript(); st.busy=false; showSheet(i);
   }
   function showSheet(i){
     const h=i+1, base=st.houses[i], bc=CARDS[base.idx], list=st.hclar.filter(x=>x.h===h); if(!list.length) return;
-    return sheet(`Clarifying house ${h} · ${esc(HOUSES[i].name)} — <b>${esc(bc.name)}${base.rev?' (reversed)':''}</b>`, list);
-    let sh=$('csheet'); if(!sh){ sh=document.createElement('div'); sh.id='csheet'; sh.className='csheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','Clarifying cards'); document.body.appendChild(sh); }
-    sh.innerHTML=`<button class="cx" type="button" aria-label="Close">×</button>
-      <div class="chead">Clarifying house ${h} · ${esc(HOUSES[i].name)} — <b>${esc(bc.name)}${base.rev?' (reversed)':''}</b></div>
-      <div class="cgrid">${list.map(x=>{ const c=CARDS[x.idx]; return `<div class="citem2"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(c.name)} – Marseille deck"><div><h4>${esc(c.name)}${x.rev?' <span class="rv">reversed</span>':''}</h4><p class="kw">${esc(x.rev?c.rev:c.up)}</p><p class="say">“${esc(x.rev?c.cl.r:c.cl.m)}”</p><p class="adv"><b>Advice:</b> ${esc(c.cl.a)}</p></div></div>`; }).join('')}</div>
-      <p class="cfoot">Drawn from a fresh Marseille deck, read with our Rider-Waite meaning.</p>`;
+    return sheet(`補助するハウス ${h} · ${esc(HOUSES[i].name)} — <b>${esc(bc.dn)}${base.rev?' （逆位置）':''}</b>`, list);
+    let sh=$('csheet'); if(!sh){ sh=document.createElement('div'); sh.id='csheet'; sh.className='csheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','補助カード'); document.body.appendChild(sh); }
+    sh.innerHTML=`<button class="cx" type="button" aria-label="閉じる">×</button>
+      <div class="chead">補助するハウス${h} · ${esc(HOUSES[i].name)} — <b>${esc(bc.dn)}${base.rev?' （逆位置）':''}</b></div>
+      <div class="cgrid">${list.map(x=>{ const c=CARDS[x.idx]; return `<div class="citem2"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(c.dn)} – マルセイユ版"><div><h4>${esc(c.dn)}${x.rev?' <span class="rv">逆位置</span>':''}</h4><p class="kw">${esc(x.rev?c.rev:c.up)}</p><p class="say">“${esc(x.rev?c.cl.r:c.cl.m)}”</p><p class="adv"><b>Advice:</b> ${esc(c.cl.a)}</p></div></div>`; }).join('')}</div>
+      <p class="cfoot">新しいマルセイユ版のデッキから引き、ライダー・ウェイト版の意味で読みます。</p>`;
     sh.hidden=false; requestAnimationFrame(()=>sh.classList.add('on'));
     sh.querySelector('.cx').onclick=hideSheet; sh.querySelector('.cx').focus();
   }
   function sheet(title, list){
-    let sh=$('csheet'); if(!sh){ sh=document.createElement('div'); sh.id='csheet'; sh.className='csheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','Clarifying cards'); document.body.appendChild(sh); }
+    let sh=$('csheet'); if(!sh){ sh=document.createElement('div'); sh.id='csheet'; sh.className='csheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','補助カード'); document.body.appendChild(sh); }
     sh.innerHTML=`<button class="cx" type="button" aria-label="Close">×</button><div class="chead">${title}</div>
-      <div class="cgrid">${list.map(x=>{ const c=CARDS[x.idx]; return `<div class="citem2"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(c.name)} – Marseille deck"><div><h4>${esc(c.name)}${x.rev?' <span class="rv">reversed</span>':''}</h4><p class="kw">${esc(x.rev?c.rev:c.up)}</p><p class="say">“${esc(x.rev?c.cl.r:c.cl.m)}”</p><p class="adv"><b>Advice:</b> ${esc(c.cl.a)}</p></div></div>`; }).join('')}</div>
-      <p class="cfoot">Drawn from a fresh Marseille deck, read with our Rider-Waite meaning.</p>`;
+      <div class="cgrid">${list.map(x=>{ const c=CARDS[x.idx]; return `<div class="citem2"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(c.dn)} – マルセイユ版"><div><h4>${esc(c.dn)}${x.rev?' <span class="rv">逆位置</span>':''}</h4><p class="kw">${esc(x.rev?c.rev:c.up)}</p><p class="say">“${esc(x.rev?c.cl.r:c.cl.m)}”</p><p class="adv"><b>Advice:</b> ${esc(c.cl.a)}</p></div></div>`; }).join('')}</div>
+      <p class="cfoot">新しいマルセイユ版のデッキから引き、ライダー・ウェイト版の意味で読みます。</p>`;
     sh.hidden=false; requestAnimationFrame(()=>sh.classList.add('on')); sh.querySelector('.cx').onclick=hideSheet; sh.querySelector('.cx').focus(); }
   function showPSheet(j){ const list=st.pclar.filter(x=>x.j===j); if(!list.length) return; const b=st.ppf[j], bc=CARDS[b.idx];
-    sheet(`Clarifying your journey · ${PPF[j].n} — <b>${esc(bc.name)}${b.rev?' (reversed)':''}</b>`, list); }
+    sheet(`あなたの旅の補助 · ${PPF[j].n} — <b>${esc(bc.dn)}${b.rev?' （逆位置）':''}</b>`, list); }
   async function clarifyPPF(j){
     if(st.busy) return;
     if(pHas(j)){ showPSheet(j); return; }
     st.busy=true; if(!st.cdeck||!st.cdeck.length) st.cdeck=shuffled([...CARDS.keys()]);
-    $('status').textContent=`Shuffling the fresh Marseille deck for your ${PPF[j].n.toLowerCase()}…`; st.cdeck=shuffled(st.cdeck); await wait(600);
+    $('status').textContent=`新しいマルセイユ版をシャッフル中：${PPF[j].n.toLowerCase()}…`; st.cdeck=shuffled(st.cdeck); await wait(600);
     while(st.pclar.filter(x=>x.j===j).length<2){ const e={idx:st.cdeck.pop(), rev:$('reversals').checked && rnd(2)===1}; st.pclar.push({j,...e});
       const n=st.pclar.filter(x=>x.j===j).length, c=CARDS[e.idx];
-      const m=document.createElement('div'); m.className='hclarcard dealt'+(n>1?' second':''); m.tabIndex=0; m.setAttribute('role','button'); m.setAttribute('aria-label',`Clarifier for your ${PPF[j].n}: ${c.name}${e.rev?' reversed':''}. Press to read.`);
+      const m=document.createElement('div'); m.className='hclarcard dealt'+(n>1?' second':''); m.tabIndex=0; m.setAttribute('role','button'); m.setAttribute('aria-label',`補助カード：あなたの ${PPF[j].n}：${c.dn}${e.rev?' 逆位置':''}. Press to read.`);
       m.innerHTML=`<img src="${MAR(e.idx)}" class="${e.rev?'rev':''}" alt="">`; m.onclick=ev=>{ ev.stopPropagation(); showPSheet(j); }; m.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); showPSheet(j); } };
       pslot(j).appendChild(m); await wait(350); }
-    $('status').textContent=`Two Marseille clarifiers for your ${PPF[j].n.toLowerCase()}.`;
+    $('status').textContent=`マルセイユ版の補助カード二枚：あなたの ${PPF[j].n.toLowerCase()}。`;
     updateBadge(); renderPPF(j); renderScript(); st.busy=false; showPSheet(j); }
   function hideSheet(){ const sh=$('csheet'); if(!sh) return; sh.classList.remove('on'); setTimeout(()=>{ sh.hidden=true; },250); }
   document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') hideSheet(); });
   // ---------- strength and the reading at a glance ----------
   function score(i){ const e=st.houses[i], c=CARDS[e.idx], nb=numbersFor(readClient().dob); let s=0, why=[];
-    if(c.arc==='Major'){ s+=2; why.push('a Major card'); }
-    const nat=natalIn(i+1), now=nowIn(i+1); if(nat.length){ s+=nat.length; why.push(`natal ${nat.join(', ')}`); } if(now.length){ s+=now.length; why.push(`${now.join(', ')} moving through`); }
-    const r=resonance(c,nb); if(r&&r.type==='res'){ s+=1; why.push('echoes their numbers'); }
+    if(c.arc==='Major'){ s+=2; why.push('大アルカナ'); }
+    const nat=natalIn(i+1), now=nowIn(i+1); if(nat.length){ s+=nat.length; why.push(`出生時の${nat.join('、')}`); } if(now.length){ s+=now.length; why.push(`${now.join('、')} が通過中`); }
+    const r=resonance(c,nb); if(r&&r.type==='res'){ s+=1; why.push('その人の数字と響き合う'); }
     if(st.hclar.some(x=>x.h===i+1)){ s+=1; why.push('clarified'); }
-    if(keyHouses().includes(i+1)){ s+=1; why.push('answers the question'); }
+    if(keyHouses().includes(i+1)){ s+=1; why.push('質問に答える'); }
     return {s,why}; }
   function glance(){
     if(!allOpen()) return null;
@@ -402,85 +402,85 @@ const VH = (function(){
   }
   function glanceLines(){ const g=glance(); if(!g) return [];
     const L=[];
-    if(st.ppf.length===3){ const D=dasha(); L.push(['Your journey (past → present → future)', st.ppf.map((e,j)=>`${PPF[j].n}: ${CARDS[e.idx].name}${e.rev?' reversed':''}`).join(' → ')+'.'+(st.pclar.length?' Clarified – '+[0,1,2].filter(j=>pHas(j)).map(j=>`${PPF[j].n}: ${st.pclar.filter(x=>x.j===j).map(x=>CARDS[x.idx].name).join(' and ')}`).join('; ')+'.':'')+(D?` Timing: now in the ${dname(D.cur)} period until ${fdate(D.cur.e)}; next ${dname(D.next)} from ${fdate(D.next.s)}${D.approx?' (approximate)':''}.`:'')]); }
-    const k=g.key.map(h=>`house ${h} (${HOUSES[h-1].name}): ${CARDS[st.houses[h-1].idx].name}${st.houses[h-1].rev?' reversed':''}`).join(' and ');
-    L.push(['The answer to the question', `For ${FOCUS[$('focus').value].toLowerCase()} questions the key houses are ${k}. Read these two first – they hold the direct answer.`]);
-    L.push(['Where destiny is speaking', g.majors.length?`${g.majors.length} Major card${g.majors.length>1?'s':''} – ${g.majors.map(x=>`house ${x.i+1} (${HOUSES[x.i].name}): ${x.c.name}`).join('; ')}. These areas are moved by fate and timing more than by effort.${g.majors.length>=5?' Many Majors: a turning-point year.':''}`:'No Major cards: life is in your own hands right now – choices, not fate.']);
-    L.push(['The strongest houses', g.strong.map(x=>`house ${x.i+1} (${HOUSES[x.i].name}) – ${x.why.join(', ')||'steady'}`).join('; ')+'. Give these the most time in the reading.']);
+    if(st.ppf.length===3){ const D=dasha(); L.push(['あなたの旅（過去 → 現在 → 未来）', st.ppf.map((e,j)=>`${PPF[j].n}：${CARDS[e.idx].dn}${e.rev?' 逆位置':''}`).join(' → ')+'。'+(st.pclar.length?' 補助済み – '+[0,1,2].filter(j=>pHas(j)).map(j=>`${PPF[j].n}：${st.pclar.filter(x=>x.j===j).map(x=>CARDS[x.idx].dn).join('と')}`).join('；')+'。':'')+(D?` タイミング：今は ${dname(D.cur)} 期、終わり ${fdate(D.cur.e)}；次は ${dname(D.next)} 開始 ${fdate(D.next.s)}${D.approx?' （おおよそ）':''}。`:'')]); }
+    const k=g.key.map(h=>`ハウス ${h} (${HOUSES[h-1].name}): ${CARDS[st.houses[h-1].idx].dn}${st.houses[h-1].rev?' 逆位置':''}`).join('と');
+    L.push(['質問への答え', `${FOCUS[$('focus').value].toLowerCase()}の質問で鍵になるハウスは ${k}。まずこの二つを読みましょう – 直接の答えがここにあります。`]);
+    L.push(['運命が語っているところ', g.majors.length?`${g.majors.length} 枚の大アルカナ – ${g.majors.map(x=>`ハウス ${x.i+1} (${HOUSES[x.i].name}): ${x.c.dn}`).join('；')}。これらの分野は努力よりも運命とタイミングに動かされます。${g.majors.length>=5?' 大アルカナが多い：転機の年です。':''}`:'大アルカナなし：今、人生はあなた自身の手の中にあります – 運命ではなく選択です。']);
+    L.push(['いちばん強いハウス', g.strong.map(x=>`ハウス ${x.i+1} (${HOUSES[x.i].name}) – ${x.why.join('、')||'安定'}`).join('；')+'。リーディングではここに最も時間をかけましょう。']);
     { const mx=Math.max(...Object.values(g.cnt)), lead=Object.keys(g.cnt).filter(k=>g.cnt[k]===mx&&mx>=3), low=Object.keys(g.cnt).filter(k=>g.cnt[k]<=1);
-      let t=`Wands ${g.cnt.Wands}, Cups ${g.cnt.Cups}, Swords ${g.cnt.Swords}, Pentacles ${g.cnt.Pentacles}, Majors ${g.majors.length}. `;
-      t+= lead.length?`Leading: ${lead.map(k=>ELEM[k]).join('; ')}. `:'The elements are fairly balanced. ';
-      if(low.length) t+=`Little or no ${low.map(k=>ELEM[k].split(' – ')[0]).join(' or ')} (${low.map(k=>ELEM[k].split(' – ')[1]).join('; ')}) – an area to bring in consciously.`;
-      L.push(['The element of the reading', t]); }
-    if(g.rev.length) L.push(['Where energy is blocked or turned inward', g.rev.map(x=>`house ${x.i+1} (${HOUSES[x.i].name})`).join(', ')+'. Reversed cards ask for patience, inner work or a second look here.']);
-    if(g.busiest.maj>=2) L.push(['The row that carries the year', `${ROWS[g.busiest.r].split(' – ')[0]} – ${ROWS[g.busiest.r].split(' – ')[1]}: ${g.busiest.maj} Major cards in one row.`]);
-    if(st.hclar.length) L.push(['The clarifiers', st.hclar.map(x=>`house ${x.h}: ${CARDS[x.idx].name}${x.rev?' reversed':''} – ${CARDS[x.idx].cl.a}`).join(' ')]);
-    if(st.bottom){ const c=CARDS[st.bottom.idx]; L.push(['The hidden undercurrent', `${c.name}${st.bottom.rev?' reversed':''}${st.uclar.length?' (clarified by '+st.uclar.map(x=>CARDS[x.idx].name).join(' and ')+')':''}: ${st.bottom.rev?c.cl.r:c.cl.m}`]); }
+      let t=`ワンド ${g.cnt.Wands}、カップ ${g.cnt.Cups}、ソード ${g.cnt.Swords}、ペンタクル ${g.cnt.Pentacles}、大アルカナ ${g.majors.length}。`;
+      t+= lead.length?`優勢：${lead.map(k=>ELEM[k]).join('；')}。`:'元素はかなりバランスがとれています。';
+      if(low.length) t+=`少ない、またはない： ${low.map(k=>ELEM[k].split(' – ')[0]).join('または')} (${low.map(k=>ELEM[k].split(' – ')[1]).join('；')}） – 意識して取り入れたい分野です。`;
+      L.push(['リーディングの元素', t]); }
+    if(g.rev.length) L.push(['エネルギーが滞っている、または内に向かっているところ', g.rev.map(x=>`ハウス ${x.i+1} (${HOUSES[x.i].name})`).join('、')+'。逆位置のカードは、ここで忍耐、内面の取り組み、もう一度見直すことを求めています。']);
+    if(g.busiest.maj>=2) L.push(['この一年を担う行', `${ROWS[g.busiest.r].split(' – ')[0]} – ${ROWS[g.busiest.r].split(' – ')[1]}：${g.busiest.maj} 枚の大アルカナが一つの行に。`]);
+    if(st.hclar.length) L.push(['補助カード', st.hclar.map(x=>`ハウス ${x.h}：${CARDS[x.idx].dn}${x.rev?' 逆位置':''} – ${CARDS[x.idx].cl.a}`).join(' ')]);
+    if(st.bottom){ const c=CARDS[st.bottom.idx]; L.push(['隠れた底流', `${c.dn}${st.bottom.rev?' 逆位置':''}${st.uclar.length?' (補助：'+st.uclar.map(x=>CARDS[x.idx].dn).join('と')+')':''}：${st.bottom.rev?c.cl.r:c.cl.m}`]); }
     return L; }
   function glanceHTML(){ const L=glanceLines(); if(!L.length) return '';
-    return `<article class="glance"><h3>The reading at a glance</h3><dl>${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></article>`; }
+    return `<article class="glance"><h3>リーディングの要点</h3><dl>${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></article>`; }
   // ---------- detail views ----------
   function renderHouseDetail(i){
     const e=st.houses[i], c=CARDS[e.idx], h=i+1, H=HOUSES[i], k=c.cl, sg=houseSign(h), nat=natalIn(h), now=nowIn(h);
     const cl=st.hclar.filter(x=>x.h===h), isKey=keyHouses().includes(h), [ak,an]=HF[h];
     const r=resonance(c, numbersFor(readClient().dob)); const f=$('focus').value;
     $('p-card').innerHTML=`<div class="detail">
-     <img src="${c.img}" class="${e.rev?'rev':''}" alt="${esc(c.name)}">
+     <img src="${c.img}" class="${e.rev?'rev':''}" alt="${esc(c.dn)}">
      <div class="body">
-      <div class="posbox"><h3>House ${h} · ${H.sk} · ${esc(H.name)}${isKey?' · ★ answers the question':''}</h3><p class="note">${esc(H.mean)}${sg!==null?` In your Moon chart this house is <b>${RASHI[sg]}</b> (${ENG[sg]}), ruled by ${G[LORD[sg]][0].split(' (')[0]}.`:''}</p>
-       ${nat.length?`<p class="note"><b>Planets here from birth:</b> ${nat.join(', ')}.</p>`:''}${now.length?`<p class="note"><b>Moving through it now:</b> ${now.join(', ')}.</p>`:''}</div>
-      <h2>${esc(c.name)}${e.rev?' <span style="color:var(--red);font-size:.8em">reversed</span>':''}</h2>
+      <div class="posbox"><h3>ハウス ${h} · ${H.sk} · ${esc(H.name)}${isKey?' · ★ 質問に答える':''}</h3><p class="note">${esc(H.mean)}${sg!==null?` あなたの月のチャートで、このハウスは <b>${RASHI[sg]}</b> (${ENG[sg]})、支配星は ${G[LORD[sg]][0].split(' (')[0]}。`:''}</p>
+       ${nat.length?`<p class="note"><b>生まれたときからここにある惑星：</b> ${nat.join('、')}.</p>`:''}${now.length?`<p class="note"><b>今ここを通っている惑星：</b> ${now.join('、')}.</p>`:''}</div>
+      <h2>${esc(c.dn)}${e.rev?' <span style="color:var(--red);font-size:.8em">逆位置</span>':''}</h2>
       <p class="note">${esc(c.astro)}</p>
-      ${r?`<p class="reso ${r.type==='lesson'?'lesson':''}">${r.type==='lesson'?'Number lesson':'Number resonance'}: ${esc(r.text)}</p>`:''}
+      ${r?`<p class="reso ${r.type==='lesson'?'lesson':''}">${r.type==='lesson'?'数字の学び':'数字の共鳴'}：${esc(r.text)}</p>`:''}
       <p>${esc(c.look)}</p>
       <div class="pair">
-       <div class="up ${e.rev?'':'on'}"><h3>Upright</h3><p><b>${esc(c.up)}</b></p><p>${esc(c.up_t)}</p><p class="note">Emotions · ${esc(c.eu)}</p></div>
-       <div class="rv ${e.rev?'on':''}"><h3>Reversed</h3><p><b>${esc(c.rev)}</b></p><p>${esc(c.rev_t)}</p><p class="note">Emotions · ${esc(c.er)}</p></div>
+       <div class="up ${e.rev?'':'on'}"><h3>正位置</h3><p><b>${esc(c.up)}</b></p><p>${esc(c.up_t)}</p><p class="note">感情 · ${esc(c.eu)}</p></div>
+       <div class="rv ${e.rev?'on':''}"><h3>逆位置</h3><p><b>${esc(c.rev)}</b></p><p>${esc(c.rev_t)}</p><p class="note">感情 · ${esc(c.er)}</p></div>
       </div>
-      <div class="posbox"><h3>This card in this house · ${esc(an)}</h3><p>${esc(k[ak])}</p>${f!=='g'&&f!==ak?`<p class="note"><b>For the question (${esc(FOCUS[f])}):</b> ${esc(k[f])}</p>`:''}</div>
-      <div class="posbox"><h3>What the card says to you</h3><p class="say">“${esc(houseSay(h,e))}”</p><p class="note" style="margin-top:6px"><b>Advice:</b> ${esc(k.a)}</p><p class="note"><b>Ask:</b> <span class="say">“${esc(k.q[0])}”</span></p><p class="note"><b>Affirmation:</b> <span class="say">“${esc(k.c)}”</span></p></div>
+      <div class="posbox"><h3>このハウスのこのカード · ${esc(an)}</h3><p>${esc(k[ak])}</p>${f!=='g'&&f!==ak?`<p class="note"><b>質問について（${esc(FOCUS[f])}):</b> ${esc(k[f])}</p>`:''}</div>
+      <div class="posbox"><h3>カードからあなたへ</h3><p class="say">“${esc(houseSay(h,e))}”</p><p class="note" style="margin-top:6px"><b>アドバイス：</b> ${esc(k.a)}</p><p class="note"><b>問いかけ：</b> <span class="say">“${esc(k.q[0])}”</span></p><p class="note"><b>アファメーション：</b> <span class="say">“${esc(k.c)}”</span></p></div>
       ${linkHTML(e.idx)}
-      ${cl.map(x=>{ const cc=CARDS[x.idx]; return `<div class="posbox mclar"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(cc.name)} – Marseille deck"><div><h3>Clarifier · ${esc(cc.name)}${x.rev?' (reversed)':''}</h3><p class="note">Drawn from a fresh Marseille deck, read with our Rider-Waite meaning.</p><p><b>${esc(x.rev?cc.rev:cc.up)}</b></p><p class="say">“${esc(x.rev?cc.cl.r:cc.cl.m)} ${esc(cc.cl.a)}”</p></div></div>`; }).join('')}
-      ${st.hopen.has(i)&&!hHas(i+1)?`<p class="note">Double-tap this card on the table to drop the two Marseille clarifiers onto it.</p>`:''}
+      ${cl.map(x=>{ const cc=CARDS[x.idx]; return `<div class="posbox mclar"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(cc.dn)} – マルセイユ版"><div><h3>補助カード · ${esc(cc.dn)}${x.rev?' （逆位置）':''}</h3><p class="note">新しいマルセイユ版のデッキから引き、ライダー・ウェイト版の意味で読みます。</p><p><b>${esc(x.rev?cc.rev:cc.up)}</b></p><p class="say">“${esc(x.rev?cc.cl.r:cc.cl.m)} ${esc(cc.cl.a)}”</p></div></div>`; }).join('')}
+      ${st.hopen.has(i)&&!hHas(i+1)?`<p class="note">テーブルのこのカードをダブルタップすると、マルセイユ版の補助カードが二枚のります。</p>`:''}
       ${studyBook(c)}
       ${babaBox(e.idx)}
      </div></div>`;
   }
   function renderBottom(){ if(!st.bottom) return; const e=st.bottom, c=CARDS[e.idx], k=c.cl;
     document.querySelectorAll('.card.sel').forEach(x=>x.classList.remove('sel'));
-    $('p-card').innerHTML=`<div class="detail"><img src="${c.img}" class="${e.rev?'rev':''}" alt="${esc(c.name)}"><div class="body">
-      <div class="posbox"><h3>The hidden undercurrent · bottom of the deck</h3><p class="note">The card at the very bottom of the deck: the quiet energy running beneath all twelve houses. It colours everything, often without being noticed.</p></div>
-      <h2>${esc(c.name)}${e.rev?' <span style="color:var(--red);font-size:.8em">reversed</span>':''}</h2><p class="note">${esc(c.astro)}</p>
+    $('p-card').innerHTML=`<div class="detail"><img src="${c.img}" class="${e.rev?'rev':''}" alt="${esc(c.dn)}"><div class="body">
+      <div class="posbox"><h3>隠れた底流 · デッキの一番下</h3><p class="note">デッキの一番下のカード：十二のハウスすべての下を流れる静かなエネルギー。気づかれないまま、すべてに色をつけます。</p></div>
+      <h2>${esc(c.dn)}${e.rev?' <span style="color:var(--red);font-size:.8em">逆位置</span>':''}</h2><p class="note">${esc(c.astro)}</p>
       <p><b>${esc(e.rev?c.rev:c.up)}</b></p><p>${esc(e.rev?c.rev_t:c.up_t)}</p>
-      <div class="posbox"><h3>What the card says to you</h3><p class="say">“Hidden beneath your whole reading is ${esc(cardName(c))}${e.rev?', reversed':''}. ${esc(e.rev?k.r:k.m)}”</p><p class="note"><b>Advice:</b> ${esc(k.a)}</p></div>
+      <div class="posbox"><h3>カードからあなたへ</h3><p class="say">“リーディング全体の下に隠れているのは ${esc(cardName(c))}${e.rev?'、逆位置':''}。${esc(e.rev?k.r:k.m)}”</p><p class="note"><b>アドバイス：</b> ${esc(k.a)}</p></div>
       ${linkHTML(e.idx)}
-      ${st.uclar.map(x=>{ const cc=CARDS[x.idx]; return `<div class="posbox mclar"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(cc.name)} – Marseille deck"><div><h3>Clarifier · ${esc(cc.name)}${x.rev?' (reversed)':''}</h3><p class="note">Drawn from a fresh Marseille deck, read with our Rider-Waite meaning.</p><p><b>${esc(x.rev?cc.rev:cc.up)}</b></p><p class="say">“${esc(x.rev?cc.cl.r:cc.cl.m)} ${esc(cc.cl.a)}”</p></div></div>`; }).join('')}
-      ${st.uclar.length?'':'<p class="note">Double-tap the undercurrent card on the table to drop two Marseille clarifiers onto it.</p>'}
+      ${st.uclar.map(x=>{ const cc=CARDS[x.idx]; return `<div class="posbox mclar"><img src="${MAR(x.idx)}" class="${x.rev?'rev':''}" alt="${esc(cc.dn)} – マルセイユ版"><div><h3>補助カード · ${esc(cc.dn)}${x.rev?' （逆位置）':''}</h3><p class="note">新しいマルセイユ版のデッキから引き、ライダー・ウェイト版の意味で読みます。</p><p><b>${esc(x.rev?cc.rev:cc.up)}</b></p><p class="say">“${esc(x.rev?cc.cl.r:cc.cl.m)} ${esc(cc.cl.a)}”</p></div></div>`; }).join('')}
+      ${st.uclar.length?'':'<p class="note">テーブルの底流のカードをダブルタップすると、マルセイユ版の補助カードが二枚のります。</p>'}
       ${studyBook(c)}${babaBox(e.idx)}</div></div>`; showTab('card'); }
   function reset(){ hideSheet(); st.lastTap=null; st.ppf=[]; st.popen=new Set(); st.pclar=[]; st.uclar=[]; st.bdeal=null; st.houses=[]; st.hopen=new Set(); st.hclar=[]; st.hsel=null; st.key=''; st.sky=null; st.bottom=null; st.busy=false;
     if($('hgrid')){ buildGrid(); } const s=$('slot11'); if(s){ s.hidden=true; s.querySelectorAll('.card,.hclarcard').forEach(x=>x.remove()); } deckGlow(false); updateBadge(); }
   function scriptHTML(){
     if(!st.hopen.size) return '';
     const name=readClient().name, q=$('question').value.trim();
-    const intro=`<article><h3>Opening</h3><p class="say">“${name?esc(name)+', ':''}let's begin. ${q?`You asked: ${esc(q)} `:''}Twelve cards now lie in four rows, one for each house of your chart – the twelve areas of your life. We'll read them row by row: who you are, your home base, the people around you, and your place in the world. The houses marked with a star answer your question most directly.”</p></article>`;
+    const intro=`<article><h3>はじまり</h3><p class="say">“${name?esc(name)+'、':''}始めましょう。${q?`あなたの質問：${esc(q)} `:''}十二枚のカードが今、四つの行に並んでいます。一枚ずつがあなたのチャートのハウス – 人生の十二の分野 – にあたります。行ごとに読んでいきましょう：あなたは誰か、あなたの土台、周りの人たち、そして世界の中のあなたの場所。星印のハウスが、あなたの質問にいちばん直接答えます。”</p></article>`;
     const rows=[...st.hopen].sort((a,b)=>a-b).map(i=>{ const e=st.houses[i], c=CARDS[e.idx];
-      const cl=st.hclar.filter(x=>x.h===i+1).map(x=>`<p class="note"><b>Clarifier – ${esc(CARDS[x.idx].name)}${x.rev?' (reversed)':''}:</b> <span class="say">“${esc(x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m)} ${esc(CARDS[x.idx].cl.a)}”</span></p>`).join('');
+      const cl=st.hclar.filter(x=>x.h===i+1).map(x=>`<p class="note"><b>補助カード – ${esc(CARDS[x.idx].dn)}${x.rev?' （逆位置）':''}:</b> <span class="say">“${esc(x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m)} ${esc(CARDS[x.idx].cl.a)}”</span></p>`).join('');
       const star=keyHouses().includes(i+1)?' ★':'';
-      return `<article><h3>House ${i+1}${star} · ${esc(HOUSES[i].name)} — ${esc(c.name)}${e.rev?' (reversed)':''}</h3><p class="say">“${esc(houseSay(i+1,e))}”</p><p class="note"><b>Your stars:</b> ${esc(link(e.idx)?.say||'')}</p>${cl}<p class="note"><b>Sharan Baba says:</b> <span class="say">“${esc(babaFor(e.idx))}”</span></p></article>`; }).join('');
-    const bottom=st.bottom?(()=>{ const c=CARDS[st.bottom.idx]; return `<article><h3>The hidden undercurrent — ${esc(c.name)}${st.bottom.rev?' (reversed)':''}</h3><p class="say">“Hidden beneath your whole reading is ${esc(cardName(c))}. ${esc(st.bottom.rev?c.cl.r:c.cl.m)}”</p>${st.uclar.map(x=>`<p class="note"><b>Clarifier – ${esc(CARDS[x.idx].name)}${x.rev?' (reversed)':''}:</b> <span class="say">“${esc(x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m)} ${esc(CARDS[x.idx].cl.a)}”</span></p>`).join('')}</article>`; })():'';
+      return `<article><h3>ハウス ${i+1}${star} · ${esc(HOUSES[i].name)} — ${esc(c.dn)}${e.rev?' （逆位置）':''}</h3><p class="say">“${esc(houseSay(i+1,e))}”</p><p class="note"><b>あなたの星：</b> ${esc(link(e.idx)?.say||'')}</p>${cl}<p class="note"><b>シャラン・ババの言葉：</b> <span class="say">“${esc(babaFor(e.idx))}”</span></p></article>`; }).join('');
+    const bottom=st.bottom?(()=>{ const c=CARDS[st.bottom.idx]; return `<article><h3>隠れた底流 – ${esc(c.dn)}${st.bottom.rev?' （逆位置）':''}</h3><p class="say">“リーディング全体の下に隠れているのは ${esc(cardName(c))}。${esc(st.bottom.rev?c.cl.r:c.cl.m)}”</p>${st.uclar.map(x=>`<p class="note"><b>補助カード – ${esc(CARDS[x.idx].dn)}${x.rev?' （逆位置）':''}:</b> <span class="say">“${esc(x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m)} ${esc(CARDS[x.idx].cl.a)}”</span></p>`).join('')}</article>`; })():'';
     const close=allOpen()?(()=>{ const kh=keyHouses(), a=CARDS[st.houses[kh[0]-1].idx], b=CARDS[st.houses[kh[1]-1].idx];
-      return `<article><h3>Closing – your direction</h3><p class="say">“Your answer lives in ${esc(cardName(a))} and ${esc(cardName(b))}. ${esc(a.cl.a)} ${esc(b.cl.a)} Take this with you: ${esc(b.cl.c)}”</p></article>`; })():'';
-    const jr=st.ppf.length?[0,1,2].filter(j=>st.popen.has(j)).map(j=>{ const e=st.ppf[j], c=CARDS[e.idx]; const cl=st.pclar.filter(x=>x.j===j).map(x=>`<p class="note"><b>Clarifier – ${esc(CARDS[x.idx].name)}${x.rev?' (reversed)':''}:</b> <span class="say">“${esc(x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m)} ${esc(CARDS[x.idx].cl.a)}”</span></p>`).join(''); return `<article><h3>Your journey · ${PPF[j].n} — ${esc(c.name)}${e.rev?' (reversed)':''}</h3><p class="say">“${esc(ppfSay(j,e))}”</p>${cl}</article>`; }).join(''):'';
+      return `<article><h3>おわりに – あなたの方向</h3><p class="say">“あなたの答えがあるのは ${esc(cardName(a))}と${esc(cardName(b))}。${esc(a.cl.a)} ${esc(b.cl.a)} これを持ち帰ってください：${esc(b.cl.c)}”</p></article>`; })():'';
+    const jr=st.ppf.length?[0,1,2].filter(j=>st.popen.has(j)).map(j=>{ const e=st.ppf[j], c=CARDS[e.idx]; const cl=st.pclar.filter(x=>x.j===j).map(x=>`<p class="note"><b>補助カード – ${esc(CARDS[x.idx].dn)}${x.rev?' （逆位置）':''}:</b> <span class="say">“${esc(x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m)} ${esc(CARDS[x.idx].cl.a)}”</span></p>`).join(''); return `<article><h3>あなたの旅 · ${PPF[j].n} — ${esc(c.dn)}${e.rev?' （逆位置）':''}</h3><p class="say">“${esc(ppfSay(j,e))}”</p>${cl}</article>`; }).join(''):'';
     return glanceHTML()+intro+jr+rows+bottom+close;
   }
   function housesPrompt(){
     const who=readClient(); const name=who.name||'the client', q=$('question').value.trim()||'a general reading of the year ahead'; const nb=numbersFor(who.dob);
-    const res=st.houses.map((e,i)=>{ const r=resonance(CARDS[e.idx],nb); return r?`House ${i+1}: ${r.text}`:null; }).filter(Boolean);
+    const res=st.houses.map((e,i)=>{ const r=resonance(CARDS[e.idx],nb); return r?`ハウス ${i+1}：${r.text}`:null; }).filter(Boolean);
     return `You are helping Sharan Ji Baba (Baba Ji), a warm, wise and experienced reader who blends tarot, Vedic astrology and Vedic numerology, to give one of the clearest, most precise readings a client can receive. The spread is the "12 Houses": twelve Rider-Waite cards in four rows of three, one card for each house of the client's Vedic chart (houses counted from the client's Moon sign), two clarifying cards on any card the reader chose (drawn from a fresh, separate Marseille deck but read with the same Rider-Waite meanings) dropped onto chosen houses, and the bottom card of the deck as the hidden undercurrent. Write the reading to the client directly; it also goes into their written report.
 
-Client: ${name}${who.dob?`, born ${who.dob}`:''}
+Client: ${name}${who.dob?`、生まれ ${who.dob}`:''}
 Client's question: ${q}
-Area of life the question is about: ${FOCUS[$('focus').value]} (key houses ${keyHouses().join(' and ')})
+Area of life the question is about: ${FOCUS[$('focus').value]} (key houses ${keyHouses().join('と')})
 
 ${toneProfile(nb,name)}
 ${res.length?'Cards that echo their numbers:\n'+res.join('\n'):''}
@@ -488,15 +488,15 @@ ${res.length?'Cards that echo their numbers:\n'+res.join('\n'):''}
 ${skyProfile()}
 
 THE READING AT A GLANCE (already worked out – use it):
-${glanceLines().map(([a,b])=>`- ${a}: ${b}`).join('\n')}
+${glanceLines().map(([a,b])=>`- ${a}：${b}`).join('\n')}
 
 YOUR JOURNEY – three cards laid vertically on the left, belonging to the "Me" row (how the client shows up):
-${st.ppf.map((e,j)=>{ const c=CARDS[e.idx], t=ppfTiming(j,e.idx); return `${PPF[j].n} (${PPF[j].mean}) — ${c.name}${e.rev?' REVERSED':''}. Meaning: ${e.rev?c.rev+'. '+c.rev_t:c.up+'. '+c.up_t}${t?' Timing: '+t.text+(t.approx?' (approximate dates)':''):''}${st.pclar.filter(x=>x.j===j).map(x=>` Clarifier: ${CARDS[x.idx].name}${x.rev?' reversed':''} – ${x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m}`).join('')}`; }).join('\n')}
+${st.ppf.map((e,j)=>{ const c=CARDS[e.idx], t=ppfTiming(j,e.idx); return `${PPF[j].n} (${PPF[j].mean}) — ${c.dn}${e.rev?' REVERSED':''}. Meaning: ${e.rev?c.rev+'。'+c.rev_t:c.up+'。'+c.up_t}${t?' タイミング：'+t.text+(t.approx?' （おおよその日付）':''):''}${st.pclar.filter(x=>x.j===j).map(x=>` 補助カード：${CARDS[x.idx].dn}${x.rev?' 逆位置':''} – ${x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m}`).join('')}`; }).join('\n')}
 
 THE TWELVE HOUSES:
-${st.houses.map((e,i)=>{ const c=CARDS[e.idx]; return `House ${i+1} (${HOUSES[i].sk}, ${HOUSES[i].name}: ${HOUSES[i].mean})${keyHouses().includes(i+1)?' [KEY HOUSE FOR THE QUESTION]':''} — ${c.name}${e.rev?' REVERSED':''}. Meaning: ${e.rev?c.rev+'. '+c.rev_t:c.up+'. '+c.up_t} In this house: ${c.cl[HF[i+1][0]]} Vedic link: ${linkText(e.idx)} Natal planets in this house: ${natalIn(i+1).join(', ')||'none'}. Moving through it now: ${nowIn(i+1).join(', ')||'none'}.`; }).join('\n')}
-${st.hclar.length?'\nClarifying cards: '+st.hclar.map(x=>`house ${x.h}: ${CARDS[x.idx].name}${x.rev?' reversed':''} – ${x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m} Advice: ${CARDS[x.idx].cl.a}`).join('; '):''}
-${st.bottom?`\nThe hidden undercurrent (bottom card): ${CARDS[st.bottom.idx].name}${st.bottom.rev?' reversed':''}${st.uclar.length?' (clarified by '+st.uclar.map(x=>CARDS[x.idx].name+(x.rev?' reversed':'')).join(' and ')+')':''} – ${st.bottom.rev?CARDS[st.bottom.idx].cl.r:CARDS[st.bottom.idx].cl.m}`:''}
+${st.houses.map((e,i)=>{ const c=CARDS[e.idx]; return `ハウス ${i+1} (${HOUSES[i].sk}、${HOUSES[i].name}：${HOUSES[i].mean})${keyHouses().includes(i+1)?' [KEY HOUSE FOR THE QUESTION]':''} — ${c.dn}${e.rev?' REVERSED':''}. Meaning: ${e.rev?c.rev+'。'+c.rev_t:c.up+'。'+c.up_t} In this house: ${c.cl[HF[i+1][0]]} Vedic link: ${linkText(e.idx)} Natal planets in this house: ${natalIn(i+1).join('、')||'none'}. Moving through it now: ${nowIn(i+1).join('、')||'none'}。`; }).join('\n')}
+${st.hclar.length?'\nClarifying cards: '+st.hclar.map(x=>`ハウス ${x.h}：${CARDS[x.idx].dn}${x.rev?' 逆位置':''} – ${x.rev?CARDS[x.idx].cl.r:CARDS[x.idx].cl.m} アドバイス：${CARDS[x.idx].cl.a}`).join('；'):''}
+${st.bottom?`\nThe hidden undercurrent (bottom card): ${CARDS[st.bottom.idx].dn}${st.bottom.rev?' 逆位置':''}${st.uclar.length?' (補助：'+st.uclar.map(x=>CARDS[x.idx].dn+(x.rev?' 逆位置':'')).join('と')+')':''} – ${st.bottom.rev?CARDS[st.bottom.idx].cl.r:CARDS[st.bottom.idx].cl.m}`:''}
 
 How to write it:
 - Be precise and give clear direction. Answer the question first and plainly, from the key houses, then show how the rest of the chart supports or challenges that answer.
@@ -518,36 +518,36 @@ Use these headings on their own lines: "Opening", "The answer to your question",
     const {doc,para,head,label,room,newPage,W,M,BLUE,RED,MUTED,GOLD}=R;
     const imgs=[]; for(const e of st.houses) imgs.push(await cardImage(e.idx,e.rev));
     const L=glanceLines();
-    if(L.length){ newPage(); head('Your reading at a glance');
+    if(L.length){ newPage(); head('リーディングの要点');
       for(const [a,b] of L){ room(40); para(a,{size:12.5,style:'bold',color:BLUE,gap:2}); para(b,{size:11,gap:7}); } }
-    if(st.ppf.length===3){ newPage(); head('Your journey: past, present and future');
-      para('Three cards laid on the left of your reading, beside the "Me" row: how you arrive at this moment.'+(dasha()?' Each is matched to the planetary period (Vimshottari dasha) you were in, are in, and are moving into.':''),{size:11,color:MUTED,style:'italic'});
+    if(st.ppf.length===3){ newPage(); head('あなたの旅：過去、現在、未来');
+      para('リーディングの左、「私」の行のそばに置かれた三枚のカード：あなたがこの瞬間にどうたどり着いたか。'+(dasha()?' 一枚ずつが、あなたがいた、今いる、これから入る惑星の時期（ヴィムショッタリ・ダシャー）に合わせてあります。':''),{size:11,color:MUTED,style:'italic'});
       for(let j=0;j<3;j++){ const e=st.ppf[j], c=CARDS[e.idx]; const im=await cardImage(e.idx,e.rev); const iw=70, ih=iw*im.ratio; room(ih+20); const top=R.y; doc.addImage(im.data,'JPEG',M,top,iw,ih); const tx=M+iw+16, tw=W-M-tx;
-        label(`${PPF[j].n}  -  ${PPF[j].lead}`,tx,tw); para(`${c.name}${e.rev?'  (reversed)':''}`,{size:14,style:'bold',color:e.rev?RED:BLUE,x:tx,w:tw,gap:2});
+        label(`${PPF[j].n}  -  ${PPF[j].lead}`,tx,tw); para(`${c.dn}${e.rev?'  （逆位置）':''}`,{size:14,style:'bold',color:e.rev?RED:BLUE,x:tx,w:tw,gap:2});
         para(ppfSay(j,e),{size:11,x:tx,w:tw,gap:4});
-        for(const x of st.pclar.filter(x=>x.j===j)){ const cc=CARDS[x.idx]; para(`Clarifier (Marseille deck) - ${cc.name}${x.rev?' (reversed)':''}: ${(x.rev?cc.cl.r:cc.cl.m)} ${cc.cl.a}`,{size:10.5,style:'italic',color:BLUE,x:tx,w:tw,gap:3}); }
+        for(const x of st.pclar.filter(x=>x.j===j)){ const cc=CARDS[x.idx]; para(`補助カード（マルセイユ版）- ${cc.dn}${x.rev?' （逆位置）':''}：${(x.rev?cc.cl.r:cc.cl.m)} ${cc.cl.a}`,{size:10.5,style:'italic',color:BLUE,x:tx,w:tw,gap:3}); }
         R.y=Math.max(R.y,top+ih)+14; } }
-    newPage(); head('Your twelve houses');
-    para('Twelve cards were laid in four rows of three, one for each house of your Vedic chart, counted from your Moon sign. Read across each row: who you are, your base, the people around you, and your place in the world. Houses marked with a star answer your question most directly.',{size:11,color:MUTED,style:'italic'});
+    newPage(); head('あなたの十二ハウス');
+    para('十二枚のカードを三枚ずつ四行に並べ、一枚ずつをあなたのヴェーダチャートのハウス（月のサインから数えます）にあてました。行ごとに横に読んでください：あなたは誰か、あなたの土台、周りの人たち、世界の中のあなたの場所。星印のハウスが、あなたの質問にいちばん直接答えます。',{size:11,color:MUTED,style:'italic'});
     const cw=62, ch=104, gx=12, x0=(W-(3*cw+2*gx))/2+40;
     for(let r=0;r<4;r++){ room(ch+24); const top=R.y; para(ROWS[r].split(' – ')[0].toUpperCase(),{size:8,style:'bold',color:GOLD,font:'helvetica',x:M,w:120,gap:0}); R.y=top;
       for(let c=0;c<3;c++){ const i=r*3+c, x=x0+c*(cw+gx); doc.addImage(imgs[i].data,'JPEG',x,top,cw,ch); doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...GOLD); doc.text(String(i+1)+(keyHouses().includes(i+1)?' *':''),x-11,top+9); }
       R.y=top+ch+16; }
     for(let i=0;i<12;i++){ const e=st.houses[i], c=CARDS[e.idx], H=HOUSES[i], sg=houseSign(i+1);
-      room(120); label(`House ${i+1}  -  ${H.sk}  -  ${H.name}${keyHouses().includes(i+1)?'  -  answers your question':''}`); para(H.mean+(sg!==null?` In your chart: ${RASHI[sg]} (${ENG[sg]}).`:''),{size:10,style:'italic',color:MUTED,gap:3});
-      para(`${c.name}${e.rev?'  (reversed)':''}`,{size:14,style:'bold',color:e.rev?RED:BLUE,gap:2});
+      room(120); label(`ハウス ${i+1}  -  ${H.sk}  -  ${H.name}${keyHouses().includes(i+1)?'  -  質問に答える':''}`); para(H.mean+(sg!==null?` あなたのチャートでは：${RASHI[sg]} (${ENG[sg]}).`:''),{size:10,style:'italic',color:MUTED,gap:3});
+      para(`${c.dn}${e.rev?'  （逆位置）':''}`,{size:14,style:'bold',color:e.rev?RED:BLUE,gap:2});
       para(houseSay(i+1,e),{size:11,gap:3});
-      para('Guidance: '+c.cl.a,{size:10.5,gap:3});
-      const l=link(e.idx); if(l) para('Your stars: '+l.say,{size:10.5,color:BLUE,gap:3});
+      para('導き：'+c.cl.a,{size:10.5,gap:3});
+      const l=link(e.idx); if(l) para('あなたの星：'+l.say,{size:10.5,color:BLUE,gap:3});
       for(const x of st.hclar.filter(x=>x.h===i+1)){ const cc=CARDS[x.idx]; let im=null; try{ im=await marImage(x.idx,x.rev); }catch(err){} const iw=44, ih=im?iw*im.ratio:0; room(Math.max(ih,40)+8); const top=R.y; if(im) doc.addImage(im.data,'JPEG',M,top,iw,ih);
-        para(`Clarifier (Marseille deck) - ${cc.name}${x.rev?' (reversed)':''}: ${(x.rev?cc.cl.r:cc.cl.m)} ${cc.cl.a}`,{size:10.5,style:'italic',color:BLUE,gap:3,x:M+(im?iw+12:0),w:W-2*M-(im?iw+12:0)}); R.y=Math.max(R.y,top+ih+6); }
+        para(`補助カード（マルセイユ版）- ${cc.dn}${x.rev?' （逆位置）':''}：${(x.rev?cc.cl.r:cc.cl.m)} ${cc.cl.a}`,{size:10.5,style:'italic',color:BLUE,gap:3,x:M+(im?iw+12:0),w:W-2*M-(im?iw+12:0)}); R.y=Math.max(R.y,top+ih+6); }
       R.y+=6; }
-    if(st.bottom){ const c=CARDS[st.bottom.idx]; room(80); head('The hidden undercurrent',14);
-      para(`${c.name}${st.bottom.rev?' (reversed)':''}`,{size:13,style:'bold',color:st.bottom.rev?RED:BLUE,gap:2}); para((st.bottom.rev?c.cl.r:c.cl.m)+' '+c.cl.a,{size:11,gap:6});
-      for(const x of st.uclar){ const cc=CARDS[x.idx]; para(`Clarifier (Marseille deck) - ${cc.name}${x.rev?' (reversed)':''}: ${(x.rev?cc.cl.r:cc.cl.m)} ${cc.cl.a}`,{size:10.5,style:'italic',color:BLUE,gap:3}); } }
+    if(st.bottom){ const c=CARDS[st.bottom.idx]; room(80); head('隠れた底流',14);
+      para(`${c.dn}${st.bottom.rev?' （逆位置）':''}`,{size:13,style:'bold',color:st.bottom.rev?RED:BLUE,gap:2}); para((st.bottom.rev?c.cl.r:c.cl.m)+' '+c.cl.a,{size:11,gap:6});
+      for(const x of st.uclar){ const cc=CARDS[x.idx]; para(`補助カード（マルセイユ版）- ${cc.dn}${x.rev?' （逆位置）':''}：${(x.rev?cc.cl.r:cc.cl.m)} ${cc.cl.a}`,{size:10.5,style:'italic',color:BLUE,gap:3}); } }
   }
   return {link, linkHTML, linkText, skyProfile, dealGame, turnAll, turnBottom, reset, scriptHTML, housesPrompt, pdf, cover, allOpen, markKeys,
-    rerender(){ if(st.bottom && !$('p-card').querySelector('.posbox h3')?.textContent.startsWith('House')) {} if(st.hsel!==null && st.houses.length) renderHouseDetail(st.hsel); },
+    rerender(){ if(st.bottom && !$('p-card').querySelector('.posbox h3')?.textContent.startsWith('ハウス')) {} if(st.hsel!==null && st.houses.length) renderHouseDetail(st.hsel); },
     get mode(){return 'houses';}, get houses(){return st.houses;}, HOUSES};
 })();
 
@@ -556,7 +556,7 @@ Use these headings on their own lines: "Opening", "The answer to your question",
   const _sayFor=sayFor;
   sayFor=function(n,entry){ const base=_sayFor(n,entry); const l=VH.link(entry.idx); return l?base+' '+l.say:base; };
   renderDetail=function(){};
-  renderScript=function(){ const x=VH.scriptHTML(); $('p-script').innerHTML=x?`<div class="script">${x}</div>`:'<p class="empty">Turn the house cards to build the script.</p>'; };
+  renderScript=function(){ const x=VH.scriptHTML(); $('p-script').innerHTML=x?`<div class="script">${x}</div>`:'<p class="empty">ハウスのカードをめくると読み上げ原稿ができます。</p>'; };
   storyPrompt=function(){ return VH.housesPrompt(); };
   const _resetAll=resetAll;
   resetAll=function(silent){ _resetAll(silent); VH.reset(); $('p-card').innerHTML='<p class="empty">12のハウスをシャッフルして配り、どれかのカードをタップしてめくり、ここで読んでください。</p>'; if(!silent) $('status').textContent='お名前、生年月日、質問、人生の分野を入力して、12のハウスをシャッフルして配ってください。'; };
