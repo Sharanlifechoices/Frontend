@@ -182,6 +182,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
         <div class="field geo hide"><label for="bLat">纬度</label><input id="bLat" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bLon">经度</label><input id="bLon" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bOff">UTC时差（小时）</label><input id="bOff" inputmode="decimal"></div>
+        <div class="field"><label for="bTwin">您是双胞胎吗？（可选）</label><select id="bTwin"><option value="">请选择</option><option value="0">不是</option><option value="1">是</option></select></div>
+        <p class="note full hide" id="twinNote" style="margin:0">双胞胎的出生日期相同，但出生时间让每个人各不相同，双胞胎也常常呈现同一组数字的两个相反面。如果知道出生时间，请填写 - Sharan Ji Baba 会参看两张命盘，尽力为您解读。</p>
         <p class="note full" style="margin:0">不知道出生时间？留空即可：我们会按您出生当天结束时的午夜来读星盘，已足够接近。请选择最近的城市，或选择「其他」输入纬度、经度和 UTC 时差。</p>
       </div>
       <div class="full row"><button class="primary" type="submit" id="goBtn">揭示我的蓝图</button><span class="note" id="formMsg">示例：15 · 08 · 1990</span></div>
@@ -1316,7 +1318,7 @@ function lcLead(action,slot){
   if(!LEAD||!LEAD.ok)return;
   const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
-    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||"",twin:(document.getElementById("bTwin")||{}).value?document.getElementById("bTwin").value==="1":null}}});
 }
 </script>
 <script>
@@ -1333,5 +1335,6 @@ let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFram
 zWalk();
 ROUTE.unshift([/事业|工作|职业|学习|教育|读书|生意|投资|钱|财/,"career"],[/爱|伴侣|婚|关系|配偶|老公|老婆|丈夫|妻子|朋友|契合/,"love"],[/脉轮|能量|母亲|父亲/,"chakras"],[/星|今天|幸运|颜色|元素|方位/,"element"],[/未来|命运|成功|晚年/,"destiny"],[/挑战|优势/,"outcome"],[/性格|个性|我是谁/,"archetype"],[/预约|咨询|价格|书|联系/,"book"]);
 </script>
+<script>{const t=document.getElementById("bTwin"),n=document.getElementById("twinNote");if(t&&n)t.onchange=()=>n.classList.toggle("hide",t.value!=="1");}</script>
 </body>
 </html>
