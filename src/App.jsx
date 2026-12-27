@@ -36,6 +36,8 @@ const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
 const Profile = lazy(() => import('./pages/auth/Profile'))
 const Cart = lazy(() => import('./pages/Cart'))
 const FreeReading = lazy(() => import('./pages/FreeReading'))
+const FreeTarot = lazy(() => import('./pages/FreeTarot'))
+const Tarot = lazy(() => import('./pages/Tarot'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -66,11 +68,12 @@ export default function App() {
   }
 
   // The NumberSaySo Guide app (opened from the logo) runs full screen: no navbar, footer or floating buttons.
-  if (pathname === '/free-reading') {
+  // The Tarot with Baba Ji game (opened from the logo on /tarot) runs full screen the same way.
+  if (pathname === '/free-reading' || pathname === '/free-tarot') {
     return (
       <>
         <Suspense fallback={null}>
-          <FreeReading />
+          {pathname === '/free-tarot' ? <FreeTarot /> : <FreeReading />}
         </Suspense>
         <CookieBanner />
         <LanguageHead />
@@ -89,6 +92,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/numerology" element={<Numerology />} />
+            <Route path="/tarot" element={<Tarot />} />
             {/* TODO: BioGeometry temporarily removed, re-enable when ready */}
             {/* <Route path="/biogeometry" element={<BioGeometry />} /> */}
             <Route path="/meditation-breathwork" element={<MeditationBreathwork />} />

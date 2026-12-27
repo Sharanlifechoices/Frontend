@@ -182,6 +182,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
         <div class="field geo hide"><label for="bLat">緯度</label><input id="bLat" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bLon">経度</label><input id="bLon" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bOff">UTCとの時差（時間）</label><input id="bOff" inputmode="decimal"></div>
+        <div class="field"><label for="bTwin">双子ですか？（任意）</label><select id="bTwin"><option value="">選択してください</option><option value="0">いいえ</option><option value="1">はい</option></select></div>
+        <p class="note full hide" id="twinNote" style="margin:0">双子は誕生日が同じでも、生まれた時刻がそれぞれを分け、同じ数字の正反対の面を見せることがよくあります。出生時刻がわかれば入力してください - Sharan Ji Baba が両方のチャートを見て、できる限り読み解きます。</p>
         <p class="note full" style="margin:0">生まれた時刻がわからなくても大丈夫です。空欄のままにすると、誕生日の終わりの午前0時で読みます。十分に近い結果になります。いちばん近い都市を選ぶか、「その他」で緯度、経度、UTC との時差を入力してください。</p>
       </div>
       <div class="full row"><button class="primary" type="submit" id="goBtn">ブループリントを見る</button><span class="note" id="formMsg">例：15 · 08 · 1990</span></div>
@@ -1316,7 +1318,7 @@ function lcLead(action,slot){
   if(!LEAD||!LEAD.ok)return;
   const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
-    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||"",twin:(document.getElementById("bTwin")||{}).value?document.getElementById("bTwin").value==="1":null}}});
 }
 </script>
 <script>
@@ -1333,5 +1335,6 @@ let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFram
 zWalk();
 ROUTE.unshift([/仕事|キャリア|職業|勉強|学び|教育|ビジネス|投資|お金|金運|財/,"career"],[/恋|愛|パートナー|結婚|夫|妻|彼氏|彼女|相性|友達|関係/,"love"],[/チャクラ|エネルギー|母|父/,"chakras"],[/星|今日|ラッキー|幸運|色|エレメント|方角/,"element"],[/未来|運命|成功|老後/,"destiny"],[/課題|強み/,"outcome"],[/性格|個性|私は誰/,"archetype"],[/予約|相談|料金|値段|本|連絡/,"book"]);
 </script>
+<script>{const t=document.getElementById("bTwin"),n=document.getElementById("twinNote");if(t&&n)t.onchange=()=>n.classList.toggle("hide",t.value!=="1");}</script>
 </body>
 </html>
