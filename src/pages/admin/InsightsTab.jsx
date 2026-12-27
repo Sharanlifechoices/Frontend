@@ -247,6 +247,15 @@ function Insights({ data, openTab }) {
             </span>
           </Kpi>
         )}
+        {k.tarot_leads && (
+          <Kpi label="Free tarot game" value={n(k.tarot_leads.value)}>
+            <span className="ins-change">
+              {data.tarot?.readings !== undefined
+                ? `${n(data.tarot.readings)} readings started${data.tarot.visits !== undefined ? ` · ${n(data.tarot.visits)} page views` : ''}`
+                : 'people who left details'}
+            </span>
+          </Kpi>
+        )}
         {k.wiztec_leads && <Kpi label="WizTec enquiries" value={n(k.wiztec_leads.value)}><Change {...k.wiztec_leads} /></Kpi>}
         <Kpi label="Paid orders" value={n(k.paid_orders.value)}><Change {...k.paid_orders} /></Kpi>
         {(data.revenue.length ? data.revenue : [{ currency: 'SGD', minor: 0, previous_minor: 0 }]).map((r) => (
