@@ -182,6 +182,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
         <div class="field geo hide"><label for="bLat">Latitude</label><input id="bLat" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bLon">Longitude</label><input id="bLon" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bOff">UTC offset (hours)</label><input id="bOff" inputmode="decimal"></div>
+        <div class="field"><label for="bTwin">Are you a twin? (optional)</label><select id="bTwin"><option value="">Choose</option><option value="0">No</option><option value="1">Yes</option></select></div>
+        <p class="note full hide" id="twinNote" style="margin:0">Twins share a birth date, but the time of birth sets each twin apart, and twins often show opposite sides of the same numbers. Add your birth time if you know it - Sharan Ji Baba looks at both charts and does his best for you.</p>
         <p class="note full" style="margin:0">No birth time? Leave it empty: we read the chart at midnight at the end of your birth day, which is close enough. Pick the nearest city, or Other to type the latitude, longitude and UTC offset.</p>
       </div>
       <div class="full row"><button class="primary" type="submit" id="goBtn">Reveal my blueprint</button><span class="note" id="formMsg">Showing an example: 15 · 08 · 1990</span></div>
@@ -1316,8 +1318,9 @@ function lcLead(action,slot){
   if(!LEAD||!LEAD.ok)return;
   const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
-    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||"",twin:(document.getElementById("bTwin")||{}).value?document.getElementById("bTwin").value==="1":null}}});
 }
 </script>
+<script>{const t=document.getElementById("bTwin"),n=document.getElementById("twinNote");if(t&&n)t.onchange=()=>n.classList.toggle("hide",t.value!=="1");}</script>
 </body>
 </html>

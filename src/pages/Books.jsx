@@ -6,6 +6,7 @@ import BooksGrid from '../components/commerce/BooksGrid'
 import { useAuth } from '../context/auth-context'
 import { niceDate } from '../lib/dates'
 import { calcKarmic, karmicFromDob } from '../lib/karmic'
+import { track } from '../lib/analytics'
 import './ServicePage.css'
 import './auth/Auth.css'
 import { t } from '../i18n'
@@ -40,7 +41,7 @@ function MyKarmicBox({ user }) {
   )
 }
 
-function KarmicCalculator() {
+function KarmicCalculator({ first }) {
   const { user, ready } = useAuth()
   const [date, setDate] = useState('')
   const [karmic, setKarmic] = useState(null)
@@ -64,11 +65,13 @@ function KarmicCalculator() {
       return
     }
     setError('')
-    setKarmic(calcKarmic(date))
+    const number = calcKarmic(date)
+    setKarmic(number)
+    track('karmic_calculate', { karmic_number: number, from_page: first ? 'calculator' : 'books' }) // the number only, never the date
   }
 
   return (
-    <section style={{ padding: '80px 0 60px', background: 'rgba(5,5,20,0.35)' }}>
+    <section style={{ padding: first ? '130px 0 60px' : '80px 0 60px', background: 'rgba(5,5,20,0.35)' }}>
       <div className="container">
         <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
           <span className="section-label">{t('Find Your Book')}</span>
@@ -141,13 +144,16 @@ function KarmicCalculator() {
   )
 }
 
-export default function Books() {
+// /calculator is the short link for sharing: the same page without the books picture, so the date of birth box comes first.
+export default function Books({ calculatorFirst = false }) {
   return (
     <>
-      <section style={{ backgroundImage: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609501/site/books/cover-banner.jpg")', backgroundSize: 'cover', backgroundPosition: 'center top', backgroundRepeat: 'no-repeat', minHeight: '100vh', width: '100%' }}>
-      </section>
+      {!calculatorFirst && (
+        <section style={{ backgroundImage: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_1920,c_limit/v1781609501/site/books/cover-banner.jpg")', backgroundSize: 'cover', backgroundPosition: 'center top', backgroundRepeat: 'no-repeat', minHeight: '100vh', width: '100%' }}>
+        </section>
+      )}
 
-      <KarmicCalculator />
+      <KarmicCalculator first={calculatorFirst} />
       <BooksGrid />
     </>
   )
