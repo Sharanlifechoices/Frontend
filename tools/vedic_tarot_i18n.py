@@ -162,7 +162,87 @@ TEMPLATE_PATCHES = {
          '<label for="twin">¿Eres gemelo o gemela? <i>(opcional)</i></label><select id="twin"><option value="">Elige</option><option value="no">No</option><option value="yes">Sí</option></select>'),
         ('<b>Your journey</b><span>past · present · future</span>', '<b>Tu camino</b><span>pasado · presente · futuro</span>'),
         ('<span class="hkey">★ answers the question</span>', '<span class="hkey">★ responde a la pregunta</span>'),
-        ("`Your reading has been saved, ${name}. Thank you for playing.`", "`Tu lectura se ha guardado, ${name}. Gracias por jugar.`"),
-        ("`Report for ${who.name}, born ${who.dob}.`", "`Informe para ${who.name}, nacido el ${who.dob}.`"),
     ],
 }
+
+# ---------- Stage 2: the reading itself ----------
+# Card text: tools/tarot_reading_<code>.json (English -> this language, shared with the Celtic Cross game).
+# The rest of the reading in the scripts: tools/vedic_tarot_glue_<code>.json (whole JavaScript strings).
+# Shown card names (the code keeps looking cards up by their English name). Each function gives the name as it
+# reads inside a sentence; the build capitalises the first letter for titles.
+_ES_MAJOR = {"The Fool": "el Loco", "The Magician": "el Mago", "The High Priestess": "la Sacerdotisa",
+             "The Empress": "la Emperatriz", "The Emperor": "el Emperador", "The Hierophant": "el Hierofante",
+             "The Lovers": "los Enamorados", "The Chariot": "el Carro", "Strength": "la Fuerza",
+             "The Hermit": "el Ermitaño", "Wheel of Fortune": "la Rueda de la Fortuna", "Justice": "la Justicia",
+             "The Hanged Man": "el Colgado", "Death": "la Muerte", "Temperance": "la Templanza",
+             "The Devil": "el Diablo", "The Tower": "la Torre", "The Star": "la Estrella", "The Moon": "la Luna",
+             "The Sun": "el Sol", "Judgement": "el Juicio", "The World": "el Mundo"}
+_ES_RANK = {"Ace": "el As", "Two": "el Dos", "Three": "el Tres", "Four": "el Cuatro", "Five": "el Cinco",
+            "Six": "el Seis", "Seven": "el Siete", "Eight": "el Ocho", "Nine": "el Nueve", "Ten": "el Diez",
+            "Page": "la Sota", "Knight": "el Caballero", "Queen": "la Reina", "King": "el Rey"}
+_ES_SUIT = {"Wands": "Bastos", "Cups": "Copas", "Swords": "Espadas", "Pentacles": "Oros"}
+
+_ZH_MAJOR = {"The Fool": "愚者", "The Magician": "魔术师", "The High Priestess": "女祭司", "The Empress": "皇后",
+             "The Emperor": "皇帝", "The Hierophant": "教皇", "The Lovers": "恋人", "The Chariot": "战车",
+             "Strength": "力量", "The Hermit": "隐士", "Wheel of Fortune": "命运之轮", "Justice": "正义",
+             "The Hanged Man": "倒吊人", "Death": "死神", "Temperance": "节制", "The Devil": "恶魔",
+             "The Tower": "高塔", "The Star": "星星", "The Moon": "月亮", "The Sun": "太阳", "Judgement": "审判",
+             "The World": "世界"}
+_ZH_RANK = {"Ace": "王牌", "Two": "二", "Three": "三", "Four": "四", "Five": "五", "Six": "六", "Seven": "七",
+            "Eight": "八", "Nine": "九", "Ten": "十", "Page": "侍从", "Knight": "骑士", "Queen": "王后", "King": "国王"}
+_ZH_SUIT = {"Wands": "权杖", "Cups": "圣杯", "Swords": "宝剑", "Pentacles": "星币"}
+
+_JA_MAJOR = {"The Fool": "愚者", "The Magician": "魔術師", "The High Priestess": "女教皇", "The Empress": "女帝",
+             "The Emperor": "皇帝", "The Hierophant": "教皇", "The Lovers": "恋人", "The Chariot": "戦車",
+             "Strength": "力", "The Hermit": "隠者", "Wheel of Fortune": "運命の輪", "Justice": "正義",
+             "The Hanged Man": "吊るされた男", "Death": "死神", "Temperance": "節制", "The Devil": "悪魔",
+             "The Tower": "塔", "The Star": "星", "The Moon": "月", "The Sun": "太陽", "Judgement": "審判",
+             "The World": "世界"}
+_JA_RANK = {"Ace": "エース", "Two": "2", "Three": "3", "Four": "4", "Five": "5", "Six": "6", "Seven": "7",
+            "Eight": "8", "Nine": "9", "Ten": "10", "Page": "ペイジ", "Knight": "ナイト", "Queen": "クイーン", "King": "キング"}
+_JA_SUIT = {"Wands": "ワンド", "Cups": "カップ", "Swords": "ソード", "Pentacles": "ペンタクル"}
+
+
+def _names(major, fmt):
+    def name(n):
+        if n in major:
+            return major[n]
+        rank, suit = n.split(" of ")
+        return fmt(rank, suit)
+    return name
+
+
+CARD_NAMES = {
+    "es": _names(_ES_MAJOR, lambda r, s: f"{_ES_RANK[r]} de {_ES_SUIT[s]}"),
+    "zh": _names(_ZH_MAJOR, lambda r, s: f"{_ZH_SUIT[s]}{_ZH_RANK[r]}"),
+    "ja": _names(_JA_MAJOR, lambda r, s: f"{_JA_SUIT[s]}の{_JA_RANK[r]}"),
+}
+
+# The PDF keeps only plain letters (asc()); Spanish needs its accents, which jsPDF's own fonts can print.
+LANGS["es"]["patches"] = [
+    ("replace(/[^\\x20-\\x7E\\n]/g,'');", "replace(/[^\\x20-\\x7E\\xA0-\\xFF\\n]/g,'');"),
+    # 1st, 2nd... -> 1.ª, 2.ª (la casa)
+    ("const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');", "const ord=n=>n+'.ª';"),
+    ("carta Mayor${g.majors.length>1?'s':''}", "carta${g.majors.length>1?'s':''} Mayor${g.majors.length>1?'es':''}"),
+    ("Thank you for playing.`", "Gracias por jugar.`"),
+]
+
+# Planet and sign names as shown to the visitor. The code keeps the English names as lookup keys;
+# the build adds PN() (planet) and swaps the display-only ENG list of signs in vh.js.
+PLANETS = {
+    "es": {"Sun": "Sol", "Moon": "Luna", "Mars": "Marte", "Mercury": "Mercurio", "Jupiter": "Júpiter",
+           "Venus": "Venus", "Saturn": "Saturno", "Rahu": "Rahu", "Ketu": "Ketu"},
+    "zh": {"Sun": "太阳", "Moon": "月亮", "Mars": "火星", "Mercury": "水星", "Jupiter": "木星",
+           "Venus": "金星", "Saturn": "土星", "Rahu": "罗睺", "Ketu": "计都"},
+    "ja": {"Sun": "太陽", "Moon": "月", "Mars": "火星", "Mercury": "水星", "Jupiter": "木星",
+           "Venus": "金星", "Saturn": "土星", "Rahu": "ラーフ", "Ketu": "ケートゥ"},
+}
+SIGNS = {
+    "es": ["Aries", "Tauro", "Géminis", "Cáncer", "Leo", "Virgo", "Libra", "Escorpio", "Sagitario",
+           "Capricornio", "Acuario", "Piscis"],
+    "zh": ["白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座",
+           "摩羯座", "水瓶座", "双鱼座"],
+    "ja": ["牡羊座", "牡牛座", "双子座", "蟹座", "獅子座", "乙女座", "天秤座", "蠍座", "射手座",
+           "山羊座", "水瓶座", "魚座"],
+}
+LOCALE = {"es": "es", "zh": "zh-CN", "ja": "ja"}

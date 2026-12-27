@@ -89,7 +89,8 @@ window.__VHDATA={"CV": [{"g": "Rahu", "s": [10]}, {"g": "Mercury", "s": [2, 5]},
 const VH = (function(){
   const D = window.__VHDATA, CV = D.CV, G = D.G;
   const RASHI=['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'];
-  const ENG=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const ENG=["白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座", "摩羯座", "水瓶座", "双鱼座"];
+  const PN=n=>({"Sun": "太阳", "Moon": "月亮", "Mars": "火星", "Mercury": "水星", "Jupiter": "木星", "Venus": "金星", "Saturn": "土星", "Rahu": "罗睺", "Ketu": "计都"})[n]||n;
   const LORD=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
   const EXALT={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6,Rahu:1,Ketu:7};
   const OWN={Sun:[4],Moon:[3],Mars:[0,7],Mercury:[2,5],Jupiter:[8,11],Venus:[1,6],Saturn:[9,10],Rahu:[10],Ketu:[7]};
@@ -142,8 +143,8 @@ const VH = (function(){
       for(let j=0;j<9;j++){ const ai=(li+j)%9, alen=mlen*DY[ai]/120; periods.push({md, ad:DL[ai], s:t, e:t+alen}); t+=alen; } }
     const now=Date.now(), i=periods.findIndex(p=>p.s<=now&&now<p.e); if(i<1) return null;
     return {prev:periods[i-1], cur:periods[i], next:periods[i+1], approx:!sky.timed}; }
-  const fdate=ms=>new Date(ms).toLocaleDateString(undefined,{month:'short',year:'numeric'});
-  const dname=p=>`${G[p.md][0].split(' (')[0]}–${G[p.ad][0].split(' (')[0]} (${p.md}–${p.ad})`;
+  const fdate=ms=>new Date(ms).toLocaleDateString('zh-CN',{month:'short',year:'numeric'});
+  const dname=p=>`${G[p.md][0].split(' (')[0]}–${G[p.ad][0].split(' (')[0]} (${PN(p.md)}–${PN(p.ad)})`;
   function nowSky(){ if(typeof TodaySky==='undefined') return null; if(!st.now||Date.now()-st.now.t>600000){ const d=TodaySky.compute(Date.now()); const P={}; d.planets.forEach(p=>P[p.name]=p); st.now={t:Date.now(),P}; } return st.now; }
   const houseOf=(sign,sky)=>((sign-sky.ref+12)%12)+1;
   const houseFromMoon=(sign,sky)=>((sign-sky.moonSign+12)%12)+1;
@@ -160,8 +161,8 @@ const VH = (function(){
     if(c.g){
       const p=sky.P[c.g], h=houseOf(p.sign,sky), H=HOUSES[h-1], str=strength(c.g,p.sign);
       out.house=h;
-      out.parts.push(`<b>${G[c.g][0]} (${c.g})</b> rules this card. In ${esc(name)}'s birth sky it sits in <b>${RASHI[p.sign]}</b> (${ENG[p.sign]}) ${p.deg}, nakshatra ${p.nak}, the <b>${ord(h)} house from the ${sky.refName}</b> – ${H.sk}: ${H.mean.toLowerCase()}${str?` It is ${str}.`:''}${p.retro&&c.g!=='Rahu'&&c.g!=='Ketu'?' It was retrograde at birth – this energy works inwardly first.':''}`);
-      out.say=`Your ${c.g}, the planet of ${SHORT[c.g]}, sits in your house of ${H.name.toLowerCase()}, so this card's message will show up through ${H.mean.replace(/\.$/,'').toLowerCase()}.`;
+      out.parts.push(`<b>${G[c.g][0]} (${PN(c.g)})</b> rules this card. In ${esc(name)}'s birth sky it sits in <b>${RASHI[p.sign]}</b> (${ENG[p.sign]}) ${p.deg}, nakshatra ${p.nak}, the <b>${ord(h)} house from the ${sky.refName}</b> – ${H.sk}: ${H.mean.toLowerCase()}${str?` It is ${str}.`:''}${p.retro&&c.g!=='Rahu'&&c.g!=='Ketu'?' It was retrograde at birth – this energy works inwardly first.':''}`);
+      out.say=`Your ${PN(c.g)}, the planet of ${SHORT[c.g]}, sits in your house of ${H.name.toLowerCase()}, so this card's message will show up through ${H.mean.replace(/\.$/,'').toLowerCase()}.`;
       const g=G[c.g]; out.upaya=`${g[2]} · ${g[3]} · chant ${g[6]} · ${g[11]}`;
     } else {
       out.parts.push(`This card is the <b>${c.el==='Wands'?'Agni (fire)':c.el==='Cups'?'Jala (water)':c.el==='Swords'?'Vayu (air)':'Prithvi (earth)'}</b> element itself, without one ruling graha.`);
@@ -194,8 +195,8 @@ const VH = (function(){
   const keyHouses=()=>KEY[$('focus').value]||KEY.g;
   const ELEM={Wands:'Fire – action, drive and passion',Cups:'Water – feelings, love and intuition',Swords:'Air – thoughts, decisions and words',Pentacles:'Earth – money, body and practical life'};
   const suitOf=c=>c.arc==='Major'?'Major':(/(Wands|Cups|Swords|Pentacles)/.exec(c.name)||[])[1];
-  function natalIn(h){ const sky=birthSky(); if(!sky) return []; return Object.values(sky.P).filter(p=>houseOf(p.sign,sky)===h).map(p=>p.name); }
-  function nowIn(h){ const sky=birthSky(), n=nowSky(); if(!sky||!n) return []; return ['Saturn','Jupiter','Rahu','Ketu','Mars'].filter(k=>houseOf(n.P[k].sign,sky)===h); }
+  function natalIn(h){ const sky=birthSky(); if(!sky) return []; return Object.values(sky.P).filter(p=>houseOf(p.sign,sky)===h).map(p=>PN(p.name)); }
+  function nowIn(h){ const sky=birthSky(), n=nowSky(); if(!sky||!n) return []; return ['Saturn','Jupiter','Rahu','Ketu','Mars'].filter(k=>houseOf(n.P[k].sign,sky)===h).map(PN); }
   function houseSign(h){ const sky=birthSky(); return sky?(sky.ref+h-1)%12:null; }
   function areaLine(h,c){ const [k]=HF[h]; return c.cl[k]||''; }
   function houseSay(h, e){ const H=HOUSES[h-1], c=CARDS[e.idx], k=c.cl, name=readClient().name;
@@ -216,7 +217,7 @@ const VH = (function(){
   st.ppf=[]; st.popen=new Set();
   function ppfTiming(j, idx){ const D=dasha(); if(!D) return null; const p=D[PPF[j].dk]; const g=CV[idx].g;
     const when = j===0?`${fdate(p.s)} – ${fdate(p.e)}`: j===1?`${fdate(p.s)} – ${fdate(p.e)}`:`from ${fdate(p.s)}`;
-    const match = g && (g===p.md||g===p.ad) ? ` The card is ruled by ${g}, the same planet that rules this period – a strong confirmation.`:'';
+    const match = g && (g===p.md||g===p.ad) ? ` The card is ruled by ${PN(g)}, the same planet that rules this period – a strong confirmation.`:'';
     return {p, when, text:`${j===0?'This is the':j===1?'You are now in the':'Next comes the'} ${dname(p)} period (${when}): ${SHORT[p.ad]} within a chapter of ${SHORT[p.md]}.${match}`, approx:D.approx}; }
   function ppfSay(j,e){ const c=CARDS[e.idx], k=c.cl, name=readClient().name; const core=e.rev?(k.r.length<70?c.rev_t:k.r):k.m;
     let s=`${j===1&&name?name+', ':''}${PPF[j].lead}${j===1&&name?'':''}: ${cardName(c)}${e.rev?', reversed':''}. ${core}`; if(!e.rev && k.s) s+=` For you as a person: ${k.s}`;
@@ -282,7 +283,7 @@ const VH = (function(){
     renderScript(); updateBadge();
   }
   function linkGrid(){ if(typeof TodaySky==='undefined'||!TodaySky.setClient) return; const sky=birthSky(); if(!sky) return; const bi=birthInfo(), who=readClient();
-    const dl=new Date(sky.birth+(bi?bi.tz:8)*3600000), ds=dl.toLocaleDateString(undefined,{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+    const dl=new Date(sky.birth+(bi?bi.tz:8)*3600000), ds=dl.toLocaleDateString('zh-CN',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
     TodaySky.setClient({name:who.name||'Client', utc:sky.birth, place:bi?{name:bi.city,lat:bi.lat,lon:bi.lon}:null, timed:!!bi, ref:sky.ref, label: bi?`${ds}, ${bi.t}, ${bi.city==='other'?'birthplace':bi.city}`:`${ds} (no birth time – Moon chart)`}); }
   function updateBadge(){ const b=$('hbadge'); if(!b) return;
     if(!st.houses.length){ b.textContent=''; return; }
