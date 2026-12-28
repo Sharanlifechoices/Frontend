@@ -54,6 +54,7 @@ h3{font-size:1.15rem}
 #matrix{width:100%;max-width:400px;display:block;margin:0 auto}
 .ball{transition:opacity .4s}
 .float{animation:fl 6s ease-in-out infinite}
+.baba-speaking .float{animation-play-state:paused}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.float,.pulse{animation:none!important}}
 .dim{opacity:.28}
@@ -182,6 +183,8 @@ details.fulltext>.ft{display:flex;flex-direction:column;gap:12px;margin-top:10px
         <div class="field geo hide"><label for="bLat">纬度</label><input id="bLat" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bLon">经度</label><input id="bLon" inputmode="decimal"></div>
         <div class="field geo hide"><label for="bOff">UTC时差（小时）</label><input id="bOff" inputmode="decimal"></div>
+        <div class="field"><label for="bTwin">您是双胞胎吗？（可选）</label><select id="bTwin"><option value="">请选择</option><option value="0">不是</option><option value="1">是</option></select></div>
+        <p class="note full hide" id="twinNote" style="margin:0">双胞胎的出生日期相同，但出生时间让每个人各不相同，双胞胎也常常呈现同一组数字的两个相反面。如果知道出生时间，请填写 - Sharan Ji Baba 会参看两张命盘，尽力为您解读。</p>
         <p class="note full" style="margin:0">不知道出生时间？留空即可：我们会按您出生当天结束时的午夜来读星盘，已足够接近。请选择最近的城市，或选择「其他」输入纬度、经度和 UTC 时差。</p>
       </div>
       <div class="full row"><button class="primary" type="submit" id="goBtn">揭示我的蓝图</button><span class="note" id="formMsg">示例：15 · 08 · 1990</span></div>
@@ -801,7 +804,8 @@ function cosmosFrame(now){
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
   return true;
 }
-function cosmosLoop(now){COS.raf=0;if(document.hidden||cosmosFrame(now))COS.raf=requestAnimationFrame(cosmosLoop)}
+function babaSpeaking(){const v=document.getElementById("vid");return !!v&&!v.paused&&!v.ended}
+function cosmosLoop(now){COS.raf=0;const wait=babaSpeaking()&&now-(COS.last||0)<155;if(!wait)COS.last=now;if(document.hidden||wait||cosmosFrame(now))COS.raf=requestAnimationFrame(cosmosLoop)}
 
 /* ---------- reading chapters ---------- */
 let G=null,NAME="",CH=[],cur=0;
@@ -992,7 +996,7 @@ document.getElementById("micBtn").onclick=()=>{
 const BABA_DIR=(/\/numbersayso\//.test(location.pathname)||/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname))?"/baba/":"baba/";
 const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
 const BABA_AR={1:"理想型创新者",2:"务实型谈判者",3:"现实型执行者",4:"理想型策略家",5:"务实型建筑师",6:"现实型守护者",7:"理想型灵性者",8:"务实型统帅",9:"现实型创造者"};
-let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
+let BABA_NEXT=null,BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
 function babaCues(name){return Promise.resolve([]);if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
 function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"zh/welcome.mp4";v.preload="metadata"}
 /* Sharan, 2026-12-11: Baba speaks to the number of the birth date being read (the central number R, e.g. 20/10/1966 = 7, Ketu). */
@@ -1003,20 +1007,21 @@ function stopBaba(runAfter){
   const v=document.getElementById("vid");BABA_ON=false;BABA_CUES=[];document.getElementById("babaSkip").hidden=true;v.onended=null;try{v.pause()}catch(e){}babaRest();
   const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
 }
-function playBaba(after){
+function playBaba(after,running){
   const t=babaNum();if(!t||!BABA_OK){if(after)after();return}
   hush();STATE="idle";updBtn();
   const v=document.getElementById("vid"),list=["welcome","day"+t.n,"sky-closing"];let i=0;
   document.getElementById("babaNote").textContent=babaLine(t);
   setCaption("数字 "+t.n+", "+BABA_PL[t.n]+"，"+BABA_AR[t.n]+"。这是 Sharan Ji Baba 给你的讯息（英文）。");
   BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
-  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+"zh/"+c+".mp4";v.play().catch(()=>{})};
-  v.onended=next;next();
+  const next=(running)=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});const url=n=>BABA_DIR+"zh/"+n+".mp4";if(running!==true)v.src=url(c);v.play().catch(()=>{});if(i<list.length){const u=url(list[i]),ahead=()=>{if(BABA_ON&&!v.src.endsWith(u)){BABA_NEXT=document.createElement("video");BABA_NEXT.preload="auto";BABA_NEXT.muted=true;BABA_NEXT.src=u}};if(v.readyState>3)ahead();else v.addEventListener("canplaythrough",ahead,{once:true})}};
+  v.onended=next;next(running);
 }
 (function(){
   const v=document.getElementById("vid"),bar=document.getElementById("babaBar"),t=babaNum();
   v.addEventListener("error",()=>{if(v.error&&!v.currentSrc.startsWith("blob:")){BABA_OK=false;BABA_ON=false;v.style.display="none";bar.classList.add("hide");document.getElementById("avatar").style.display="block";const f=BABA_AFTER;BABA_AFTER=null;if(f)f()}},true);
-  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){v.pause();playBaba(null)}});
+  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){playBaba(null,true)}});
+  ["play","pause","ended","emptied"].forEach(e=>v.addEventListener(e,()=>document.body.classList.toggle("baba-speaking",babaSpeaking())));
   v.addEventListener("timeupdate",()=>{if(!BABA_ON||!BABA_CUES.length)return;const x=v.currentTime,q=BABA_CUES.find(c=>x>=c[0]&&x<c[1]);if(q&&document.getElementById("caption").textContent!==q[2])setCaption(q[2])});
   document.getElementById("babaSkip").hidden=true;babaRest();v.style.display="block";document.getElementById("avatar").style.display="none";
   bar.classList.remove("hide");if(t)document.getElementById("babaNote").textContent=babaLine(t);
@@ -1034,6 +1039,7 @@ document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)
   const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
   const motes=Array.from({length:40},()=>({a:Math.random()*6.28,r:150+Math.random()*120,s:.001+Math.random()*.003,z:1+Math.random()*2.5}));
   function frame(t){
+    if(cv.style.display==="none"){setTimeout(()=>requestAnimationFrame(frame),500);return}
     x.clearRect(0,0,W,H);
     const g=x.createRadialGradient(W/2,H/2,20,W/2,H/2,W/2);g.addColorStop(0,"#2a2f6b");g.addColorStop(1,"#0d0f24");x.fillStyle=g;x.fillRect(0,0,W,H);
     const amp=speaking?1:0,beat=speaking?(Math.sin(t/110)+1)/2:0;
@@ -1316,7 +1322,7 @@ function lcLead(action,slot){
   if(!LEAD||!LEAD.ok)return;
   const p=String(LEAD.dob||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   lcPost("lead",{action:action,lead:{name:LEAD.name,email:LEAD.email,phone:LEAD.wa,dob:p?`${p[3]}-${p[2].padStart(2,"0")}-${p[1].padStart(2,"0")}`:"",
-    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||""}}});
+    marketing_consent:!!LEAD.news,details:{action:action,mode:MODE,number:G?G.R:null,country:LEAD.country||"",birth_time:LEAD.time||"",birth_place:LEAD.place||"",preferred_slot:slot||"",twin:(document.getElementById("bTwin")||{}).value?document.getElementById("bTwin").value==="1":null}}});
 }
 </script>
 <script>
@@ -1333,5 +1339,6 @@ let zQ=false;new MutationObserver(()=>{if(zQ)return;zQ=true;requestAnimationFram
 zWalk();
 ROUTE.unshift([/事业|工作|职业|学习|教育|读书|生意|投资|钱|财/,"career"],[/爱|伴侣|婚|关系|配偶|老公|老婆|丈夫|妻子|朋友|契合/,"love"],[/脉轮|能量|母亲|父亲/,"chakras"],[/星|今天|幸运|颜色|元素|方位/,"element"],[/未来|命运|成功|晚年/,"destiny"],[/挑战|优势/,"outcome"],[/性格|个性|我是谁/,"archetype"],[/预约|咨询|价格|书|联系/,"book"]);
 </script>
+<script>{const t=document.getElementById("bTwin"),n=document.getElementById("twinNote");if(t&&n)t.onchange=()=>n.classList.toggle("hide",t.value!=="1");}</script>
 </body>
 </html>
