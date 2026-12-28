@@ -24,7 +24,7 @@ export default function Signup() {
   const navigate = useNavigate()
   const { state } = useLocation()
   const from = state?.from || '/'
-  const [form, setForm] = useState({ full_name: '', email: '', dob: '', phone: '', password: '' })
+  const [form, setForm] = useState({ full_name: state?.name || '', email: state?.email || '', dob: '', phone: '', password: '' })
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
   const [existing, setExisting] = useState(false)
