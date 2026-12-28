@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { admin } from '../../lib/adminApi'
 import { Status } from './shared'
+import { toStep } from './leads'
 import { useAdminLoad, when } from './utils'
 import './Insights.css'
 
@@ -136,6 +137,27 @@ function Health({ rows = [] }) {
   )
 }
 
+// Which numbers (1-9) got in touch and which bought. Everyone is counted once, matched by email.
+function LeadsByNumber({ data, openTab }) {
+  const rows = data.numbers
+  const max = Math.max(1, ...rows.map((r) => Math.max(r.people, r.buyers)))
+  const bar = (value, cls) => <span>{value > 0 && n(value)}<i className={cls} style={{ height: value ? `${Math.max(4, (value / max) * 88)}px` : 0 }} /></span>
+  return (
+    <Card title="Leads by number" tag={<button type="button" className="ad-link" onClick={() => openTab('people')}>Open people</button>}
+      note={`People in this period, each counted once. ${n(data.unknown.people)} more got in touch and ${n(data.unknown.buyers)} more bought without a date of birth on file, so their number is not known.`}>
+      <Legend items={[{ label: 'Got in touch', cls: 'ins-c1' }, { label: 'Bought', cls: 'ins-c2' }]} />
+      <div className="ins-pairs" role="img" aria-label={rows.map((r) => `Number ${r.number}: ${r.people} got in touch, ${r.buyers} bought`).join('. ')}>
+        {rows.map((r) => (
+          <div className="ins-pair" key={r.number}>
+            <div className="ins-pair-bars">{bar(r.people, 'ins-c1')}{bar(r.buyers, 'ins-c2')}</div>
+            <strong>{r.number}</strong>
+          </div>
+        ))}
+      </div>
+    </Card>
+  )
+}
+
 function Campaigns({ rows = [], gaOn }) {
   return (
     <Card wide title="Campaigns" tag={!gaOn && <Tag tone="soon">Visits: needs Google Analytics</Tag>}
@@ -227,6 +249,7 @@ function Insights({ data, openTab }) {
   }))
   const b = data.birthdays
   const e = data.enquiries
+  const waiting = e.waiting_24h + (data.contact_leads.waiting_24h || 0)
   const ga = data.ga4 || {}
   const mira = data.mira || {}
   const waClicks = ga.events?.whatsapp_click
@@ -272,9 +295,9 @@ function Insights({ data, openTab }) {
         </Kpi>
       </div>
 
-      {(e.waiting_24h > 0 || data.contact_leads.by_status.new > 0) && (
+      {(waiting > 0 || data.contact_leads.by_status.new > 0) && (
         <div className="ins-alert" role="status">
-          {e.waiting_24h > 0 && <span>{e.waiting_24h} retreat {e.waiting_24h === 1 ? 'enquiry has' : 'enquiries have'} waited more than 24 hours for a reply. <button type="button" className="ad-link" onClick={() => openTab('enquiries')}>Open enquiries</button></span>}
+          {waiting > 0 && <span>{waiting} {waiting === 1 ? 'message has' : 'messages have'} waited more than 24 hours for a reply. <button type="button" className="ad-link" onClick={() => openTab('people')}>Open people</button></span>}
           {data.contact_leads.by_status.new > 0 && <span>{data.contact_leads.by_status.new} Contact Us {data.contact_leads.by_status.new === 1 ? 'lead is' : 'leads are'} still marked new. <button type="button" className="ad-link" onClick={() => openTab('leads')}>Open leads</button></span>}
         </div>
       )}
@@ -303,6 +326,8 @@ function Insights({ data, openTab }) {
             return i > 0 && funnelRows[i - 1].value ? `${n(v)} · ${Math.round((v / funnelRows[i - 1].value) * 1000) / 10}%` : n(v)
           }} />
         </Card>
+
+        {data.leads_by_number && <LeadsByNumber data={data.leads_by_number} openTab={openTab} />}
 
         {data.campaigns && <Campaigns rows={data.campaigns} gaOn={ga.configured && !ga.error} />}
 
@@ -352,7 +377,7 @@ function Insights({ data, openTab }) {
         <Card title="Follow-ups" note="Retreat enquiries and Contact Us leads by where they stand right now.">
           <span className="ins-kpi-label">Retreat enquiries</span>
           <div className="ins-status">
-            {Object.entries(e.by_status).map(([s, v]) => <button type="button" key={s} className={`ins-status-box ins-s-${s}`} onClick={() => openTab('enquiries')}><span>{s}</span><strong>{n(v)}</strong></button>)}
+            {Object.entries(e.by_status).map(([s, v]) => <button type="button" key={s} className={`ins-status-box ins-s-${s}`} onClick={() => openTab('enquiries')}><span>{toStep(s)}</span><strong>{n(v)}</strong></button>)}
           </div>
           <span className="ins-kpi-label">Contact Us leads</span>
           <div className="ins-status">
