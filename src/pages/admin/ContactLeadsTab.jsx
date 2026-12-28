@@ -10,7 +10,7 @@ import { useAdminLoad, when } from './utils'
 // here and then opens WhatsApp, so they are never lost even if the WhatsApp message is not sent.
 const PAGE = 50
 
-const FORM = { contact_us: 'Contact Us form', numbersayso_app: 'Free reading app (NumberSaySo)', wiztec: 'WizTec page (business enquiry)', tarot_app: 'Tarot with Baba Ji game (Free Vedic Tarot)', soulmate_sketch: 'Soulmate Sketch page' }
+const FORM = { contact_us: 'Contact Us form', numbersayso_app: 'Free reading app (NumberSaySo)', wiztec: 'WizTec page (business enquiry)', tarot_app: 'Tarot with Baba Ji game (Free Vedic Tarot)', soulmate_sketch: 'Soulmate Sketch page', whatsapp_mira: 'WhatsApp (Mira)' }
 
 const dob = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '')
 
