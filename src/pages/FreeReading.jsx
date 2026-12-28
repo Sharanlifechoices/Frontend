@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
+import { metaContext, metaLead, metaReadingStart } from '../lib/metaPixel'
 import { track } from '../lib/analytics'
 import { LANG, LANGUAGES, switchLanguage, t } from '../i18n'
 import BabaWidget from '../components/BabaWidget'
@@ -33,6 +34,7 @@ export default function FreeReading() {
         track('baba_talk_open', { karmic_number: number })
       } else if (m.type === 'reading_start') {
         track('numbersayso_reading', { reading_type: m.mode === 'deep' ? 'deeper' : 'quick', karmic_number: number })
+        metaReadingStart()
       } else if (m.type === 'buy_book') {
         track('numbersayso_buy_book', { karmic_number: number })
       } else if (m.type === 'lead' && m.lead) {
@@ -41,12 +43,14 @@ export default function FreeReading() {
         const key = `${String(lead.email || '').toLowerCase()}|${action === 'deep_reading' ? 'deep' : 'reading'}`
         if (saved.current.has(key)) return
         saved.current.add(key)
+        const meta = metaContext()
         api.post('/contact-leads', {
           name: lead.name, email: lead.email, phone: lead.phone, dob: lead.dob,
           contact_consent: true, marketing_consent: !!lead.marketing_consent,
-          form: 'numbersayso_app', details: lead.details, attribution: getAttribution(),
+          form: 'numbersayso_app', details: lead.details, attribution: getAttribution(), meta,
         }, { auth: false }).catch(() => saved.current.delete(key))
         track('generate_lead', { form: action === 'deep_reading' ? 'numbersayso_deeper' : 'numbersayso_app' })
+        metaLead(meta)
         if (lead.marketing_consent) track('newsletter_signup', { method: 'numbersayso_app' })
       }
     }

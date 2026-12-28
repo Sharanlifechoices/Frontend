@@ -5,6 +5,7 @@
 // and if the confirmation call is lost the Razorpay webhook still settles the order server-side.
 import { getAttribution } from './attribution'
 import { api, ApiError } from './api'
+import { metaCheckout, metaContext, metaPurchase } from './metaPixel'
 
 const SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js'
 let scriptPromise = null
@@ -75,9 +76,11 @@ async function verifyWithRetry(payload) {
  */
 async function runCheckout(createOrder) {
   const [order] = await Promise.all([createOrder(), loadRazorpay()])
+  metaCheckout(order.amount, order.currency)
   const result = await openRazorpay(order)
   if (result.outcome === 'dismissed') return { status: 'dismissed', error: result.error }
-  const verified = await verifyWithRetry(result.payload)
+  const verified = await verifyWithRetry({ ...result.payload, meta: metaContext(order.order_id) })
+  if (verified) metaPurchase(verified)
   return verified ? { status: 'paid', order: verified } : { status: 'pending' }
 }
 

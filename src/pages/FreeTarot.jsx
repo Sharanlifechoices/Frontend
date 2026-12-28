@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
+import { metaContext, metaLead, metaReadingStart } from '../lib/metaPixel'
 import { track } from '../lib/analytics'
 import { LANG, LANGUAGES, switchLanguage, t } from '../i18n'
 import './FreeReading.css'
@@ -33,6 +34,7 @@ export default function FreeTarot() {
       if (!m || m.source !== 'tarot') return
       if (m.type === 'reading_start') {
         track('tarot_reading', { karmic_number: intIn(m.number, 1, 9) })
+        metaReadingStart()
       } else if (m.type === 'buy_book') {
         track('tarot_buy_book', {})
       } else if (m.type === 'lead' && m.lead) {
@@ -41,6 +43,7 @@ export default function FreeTarot() {
         if (!key || saved.current.has(key)) return
         saved.current.add(key)
         const d = lead.details || {}
+        const meta = metaContext()
         api.post('/contact-leads', {
           name: lead.name, email: lead.email, dob: isoDob(lead.dob),
           contact_consent: true, marketing_consent: false, form: 'tarot_app',
@@ -50,9 +53,10 @@ export default function FreeTarot() {
             birth_time: /^([01]?\d|2[0-3]):[0-5]\d$/.test(d.birth_time || '') ? d.birth_time : '',
             twin: typeof d.twin === 'boolean' ? d.twin : null,
           },
-          attribution: getAttribution(),
+          attribution: getAttribution(), meta,
         }, { auth: false }).catch(() => saved.current.delete(key))
         track('generate_lead', { form: 'tarot_app' })
+        metaLead(meta)
       }
     }
     window.addEventListener('message', onMessage)

@@ -10,6 +10,7 @@ import MiraWidget from './components/MiraWidget'
 import RequireAuth from './components/auth/RequireAuth'
 import CookieBanner from './components/CookieBanner'
 import { startAnalytics, pauseAnalytics } from './lib/analytics'
+import { metaPageView } from './lib/metaPixel'
 import { LanguageHead, LanguageSuggest } from './components/language/LanguageHead'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -58,6 +59,8 @@ export default function App() {
   // Visitor tracking: never on the admin panel (paused before anything is sent), otherwise start once.
   pauseAnalytics(isAdmin)
   useEffect(() => { if (!isAdmin) startAnalytics() }, [isAdmin])
+  // Meta Pixel: does nothing unless it is set up and the visitor said yes to advertising cookies.
+  useEffect(() => { metaPageView() }, [pathname])
 
   if (isAdmin) {
     return (

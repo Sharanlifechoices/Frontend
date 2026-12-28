@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { getAttribution } from '../lib/attribution'
+import { metaContext, metaLead } from '../lib/metaPixel'
 import { api } from '../lib/api'
 import { useAuth } from '../context/auth-context'
 import { track } from '../lib/analytics'
@@ -46,9 +47,11 @@ export default function RetreatEnquiryForm() {
     setErrors(found)
     if (Object.keys(found).length) return
     setBusy(true)
+    const meta = metaContext()
     try {
-      await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null, attribution: getAttribution() }, { auth: false })
+      await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null, attribution: getAttribution(), meta }, { auth: false })
       track('generate_lead', { form: 'retreat_enquiry' })
+      metaLead(meta)
       if (form.marketing_consent) track('newsletter_signup', { method: 'retreat_enquiry' })
       setDone(true)
     } catch (err) {

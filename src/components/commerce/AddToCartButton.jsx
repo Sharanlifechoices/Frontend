@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FaShoppingCart } from 'react-icons/fa'
 import { useCart } from '../../context/cart-context'
 import { trackAddToCart } from '../../lib/analytics'
+import { metaAddToCart } from '../../lib/metaPixel'
 import AuthPrompt from './AuthPrompt'
 import ScheduleModal from './ScheduleModal'
 import './Commerce.css'
@@ -33,6 +34,7 @@ export default function AddToCartButton({ item, label, buyNow = false, variant =
     try {
       const { guest } = await addItem(item.id, schedule)
       trackAddToCart(item)
+      metaAddToCart(item)
       setScheduling(false)
       if (guest) setPrompt(true)
       else if (buyNow) navigate('/cart')

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaWhatsapp, FaEnvelope, FaInstagram, FaFacebookF, FaYoutube, FaGlobe } from 'react-icons/fa'
 import { GA_ID, reopenCookieChoice, track } from '../lib/analytics'
+import { META_PIXEL_ID } from '../lib/metaPixel'
 import './Footer.css'
 import { t } from '../i18n'
 
@@ -51,7 +52,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <p>&copy; {t('2026 My LifeChoices by Sharan. All rights reserved. Your order will be processed in accordance with Singapore law.')}</p>
           <p className="footer-no-copy">{t('Our books, readings, videos and artwork may not be copied, scraped or used to train AI without written permission.')}</p>
-          {GA_ID && <button type="button" className="footer-cookie-link" onClick={reopenCookieChoice}>{t('Cookie settings')}</button>}
+          {(GA_ID || META_PIXEL_ID) && <button type="button" className="footer-cookie-link" onClick={reopenCookieChoice}>{t('Cookie settings')}</button>}
         </div>
       </div>
       <img src="https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_300,c_limit/v1781609742/site/brand/badal.png" alt="" className="footer-badal" aria-hidden="true" />

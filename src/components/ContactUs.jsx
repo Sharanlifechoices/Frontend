@@ -5,6 +5,7 @@ import { useScrollLock } from '../hooks/useScrollLock'
 import { track } from '../lib/analytics'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
+import { metaContext, metaLead } from '../lib/metaPixel'
 import { DateInput } from './auth/AuthParts'
 import '../pages/auth/Auth.css'
 import './ContactUs.css'
@@ -40,10 +41,12 @@ export default function ContactUs() {
     }
     // Save the person in the CRM first (in the background, so WhatsApp still opens straight away and
     // is never blocked as a pop-up). If saving fails, the WhatsApp message still reaches Sharan.
-    api.post('/contact-leads', { ...form, attribution: getAttribution() }, { auth: false }).catch(() => {})
+    const meta = metaContext()
+    api.post('/contact-leads', { ...form, attribution: getAttribution(), meta }, { auth: false }).catch(() => {})
     if (form.marketing_consent) track('newsletter_signup', { method: 'contact_us' })
     const text = `*New Enquiry - My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}`
     track('generate_lead', { form: 'contact_whatsapp' })
+    metaLead(meta)
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank')
     setSent(true)
     setTimeout(() => {
