@@ -14,6 +14,7 @@ const AvailabilityTab = lazy(() => import('./admin/AvailabilityTab'))
 const BookingsTab = lazy(() => import('./admin/BookingsTab'))
 const EnquiriesTab = lazy(() => import('./admin/EnquiriesTab'))
 const PurchasesTab = lazy(() => import('./admin/PurchasesTab'))
+const BookLanguagesTab = lazy(() => import('./admin/BookLanguagesTab'))
 const UsersTab = lazy(() => import('./admin/UsersTab'))
 const GalleryTab = lazy(() => import('./admin/GalleryTab'))
 const NewsletterTab = lazy(() => import('./admin/NewsletterTab'))
@@ -27,6 +28,7 @@ const TABS = [
   { id: 'enquiries', label: '📨 Retreat enquiries' },
   { id: 'leads', label: '💬 Contact Us leads' },
   { id: 'purchases', label: '🧾 Purchases' },
+  { id: 'languages', label: '🌏 Book languages' },
   { id: 'users', label: '👥 Users' },
   { id: 'gallery', label: '🖼️ Gallery' },
   { id: 'retreats', label: '🏔️ Retreat photos' },
@@ -208,6 +210,7 @@ export default function Admin() {
           {tab === 'bookings' && <BookingsTab />}
           {tab === 'enquiries' && <EnquiriesTab />}
           {tab === 'purchases' && <PurchasesTab />}
+          {tab === 'languages' && <BookLanguagesTab />}
           {tab === 'users' && <UsersTab />}
           {tab === 'gallery' && <GalleryTab key="gallery" kind="gallery" />}
           {tab === 'retreats' && <GalleryTab key="retreat" kind="retreat" />}

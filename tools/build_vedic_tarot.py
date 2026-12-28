@@ -269,6 +269,15 @@ def build_lang(html: str, vh: str, code: str, L: dict) -> tuple[str, str]:
         parts[n] = seg
     html = "".join(parts)
     vh, html = display_names(vh, html, code)  # before the swap: it looks for the English code
+    if code in ("zh", "ja"):  # a sentence may end in 。 here, not only in a full stop
+        vh = vh.replace("replace(/\\.$/,'')", "replace(/[.。]$/,'')")
+    for old, new in L.get("pre_patches", []):  # whole English templates whose word order changes
+        if vh.count(old) == 1:
+            vh = vh.replace(old, new)
+        elif html.count(old) == 1:
+            html = html.replace(old, new)
+        else:
+            sys.exit(f"build_vedic_tarot ({code}): pre-patch expected exactly one of {old[:60]!r}")
     words = {en: tr[i] for en, tr in i18n.CODE.items()}
     words.update(_load(f"vedic_tarot_glue_{code}.json"))  # the reading text in the scripts
     cl = re.search(r"^const CARDS = .*$", html, re.M)

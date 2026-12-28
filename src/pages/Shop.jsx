@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { buildShopItems } from '../data/shopItems'
 import { useCart } from '../context/cart-context'
+import { languageNote } from '../lib/catalog'
 import ProductCard from '../components/commerce/ProductCard'
 import './ServicePage.css'
 import '../components/commerce/Commerce.css'
-import { LANG, t } from '../i18n'
+import { t } from '../i18n'
 
 const shopItems = buildShopItems() // static display data, built once
 
@@ -26,6 +27,7 @@ const FILTERS = [
 export default function Shop() {
   const { catalog } = useCart()
   const [filter, setFilter] = useState('all')
+  const note = languageNote(catalog, 'The books and course sets are written in English.')
   const active = FILTERS.find((f) => f.id === filter)
 
   return (
@@ -35,7 +37,7 @@ export default function Shop() {
           <span className="section-label">{t('Sharan’s Shop')}</span>
           <h1 className="fade-in"><span className="gradient-text">{t('Books & Courses')}</span></h1>
           <p className="fade-in fade-in-delay-1">{t('Every book and course from Sharan Babaji, in one place.')}</p>
-          {LANG !== 'en' && <p className="fade-in fade-in-delay-1">{t('The books and course sets are written in English.')}</p>}
+          {note && <p className="fade-in fade-in-delay-1">{note}</p>}
         </div>
       </section>
 
