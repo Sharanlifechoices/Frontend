@@ -135,6 +135,8 @@ export default {
   "This book is written in English.": "Este libro está escrito en inglés.",
   "These books are written in English.": "Estos libros están escritos en inglés.",
   "The books and course sets are written in English.": "Los libros y los cursos están escritos en inglés.",
+  "PDF languages, all included:": "Idiomas del PDF, todos incluidos:",
+  "Each book shows the languages its PDF comes in.": "Cada libro muestra los idiomas de su PDF.",
   "Sharan - Master LifeChoice Analyst": "Sharan - Analista maestro de LifeChoice",
   "Meet": "Conoce a",
   "Sharan": "Sharan",

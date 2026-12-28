@@ -135,6 +135,8 @@ export default {
   "This book is written in English.": "この本は英語で書かれています。",
   "These books are written in English.": "これらの本は英語で書かれています。",
   "The books and course sets are written in English.": "書籍とコース教材はすべて英語です。",
+  "PDF languages, all included:": "PDFの言語（すべて込み）：",
+  "Each book shows the languages its PDF comes in.": "PDFの対応言語は、それぞれの本に表示しています。",
   "Sharan - Master LifeChoice Analyst": "Sharan - ライフチョイス・アナリスト",
   "Meet": "ご紹介：",
   "Sharan": "Sharan",

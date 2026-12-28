@@ -137,6 +137,8 @@ export default {
   "This book is written in English.": "本书内容为英文。",
   "These books are written in English.": "这些书的内容为英文。",
   "The books and course sets are written in English.": "书籍和课程资料的内容均为英文。",
+  "PDF languages, all included:": "PDF 语言（全部包含）：",
+  "Each book shows the languages its PDF comes in.": "每本书都标明了 PDF 提供的语言。",
   "Sharan - Master LifeChoice Analyst": "Sharan - 人生抉择分析大师",
   "Meet": "认识",
   "Sharan": "Sharan",

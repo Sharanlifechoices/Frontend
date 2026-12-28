@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 import { FaWhatsapp } from 'react-icons/fa'
 import { books } from '../data/booksData'
 import { useCart } from '../context/cart-context'
-import { catalogIdFor } from '../lib/catalog'
+import { catalogIdFor, languageNote } from '../lib/catalog'
 import { formatMoney } from '../lib/money'
 import AddToCartButton from './commerce/AddToCartButton'
-import { LANG, t } from '../i18n'
+import { t } from '../i18n'
 import './OldFartsShowcase.css'
 
 // About page, first screen (Sharan, 2026-12-13), the Numerology formula for the Christmas crowd (not worded as
@@ -37,6 +37,7 @@ function Guide({ book }) {
 }
 
 export default function OldFartsShowcase() {
+  const { catalog } = useCart()
   return (
     <section className="of-hero">
       <div className="container of-wrap">
@@ -56,7 +57,7 @@ export default function OldFartsShowcase() {
               {GUIDES.map((b) => <Guide key={b.id} book={b} />)}
             </div>
             <div className="of-help">
-              <span>{LANG !== 'en' ? t('These books are written in English.') : t('Delivered by email as soon as your order is confirmed.')}</span>
+              <span>{languageNote(catalog) ?? t('Delivered by email as soon as your order is confirmed.')}</span>
               <Link to="/shop" className="btn btn-primary of-shop"><span>{t('Visit the Shop')}</span></Link>
               <button type="button" className="btn btn-outline of-wa" onClick={() => window.dispatchEvent(new Event('open-contact'))}>
                 <FaWhatsapp aria-hidden="true" /> <span>{t('Ask on WhatsApp')}</span>
