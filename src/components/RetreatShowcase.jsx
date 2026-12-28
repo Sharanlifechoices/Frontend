@@ -4,7 +4,8 @@ import { courses } from '../data/coursesData'
 import { useCart } from '../context/cart-context'
 import { catalogIdFor } from '../lib/catalog'
 import AddToCartButton from './commerce/AddToCartButton'
-import { LANG, t } from '../i18n'
+import BookLanguages from './commerce/BookLanguages'
+import { t } from '../i18n'
 import './RetreatShowcase.css'
 
 // Retreats page, first screen (Sharan, 2026-12-13), the same formula as the Numerology page: the title on
@@ -59,7 +60,7 @@ export default function RetreatShowcase({ heading }) {
                     <li key={b.title}><FaBookOpen aria-hidden="true" /> {t(b.title)}</li>
                   ))}
                 </ul>
-                {LANG !== 'en' && <p className="rs-note">{t('These books are written in English.')}</p>}
+                <BookLanguages item={item} className="rs-note" />
               </div>
             </div>
             <div className="rs-buy">

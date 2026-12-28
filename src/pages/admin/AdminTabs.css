@@ -97,3 +97,9 @@
 @media (max-width: 900px) {
   .ad-split, .ad-two-col { grid-template-columns: 1fr; }
 }
+
+.ad-drop { border-style: dashed; }
+.ad-drop.over { border-color: #d4a853; background: rgba(212, 168, 83, 0.08); }
+.ad-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ad-btn:focus-within { outline: 2px solid #a855f7; outline-offset: 2px; }
+.ad-btn--off { opacity: 0.45; pointer-events: none; }
