@@ -1,11 +1,17 @@
 import { Link } from 'react-router-dom'
-import { t } from '../i18n'
+import { LANG, t } from '../i18n'
+import { track } from '../lib/analytics'
 import './Tarot.css'
 
 // The Tarot page (Sharan, 2026-12-20, from the claude.ai artifact "Tarot page - preview"): Free Vedic Tarot for a
 // limited period. Like the Numerology page, Sharan's logo is the way in: the logo here (and the navbar logo on
 // this page) opens /free-tarot, the Free Vedic Tarot 12 Houses game (public/tarot-app/, tools/build_vedic_tarot.py).
 const logo = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609743/site/brand/logo.png'
+
+// Your Houses 2027 (Sharan, 2026-12-29): Sharan Ji Baba's 16:9 video, one per language, made with our own
+// video tools (his real clip and voice). Files: public/tarot-video/houses-2027[.<lang>].mp4 + .jpg poster.
+const VIDEO_LANGS = ['zh', 'ja', 'es']
+const videoBase = `/tarot-video/houses-2027${VIDEO_LANGS.includes(LANG) ? `.${LANG}` : ''}`
 
 const steps = [
   ['1. Your details', 'Your first name, date of birth and your question. Add your birth time and place if you know them.'],
@@ -59,6 +65,23 @@ export default function Tarot() {
             <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
             <span className="tp-logo-cap">{t('Tap the logo to begin')}</span>
           </Link>
+        </div>
+      </section>
+
+      <section className="tp-band tp-alt" id="houses-2027">
+        <div className="tp-in tp-video">
+          <div className="tp-copy">
+            <p className="tp-eyebrow">{t('Your Houses 2027')}</p>
+            <h2>{t('Make 2027 your best year with the Vedic Tarot')}</h2>
+            <p className="tp-lead">{t('Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.')}</p>
+            <div className="tp-row">
+              <Link className="tp-btn tp-go" to="/free-tarot">{t('Start my free reading')}</Link>
+            </div>
+          </div>
+          <video className="tp-film" controls playsInline preload="none" poster={`${videoBase}.jpg`}
+            onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}>
+            <source src={`${videoBase}.mp4`} type="video/mp4" />
+          </video>
         </div>
       </section>
 

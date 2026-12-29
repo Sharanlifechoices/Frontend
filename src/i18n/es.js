@@ -677,4 +677,8 @@ export default {
   "Free Vedic Tarot - limited period only": "Tarot Védico gratis - solo por tiempo limitado",
   "My LifeChoices - open your free Vedic Tarot reading": "My LifeChoices - abre tu lectura de Tarot Védico gratis",
   "Free Tarot": "Tarot gratis",
+  // Your Houses 2027 video on /tarot (2026-12-29)
+  "Your Houses 2027": "Tus Casas 2027",
+  "Make 2027 your best year with the Vedic Tarot": "Haz de 2027 tu mejor año con el Tarot Védico",
+  "Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.": "Sharan Ji Baba sobre tus doce casas para 2027, leídas a través de cada signo, cada planeta y tus nakshatras. Para aprender y reflexionar, con amor.",
 }
