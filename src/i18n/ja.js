@@ -694,4 +694,5 @@ export default {
   "The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.": "ストーリーが、カード、ハウス、数字、星をひとつのリーディングにまとめます。PDFでダウンロードして保存できます。",
   "What is the 12 Houses spread?": "12ハウスのスプレッドとは？",
   "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "12枚のカードを4列に並べ、ヴェーダ・チャートの各ハウスに1枚ずつ対応させます。星印のハウスが質問に答え、選んだハウスに2枚の補足カードを置くことができ、山札のいちばん下のカードが隠れた流れを示します。",
+  "Tap for sound": "タップして音声をオン",
 }

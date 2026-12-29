@@ -694,4 +694,5 @@ export default {
   "The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.": "La historia reúne tus cartas, tus casas, tus números y tus estrellas en una sola lectura. Descárgala en PDF para guardarla.",
   "What is the 12 Houses spread?": "¿Qué es la tirada de las 12 Casas?",
   "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "Doce cartas en cuatro filas, una para cada casa de tu carta védica. Las casas con estrella responden a tu pregunta, dos cartas aclaratorias pueden caer sobre las casas que elijas, y la carta del fondo del mazo muestra la corriente oculta.",
+  "Tap for sound": "Toca para activar el sonido",
 }

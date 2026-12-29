@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LANG, t } from '../i18n'
 import { track } from '../lib/analytics'
@@ -35,6 +36,28 @@ const faqs = [
 ]
 
 export default function Tarot() {
+  // The video starts as soon as the page opens (Sharan, 2026-12-29: "it must start when they open, they can mute").
+  // Browsers refuse sound before a visitor has touched the page, so if playing with sound is refused it plays
+  // muted and a "Tap for sound" button turns the sound on.
+  const film = useRef(null)
+  const [needsSound, setNeedsSound] = useState(false)
+  useEffect(() => {
+    const v = film.current
+    if (!v) return
+    v.muted = false
+    v.play().catch(() => {
+      v.muted = true
+      setNeedsSound(true)
+      v.play().catch(() => {})
+    })
+  }, [])
+  const soundOn = () => {
+    const v = film.current
+    if (!v) return
+    v.muted = false
+    setNeedsSound(false)
+    v.play().catch(() => {})
+  }
   return (
     <div className="tarot-page">
       <section className="tp-band" id="free">
@@ -58,10 +81,14 @@ export default function Tarot() {
           {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
               the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
           <div className="tp-hero-film">
-            <video className="tp-film" controls playsInline preload="none" poster={`${videoBase}.jpg`}
-              onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}>
-              <source src={`${videoBase}.mp4`} type="video/mp4" />
-            </video>
+            <div className="tp-film-wrap">
+              <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
+                onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
+                onVolumeChange={(e) => { if (!e.currentTarget.muted) setNeedsSound(false) }}>
+                <source src={`${videoBase}.mp4`} type="video/mp4" />
+              </video>
+              {needsSound && <button type="button" className="tp-sound" onClick={soundOn}>🔊 {t('Tap for sound')}</button>}
+            </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
               <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
               <span className="tp-logo-cap">{t('Tap the logo to begin')}</span>
