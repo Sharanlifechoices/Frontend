@@ -677,5 +677,9 @@ export default {
   "Free Vedic Tarot - limited period only": "免费吠陀塔罗 - 限时",
   "My LifeChoices - open your free Vedic Tarot reading": "My LifeChoices - 打开您的免费吠陀塔罗解读",
   "Free Tarot": "免费塔罗",
+  // Your Houses 2027 video on /tarot (2026-12-29)
+  "Your Houses 2027": "你的2027十二宫",
+  "Make 2027 your best year with the Vedic Tarot": "跟着吠陀塔罗，让2027成为你最好的一年",
+  "Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.": "沙兰巴巴为你讲解2027年的十二宫，通过每一个星座、每一颗行星和你的星宿来解读。为了学习与反思，满怀爱意。",
   "More for you in the Shop": "商店里还有更多适合您的",
 }
