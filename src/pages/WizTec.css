@@ -37,8 +37,8 @@
 .wiztec-hero {
   position: relative;
   overflow: hidden;
-  padding: 170px 0 130px;
-  text-align: center;
+  padding: 130px 0 90px;
+  text-align: left;
   background: #05030d;
 }
 .wiztec-hero-shade {
@@ -50,7 +50,20 @@
 .wiztec-hero-inner {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "video head" "video body";
+  column-gap: 64px;
+  align-items: start;
 }
+/* The whole portrait video fits on the first screen, whatever the window height */
+.wiztec-hero-video {
+  grid-area: video;
+  width: clamp(270px, calc((100vh - 190px) * 9 / 16), 400px);
+}
+.wiztec-hero-video .wiztec-video-frame { margin-top: 0; }
+.wiztec-hero-head { grid-area: head; align-self: end; }
+.wiztec-hero-body { grid-area: body; }
 .wiztec-eyebrow {
   font-size: 0.75rem;
   letter-spacing: 4px;
@@ -59,7 +72,7 @@
   margin-bottom: 20px;
 }
 .wiztec-brand {
-  font-size: clamp(4rem, 12vw, 9rem);
+  font-size: clamp(4rem, 9.5vw, 8rem);
   font-weight: 900;
   letter-spacing: -4px;
   line-height: 0.9;
@@ -82,12 +95,11 @@
   color: rgba(255,255,255,0.8);
   line-height: 1.85;
   max-width: 620px;
-  margin: 0 auto 40px;
+  margin: 0 0 40px;
 }
 .wiztec-hero-ctas {
   display: flex;
   gap: 14px;
-  justify-content: center;
   flex-wrap: wrap;
 }
 .wiztec-hero-cta {
@@ -322,10 +334,6 @@
 }
 
 /* Pitch video */
-.wiztec-video-wrap {
-  text-align: center;
-  max-width: 960px;
-}
 .wiztec-video-frame {
   position: relative;
   width: 100%;
@@ -515,10 +523,23 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .wiztec-hero {
-    padding: 130px 0 90px;
+    padding: 110px 0 70px;
+    text-align: center;
   }
+  .wiztec-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "video" "body";
+    row-gap: 28px;
+  }
+  .wiztec-hero-video {
+    width: min(100%, 340px);
+    justify-self: center;
+  }
+  .wiztec-hero-ctas { justify-content: center; }
+}
+@media (max-width: 600px) {
   .wiztec-brand {
     letter-spacing: -2px;
   }
