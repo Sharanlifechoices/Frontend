@@ -682,4 +682,16 @@ export default {
   "Make 2027 your best year with the Vedic Tarot": "Haz de 2027 tu mejor año con el Tarot Védico",
   "Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.": "Sharan Ji Baba sobre tus doce casas para 2027, leídas a través de cada signo, cada planeta y tus nakshatras. Para aprender y reflexionar, con amor.",
   "More for you in the Shop": "Más para ti en la tienda",
+  // /tarot wording for the 12 Houses game (Sharan, 2026-12-29)
+  "The 12 Houses Vedic Tarot: twelve cards in four rows, one for each house of your Vedic chart, read through your own birth sky and your NumberSaySo numbers. With Sharan Ji Baba.": "El Tarot Védico de las 12 Casas: doce cartas en cuatro filas, una para cada casa de tu carta védica, leídas a través de tu propio cielo de nacimiento y tus números NumberSaySo. Con Sharan Ji Baba.",
+  "Your birth chart and the planets in it now": "Tu carta natal y los planetas que hay en ella ahora",
+  "You shuffle and deal your own twelve cards": "Tú barajas y repartes tus propias doce cartas",
+  "The story of your whole reading": "La historia de toda tu lectura",
+  "2. Your birth sky": "2. Tu cielo de nacimiento",
+  "Your NumberSaySo number, your birth chart and the planets in it now.": "Tu número NumberSaySo, tu carta natal y los planetas que hay en ella ahora.",
+  "3. Deal your twelve cards": "3. Reparte tus doce cartas",
+  "Hold your question, shuffle and deal twelve cards into your twelve houses, then turn them all. The starred houses answer your question.": "Piensa en tu pregunta, baraja y reparte doce cartas en tus doce casas, y luego dales la vuelta a todas. Las casas con estrella responden a tu pregunta.",
+  "The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.": "La historia reúne tus cartas, tus casas, tus números y tus estrellas en una sola lectura. Descárgala en PDF para guardarla.",
+  "What is the 12 Houses spread?": "¿Qué es la tirada de las 12 Casas?",
+  "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "Doce cartas en cuatro filas, una para cada casa de tu carta védica. Las casas con estrella responden a tu pregunta, dos cartas aclaratorias pueden caer sobre las casas que elijas, y la carta del fondo del mazo muestra la corriente oculta.",
 }

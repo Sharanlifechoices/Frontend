@@ -682,4 +682,16 @@ export default {
   "Make 2027 your best year with the Vedic Tarot": "ヴェーダ・タロットで、2027年を最高の一年に",
   "Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.": "シャラン・ジ・ババが、すべての星座、すべての惑星、そしてナクシャトラを通して、あなたの2027年の12ハウスを読み解きます。学びと内省のために、愛をこめて。",
   "More for you in the Shop": "ショップであなたにおすすめ",
+  // /tarot wording for the 12 Houses game (Sharan, 2026-12-29)
+  "The 12 Houses Vedic Tarot: twelve cards in four rows, one for each house of your Vedic chart, read through your own birth sky and your NumberSaySo numbers. With Sharan Ji Baba.": "12ハウスのヴェーダ・タロット：12枚のカードを4列に並べ、ヴェーダ・チャートの各ハウスに1枚ずつ。あなた自身の生まれた空と NumberSaySo の数字で読み解きます。シャラン・ジ・ババと。",
+  "Your birth chart and the planets in it now": "あなたのバースチャートと、今そこにある惑星",
+  "You shuffle and deal your own twelve cards": "自分の手でシャッフルして12枚を配る",
+  "The story of your whole reading": "リーディング全体のストーリー",
+  "2. Your birth sky": "2. あなたの生まれた空",
+  "Your NumberSaySo number, your birth chart and the planets in it now.": "NumberSaySo の数字、バースチャート、そして今そこにある惑星。",
+  "3. Deal your twelve cards": "3. 12枚のカードを配る",
+  "Hold your question, shuffle and deal twelve cards into your twelve houses, then turn them all. The starred houses answer your question.": "質問を心に置き、シャッフルして12枚を12のハウスに配り、すべてめくります。星印のハウスが質問に答えます。",
+  "The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.": "ストーリーが、カード、ハウス、数字、星をひとつのリーディングにまとめます。PDFでダウンロードして保存できます。",
+  "What is the 12 Houses spread?": "12ハウスのスプレッドとは？",
+  "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "12枚のカードを4列に並べ、ヴェーダ・チャートの各ハウスに1枚ずつ対応させます。星印のハウスが質問に答え、選んだハウスに2枚の補足カードを置くことができ、山札のいちばん下のカードが隠れた流れを示します。",
 }
