@@ -165,6 +165,7 @@ function PitchVideo() {
     return (
       <div className="wiztec-video-frame wiztec-video-portrait">
         <AutoVideo
+          soundOnFirstTap
           wrapStyle={{ position: 'absolute', inset: 0 }}
           src={PITCH_VIDEO_SRC}
           poster={PITCH_VIDEO_POSTER}
@@ -210,26 +211,32 @@ export default function WizTec() {
   return (
     <div className="wiztec-page">
 
-      {/* Hero, with the colourful formula picture */}
+      {/* Hero: Sharan's pitch video on the left, the words on the right (Sharan, 2026-12-29: no "Watch the pitch"
+          button, the video is simply there and starts by itself). On phones: name, video, then the rest. */}
       <section className="wiztec-hero">
         <FormulaArt />
         <div className="wiztec-hero-shade" aria-hidden="true" />
         <div className="container wiztec-hero-inner">
-          <p className="wiztec-eyebrow">{t('A startup born from a real problem')}</p>
-          <h1 className="wiztec-brand">
-            Wiz<span className="wiztec-brand-hollow">Tec</span>
-          </h1>
-          <p className="wiztec-tagline">{t('The Baba Ji AI formula - new skills for transformation.')}</p>
-          <p className="wiztec-sub">
-            {t('We build the systems your business runs on: your own business app, a website with your avatar video, and a voice assistant if you want one. Fast, fair, and yours to keep.')}
-          </p>
-          <div className="wiztec-hero-ctas">
-            <a href="#pitch" className="wiztec-hero-cta wiztec-hero-cta-solid">
-              {t('Watch the pitch')} <FiPlay />
-            </a>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="wiztec-hero-cta" onClick={onWhatsApp('hero')}>
-              {t('Talk to us')} <FiArrowUpRight />
-            </a>
+          <div className="wiztec-hero-video" id="pitch">
+            <PitchVideo />
+            {LANG !== 'en' && !HAS_DUB && <p className="wiztec-video-note">{t('The video is in English.')}</p>}
+          </div>
+          <div className="wiztec-hero-head">
+            <p className="wiztec-eyebrow">{t('A startup born from a real problem')}</p>
+            <h1 className="wiztec-brand">
+              Wiz<span className="wiztec-brand-hollow">Tec</span>
+            </h1>
+            <p className="wiztec-tagline">{t('The Baba Ji AI formula - new skills for transformation.')}</p>
+          </div>
+          <div className="wiztec-hero-body">
+            <p className="wiztec-sub">
+              {t('We build the systems your business runs on: your own business app, a website with your avatar video, and a voice assistant if you want one. Fast, fair, and yours to keep.')}
+            </p>
+            <div className="wiztec-hero-ctas">
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="wiztec-hero-cta wiztec-hero-cta-solid" onClick={onWhatsApp('hero')}>
+                {t('Talk to us')} <FiArrowUpRight />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -331,16 +338,6 @@ export default function WizTec() {
           <p className="wiztec-price-note">
             {t('Bigger systems, like our own, go well beyond that. We will always tell you honestly what you need.')}
           </p>
-        </div>
-      </section>
-
-      {/* Pitch video */}
-      <section className="wiztec-section" id="pitch">
-        <div className="container wiztec-video-wrap">
-          <p className="wiztec-label">{t('The pitch')}</p>
-          <h2 className="wiztec-h2">{t('Hear it from Sharan.')}</h2>
-          <PitchVideo />
-          {LANG !== 'en' && !HAS_DUB && <p className="wiztec-video-note">{t('The video is in English.')}</p>}
         </div>
       </section>
 

@@ -725,4 +725,6 @@ export default {
   "We follow the Personal Data Protection Act (PDPA) of Singapore.": "Seguimos la Ley de Protección de Datos Personales (PDPA) de Singapur.",
   "Contact for privacy questions": "Contacto para preguntas de privacidad",
   "My LifeChoices by Sharan, Singapore": "My LifeChoices by Sharan, Singapur",
+  'Mute': 'Silenciar',
+  'Sound on': 'Activar sonido',
 }
