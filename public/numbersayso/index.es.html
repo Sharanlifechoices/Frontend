@@ -1027,6 +1027,16 @@ function playBaba(after,running){
   bar.classList.remove("hide");if(t)document.getElementById("babaNote").textContent=babaLine(t);
 })();
 document.getElementById("babaSkip").onclick=()=>stopBaba(true);
+/* Sharan, 2026-12-29: Baba Ji starts as soon as the page opens (tools/numbersayso_autoplay.py). */
+function babaAutoplay(){const v=document.getElementById("vid");if(!v||BABA_ON)return;
+  const on=()=>{v.muted=false;const b=document.getElementById("babaSound");if(b)b.remove();document.removeEventListener("pointerdown",on,true);document.removeEventListener("keydown",on,true)};
+  v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});
+    if(document.getElementById("babaSound"))return;const b=document.createElement("button");b.id="babaSound";b.type="button";
+    b.textContent="\u{1F50A} Toca para activar el sonido";b.onclick=on;
+    b.style.cssText="position:absolute;top:10px;right:10px;z-index:5;border:0;border-radius:20px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:#1a1240;background:#f2b93b;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer";
+    const p=v.parentElement;if(getComputedStyle(p).position==="static")p.style.position="relative";p.appendChild(b);
+    document.addEventListener("pointerdown",on,true);document.addEventListener("keydown",on,true)})}
+if(document.readyState==="complete")setTimeout(babaAutoplay,400);else addEventListener("load",()=>setTimeout(babaAutoplay,400));
 
 /* ---------- intro video slot ---------- */
 document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById("vid");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("avatar").style.display="none";v.play().catch(()=>{})};
