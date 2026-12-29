@@ -1,21 +1,11 @@
 import { useState } from 'react'
-import { buildShopItems } from '../data/shopItems'
+import { SHELVES } from '../data/shelves'
 import { useCart } from '../context/cart-context'
 import { languageNote } from '../lib/catalog'
-import ProductCard from '../components/commerce/ProductCard'
+import ShopShelves from '../components/commerce/ShopShelves'
 import './ServicePage.css'
 import '../components/commerce/Commerce.css'
 import { t } from '../i18n'
-
-const shopItems = buildShopItems() // static display data, built once
-
-// Shop shelves, in page order: how many columns each uses and whether cards keep a wide set cover.
-const SHELVES = [
-  { shelf: 'books', title: 'Books', cols: 3, wide: false },
-  { shelf: 'courses', title: 'Courses', cols: 2, wide: true },
-  { shelf: 'masters', title: 'Tantra & Tarot', cols: 2, wide: true },
-  { shelf: 'oldfarts', title: 'The Old Fart’s Guides', cols: 3, wide: true },
-]
 
 const FILTERS = [
   { id: 'all', label: 'All', shelves: SHELVES.map((s) => s.shelf) },
@@ -57,26 +47,7 @@ export default function Shop() {
             ))}
           </div>
 
-          {SHELVES.filter((g) => active.shelves.includes(g.shelf)).map(({ shelf, title, cols, wide }) => (
-            <div key={shelf} className="shop-group">
-              <h2 className="shop-group-title">{t(title)}</h2>
-              <div className={`books-grid books-grid--${cols}`}>
-                {shopItems.filter((p) => p.shelf === shelf).map((p) => (
-                  <ProductCard
-                    key={p.key}
-                    wide={wide}
-                    to={p.to}
-                    cover={p.cover}
-                    label={t(p.label)}
-                    title={t(p.title)}
-                    subtitle={t(p.subtitle)}
-                    item={catalog?.byId[p.catalogId]}
-                    comingSoon={p.comingSoon}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
+          <ShopShelves only={active.shelves} />
         </div>
       </section>
     </>
