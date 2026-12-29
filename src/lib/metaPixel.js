@@ -1,7 +1,7 @@
 // Meta (Facebook / Instagram) Pixel: tells Meta which ad visitors started a reading, left their details or paid.
 //
-// - Switched off until VITE_META_PIXEL_ID is set (public by design). With it empty nothing loads, no question is
-//   asked and the cookie banner reads as before.
+// - The ID is public by design (DEFAULT_PIXEL_ID below). VITE_META_PIXEL_ID overrides it; set to "off" nothing loads,
+//   no question is asked and the cookie banner reads as before.
 // - Even then the script loads only after the visitor says yes to advertising cookies (lc_ads_consent).
 // - Meta gets the event name, page address, amount and an event id. Never a name, email, phone, birth date, karmic
 //   number, item title or form text. Meta's own automatic button and form tracking is switched off, and pages whose
@@ -10,7 +10,8 @@
 //   counts the pair once.
 import { BASENAME } from '../i18n'
 
-const RAW_ID = (import.meta.env.VITE_META_PIXEL_ID || '').trim()
+const DEFAULT_PIXEL_ID = '2312656502615811' // dataset "My LifeChoices website"
+const RAW_ID = (import.meta.env.VITE_META_PIXEL_ID ?? DEFAULT_PIXEL_ID).trim()
 export const META_PIXEL_ID = /^\d{5,20}$/.test(RAW_ID) ? RAW_ID : ''
 
 const CHOICE_KEY = 'lc_ads_consent' // 'granted' | 'denied'
