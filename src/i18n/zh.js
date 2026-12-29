@@ -677,4 +677,5 @@ export default {
   "Free Vedic Tarot - limited period only": "免费吠陀塔罗 - 限时",
   "My LifeChoices - open your free Vedic Tarot reading": "My LifeChoices - 打开您的免费吠陀塔罗解读",
   "Free Tarot": "免费塔罗",
+  "More for you in the Shop": "商店里还有更多适合您的",
 }
