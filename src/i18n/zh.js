@@ -695,4 +695,6 @@ export default {
   "What is the 12 Houses spread?": "什么是十二宫牌阵？",
   "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "十二张牌排成四行，对应您吠陀星盘的每一宫。带星号的宫位回答您的问题，两张澄清牌可以落在您选择的宫位上，牌堆最底下的一张显示隐藏的暗流。",
   "Tap for sound": "点击开启声音",
+  'Mute': '静音',
+  'Sound on': '打开声音',
 }

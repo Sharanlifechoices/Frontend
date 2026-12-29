@@ -165,6 +165,7 @@ function PitchVideo() {
     return (
       <div className="wiztec-video-frame wiztec-video-portrait">
         <AutoVideo
+          soundOnFirstTap
           wrapStyle={{ position: 'absolute', inset: 0 }}
           src={PITCH_VIDEO_SRC}
           poster={PITCH_VIDEO_POSTER}
