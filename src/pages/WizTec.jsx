@@ -2,6 +2,7 @@ import { FiArrowUpRight, FiPlay } from 'react-icons/fi'
 import './WizTec.css'
 import { track } from '../lib/analytics'
 import { t, LANG } from '../i18n'
+import AutoVideo from '../components/AutoVideo'
 import { openWizTecEnquiry } from '../lib/wiztecEnquiry'
 
 // Pitch video: Sharan's HeyGen avatar video (portrait), served from public/wiztec/.
@@ -163,12 +164,10 @@ function PitchVideo() {
   if (PITCH_VIDEO_SRC) {
     return (
       <div className="wiztec-video-frame wiztec-video-portrait">
-        <video
+        <AutoVideo
+          wrapStyle={{ position: 'absolute', inset: 0 }}
           src={PITCH_VIDEO_SRC}
           poster={PITCH_VIDEO_POSTER}
-          controls
-          playsInline
-          preload="metadata"
           title={t('The WizTec pitch')}
           onPlay={() => track('wiztec_pitch_play')}
         />
@@ -179,7 +178,7 @@ function PitchVideo() {
     return (
       <div className="wiztec-video-frame">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${PITCH_VIDEO_ID}?rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${PITCH_VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0`}
           title={t('The WizTec pitch')}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

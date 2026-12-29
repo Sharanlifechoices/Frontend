@@ -44,7 +44,7 @@ export default function RetreatShowcase({ heading }) {
           </Link>
 
           <div className="rs-video">
-            <iframe src={`https://www.youtube-nocookie.com/embed/${RETREAT_VIDEO_ID}?playsinline=1&rel=0`}
+            <iframe src={`https://www.youtube-nocookie.com/embed/${RETREAT_VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0`}
               title={t('The Maharishi Formula')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           </div>
 

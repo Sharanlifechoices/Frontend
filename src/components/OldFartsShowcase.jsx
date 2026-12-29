@@ -49,7 +49,7 @@ export default function OldFartsShowcase() {
 
         <div className="of-stage">
           <div className="of-video">
-            <iframe src={`https://www.youtube-nocookie.com/embed/${INTRO_VIDEO_ID}?playsinline=1&rel=0`}
+            <iframe src={`https://www.youtube-nocookie.com/embed/${INTRO_VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0`}
               title={t('NumberSaySo books')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           </div>
           <div className="of-side">
