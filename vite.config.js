@@ -38,9 +38,9 @@ function linkPreviews() {
         }
         let out = html
         for (const [property, content] of Object.entries(values)) {
-          const next = out.replace(new RegExp(`(<meta property="${property}" content=")[^"]*`), (_, start) => start + content)
-          if (next === out) throw new Error(`link-previews: ${property} is missing from index.html`)
-          out = next
+          const tag = new RegExp(`(<meta property="${property}" content=")[^"]*`)
+          if (!tag.test(out)) throw new Error(`link-previews: ${property} is missing from index.html`)
+          out = out.replace(tag, (_, start) => start + content)
         }
         await mkdir(join(outDir, page), { recursive: true })
         await writeFile(join(outDir, page, 'index.html'), out)
