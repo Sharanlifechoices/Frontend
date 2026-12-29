@@ -245,6 +245,9 @@ function lcLead(action,slot){
         # Sharan 2026-12-28: Baba Ji's video plays smoothly (tools/numbersayso_smooth_video.py).
         subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("numbersayso_smooth_video.py")),
                         str(OUT / f"index{sfx}.html")], check=True)
+        # Sharan 2026-12-29: Baba Ji starts as soon as the page opens (tools/numbersayso_autoplay.py).
+        subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("numbersayso_autoplay.py")),
+                        str(OUT / f"index{sfx}.html")], check=True)
     print("built", OUT)
 
 
