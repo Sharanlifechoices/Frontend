@@ -100,7 +100,7 @@ export default function App() {
             <Route path="/retreats" element={<Retreats />} />
             <Route path="/about" element={<About />} />
             <Route path="/books" element={<Books />} />
-            <Route path="/calculator" element={<Books calculatorFirst />} />
+            <Route path="/calculator" element={<Shop calculatorFirst />} />
             <Route path="/books/:bookId" element={<BookDetail />} />
             <Route path="/courses/:courseSlug" element={<CourseDetail />} />
             <Route path="/shop" element={<Shop />} />

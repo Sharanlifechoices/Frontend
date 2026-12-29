@@ -20,11 +20,18 @@ export default function ContactUs() {
   const [isOpen, setIsOpen] = useState(false)
   const [form, setForm] = useState(EMPTY)
   const [sent, setSent] = useState(false)
+  const [about, setAbout] = useState('')
 
   useScrollLock(isOpen)
 
   useEffect(() => {
-    const handler = () => setIsOpen(true)
+    // The calculator passes the date of birth already typed and a line about the visitor's book.
+    const handler = (e) => {
+      const { dob, about: line = '' } = e.detail ?? {}
+      if (dob) setForm((f) => ({ ...f, dob }))
+      setAbout(line)
+      setIsOpen(true)
+    }
     window.addEventListener('open-contact', handler)
     return () => window.removeEventListener('open-contact', handler)
   }, [])
@@ -42,7 +49,7 @@ export default function ContactUs() {
     // is never blocked as a pop-up). If saving fails, the WhatsApp message still reaches Sharan.
     api.post('/contact-leads', { ...form, attribution: getAttribution() }, { auth: false }).catch(() => {})
     if (form.marketing_consent) track('newsletter_signup', { method: 'contact_us' })
-    const text = `*New Enquiry - My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}`
+    const text = `*New Enquiry - My LifeChoices*\n\n👤 Name: ${form.name}\n📧 Email: ${form.email}\n🎂 Date of Birth: ${form.dob}${about && `\n🔢 ${about}`}`
     track('generate_lead', { form: 'contact_whatsapp' })
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank')
     setSent(true)
@@ -55,7 +62,7 @@ export default function ContactUs() {
 
   return (
     <>
-      <button className="contact-fab" onClick={() => setIsOpen(true)} aria-label={t('Contact us')}>
+      <button className="contact-fab" onClick={() => { setAbout(''); setIsOpen(true) }} aria-label={t('Contact us')}>
         <FaWhatsapp className="contact-fab-icon" />
       </button>
 

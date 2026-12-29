@@ -677,4 +677,7 @@ export default {
   "Free Vedic Tarot - limited period only": "Tarot Védico gratis - solo por tiempo limitado",
   "My LifeChoices - open your free Vedic Tarot reading": "My LifeChoices - abre tu lectura de Tarot Védico gratis",
   "Free Tarot": "Tarot gratis",
+  "More for you in the Shop": "Más para ti en la tienda",
+  "Share with a friend": "Compartir con un amigo",
+  "Find your karmic number and the book written for you:": "Descubre tu número kármico y el libro escrito para ti:",
 }

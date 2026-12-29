@@ -677,4 +677,7 @@ export default {
   "Free Vedic Tarot - limited period only": "無料のヴェーダ・タロット - 期間限定",
   "My LifeChoices - open your free Vedic Tarot reading": "My LifeChoices - 無料のヴェーダ・タロット・リーディングを開く",
   "Free Tarot": "無料タロット",
+  "More for you in the Shop": "ショップであなたにおすすめ",
+  "Share with a friend": "友だちにシェア",
+  "Find your karmic number and the book written for you:": "あなたのカルマナンバーと、あなたのために書かれた本を見つけましょう：",
 }
