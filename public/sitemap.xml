@@ -1089,4 +1089,36 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/free-tarot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/free-tarot"/>
   </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/zh/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/ja/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.my-lifechoices.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.my-lifechoices.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.my-lifechoices.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.my-lifechoices.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.my-lifechoices.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.my-lifechoices.com/privacy"/>
+  </url>
 </urlset>

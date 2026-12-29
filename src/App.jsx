@@ -40,6 +40,7 @@ const Cart = lazy(() => import('./pages/Cart'))
 const FreeReading = lazy(() => import('./pages/FreeReading'))
 const FreeTarot = lazy(() => import('./pages/FreeTarot'))
 const Tarot = lazy(() => import('./pages/Tarot'))
+const Privacy = lazy(() => import('./pages/Privacy'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="/chakra-reading" element={<ChakraReading />} />
             <Route path="/retreats" element={<Retreats />} />
             <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="/books" element={<Books />} />
             <Route path="/calculator" element={<Calculator />} />
             <Route path="/books/:bookId" element={<BookDetail />} />

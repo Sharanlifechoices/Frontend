@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { GA_ID, getChoice, setChoice, onChoiceChange } from '../lib/analytics'
 import { META_PIXEL_ID, cameFromMeta, getAdsChoice, setAdsChoice } from '../lib/metaPixel'
 import './CookieBanner.css'
@@ -35,7 +36,8 @@ export default function CookieBanner() {
     return (
       <div className="cookie-banner" role="dialog" aria-live="polite" aria-label={t('Cookie choice')}>
         <p>
-          {t('We count visits with Google Analytics cookies. May we also use Meta (Facebook and Instagram) cookies to see which of our ads work? We never send Meta your name, contact details, birth date or reading.')}
+          {t('We count visits with Google Analytics cookies. May we also use Meta (Facebook and Instagram) cookies to see which of our ads work? We never send Meta your name, contact details, birth date or reading.')}{' '}
+          <Link to="/privacy">{t('Privacy')}</Link>
         </p>
         <div className="cookie-banner-actions cookie-banner-actions--wrap">
           <button type="button" className="cookie-btn cookie-btn--no" onClick={() => choose('denied', 'denied')}>{t('No thanks')}</button>
