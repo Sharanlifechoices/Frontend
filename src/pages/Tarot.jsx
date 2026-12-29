@@ -15,9 +15,9 @@ const videoBase = `/tarot-video/houses-2027${VIDEO_LANGS.includes(LANG) ? `.${LA
 
 const steps = [
   ['1. Your details', 'Your first name, date of birth and your question. Add your birth time and place if you know them.'],
-  ['2. Baba Ji reads your stars', 'Your NumberSaySo number, your birth card and the planets for today, with a welcome from Baba Ji.'],
-  ['3. Pick your ten cards', 'Hold your question, shuffle and pick ten cards with your own hand for the Celtic Cross. Turn them one by one.'],
-  ['4. Keep your reading', 'Baba Ji gathers the cards, your numbers and your stars into one story. Download it as a PDF to keep.'],
+  ['2. Your birth sky', 'Your NumberSaySo number, your birth chart and the planets in it now.'],
+  ['3. Deal your twelve cards', 'Hold your question, shuffle and deal twelve cards into your twelve houses, then turn them all. The starred houses answer your question.'],
+  ['4. Keep your reading', 'The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.'],
 ]
 
 const books = [
@@ -29,7 +29,7 @@ const books = [
 const faqs = [
   ['Is the reading really free?', 'Yes, for a limited period. Enter your details, pick and turn your cards and download your reading as a PDF.'],
   ['What do I need?', 'Your first name and date of birth. Your birth time and place are optional and make the planets more exact.'],
-  ['What is the Celtic Cross?', 'A classic ten-card spread: where you stand, what crosses you, where you come from, where it is leading, and the energies around you.'],
+  ['What is the 12 Houses spread?', 'Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.'],
   ['Will you keep my details?', 'Only if you tick the box when you download your PDF. You can ask us to remove them at any time.'],
   ['Can tarot tell my future?', 'Here tarot is for reflection. It shows energies and possibilities; your choices shape your path.'],
 ]
@@ -42,11 +42,11 @@ export default function Tarot() {
           <div className="tp-copy">
             <span className="tp-tag">{t('Free for a limited period')}</span>
             <h1>{t('Free Vedic Tarot')}</h1>
-            <p className="tp-lead">{t('Tarot with Baba Ji: ten cards in the Celtic Cross, read through your NumberSaySo numbers, your birth card and the planets for today. With Sharan Ji Baba.')}</p>
+            <p className="tp-lead">{t('The 12 Houses Vedic Tarot: twelve cards in four rows, one for each house of your Vedic chart, read through your own birth sky and your NumberSaySo numbers. With Sharan Ji Baba.')}</p>
             <ul className="tp-ticks">
-              <li>{t("Baba Ji's welcome and your stars for today")}</li>
-              <li>{t('You shuffle and pick your own ten cards')}</li>
-              <li>{t("Baba Ji's story of your whole reading")}</li>
+              <li>{t("Your birth chart and the planets in it now")}</li>
+              <li>{t('You shuffle and deal your own twelve cards')}</li>
+              <li>{t("The story of your whole reading")}</li>
               <li>{t('Your reading as a PDF to keep')}</li>
             </ul>
             <div className="tp-row">
@@ -55,33 +55,18 @@ export default function Tarot() {
             </div>
             <p className="tp-note">{t('You need only your first name and date of birth.')}</p>
           </div>
-          {/* Sharan's logo is the doorway to the game, as on the Numerology page */}
-          <Link to="/free-tarot" className="tp-logo-door" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
-            <span className="tp-fan" aria-hidden="true">
-              <img src="/tarot-app/cards/10_Wheel_of_Fortune.jpg" alt="" loading="lazy" />
-              <img src="/tarot-app/cards/19_Sun.jpg" alt="" loading="lazy" />
-              <img src="/tarot-app/cards/17_Star.jpg" alt="" loading="lazy" />
-            </span>
-            <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
-            <span className="tp-logo-cap">{t('Tap the logo to begin')}</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="tp-band tp-alt" id="houses-2027">
-        <div className="tp-in tp-video">
-          <div className="tp-copy">
-            <p className="tp-eyebrow">{t('Your Houses 2027')}</p>
-            <h2>{t('Make 2027 your best year with the Vedic Tarot')}</h2>
-            <p className="tp-lead">{t('Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.')}</p>
-            <div className="tp-row">
-              <Link className="tp-btn tp-go" to="/free-tarot">{t('Start my free reading')}</Link>
-            </div>
+          {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
+              the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
+          <div className="tp-hero-film">
+            <video className="tp-film" controls playsInline preload="none" poster={`${videoBase}.jpg`}
+              onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}>
+              <source src={`${videoBase}.mp4`} type="video/mp4" />
+            </video>
+            <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
+              <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
+              <span className="tp-logo-cap">{t('Tap the logo to begin')}</span>
+            </Link>
           </div>
-          <video className="tp-film" controls playsInline preload="none" poster={`${videoBase}.jpg`}
-            onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}>
-            <source src={`${videoBase}.mp4`} type="video/mp4" />
-          </video>
         </div>
       </section>
 

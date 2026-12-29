@@ -682,4 +682,16 @@ export default {
   "Make 2027 your best year with the Vedic Tarot": "跟着吠陀塔罗，让2027成为你最好的一年",
   "Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.": "沙兰巴巴为你讲解2027年的十二宫，通过每一个星座、每一颗行星和你的星宿来解读。为了学习与反思，满怀爱意。",
   "More for you in the Shop": "商店里还有更多适合您的",
+  // /tarot wording for the 12 Houses game (Sharan, 2026-12-29)
+  "The 12 Houses Vedic Tarot: twelve cards in four rows, one for each house of your Vedic chart, read through your own birth sky and your NumberSaySo numbers. With Sharan Ji Baba.": "十二宫吠陀塔罗：十二张牌排成四行，对应您吠陀星盘的每一宫，通过您自己出生时的星空和 NumberSaySo 数字来解读。与沙兰巴巴一起。",
+  "Your birth chart and the planets in it now": "您的出生星盘和此刻落在其中的行星",
+  "You shuffle and deal your own twelve cards": "您亲手洗牌并发出自己的十二张牌",
+  "The story of your whole reading": "您整个解读的完整故事",
+  "2. Your birth sky": "2. 您的出生星空",
+  "Your NumberSaySo number, your birth chart and the planets in it now.": "您的 NumberSaySo 数字、您的出生星盘和此刻落在其中的行星。",
+  "3. Deal your twelve cards": "3. 发出您的十二张牌",
+  "Hold your question, shuffle and deal twelve cards into your twelve houses, then turn them all. The starred houses answer your question.": "心中想着您的问题，洗牌并把十二张牌发到您的十二宫，然后全部翻开。带星号的宫位回答您的问题。",
+  "The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.": "完整故事把您的牌、宫位、数字和星空汇成一份解读。下载 PDF 保存。",
+  "What is the 12 Houses spread?": "什么是十二宫牌阵？",
+  "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "十二张牌排成四行，对应您吠陀星盘的每一宫。带星号的宫位回答您的问题，两张澄清牌可以落在您选择的宫位上，牌堆最底下的一张显示隐藏的暗流。",
 }
