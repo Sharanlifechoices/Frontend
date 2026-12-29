@@ -23,6 +23,7 @@ const Retreats = lazy(() => import('./pages/Retreats'))
 const About = lazy(() => import('./pages/About'))
 const ComingSoon = lazy(() => import('./pages/ComingSoon'))
 const Books = lazy(() => import('./pages/Books'))
+const Calculator = lazy(() => import('./pages/Calculator'))
 const BookDetail = lazy(() => import('./pages/BookDetail'))
 const CourseDetail = lazy(() => import('./pages/CourseDetail'))
 const Shop = lazy(() => import('./pages/Shop'))
@@ -103,7 +104,7 @@ export default function App() {
             <Route path="/retreats" element={<Retreats />} />
             <Route path="/about" element={<About />} />
             <Route path="/books" element={<Books />} />
-            <Route path="/calculator" element={<Books calculatorFirst />} />
+            <Route path="/calculator" element={<Calculator />} />
             <Route path="/books/:bookId" element={<BookDetail />} />
             <Route path="/courses/:courseSlug" element={<CourseDetail />} />
             <Route path="/shop" element={<Shop />} />

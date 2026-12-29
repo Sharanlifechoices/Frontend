@@ -3,8 +3,9 @@ import { courses } from '../data/coursesData'
 import { useCart } from '../context/cart-context'
 import { catalogIdFor } from '../lib/catalog'
 import AddToCartButton from './commerce/AddToCartButton'
+import BookLanguages from './commerce/BookLanguages'
 import ChakraWidget from './ChakraWidget'
-import { LANG, t } from '../i18n'
+import { t } from '../i18n'
 import './ChakraShowcase.css'
 
 // Chakra Reading page, first screen (Sharan, 2026-12-13), the Numerology formula: the title on top, then in
@@ -21,7 +22,7 @@ function SetCard({ course }) {
       <p className="cs-title">{t(course.title)}</p>
       <p className="cs-tagline">{t(course.tagline)}</p>
       <p className="cs-desc">{t(course.description)}</p>
-      {LANG !== 'en' && <p className="cs-note">{t('These books are written in English.')}</p>}
+      <BookLanguages item={item} className="cs-note" />
       <div className="cs-buy">
         {item && <AddToCartButton item={item} buyNow label={t('Buy now')} />}
         <Link to={`/courses/${course.slug}`} className="btn btn-outline">{t('Read more')}</Link>

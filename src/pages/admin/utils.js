@@ -21,6 +21,13 @@ export function useAdminLoad(loader) {
   return { data: loading ? null : state.data, loading, error: loading ? '' : state.error, reload: () => setTick((t) => t + 1) }
 }
 
+/** The last loaded data, kept while a refresh is running, so saving something does not blank the page. */
+export function useLastData(data) {
+  const [last, setLast] = useState(data)
+  if (data && data !== last) setLast(data)
+  return data || last
+}
+
 export const STATUS_TONE = { paid: 'ok', confirmed: 'ok', sent: 'ok', pending: 'warn', sending: 'warn', partial: 'warn', created: 'muted', draft: 'muted', failed: 'bad', cancelled: 'bad' }
 
 export const when = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-')

@@ -9,10 +9,12 @@ import './admin/AdminTabs.css'
 // Reached only via the /secretadmin pathname check in App.jsx (no navbar/footer chrome).
 const InsightsTab = lazy(() => import('./admin/InsightsTab'))
 const ContactLeadsTab = lazy(() => import('./admin/ContactLeadsTab'))
+const PeopleTab = lazy(() => import('./admin/PeopleTab'))
 const AvailabilityTab = lazy(() => import('./admin/AvailabilityTab'))
 const BookingsTab = lazy(() => import('./admin/BookingsTab'))
 const EnquiriesTab = lazy(() => import('./admin/EnquiriesTab'))
 const PurchasesTab = lazy(() => import('./admin/PurchasesTab'))
+const BookLanguagesTab = lazy(() => import('./admin/BookLanguagesTab'))
 const UsersTab = lazy(() => import('./admin/UsersTab'))
 const GalleryTab = lazy(() => import('./admin/GalleryTab'))
 const NewsletterTab = lazy(() => import('./admin/NewsletterTab'))
@@ -20,11 +22,13 @@ const TeamTab = lazy(() => import('./admin/TeamTab'))
 
 const TABS = [
   { id: 'insights', label: '📊 Insights' },
+  { id: 'people', label: '🧭 People' },
   { id: 'availability', label: '📅 Availability' },
   { id: 'bookings', label: '📋 Bookings' },
   { id: 'enquiries', label: '📨 Retreat enquiries' },
   { id: 'leads', label: '💬 Contact Us leads' },
   { id: 'purchases', label: '🧾 Purchases' },
+  { id: 'languages', label: '🌏 Book languages' },
   { id: 'users', label: '👥 Users' },
   { id: 'gallery', label: '🖼️ Gallery' },
   { id: 'retreats', label: '🏔️ Retreat photos' },
@@ -200,11 +204,13 @@ export default function Admin() {
       <div className="admin-content">
         <Suspense fallback={<p className="ad-muted ad-center">Loading…</p>}>
           {tab === 'insights' && <InsightsTab openTab={setTab} />}
+          {tab === 'people' && <PeopleTab />}
           {tab === 'leads' && <ContactLeadsTab />}
           {tab === 'availability' && <AvailabilityTab />}
           {tab === 'bookings' && <BookingsTab />}
           {tab === 'enquiries' && <EnquiriesTab />}
           {tab === 'purchases' && <PurchasesTab />}
+          {tab === 'languages' && <BookLanguagesTab />}
           {tab === 'users' && <UsersTab />}
           {tab === 'gallery' && <GalleryTab key="gallery" kind="gallery" />}
           {tab === 'retreats' && <GalleryTab key="retreat" kind="retreat" />}
