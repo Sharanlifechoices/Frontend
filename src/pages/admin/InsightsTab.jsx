@@ -1,9 +1,11 @@
 import { useCallback, useState } from 'react'
 import { admin } from '../../lib/adminApi'
 import { Status } from './shared'
-import { toStep } from './leads'
+import { capital, toStep } from './leads'
 import { useAdminLoad, when } from './utils'
+import { ChartTable, LineChart, Ring } from './DashCharts'
 import './Insights.css'
+import './Pastel.css'
 
 // Insights: one page of totals and graphs from the website's own records (sign-ups, enquiries, Contact Us
 // leads, orders, emails), plus Google Analytics visitors and Mira's conversations once those are connected.
@@ -25,6 +27,8 @@ const SERIES = [
   { key: 'enquiries', label: 'Retreat enquiries', cls: 'ins-c2' },
   { key: 'contact_leads', label: 'Contact Us form', cls: 'ins-c3' },
 ]
+// One fixed colour per channel, so a channel keeps its colour in every period.
+const CHANNEL_COLOR = { facebook: 'ins-c1', google: 'ins-c2', whatsapp: 'ins-c3', email: 'ins-c4', instagram: 'ins-c5', direct: 'ins-c6', mira: 'ins-c7', youtube: 'ins-c8' }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const n = (v) => (v ?? 0).toLocaleString('en-GB')
@@ -49,9 +53,9 @@ function Kpi({ label, value, children }) {
   )
 }
 
-function Card({ title, note, tag, children, wide }) {
+function Card({ title, note, tag, children, wide, tint = '' }) {
   return (
-    <section className={`ins-card ${wide ? 'ins-wide' : ''}`}>
+    <section className={`ins-card ${tint && `ins-card--${tint}`} ${wide ? 'ins-wide' : ''}`}>
       <div className="ins-card-head">
         <h3>{title}</h3>
         {tag}
@@ -143,7 +147,7 @@ function LeadsByNumber({ data, openTab }) {
   const max = Math.max(1, ...rows.map((r) => Math.max(r.people, r.buyers)))
   const bar = (value, cls) => <span>{value > 0 && n(value)}<i className={cls} style={{ height: value ? `${Math.max(4, (value / max) * 88)}px` : 0 }} /></span>
   return (
-    <Card title="Leads by number" tag={<button type="button" className="ad-link" onClick={() => openTab('people')}>Open people</button>}
+    <Card tint="mint" title="Leads by number" tag={<button type="button" className="ad-link" onClick={() => openTab('people')}>Open people</button>}
       note={`People in this period, each counted once. ${n(data.unknown.people)} more got in touch and ${n(data.unknown.buyers)} more bought without a date of birth on file, so their number is not known.`}>
       <Legend items={[{ label: 'Got in touch', cls: 'ins-c1' }, { label: 'Bought', cls: 'ins-c2' }]} />
       <div className="ins-pairs" role="img" aria-label={rows.map((r) => `Number ${r.number}: ${r.people} got in touch, ${r.buyers} bought`).join('. ')}>
@@ -186,7 +190,7 @@ function Campaigns({ rows = [], gaOn }) {
 function WizTecCard({ w = {}, openTab }) {
   const gaOn = w.wiztec_visits !== undefined
   return (
-    <Card title="WizTec" tag={!gaOn && <Tag tone="soon">Visits: needs Google Analytics</Tag>}
+    <Card tint="butter" title="WizTec" tag={!gaOn && <Tag tone="soon">Visits: needs Google Analytics</Tag>}
       note="The /wiztec page: business enquiries for WizTec, kept apart from My LifeChoices.">
       <div className="ins-minis">
         <div><span className="ins-kpi-label">Page views</span><span className="ins-kpi-value">{gaOn ? n(w.wiztec_visits) : '-'}</span>
@@ -221,9 +225,15 @@ function Insights({ data, openTab }) {
   const k = data.kpis
   const kind = data.period.bucket
   const series = data.contacts_series
-  const every = series.length > 8 ? Math.ceil(series.length / 6) : 1 // fits a phone screen
 
-  const sources = data.sources.map((s) => ({ label: CHANNELS[s.channel] || s.channel, value: s.count, cls: s.channel === 'unknown' ? 'ins-cmuted' : 'ins-c1' }))
+  // The ring shows the channels with a colour of their own; the small rest is one grey slice, spelled out in the table.
+  const named = data.sources.filter((s) => CHANNEL_COLOR[s.channel])
+  const rest = data.sources.filter((s) => !CHANNEL_COLOR[s.channel])
+  const restCount = rest.reduce((a, s) => a + s.count, 0)
+  const sources = [
+    ...named.map((s) => ({ label: CHANNELS[s.channel], value: s.count, cls: CHANNEL_COLOR[s.channel] })),
+    ...(restCount ? [{ label: rest.length === 1 ? CHANNELS[rest[0].channel] || rest[0].channel : 'Everything else', value: restCount, cls: 'ins-cmuted' }] : []),
+  ]
   const totalSources = data.sources.reduce((a, s) => a + s.count, 0)
 
   const f = data.funnel
@@ -304,21 +314,27 @@ function Insights({ data, openTab }) {
       <div className="ins-grid">
         <Health rows={data.health} />
 
-        <Card wide title={`New contacts per ${kind}`} note="Every name, email and birthday we collect, by the form it came through.">
+        <Card tint="sky" wide title={`New contacts per ${kind}`} note="Every name, email and birthday we collect, by the form it came through.">
           <Legend items={SERIES} />
-          <Columns stacked labelEvery={every} aria="New contacts over time"
-            points={series.map((p) => ({ label: p.label, parts: SERIES.map((s) => ({ name: s.label, value: p[s.key], cls: s.cls })) }))} />
+          <LineChart aria="New contacts over time" labels={series.map((p) => p.label)}
+            series={SERIES.map((s) => ({ label: s.label, cls: s.cls, values: series.map((p) => p[s.key] || 0) }))} />
+          <ChartTable head={[capital(kind), ...SERIES.map((s) => s.label)]} rows={series.map((p) => [p.label, ...SERIES.map((s) => n(p[s.key]))])} />
         </Card>
 
-        <Card title="Where they come from" tag={<span className="ins-muted">{n(totalSources)} contacts</span>}
+        <Card tint="lilac" title="Where they come from" tag={<span className="ins-muted">{n(totalSources)} contacts</span>}
           note="From the first link a visitor arrived by (Instagram, Google, a campaign link). Older records say Not recorded.">
-          {sources.length ? <Bars rows={sources} valueLabel={(v) => `${n(v)} · ${pct(v, totalSources)}%`} /> : <p className="ins-muted">No contacts in this period.</p>}
+          {totalSources ? (
+            <>
+              <Ring rows={sources} unit="contacts" />
+              <ChartTable head={['Channel', 'Contacts']} rows={data.sources.map((s) => [CHANNELS[s.channel] || s.channel, n(s.count)])} />
+            </>
+          ) : <p className="ins-muted">No contacts in this period.</p>}
           {data.buyer_sources?.length > 0 && (
             <p className="ins-muted">Buyers: {data.buyer_sources.map((s) => `${CHANNELS[s.channel] || s.channel} ${s.count}`).join(' · ')}</p>
           )}
         </Card>
 
-        <Card title="From visitor to buyer" tag={ga.visitors === undefined && <Tag tone="soon">Visitors: needs Google Analytics</Tag>}
+        <Card tint="peach" title="From visitor to buyer" tag={ga.visitors === undefined && <Tag tone="soon">Visitors: needs Google Analytics</Tag>}
           note="Each bar is the number of people at that step in this period.">
           <Bars rows={funnelRows} valueLabel={(v, r) => {
             const i = funnelRows.indexOf(r)
@@ -332,12 +348,12 @@ function Insights({ data, openTab }) {
 
         {data.wiztec && <WizTecCard w={data.wiztec} openTab={openTab} />}
 
-        <Card title="How complete our details are" tag={<span className="ins-muted">{n(c.total)} accounts</span>}
+        <Card tint="rose" title="How complete our details are" tag={<span className="ins-muted">{n(c.total)} accounts</span>}
           note="Share of all website accounts with each detail. Phone is optional at sign-up.">
           <Bars rows={completeRows} valueLabel={(v) => `${v}%`} />
         </Card>
 
-        <Card title={`Sales per ${data.period.sales_bucket} (${mainCurrency})`} note="Paid orders only, after Razorpay confirms the payment.">
+        <Card tint="sky" title={`Sales per ${data.period.sales_bucket} (${mainCurrency})`} note="Paid orders only, after Razorpay confirms the payment.">
           <Columns points={salesPoints} height={150} labelEvery={salesPoints.length > 8 ? Math.ceil(salesPoints.length / 6) : 1} aria="Sales over time" />
           {data.products.length > 0 && (
             <div className="ad-table-wrap">
@@ -349,7 +365,7 @@ function Insights({ data, openTab }) {
           )}
         </Card>
 
-        <Card title="Birthdays and karmic numbers" note="From the dates of birth on accounts and the Contact Us form. Birthday emails go out by themselves.">
+        <Card tint="butter" title="Birthdays and karmic numbers" note="From the dates of birth on accounts and the Contact Us form. Birthday emails go out by themselves.">
           <div className="ins-minis">
             <div><span className="ins-kpi-label">Birthdays in the next 7 days</span><span className="ins-kpi-value">{n(b.next_7_days)}</span></div>
             <div><span className="ins-kpi-label">Dates of birth on file</span><span className="ins-kpi-value">{n(b.with_dob)}</span></div>
@@ -360,7 +376,7 @@ function Insights({ data, openTab }) {
           <Columns height={90} aria="Birthdays per month" points={b.by_month.map((v, i) => ({ label: MONTHS[i], parts: [{ value: v, cls: 'ins-c5' }] }))} />
         </Card>
 
-        <Card title="Emails" note="Every email the website sends, counted since 3 Dec 2026.">
+        <Card tint="lilac" title="Emails" note="Every email the website sends, counted since 3 Dec 2026.">
           {data.emails.length === 0 ? <p className="ins-muted">No emails recorded in this period yet.</p> : (
             <div className="ad-table-wrap">
               <table className="ad-table">
@@ -373,7 +389,7 @@ function Insights({ data, openTab }) {
           <p className="ins-muted">WhatsApp button clicks on the website: {waClicks !== undefined ? n(waClicks) : 'counted once Google Analytics is connected'}.</p>
         </Card>
 
-        <Card title="Follow-ups" note="Retreat enquiries and Contact Us leads by where they stand right now.">
+        <Card tint="mint" title="Follow-ups" note="Retreat enquiries and Contact Us leads by where they stand right now.">
           <span className="ins-kpi-label">Retreat enquiries</span>
           <div className="ins-status">
             {Object.entries(e.by_status).map(([s, v]) => <button type="button" key={s} className={`ins-status-box ins-s-${s}`} onClick={() => openTab('enquiries')}><span>{toStep(s)}</span><strong>{n(v)}</strong></button>)}
@@ -385,7 +401,7 @@ function Insights({ data, openTab }) {
         </Card>
 
         {ga.configured && !ga.error && (
-          <Card title="Website visitors by channel" note="From Google Analytics (only visitors who allowed cookies, where we ask).">
+          <Card tint="sky" title="Website visitors by channel" note="From Google Analytics (only visitors who allowed cookies, where we ask).">
             <Bars rows={(ga.channels || []).slice(0, 8).map((r) => ({ label: r.channel, value: r.sessions, cls: 'ins-c4' }))} valueLabel={(v) => `${n(v)} visits`} />
             {ga.events && <p className="ins-muted">Clicks and actions: WhatsApp {n(ga.events.whatsapp_click)} · email {n(ga.events.email_click)} · sign-ups {n(ga.events.sign_up)} · enquiries and Contact Us {n(ga.events.generate_lead)} · added to cart {n(ga.events.add_to_cart)}{ga.events.karmic_calculate !== undefined && ` · karmic numbers calculated ${n(ga.events.karmic_calculate)}`}</p>}
           </Card>
@@ -405,7 +421,7 @@ function Insights({ data, openTab }) {
           ) : mira.error ? <p className="ad-error">{mira.error}</p> : null}
         </Card>
 
-        <Card title="WhatsApp chats" tag={!wa.configured && <Tag tone="soon">Not connected yet</Tag>}
+        <Card tint="rose" title="WhatsApp chats" tag={!wa.configured && <Tag tone="soon">Not connected yet</Tag>}
           note={wa.configured ? 'One-to-one chats on your WhatsApp Business number (groups are never included). No message text or phone numbers are stored.' : 'Shows chats per day, new WhatsApp contacts, customers among them and how fast they get an answer once WhatsApp is connected.'}>
           {wa.configured && !wa.error ? (
             <>
