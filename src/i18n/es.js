@@ -681,4 +681,5 @@ export default {
   "Your Houses 2027": "Tus Casas 2027",
   "Make 2027 your best year with the Vedic Tarot": "Haz de 2027 tu mejor año con el Tarot Védico",
   "Sharan Ji Baba on your twelve houses for 2027, read through every sign, every planet and your nakshatras. For learning and reflection, with love.": "Sharan Ji Baba sobre tus doce casas para 2027, leídas a través de cada signo, cada planeta y tus nakshatras. Para aprender y reflexionar, con amor.",
+  "More for you in the Shop": "Más para ti en la tienda",
 }

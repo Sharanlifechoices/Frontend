@@ -98,6 +98,31 @@
   .ad-split, .ad-two-col { grid-template-columns: 1fr; }
 }
 
+/* Number tags (1-9) and the People tab: one card per person with a timeline. */
+.ad-number { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #d4a853; background: rgba(212, 168, 83, 0.14); color: #f0cc73; font: 700 0.85rem/1 system-ui, sans-serif; vertical-align: middle; flex: none; }
+.ad-number--none { border-style: dashed; border-color: rgba(176, 173, 200, 0.4); background: none; color: #b0adc8; font-weight: 400; }
+.ad-btn--small { padding: 5px 11px; }
+.ad-people { display: grid; gap: 8px; }
+.ad-person-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; text-align: left; font: inherit; color: #f8f7ff; background: rgba(15, 15, 45, 0.7); border: 1px solid rgba(123, 47, 242, 0.2); border-radius: 12px; cursor: pointer; }
+.ad-person-row:hover, .ad-person-row.is-open { border-color: #a855f7; background: rgba(123, 47, 242, 0.12); }
+.ad-person-who { display: grid; gap: 2px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ad-person-state { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: 45%; }
+.ad-person { scroll-margin-top: 90px; }
+.ad-person .ad-badge { white-space: nowrap; flex: none; }
+.ad-person > * { min-width: 0; overflow-wrap: anywhere; }
+.ad-person p { margin: 0; }
+.ad-person .ad-right { float: none; justify-self: end; }
+.ad-timeline { list-style: none; margin: 0; padding: 0 0 0 16px; display: grid; gap: 18px; border-left: 2px solid rgba(123, 47, 242, 0.3); }
+.ad-tl { position: relative; display: grid; gap: 4px; }
+.ad-tl::before { content: ''; position: absolute; left: -22px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #a78bfa; }
+.ad-tl--order::before { background: #d4a853; }
+.ad-tl--enquiry::before { background: #f472b6; }
+.ad-tl--booking::before { background: #5eead4; }
+.ad-tl--email::before, .ad-tl--unpaid::before { background: #57546e; }
+@media (max-width: 900px) {
+  .ad-split--card > .ad-person { order: -1; }
+}
+
 .ad-drop { border-style: dashed; }
 .ad-drop.over { border-color: #d4a853; background: rgba(212, 168, 83, 0.08); }
 .ad-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
