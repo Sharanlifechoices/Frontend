@@ -131,6 +131,7 @@ export default function BookSession() {
                       {!date ? <p className="cm-muted">{t('Choose a date first.')}</p>
                         : loading ? <p className="cm-muted">{t('Checking availability…')}</p>
                           : slotsError ? <p className="cm-error">{slotsError}</p>
+                            : !slots.some((s) => s.available) ? <p className="cm-muted">{t('No times are open on this day. Readings are on Tuesdays and Thursdays.')}</p>
                             : slots.map((s) => (
                               <button
                                 type="button" key={s.time} disabled={!s.available}

@@ -21,6 +21,7 @@ export default {
   "Preferred Time": "ご希望の時間",
   "All times are in Singapore Time (SGT, UTC+8)": "時間はすべてシンガポール時間（SGT、UTC+8）です",
   "Choose a date first.": "まず日付をお選びください。",
+  "No times are open on this day. Readings are on Tuesdays and Thursdays.": "この日に空いている時間はありません。リーディングは火曜日と木曜日に行っています。",
   "Checking availability…": "空き状況を確認しています…",
   "Opening payment…": "お支払い画面を開いています…",
   "Pay {amount} & Confirm": "{amount} を支払って確定",

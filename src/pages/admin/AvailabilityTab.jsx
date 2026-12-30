@@ -4,7 +4,6 @@ import { addDays, sgtToday } from '../../lib/dates'
 import { Status } from './shared'
 import { useAdminLoad } from './utils'
 
-const SLOTS = ['11:00 AM', '2:00 PM', '5:00 PM', '7:00 PM', '9:00 PM']
 const dayLabel = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 
 export default function AvailabilityTab() {
@@ -22,11 +21,15 @@ export default function AvailabilityTab() {
     ])
     return {
       blocked: Object.fromEntries(avail.days.map((d) => [d.day, d.blocked_slots])),
+      slots: avail.slots,
+      openWeekdays: avail.open_weekdays, // Monday is 0
       booked: new Set(booked.bookings.map((b) => `${b.booking_date}|${b.slot}`)),
     }
   }, [days])
   const { data, loading, error, reload } = useAdminLoad(loader)
 
+  const slots = data?.slots ?? []
+  const isOpenDay = (day) => data.openWeekdays.includes((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7)
   const blockedFor = (day) => edits[day] ?? data?.blocked[day] ?? []
   const setBlocked = (day, slots) => { setEdits((e) => ({ ...e, [day]: slots })); setMessage('') }
   const toggle = (day, slot) => {
@@ -57,19 +60,20 @@ export default function AvailabilityTab() {
         <strong>{dayLabel(days[0])} - {dayLabel(days[6])}</strong>
         <button className="ad-btn" onClick={() => setOffset((o) => o + 1)}>Next week →</button>
       </div>
-      <p className="ad-muted">Click a time to block it (red) or open it again. Booked times (confirmed bookings) are shown in gold and are always unavailable. Times are Singapore time.</p>
+      <p className="ad-muted">Readings are open on Tuesdays and Thursdays only. Click a time to block it (red) or open it again. Booked times (confirmed bookings) are shown in gold and are always unavailable. Times are Singapore time.</p>
 
       <Status loading={loading} error={error}>
         {data && (
           <div className="ad-table-wrap">
             <table className="ad-table ad-avail">
-              <thead><tr><th>Day</th>{SLOTS.map((s) => <th key={s}>{s}</th>)}<th>Quick</th></tr></thead>
+              <thead><tr><th>Day</th>{slots.map((s) => <th key={s}>{s}</th>)}<th>Quick</th></tr></thead>
               <tbody>
                 {days.map((day) => (
                   <tr key={day} className={edits[day] ? 'ad-row-edited' : ''}>
                     <td>{dayLabel(day)}{day === today && <span className="ad-today">today</span>}</td>
-                    {SLOTS.map((slot) => {
+                    {slots.map((slot) => {
                       const isBooked = data.booked.has(`${day}|${slot}`)
+                      if (!isBooked && !isOpenDay(day)) return <td key={slot} className="ad-muted">Closed</td>
                       const isBlocked = blockedFor(day).includes(slot)
                       return (
                         <td key={slot}>
@@ -84,8 +88,12 @@ export default function AvailabilityTab() {
                       )
                     })}
                     <td className="ad-quick">
-                      <button type="button" className="ad-link" onClick={() => setBlocked(day, [...SLOTS])}>Block all</button>
-                      <button type="button" className="ad-link" onClick={() => setBlocked(day, [])}>Open all</button>
+                      {isOpenDay(day) && (
+                        <>
+                          <button type="button" className="ad-link" onClick={() => setBlocked(day, [...slots])}>Block all</button>
+                          <button type="button" className="ad-link" onClick={() => setBlocked(day, [])}>Open all</button>
+                        </>
+                      )}
                     </td>
                   </tr>
                 ))}

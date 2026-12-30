@@ -23,6 +23,7 @@ export default {
   "Preferred Time": "首选时间",
   "All times are in Singapore Time (SGT, UTC+8)": "所有时间均为新加坡时间（SGT，UTC+8）",
   "Choose a date first.": "请先选择日期。",
+  "No times are open on this day. Readings are on Tuesdays and Thursdays.": "这一天没有可预约的时间。解读安排在每周二和周四。",
   "Checking availability…": "正在查询空档…",
   "Opening payment…": "正在打开付款页面…",
   "Pay {amount} & Confirm": "支付 {amount} 并确认",

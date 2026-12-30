@@ -44,6 +44,7 @@ export default function ScheduleModal({ title, initial, confirmLabel = 'Confirm'
             {!date ? <p className="cm-muted">Choose a date first.</p>
               : loading ? <p className="cm-muted">Checking availability…</p>
                 : slotsError ? <p className="cm-error">{slotsError}</p>
+                  : !slots.some((s) => s.available) ? <p className="cm-muted">No times are open on this day. Readings are on Tuesdays and Thursdays.</p>
                   : slots.map((s) => (
                     <button
                       type="button" key={s.time} disabled={!s.available}

@@ -21,6 +21,7 @@ export default {
   "Preferred Time": "Hora preferida",
   "All times are in Singapore Time (SGT, UTC+8)": "Todas las horas son de Singapur (SGT, UTC+8)",
   "Choose a date first.": "Primero elige una fecha.",
+  "No times are open on this day. Readings are on Tuesdays and Thursdays.": "No hay horarios disponibles este día. Las lecturas son los martes y jueves.",
   "Checking availability…": "Consultando disponibilidad…",
   "Opening payment…": "Abriendo el pago…",
   "Pay {amount} & Confirm": "Pagar {amount} y confirmar",
