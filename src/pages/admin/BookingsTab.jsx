@@ -1,16 +1,19 @@
 import { useCallback, useState } from 'react'
 import { admin } from '../../lib/adminApi'
-import { niceDate, sgtToday } from '../../lib/dates'
+import { localSlot, niceDate, sgtToday } from '../../lib/dates'
 import { Badge, Status } from './shared'
 import { STATUS_TONE, useAdminLoad, when } from './utils'
 
 const PAGE = 50
 const STATUSES = ['pending', 'confirmed', 'cancelled']
 
+const theirTime = (b) => b.customer_timezone && localSlot(b.booking_date, b.slot, b.customer_timezone)
+
 function whatsappLink(b) {
   const digits = (b.phone || '').replace(/\D/g, '')
   if (!digits) return null
-  const text = `Hello ${b.name || ''}, this is Sharan's team about your ${b.service_title} session on ${niceDate(b.booking_date)} at ${b.slot} (SGT).`
+  const own = theirTime(b)
+  const text = `Hello ${b.name || ''}, this is Sharan's team about your ${b.service_title} session on ${niceDate(b.booking_date)} at ${b.slot} Singapore time${own ? `, which is ${own.day}, ${own.time} your time in ${own.city}` : ''}.`
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
 }
 
@@ -59,7 +62,8 @@ export default function BookingsTab() {
                   <Badge tone={STATUS_TONE[b.status]}>{b.status}</Badge>
                 </div>
                 <p className="ad-big">{b.service_title}</p>
-                <p>{niceDate(b.booking_date)} · {b.slot} <span className="ad-muted">SGT</span></p>
+                <p>{niceDate(b.booking_date)} · {b.slot} <span className="ad-muted">Singapore, your time</span></p>
+                {theirTime(b) && <p>{theirTime(b).day} · {theirTime(b).time} <span className="ad-muted">{theirTime(b).city}, their time</span></p>}
                 <p className="ad-muted">{b.email}{b.phone ? ` · ${b.phone}` : ''}</p>
                 <p className="ad-muted">Booked {when(b.created_at)}</p>
                 <div className="ad-card-actions">

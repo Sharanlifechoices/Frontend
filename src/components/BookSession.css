@@ -94,6 +94,14 @@
   text-align: center;
 }
 
+.time-slot-own {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
 .time-slot:hover {
   border-color: var(--accent-purple);
   color: var(--text-primary);
