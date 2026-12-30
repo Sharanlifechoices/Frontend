@@ -83,4 +83,4 @@
 @media (max-width: 560px) { .tp-steps { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .tp-logo-ring { animation: none; } }
 
-@media (max-width: 600px) { .tp-sound { top: 6px; left: 6px; padding: 4px 10px; font-size: 0.8rem; } } /* above the title in the video */
+@media (max-width: 600px) { .tp-sound { top: 6px; left: 6px; min-height: 32px; padding: 4px 12px; font-size: 0.8rem; } } /* above the title in the video */
