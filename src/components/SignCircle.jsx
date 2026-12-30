@@ -2,90 +2,115 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '../lib/analytics'
 import './SignCircle.css'
 
-// Sign language circle (Sharan, 2026-12-30: "just a small circle with 2 hands doing the finger translations", then
-// "drop it in a smaller circle on my video area"), a test on the English /tarot page. The hands follow the video:
-// they move, pause and jump with it, so the video's own controls are theirs too. A tap makes the circle bigger.
-// American Sign Language: known words are signed, the rest fingerspelled; key words only, in English word order and
-// without the face, so it is not full ASL: a Deaf signer must check the cues before it is offered as a translation.
-// Place it in the same positioned box as the video. cues: see data/houses2027Signs.js.
-const loadTools = () => Promise.all([import('@three-ws/sign-language'), import('../lib/signFigure')])
-const TIMING = { holdSeconds: 0.2, transitionSeconds: 0.12, leadSeconds: 0.1, tailSeconds: 0.15 }
-
-export default function SignCircle({ video, cues }) {
+// Sign language circle (Sharan, 2026-12-30): "just a small circle with 2 hands doing the finger translations", on his
+// video, then "make them all play when they scroll accordingly and its always there for their use". A test on the
+// English /tarot page and game. American Sign Language: known words are signed, the rest fingerspelled, in English
+// word order and without the face, so it is not full ASL: a Deaf signer must check it before it is offered as a
+// translation.
+// source.id says what is on screen; a new id starts the new signing by itself.
+//   { id, video, cues }  the hands follow a video: they move, pause and jump with it (see data/houses2027Signs.js)
+//   { id, lines }        the hands sign [[what is shown, what is signed], ...] once
+// Small, it only shows the hands. A tap makes it bigger, with the words and Pause / Again.
+export default function SignCircle({ source, page, floating }) {
   const canvas = useRef(null)
+  const [stage, setStage] = useState(null) // { compileLine, draw } once the hands are ready
   const [failed, setFailed] = useState(false)
   const [big, setBig] = useState(false)
-  const [now, setNow] = useState(null) // { word, signed, letter } being signed
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [round, setRound] = useState(0) // "Again"
+  const [now, setNow] = useState(null) // { text, word, signed, letter }
+  const place = useRef({ key: '', line: 0, time: 0 }) // where the lines are, kept while paused
 
   useEffect(() => {
-    const film = video.current
-    let frame
     let alive = true
-    let stop = () => {}
-    loadTools().then(([sign, figure]) => {
-      if (!alive || !film) return
-      const { poseAt, drawHands, viewFor } = figure
-      const signs = sign.signLookup({ dominant: 'Right' })
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const compiled = []
-      const compile = (i) => {
-        if (!compiled[i]) {
-          const { clip, segments } = sign.compileUtterance(cues[i][3], { signs, timing: TIMING })
-          // Speed up only when the sentence is shorter than its signs
-          const rate = Math.max(1, clip.duration / (cues[i][1] - cues[i][0]))
-          compiled[i] = { clip, segments, rate, views: segments.map((s) => viewFor(clip, s)) }
-        }
-        return compiled[i]
-      }
-      let view
-      let last
-      let shown
-      const draw = (stamp) => {
-        // Before the video starts (or for visitors who prefer less motion) the hand just shows "hello"
-        const idle = calm || (film.paused && film.currentTime === 0)
-        const at = idle ? 0 : Math.max(0, cues.findLastIndex((c) => film.currentTime >= c[0]))
-        const { clip, segments, rate, views } = compile(at)
-        const time = idle ? (segments[0].start + segments[0].end) / 2
-          : Math.min((film.currentTime - cues[at][0]) * rate, clip.duration)
-        const n = Math.max(0, segments.findLastIndex((s) => time >= s.start))
-        const target = views[n] ?? view ?? views.find(Boolean)
-        const ease = view && !film.paused ? Math.min(1, ((stamp - last) / 1000) * 10) : 1
-        last = stamp
-        view = Object.fromEntries(Object.entries(target).map(([k, v]) => [k, view ? view[k] + (v - view[k]) * ease : v]))
-        drawHands(canvas.current, poseAt(clip, time), view)
-        const word = segments[n]
-        const letter = word.letters ? word.letters.findLastIndex((l) => time >= l.start) : -1
-        const key = idle ? 'idle' : `${at}/${n}/${letter}`
-        if (key !== shown) {
-          shown = key
-          setNow(idle ? null : { word: word.word, signed: word.signed, letter })
-        }
-        if (!film.paused && !film.ended && !calm) frame = requestAnimationFrame(draw)
-      }
-      const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw) }
-      const events = ['play', 'pause', 'seeked', 'ended']
-      events.forEach((e) => film.addEventListener(e, redraw))
-      stop = () => events.forEach((e) => film.removeEventListener(e, redraw))
-      redraw()
+    let painter
+    import('../lib/signStage').then(async ({ createPainter, compileLine }) => {
+      painter = await createPainter(canvas.current)
+      if (alive) setStage({ compileLine, draw: painter.draw })
+      else painter.dispose()
     }).catch(() => { if (alive) setFailed(true) })
-    return () => { alive = false; stop(); cancelAnimationFrame(frame) }
-  }, [video, cues])
+    return () => { alive = false; painter?.dispose() }
+  }, [])
 
+  useEffect(() => {
+    if (!stage) return
+    const film = source.video?.current
+    const compiled = new Map()
+    const line = (words) => {
+      if (!compiled.has(words)) compiled.set(words, stage.compileLine(words))
+      return compiled.get(words)
+    }
+    const lines = source.lines?.filter(([, words]) => line(words))
+    if (!film && !lines?.length) return
+    const key = `${source.id}/${round}`
+    if (place.current.key !== key) place.current = { key, line: 0, time: 0 }
+    const at = place.current
+    let frame
+    let last
+    let shown
+
+    // Each returns [text, compiled line, time, still moving]
+    const fromVideo = () => {
+      const i = Math.max(0, source.cues.findLastIndex((c) => film.currentTime >= c[0]))
+      const [start, end, text, words] = source.cues[i]
+      const { clip, segments } = line(words)
+      if (paused || (film.paused && film.currentTime === 0)) return ['', line(words), segments[0].end / 2, false]
+      // Speed up only when the sentence is shorter than its signs
+      const rate = Math.max(1, clip.duration / (end - start))
+      return [text, line(words), Math.min((film.currentTime - start) * rate, clip.duration), !film.paused && !film.ended]
+    }
+    const fromLines = (step) => {
+      if (!paused) at.time += step
+      if (at.time > line(lines[at.line][1]).clip.duration + 0.4 && at.line < lines.length - 1) {
+        at.line += 1
+        at.time = 0
+      }
+      const [text, words] = lines[at.line]
+      const { duration } = line(words).clip
+      return [text, line(words), Math.min(at.time, duration), !paused && (at.time < duration || at.line < lines.length - 1)]
+    }
+    const draw = (stamp) => {
+      const step = last === undefined ? 0 : Math.min(0.5, (stamp - last) / 1000)
+      last = stamp
+      const [text, compiledLine, time, moving] = film ? fromVideo() : fromLines(step)
+      const hand = stage.draw(compiledLine, time, step)
+      const mark = `${text}/${hand.word}/${hand.letter}`
+      if (mark !== shown) {
+        shown = mark
+        setNow({ text, ...hand })
+      }
+      if (moving) frame = requestAnimationFrame(draw)
+    }
+    const redraw = () => { cancelAnimationFrame(frame); last = undefined; frame = requestAnimationFrame(draw) }
+    const events = film ? ['play', 'pause', 'seeked', 'ended'] : []
+    events.forEach((e) => film.addEventListener(e, redraw))
+    redraw()
+    return () => { cancelAnimationFrame(frame); events.forEach((e) => film.removeEventListener(e, redraw)) }
+  }, [stage, source, paused, round])
+
+  // Counted only when a visitor makes it bigger, not when it starts by itself (the Numbers page uses this event name)
   const tap = () => {
-    if (!big) track('sign_language_open', { page: 'tarot' })
+    if (!big) track('sign_language_play', { page })
     setBig(!big)
   }
 
   if (failed) return null
   return (
-    <div className={`sign-circle${big ? ' is-big' : ''}`}>
-      <button type="button" className="sc-face" onClick={tap} aria-pressed={big} aria-label="Bigger American Sign Language hands">
+    <div className={`sign-circle${big ? ' is-big' : ''}${floating ? ' is-floating' : ''}`}>
+      <button type="button" className="sc-face" onClick={tap} aria-expanded={big} aria-label="American Sign Language hands, bigger">
         <canvas ref={canvas} width="360" height="360" aria-hidden="true" />
       </button>
       <span className="sc-tag" aria-hidden="true">
-        {!now ? 'ASL' : now.signed ? now.word
+        {!now?.text ? 'ASL' : now.signed ? now.word
           : [...now.word].map((ch, i) => <span key={i} className={i === now.letter ? 'sc-on' : 'sc-off'}>{ch}</span>)}
       </span>
+      {big && (
+        <div className="sc-panel">
+          {floating && now?.text && <p>{now.text}</p>}
+          <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
+          {source.lines && <button type="button" onClick={() => { setPaused(false); setRound(round + 1) }}>Again</button>}
+        </div>
+      )}
     </div>
   )
 }

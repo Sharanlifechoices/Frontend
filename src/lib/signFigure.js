@@ -1,4 +1,4 @@
-// Draws the two signing hands for SignCircle on a 2D canvas, hands only (Sharan, 2026-12-30: "i dont need the face
+// Poses, frames and (as a fallback) draws the two signing hands for SignCircle, hands only (Sharan, 2026-12-30: "i dont need the face
 // just the hands to save space"). Movement comes from @three-ws/sign-language. ASL also uses the brows and mouth
 // (the clip's face tracks), which are not drawn.
 import { Pose, fingerTip } from '@three-ws/sign-language'
@@ -8,7 +8,7 @@ const SKIN = '#e0a878'
 const EDGE = '#4a2412'
 const SLEEVE = '#13286e'
 const SIDES = ['Left', 'Right']
-const RAISED = 1.2 // metres: a hand below this is resting, not signing
+export const RAISED = 1.2 // metres: a hand below this is resting, not signing
 
 function sampleTrack(track, time) {
   const { times, values } = track
@@ -52,7 +52,8 @@ export function viewFor(clip, { start, end }) {
   return { x: mid('x0', 'x1'), y: mid('y0', 'y1'), span: Math.max(0.27, size + 0.15) }
 }
 
-export function drawHands(canvas, pose, wanted) {
+// Slides the frame along when a hand would leave it
+export function followHands(pose, wanted) {
   const view = { ...wanted }
   const box = handBox(pose)
   if (box) {
@@ -60,6 +61,12 @@ export function drawHands(canvas, pose, wanted) {
     view.x = Math.min(Math.max(view.x, box.x1 - room), box.x0 + room)
     view.y = Math.min(Math.max(view.y, box.y1 - room), box.y0 + room)
   }
+  return view
+}
+
+// The simple flat drawing, for browsers without WebGL (signHands3d.js draws the realistic hands)
+export function drawHands(canvas, pose, wanted) {
+  const view = followHands(pose, wanted)
   const ctx = canvas.getContext('2d')
   const size = canvas.width
   const k = size / view.span // pixels per metre

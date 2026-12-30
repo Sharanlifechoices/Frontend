@@ -17,3 +17,12 @@
   .sc-tag { font-size: 0.68rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-face { transition: none; } }
+
+/* Off the video it stays on screen, bottom left (the site's floating buttons are on the right) */
+.sign-circle.is-floating { position: fixed; left: 16px; right: auto; top: auto; bottom: 16px; z-index: 5; }
+.sc-panel { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.is-floating .sc-panel { box-sizing: border-box; width: 230px; padding: 10px; border: 1px solid #e6b93d; border-radius: 14px; background: #0b1846; }
+.sc-panel p { flex-basis: 100%; margin: 0; color: #fff; font: 500 0.88rem/1.4 var(--font-body); text-align: center; }
+.sc-panel button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #e6b93d; background: #0b1846; color: #f2cf63; font: 600 0.8rem var(--font-body); cursor: pointer; }
+.sc-panel button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 600px) { .sign-circle.is-floating { left: 10px; bottom: 10px; } }
