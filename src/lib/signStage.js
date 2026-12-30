@@ -13,7 +13,9 @@ export function compileLine(words) {
   if (!/[a-z0-9]/i.test(text)) return null
   const { clip, segments } = compileUtterance(text, { signs, timing: TIMING, maxSeconds: 90 })
   // The clip ends by dropping the hands out of sight; they stay up instead, so the circle is never empty
-  const holdAt = segments.at(-1).end
+  const height = (time) => { const pose = poseAt(clip, time); return Math.max(...['LeftHand', 'RightHand'].map((h) => pose.worldPos(h)[1])) }
+  let holdAt = segments.at(-1).end
+  while (holdAt - 0.05 > segments.at(-1).start && height(holdAt - 0.05) - height(holdAt) > 0.008) holdAt -= 0.05
   return { clip, segments, holdAt, views: segments.map((s) => viewFor(clip, s)) }
 }
 
