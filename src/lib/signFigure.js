@@ -1,16 +1,14 @@
-// Draws the signing figure for SignCircle on a 2D canvas: two hands, arms, and a simple face. The face matters:
-// ASL uses the brows and mouth as well as the hands. Movement comes from @three-ws/sign-language.
+// Draws the two signing hands for SignCircle on a 2D canvas, hands only (Sharan, 2026-12-30: "i dont need the face
+// just the hands to save space"). Movement comes from @three-ws/sign-language. ASL also uses the brows and mouth
+// (the clip's face tracks), which are not drawn.
 import { Pose, fingerTip } from '@three-ws/sign-language'
 
 const DIGITS = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']
 const SKIN = '#e0a878'
 const EDGE = '#4a2412'
-const SHIRT = '#0b1846'
-
-// Where the picture is centred and how many metres of the figure fit across the circle
-const WIDE = { x: 0, y: 1.42, span: 0.86 }
-const SPELL = { x: -0.15, y: 1.56, span: 0.6 } // closer in on the spelling hand, face still in view
-export const viewFor = (spelling) => (spelling ? SPELL : WIDE)
+const SLEEVE = '#13286e'
+const SIDES = ['Left', 'Right']
+const RAISED = 1.2 // metres: a hand below this is resting, not signing
 
 function sampleTrack(track, time) {
   const { times, values } = track
@@ -29,16 +27,39 @@ function sampleTrack(track, time) {
 
 export function poseAt(clip, time) {
   const pose = new Pose()
-  const face = {}
   for (const track of clip.tracks) {
-    const value = sampleTrack(track, time)
-    if (track.type === 'quaternion') pose.setLocal(track.name.replace('.quaternion', ''), value)
-    else face[track.name.match(/\[(\w+)\]/)?.[1]] = value[0]
+    if (track.type === 'quaternion') pose.setLocal(track.name.replace('.quaternion', ''), sampleTrack(track, time))
   }
-  return { pose, face }
+  return pose
 }
 
-export function drawFigure(canvas, { pose, face }, view) {
+// The box around the raised hands, or null when both are resting
+function handBox(pose) {
+  const points = SIDES.filter((side) => pose.worldPos(`${side}Hand`)[1] >= RAISED)
+    .flatMap((side) => [pose.worldPos(`${side}Hand`), ...DIGITS.map((d) => fingerTip(pose, side, d))])
+  if (!points.length) return null
+  const [xs, ys] = [0, 1].map((axis) => points.map((p) => p[axis]))
+  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }
+}
+
+// One steady frame per word: centred on the word's whole movement, but only as wide as the hands need plus some
+// room to move, so they stay big enough to read. drawHands slides along when a movement is wider than that.
+export function viewFor(clip, { start, end }) {
+  const boxes = Array.from({ length: 13 }, (_, i) => handBox(poseAt(clip, start + ((end - start) * i) / 12))).filter(Boolean)
+  if (!boxes.length) return null
+  const size = Math.max(...boxes.map((b) => Math.hypot(b.x1 - b.x0, b.y1 - b.y0)))
+  const mid = (lo, hi) => (Math.min(...boxes.map((b) => b[lo])) + Math.max(...boxes.map((b) => b[hi]))) / 2
+  return { x: mid('x0', 'x1'), y: mid('y0', 'y1'), span: Math.max(0.27, size + 0.15) }
+}
+
+export function drawHands(canvas, pose, wanted) {
+  const view = { ...wanted }
+  const box = handBox(pose)
+  if (box) {
+    const room = view.span * 0.36
+    view.x = Math.min(Math.max(view.x, box.x1 - room), box.x0 + room)
+    view.y = Math.min(Math.max(view.y, box.y1 - room), box.y0 + room)
+  }
   const ctx = canvas.getContext('2d')
   const size = canvas.width
   const k = size / view.span // pixels per metre
@@ -55,52 +76,21 @@ export function drawFigure(canvas, { pose, face }, view) {
     line(points, metres + 0.007, EDGE, close)
     line(points, metres, colour, close)
   }
-  const dot = (p, rx, ry, colour) => {
-    ctx.beginPath()
-    ctx.ellipse(...at(p), rx * k, ry * k, 0, 0, Math.PI * 2)
-    ctx.fillStyle = colour
-    ctx.fill()
-  }
 
   ctx.clearRect(0, 0, size, size)
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
 
-  // Body
-  const [ls, rs, neck, head] = ['LeftArm', 'RightArm', 'Neck', 'Head'].map((b) => pose.worldPos(b))
-  line([ls, rs, [rs[0] * 0.8, 0.9, 0], [ls[0] * 0.8, 0.9, 0]], 0.1, SHIRT, true)
-  outlined([[neck[0], neck[1] - 0.03, 0], [head[0], head[1] - 0.02, 0]], 0.09, SKIN)
-
-  // Face: brows and mouth follow the sign
-  const f = (name) => face[name] ?? 0
-  const c = [head[0], head[1] + 0.045, 0]
-  const on = (x, y) => [c[0] + x, c[1] + y, 0]
-  dot(on(0, 0.022), 0.095, 0.115, '#24130b')
-  dot(c, 0.084, 0.109, EDGE)
-  dot(c, 0.08, 0.105, SKIN)
-  dot(on(0, 0.085), 0.07, 0.035, '#24130b')
-  const brow = 0.036 + f('browInnerUp') * 0.016 - f('browDownLeft') * 0.012
-  for (const side of [-1, 1]) {
-    dot(on(side * 0.032, 0.012), 0.0085, 0.0105 * (1 - f('eyeSquintLeft') * 0.6), '#24130b')
-    line([on(side * 0.018, brow - f('browDownLeft') * 0.008), on(side * 0.048, brow + 0.002)], 0.007, '#24130b')
-  }
-  line([on(0, 0.005), on(0.006, -0.018), on(-0.002, -0.02)], 0.004, '#a8683c')
-  const curve = 0.012 + f('mouthSmileLeft') * 0.028 - f('mouthFrownLeft') * 0.04
-  ctx.beginPath()
-  ctx.moveTo(...at(on(-0.027, -0.047)))
-  ctx.quadraticCurveTo(...at(on(0, -0.047 - curve * 1.6)), ...at(on(0.027, -0.047)))
-  ctx.lineWidth = (0.007 + f('jawOpen') * 0.05) * k
-  ctx.strokeStyle = '#8c3b2e'
-  ctx.stroke()
-
-  // Arms and hands, the one nearer the viewer last
-  const sides = ['Left', 'Right'].sort((a, b) => pose.worldPos(`${a}Hand`)[2] - pose.worldPos(`${b}Hand`)[2])
+  // The hand nearer the viewer last
+  const sides = [...SIDES].sort((a, b) => pose.worldPos(`${a}Hand`)[2] - pose.worldPos(`${b}Hand`)[2])
   for (const side of sides) {
     const wrist = pose.worldPos(`${side}Hand`)
     const elbow = pose.worldPos(`${side}ForeArm`)
-    line([pose.worldPos(`${side}Arm`), elbow], 0.1, SHIRT)
-    line([elbow, wrist], 0.078, '#e6b93d')
-    line([elbow, wrist], 0.07, '#13286e')
+    if (wrist[1] < RAISED) continue
+    const cuff = wrist.map((v, i) => v + (elbow[i] - v) * 0.3)
+    outlined([wrist, cuff], 0.045, SKIN)
+    line([cuff, elbow], 0.078, '#e6b93d')
+    line([cuff, elbow], 0.07, SLEEVE)
     const knuckles = DIGITS.slice(1).map((d) => pose.worldPos(`${side}Hand${d}1`))
     const palm = [wrist, ...knuckles]
     const parts = DIGITS.map((d) => {

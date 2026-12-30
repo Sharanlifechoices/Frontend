@@ -99,6 +99,7 @@ export default function Tarot() {
                 <source src={`${videoBase}.mp4`} type="video/mp4" />
               </video>
               {needsSound && <button type="button" className="tp-sound" onClick={soundOn}>🔊 {t('Tap for sound')}</button>}
+              {LANG === 'en' && <SignCircle lines={signLines} />}
             </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
               <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
@@ -178,7 +179,6 @@ export default function Tarot() {
           <p className="tp-note">{t('Card pictures from the 1909 Rider-Waite deck and a Marseille deck printed by Lequart, Paris.')}</p>
         </div>
       </section>
-      {LANG === 'en' && <SignCircle lines={signLines} />}
     </div>
   )
 }
