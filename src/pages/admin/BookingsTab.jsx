@@ -72,6 +72,9 @@ export default function BookingsTab() {
                     {' · '}{b.reading_details.birth_time || 'time not given'} · {b.reading_details.birth_place || 'place not given'}
                   </p>
                 )}
+                {b.reminded_for === `${b.booking_date} ${b.slot}` && (
+                  <p className="ad-muted">WhatsApp reminder sent{b.coming_for === b.reminded_for ? ' · they said yes, coming' : ''}</p>
+                )}
                 <p className="ad-muted">Booked {when(b.created_at)}</p>
                 <div className="ad-card-actions">
                   {STATUSES.filter((s) => s !== b.status).map((s) => (

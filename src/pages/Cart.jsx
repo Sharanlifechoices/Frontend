@@ -8,6 +8,7 @@ import { sessionTime } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { trackBeginCheckout, trackPurchase } from '../lib/analytics'
 import AddToCartButton from '../components/commerce/AddToCartButton'
+import ReminderChoice from '../components/commerce/ReminderChoice'
 import ScheduleModal from '../components/commerce/ScheduleModal'
 import '../components/commerce/Commerce.css'
 import './Cart.css'
@@ -120,6 +121,8 @@ export default function Cart() {
   const [error, setError] = useState('')
   const [rowError, setRowError] = useState('')
   const [result, setResult] = useState(null)
+  const [reminder, setReminder] = useState('') // WhatsApp number, '' for none, null while it is incomplete
+  const hasSession = items.some((i) => i.requires_schedule)
 
   useEffect(() => {
     let alive = true
@@ -154,7 +157,7 @@ export default function Cart() {
     setError('')
     trackBeginCheckout(items, total, currency)
     try {
-      const outcome = await checkoutCart()
+      const outcome = await checkoutCart(hasSession ? reminder : '')
       if (outcome.status === 'dismissed') {
         setError(outcome.error ? `Payment was not completed: ${outcome.error}` : 'Payment was not completed. Your cart is unchanged.')
       } else {
@@ -218,7 +221,8 @@ export default function Cart() {
               <p className="cart-total-line"><span>Total</span><strong>{formatMoney(total, currency)}</strong></p>
               {!user && <p className="cm-muted">Sign in or create a free account to check out. Your cart will be waiting.</p>}
               {error && <p className="cm-error" role="alert">{error}</p>}
-              <button type="button" className="btn-primary cart-pay" onClick={pay} disabled={busy}>
+              {user && hasSession && <ReminderChoice onChange={setReminder} />}
+              <button type="button" className="btn-primary cart-pay" onClick={pay} disabled={busy || (hasSession && reminder === null)}>
                 <span>{busy ? 'Please wait…' : user ? `Pay ${formatMoney(total, currency)}` : 'Sign in to check out'}</span>
               </button>
               <p className="cm-muted cart-secure">Payments are processed securely by Razorpay.</p>

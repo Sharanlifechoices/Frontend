@@ -313,3 +313,33 @@
 .cd-includes li small {
   color: var(--text-secondary);
 }
+
+.cm-reminder {
+  margin: 0.9rem 0;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.cm-reminder label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.cm-reminder input[type='checkbox'] {
+  width: auto;
+  margin-top: 0.25rem;
+  flex: none;
+}
+
+.cm-reminder input[type='tel'] {
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+}

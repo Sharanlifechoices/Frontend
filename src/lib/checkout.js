@@ -82,5 +82,6 @@ async function runCheckout(createOrder) {
   return verified ? { status: 'paid', order: verified } : { status: 'pending' }
 }
 
-export const checkoutCart = () => runCheckout(() => api.post('/checkout', { attribution: getAttribution(), timezone: VISITOR_TZ }))
+// reminder_phone: the WhatsApp number of a buyer who ticked the reminder box, else ''
+export const checkoutCart = (reminderPhone = '') => runCheckout(() => api.post('/checkout', { reminder_phone: reminderPhone, attribution: getAttribution(), timezone: VISITOR_TZ }))
 export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', { ...body, attribution: getAttribution(), timezone: VISITOR_TZ }))

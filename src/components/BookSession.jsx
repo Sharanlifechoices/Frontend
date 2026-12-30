@@ -8,6 +8,7 @@ import { addDays, BOOKING_WINDOW_DAYS, niceDate, sgtToday } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { useScrollLock } from '../hooks/useScrollLock'
 import AskMira from './commerce/AskMira'
+import ReminderChoice from './commerce/ReminderChoice'
 import TimeSlots from './commerce/TimeSlots'
 import './BookSession.css'
 import './commerce/Commerce.css'
@@ -27,6 +28,7 @@ export default function BookSession() {
   const [serviceId, setServiceId] = useState('')
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
+  const [reminder, setReminder] = useState('') // WhatsApp number, '' for none, null while it is incomplete
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
@@ -63,11 +65,11 @@ export default function BookSession() {
 
   const pay = async (e) => {
     e.preventDefault()
-    if (!service || !date || !time || busy) return
+    if (!service || !date || !time || busy || reminder === null) return
     setBusy(true)
     setError('')
     try {
-      const outcome = await checkoutSession({ item_id: service.id, preferred_date: date, preferred_time: time })
+      const outcome = await checkoutSession({ item_id: service.id, preferred_date: date, preferred_time: time, reminder_phone: reminder })
       if (outcome.status === 'dismissed') setError(outcome.error ? t('Payment was not completed: {error}', { error: outcome.error }) : t('Payment was not completed. You have not been charged.'))
       else setResult(outcome)
     } catch (err) {
@@ -122,8 +124,9 @@ export default function BookSession() {
                     <input type="date" required min={min} max={max} value={date} onChange={(e) => pickDate(e.target.value)} />
                   </div>
                   <TimeSlots label={t('Preferred Time')} date={date} time={time} onPick={setTime} />
+                  <ReminderChoice onChange={setReminder} />
                   {error && <p className="cm-error" role="alert">{error}</p>}
-                  <button type="submit" className="btn-primary book-submit" disabled={!service || !time || busy}>
+                  <button type="submit" className="btn-primary book-submit" disabled={!service || !time || busy || reminder === null}>
                     <span>{busy ? t('Opening payment…') : service ? t('Pay {amount} & Confirm', { amount: formatMoney(service.price_minor, service.currency) }) : t('Choose a service')}</span>
                   </button>
                   {date && time && <p className="cm-muted cm-center">{niceDate(date)}, {t('{time} Singapore time', { time })}</p>}
