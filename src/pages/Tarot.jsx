@@ -79,8 +79,10 @@ export default function Tarot() {
     let section = 'free'
     let onVideo = false
     const update = () => {
-      const id = onVideo ? 'video' : section
-      setSigns((s) => (s.id === id ? s : onVideo ? { id, video: film, cues: houses2027Signs, signer: houses2027Signers.en } : { id, lines: tarotPageSigns[id] }))
+      const v = film.current
+      const onFilm = onVideo && !v.ended
+      const id = onFilm ? 'video' : onVideo ? 'start' : section
+      setSigns((s) => (s.id === id ? s : onFilm ? { id, video: film, cues: houses2027Signs, signer: houses2027Signers.en } : { id, lines: tarotPageSigns[id] }))
     }
     const sections = new IntersectionObserver((entries) => {
       const entry = entries.findLast((e) => e.isIntersecting)
@@ -88,8 +90,11 @@ export default function Tarot() {
     }, { rootMargin: '-45% 0px -45% 0px' })
     page.current.querySelectorAll('section').forEach((el) => { if (tarotPageSigns[el.id]) sections.observe(el) })
     const video = new IntersectionObserver(([e]) => { onVideo = e.intersectionRatio >= 0.5; update() }, { threshold: 0.5 })
-    video.observe(film.current)
-    return () => { sections.disconnect(); video.disconnect() }
+    const v = film.current
+    video.observe(v)
+    const events = ['ended', 'play', 'seeked'] // after the video: "Press Start my free reading"
+    events.forEach((e) => v.addEventListener(e, update))
+    return () => { sections.disconnect(); video.disconnect(); events.forEach((e) => v.removeEventListener(e, update)) }
   }, [])
   return (
     <div className="tarot-page" ref={page}>

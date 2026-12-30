@@ -1,31 +1,51 @@
 // Watches the free tarot game (public/tarot-app/index.html, same origin, inside the frame on /free-tarot) and says
 // what the sign language circle should sign: the field being filled in, the part of the page being read, the card just
-// opened, and the whole reading once every card is turned. It only reads the page; the game itself is unchanged and
+// opened, and the whole reading once every card is turned. It only reads the page and puts a glowing ring around the place
+// to tap; the game itself is unchanged and
 // nothing the visitor types leaves the browser. It relies on the game's ids (#client, #dob, #p-card, #p-script ...):
 // check them when tools/build_vedic_tarot.py is run on a new version of the game.
 
 import { tarotCardSigns } from '../data/tarotCardSigns'
 
-// [what is shown in full beside the hands, whole signs for it]. Nothing is spelled except the visitor's first name.
+// Seven steps from the first name to the reading in their hands (Sharan, 2026-12-30: "i want circle hands explaining
+// and guiding them thru the whole process properly"). Each line is [what is shown in full beside the hands, whole
+// signs for it, { step, to }]; `to` is the place that glows. Nothing is spelled except the visitor's first name.
+const at = (n, to) => ({ step: `Step ${n} of 7`, to })
 const FIELDS = {
-  client: [['Type your first name.', 'please you name']],
-  dob: [['Type your date of birth: day, month, year.', 'please']],
-  question: [['Type your question.', 'what you want know']],
-  focus: [['Choose the area of life: love, work, money and more.', 'what you want love work']],
-  btime: [['Time of birth, if you know it.', 'you know yes no']],
-  bplace: [['Place of birth, if you know it.', 'you know yes no']],
-  twin: [['Are you a twin? Yes or no.', 'you yes no']],
-  reversals: [['Tick to allow reversed cards.', 'you want yes no']],
-  dEmail: [['Type your email address.', 'please']],
+  client: [['Type your first name.', 'please you name', at(1, '#client')]],
+  dob: [['Type your date of birth: day, month, year.', 'please', at(2, '#dob')]],
+  question: [['Type your question.', 'what you want know', at(3, '#question')]],
+  focus: [['Choose the area of life: love, work, money and more.', 'what you want love work', { to: '#focus' }]],
+  btime: [['Time of birth, if you know it. You can leave it empty.', 'you know yes no', { to: '#btime' }]],
+  bplace: [['Place of birth, if you know it. You can leave it empty.', 'you know yes no', { to: '#bplace' }]],
+  twin: [['Are you a twin? Yes or no.', 'you yes no', { to: '#twin' }]],
+  reversals: [['Do you want reversed cards? If you are not sure, leave it empty.', 'you want yes no', { to: '#reversals' }]],
+  dEmail: [['Type your email address.', 'please', at(7, '#dEmail')]],
   dConsent: [
-    ['Tick only if you agree to share these details with SharanJi Baba,', 'you yes no'],
-    ['and that My LifeChoices may email you about your tarot reading.', ''],
+    ['Tick the box only if you agree to share your details, and that we may email you about your tarot reading.', 'you yes no', at(7, '#dConsent')],
+    ['With or without the tick, press "Create PDF".', 'good finish', at(7, '#detailsForm .primary')],
   ],
-  clarQ: [['Type your question.', 'what you want know']],
+  clarQ: [['Type your question.', 'what you want know', { to: '#clarQ' }]],
 }
-
-const SHUFFLE = [['Good. Now press "Shuffle & deal".', 'good finish']]
-const TURN = [['Tap each card to turn it, or press "Turn all cards".', 'you see']]
+// The same steps after a job well done
+const NEXT = {
+  ...FIELDS,
+  client: [['Welcome. I will guide you. First, type your first name.', 'welcome please you name', at(1, '#client')]],
+  dob: [['Good. Now type your date of birth: day, month, year.', 'good', at(2, '#dob')]],
+  question: [['Good. Now type your question.', 'good what you want know', at(3, '#question')]],
+}
+const SHUFFLE = [['Good. Now press "Shuffle & deal".', 'good finish', at(4, '#shuffleBtn')]]
+const DEALING = [['Watch. Your cards are being shuffled and dealt.', 'watch', { step: 'Step 4 of 7' }]]
+const TURN = [['Press "Turn all cards", or tap the cards one by one.', 'you see', at(5, '#revealBtn')]]
+const TURN_MORE = ['Tap one more card, or press "Turn all cards".', 'more', at(5, '#revealBtn')]
+const KEEP = ['Keep your reading: press "Download my reading (PDF)".', 'good finish', at(7, '#pdfBtn')]
+const CREATE = [['Good. Now press "Create PDF".', 'good finish', at(7, '#detailsForm .primary')]]
+const SAVED = [
+  ['Done. Your reading is saved.', 'finish good'],
+  ['Want to know more? Open "The story".', 'want know more', { to: '#t-story' }],
+  ['Thank you. See you again.', 'thankyou see you again'],
+]
+const POINT = `.sc-point { outline: 4px solid #ffd95a !important; outline-offset: 4px; box-shadow: 0 0 0 10px rgba(255,217,90,.35) !important; }`
 
 const clean = (s) => (s || '').replace(/[“”"★]/g, '').replace(/&/g, 'and').replace(/\s+/g, ' ').trim()
 const sentences = (s) => clean(s).match(/[^.!?]+[.!?]*/g)?.map((x) => x.trim()).filter(Boolean) ?? []
@@ -50,7 +70,7 @@ function cardLines(doc) {
   if (!name || !say) return null
   const [place, , area] = clean(box.querySelector('.posbox h3')?.textContent).split(' · ')
   const title = /^House/.test(place) && area ? `${place} ${area}` : place.replace(/^Your journey\s*/, '')
-  return [[title ? `${title}: ${name}.` : `${name}.`, 'see'], ...signed(name, meaning(say))]
+  return [[title ? `${title}: ${name}.` : `${name}.`, 'see'], ...signed(name, meaning(say))].map(([text, signs]) => [text, signs, { step: 'Your card' }])
 }
 
 // The whole reading, kept short enough to watch: the journey, the starred houses, the undercurrent and the closing
@@ -68,65 +88,105 @@ function readingLines(doc) {
   }
   if (!lines.length) return null
   const name = clean(doc.querySelector('#client')?.value)
-  return [[`Hello ${name}. Your reading.`, `hello ${name}`], ...lines, ['Thank you.', 'thankyou']]
+  const step = { step: 'Step 6 of 7: your reading' }
+  return [...[[`Hello ${name}. This is your reading.`, `hello ${name}`], ...lines].map(([text, signs]) => [text, signs, step]), KEEP]
 }
 
 export function watchTarotGame(win, show) {
   const doc = win.document
   const $ = (id) => doc.getElementById(id)
   if (!$('client') || !$('p-card') || !$('status')) return () => {}
+  const style = doc.createElement('style')
+  style.textContent = POINT
+  doc.head.append(style)
   let current = ''
   let card = ''
   let turned = false
+  let dealing = false
   let readingAt = 0
   const say = (id, lines) => {
     if (!lines || id === current) return
     current = id
-    show({ id, lines })
+    show({ id, lines, doc })
   }
-  const field = (id) => say(`field-${id}`, FIELDS[id])
+  const goodDate = () => {
+    const [d, m, y] = $('dob').value.trim().split('/').map(Number)
+    const date = new Date(y, m - 1, d)
+    return /^\d{2}\/\d{2}\/\d{4}$/.test($('dob').value.trim()) && date.getDate() === d && date.getMonth() === m - 1
+      && y >= 1900 && date <= new Date()
+  }
+  // What is still to do, in order
+  const next = () => {
+    if (dealing) return ['dealing', DEALING]
+    if (turned) return ['keep', [KEEP]]
+    if (!$('revealBtn').disabled) return ['turn', TURN]
+    if (!clean($('client').value)) return ['next-client', NEXT.client]
+    if (!goodDate()) return ['next-dob', NEXT.dob]
+    if (!clean($('question').value)) return ['next-question', NEXT.question]
+    return ['shuffle', SHUFFLE]
+  }
+  const step = () => say(...next())
+  const field = (id) => {
+    const [todo, lines] = next()
+    if (todo === `next-${id}`) say(todo, lines)
+    else say(`field-${id}`, FIELDS[id])
+  }
   const reading = () => say('reading', readingLines(doc))
-  const step = () => {
-    if (!clean($('client').value)) field('client')
-    else if (!/^\d{2}\/\d{2}\/\d{4}$/.test($('dob').value.trim())) field('dob')
-    else if (!clean($('question').value)) field('question')
-    else say('shuffle', SHUFFLE)
-  }
 
   const onFocus = (e) => { if (FIELDS[e.target.id]) field(e.target.id) }
-  const onClick = (e) => { if (turned && e.target.closest?.('#t-story, #storyBtn')) { current = ''; reading() } }
+  // On to the next step when a box is filled in: at once for a full date or a choice, after a pause while typing
+  let typing
+  const onInput = (e) => {
+    clearTimeout(typing)
+    const { id, value } = e.target
+    if (id === 'dob' && value.trim().length === 10) {
+      if (goodDate()) step()
+      else say(`wrong-${value}`, [['Please check the date: day, month, year. For example 15/04/1985.', 'please again', at(2, '#dob')]])
+    } else if (id === 'client' || id === 'question') typing = setTimeout(() => { if (clean(value)) step() }, 2000)
+  }
+  const onChange = (e) => {
+    const { id } = e.target
+    if (id === 'dEmail' && /^\S+@\S+\.\S+$/.test(e.target.value.trim())) say($('dConsent').checked ? 'create' : 'field-dConsent', $('dConsent').checked ? CREATE : FIELDS.dConsent)
+    else if (id === 'dConsent') say(e.target.checked ? 'create' : 'field-dConsent', e.target.checked ? CREATE : FIELDS.dConsent)
+    else if (['client', 'question', 'focus', 'btime', 'bplace', 'twin'].includes(id) && !turned && clean(e.target.value)) step()
+  }
+  const onClick = (e) => {
+    if (turned && e.target.closest?.('#t-story, #storyBtn')) { current = ''; reading() }
+    if (e.target.id === 'dCancel') { current = ''; step() }
+  }
 
   // Scrolling: the part of the game that crosses the middle of the screen
   const parts = {
     setup: step,
-    sky: () => say('sky', [['Your birth sky: tap a sign or planet to learn about it.', 'you see learn more']]),
+    sky: () => { if (!turned) say('sky', [['Your birth sky. Tap a sign or planet to learn about it.', 'see learn'], ...next()[1]]) },
     actions: step,
-    cards: () => {
-      if (card) return // keep signing the card or reading that is open
-      if ($('revealBtn').disabled) step()
-      else say('turn', TURN)
-    },
+    cards: () => { if (!card) step() }, // keep signing the card or reading that is open
   }
   const spots = [['.setup', 'setup'], ['#todaySky', 'sky'], ['.actions', 'actions'], ['.table', 'cards'], ['.tabs', 'cards']]
   const seen = new win.IntersectionObserver((entries) => {
     const entry = entries.findLast((e) => e.isIntersecting)
-    if (entry) parts[spots.find(([css]) => entry.target.matches(css))[1]]()
+    // While the reading is being signed, scrolling does not break it off
+    if (entry && current !== 'reading') parts[spots.find(([css]) => entry.target.matches(css))[1]]()
   }, { root: doc, rootMargin: '-45% 0px -45% 0px' })
   spots.forEach(([css]) => { const el = doc.querySelector(css); if (el) seen.observe(el) })
 
-  // What the game says: details missing, cards dealt, all cards turned
+  // What the game says: details missing, cards dealt, all cards turned, reading saved
   const onStatus = new win.MutationObserver(() => {
     const text = $('status').textContent
     if (/enter your name/.test(text)) { current = ''; field('client') }
     else if (/enter the date of birth/.test(text)) { current = ''; field('dob') }
-    else if (/^Shuffling the deck/.test(text)) { card = ''; turned = false }
-    else if (/^Your journey is turned/.test(text)) say('turn', TURN)
+    else if (/^Shuffling the deck/.test(text)) { card = ''; turned = false; dealing = true; step() }
+    else if (/^Your journey is turned/.test(text)) { dealing = false; step() }
     else if (/^All twelve houses/.test(text)) {
+      dealing = false
       turned = true
       card = 'reading'
       readingAt = Date.now()
       setTimeout(reading, 400) // the game writes the reading just after this message
-    }
+    } else if (/^Your reading has been saved/.test(text)) say('saved', SAVED)
+    else if (/^Download cancelled/.test(text)) { current = ''; step() }
+    else if (/couldn.t load|could not|couldn.t be/.test(text)) say('sorry', [['Sorry, the PDF did not work. Please try again.', 'sorry please again', at(7, '#pdfBtn')]])
+    else if (/^(Welcome\. )?Enter your name/.test(text)) { card = ''; turned = dealing = false; current = ''; step() } // New reading
   })
   onStatus.observe($('status'), { childList: true, characterData: true, subtree: true })
 
@@ -137,17 +197,24 @@ export function watchTarotGame(win, show) {
     clearTimeout(timer)
     timer = setTimeout(() => {
       const lines = cardLines(doc)
-      const id = lines ? `card-${lines[0][0]}-${lines[1][0]}` : ''
+      const id = lines ? `card-${lines[0][0]}` : ''
       if (id === card || Date.now() - readingAt < 1500) return
       card = id
-      if (id) say(id, lines)
+      if (id) say(id, [...lines, turned ? KEEP : TURN_MORE])
       else step()
     }, 500)
   })
   onCard.observe($('p-card'), { childList: true })
 
-  doc.addEventListener('focusin', onFocus)
-  doc.addEventListener('click', onClick)
-  field('client')
-  return () => { clearTimeout(timer); seen.disconnect(); onStatus.disconnect(); onCard.disconnect() }
+  const events = { focusin: onFocus, input: onInput, change: onChange, click: onClick }
+  Object.entries(events).forEach(([e, f]) => doc.addEventListener(e, f))
+  step()
+  return () => {
+    clearTimeout(timer)
+    clearTimeout(typing)
+    seen.disconnect()
+    onStatus.disconnect()
+    onCard.disconnect()
+    Object.entries(events).forEach(([e, f]) => doc.removeEventListener(e, f))
+  }
 }

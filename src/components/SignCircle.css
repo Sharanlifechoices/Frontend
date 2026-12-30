@@ -28,6 +28,8 @@
 .is-floating .sc-panel { position: absolute; left: calc(100% + 8px); bottom: 0; box-sizing: border-box; width: max-content; max-width: 300px; margin: 0; padding: 10px 14px; border: 1px solid #e6b93d; border-radius: 14px; background: #0b1846; }
 .sc-panel p { flex-basis: 100%; margin: 0; color: #fff; font: 600 1.05rem/1.35 var(--font-body); text-align: center; }
 .sc-panel button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #e6b93d; background: #0b1846; color: #f2cf63; font: 600 0.8rem var(--font-body); cursor: pointer; }
+.sc-panel .sc-show { background: #e6b93d; color: #0b1846; }
+.sc-step { flex-basis: 100%; color: #f2cf63; font: 700 0.8rem/1.2 var(--font-body); letter-spacing: 0.04em; text-align: center; }
 .sc-panel button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 600px) {
   .sign-circle.is-floating { left: 10px; bottom: 10px; }
@@ -37,3 +39,6 @@
   .is-floating.is-big .sc-panel { max-width: calc(100vw - 154px); }
   .is-floating .sc-panel p { font-size: 1rem; }
 }
+
+/* The place to tap or type now (lib/tarotGameSigns.js gives the game in the frame the same look) */
+.sc-point { outline: 4px solid #ffd95a !important; outline-offset: 4px; box-shadow: 0 0 0 10px rgba(255, 217, 90, 0.35) !important; }
