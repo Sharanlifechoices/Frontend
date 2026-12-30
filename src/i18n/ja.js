@@ -701,4 +701,8 @@ export default {
   "Tap for sound": "タップして音声をオン",
   'Mute': 'ミュート',
   'Sound on': '音声オン',
+  'Sign language': '手話',
+  'Make smaller': '小さくする',
+  'Play': '再生',
+  'Pause': '一時停止',
 }

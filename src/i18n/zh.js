@@ -701,4 +701,8 @@ export default {
   "Tap for sound": "点击开启声音",
   'Mute': '静音',
   'Sound on': '打开声音',
+  'Sign language': '手语',
+  'Make smaller': '缩小',
+  'Play': '播放',
+  'Pause': '暂停',
 }

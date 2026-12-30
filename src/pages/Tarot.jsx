@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { LANG, t } from '../i18n'
 import { track } from '../lib/analytics'
 import SignCircle from '../components/SignCircle'
-import { houses2027Signer, houses2027Signs } from '../data/houses2027Signs'
+import VideoWords from '../components/VideoWords'
+import { houses2027Signers, houses2027Signs, houses2027Words } from '../data/houses2027Signs'
 import { tarotPageSigns } from '../data/tarotPageSigns'
 import './Tarot.css'
 
@@ -71,14 +72,15 @@ export default function Tarot() {
   // The sign language circle follows the page (Sharan, 2026-12-30: "make them all play when they scroll accordingly"):
   // on the video while it is on screen, otherwise floating and signing the section in the middle of the screen.
   const page = useRef(null)
-  const [signs, setSigns] = useState({ id: 'free', lines: tarotPageSigns.free })
+  const [signs, setSigns] = useState(() => (LANG === 'en' ? { id: 'free', lines: tarotPageSigns.free }
+    : { id: 'video', video: film, cues: houses2027Words[LANG], signer: houses2027Signers[LANG] }))
   useEffect(() => {
     if (LANG !== 'en') return
     let section = 'free'
     let onVideo = false
     const update = () => {
       const id = onVideo ? 'video' : section
-      setSigns((s) => (s.id === id ? s : onVideo ? { id, video: film, cues: houses2027Signs, signer: houses2027Signer } : { id, lines: tarotPageSigns[id] }))
+      setSigns((s) => (s.id === id ? s : onVideo ? { id, video: film, cues: houses2027Signs, signer: houses2027Signers.en } : { id, lines: tarotPageSigns[id] }))
     }
     const sections = new IntersectionObserver((entries) => {
       const entry = entries.findLast((e) => e.isIntersecting)
@@ -112,7 +114,7 @@ export default function Tarot() {
           {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
               the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
           <div className="tp-hero-film">
-            <div className={`tp-film-wrap${LANG === 'en' ? ' tp-signed' : ''}`}>
+            <div className="tp-film-wrap has-words">
               <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
                 onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
                 onVolumeChange={(e) => { setMuted(e.currentTarget.muted); if (!e.currentTarget.muted) setNeedsSound(false) }}>
@@ -123,7 +125,8 @@ export default function Tarot() {
               <button type="button" className="tp-sound" onClick={() => { if (!needsSound) film.current.muted = !muted }}>
                 {needsSound ? <>🔊 {t('Tap for sound')}</> : muted ? <>🔊 {t('Sound on')}</> : <>🔇 {t('Mute')}</>}
               </button>
-              {LANG === 'en' && <SignCircle source={signs} page="tarot" floating={!signs.video} />}
+              <VideoWords video={film} cues={houses2027Words[LANG]} />
+              <SignCircle source={signs} page="tarot" floating={!signs.video} hands={LANG === 'en'} />
             </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
               <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { track } from '../lib/analytics'
+import { t } from '../i18n'
 import './SignCircle.css'
 
 // Sign language circle (Sharan, 2026-12-30): "just a small circle with 2 hands doing the finger translations", on his
@@ -16,7 +17,8 @@ import './SignCircle.css'
 // long enough to read. A tap makes the circle bigger, with Pause / Again.
 const readingTime = (text) => 1.2 + text.split(' ').length * 0.32
 
-export default function SignCircle({ source, page, floating }) {
+// hands: false on the other language pages, where only a real signer's film may show, never the ASL hands
+export default function SignCircle({ source, page, floating, hands = true }) {
   const canvas = useRef(null)
   const [stage, setStage] = useState(null) // { compileLine, draw } once the hands are ready
   const [failed, setFailed] = useState(false)
@@ -30,6 +32,7 @@ export default function SignCircle({ source, page, floating }) {
   const place = useRef({ key: '', line: 0, time: 0 }) // where the lines are, kept while paused
 
   useEffect(() => {
+    if (!hands) return
     let alive = true
     let painter
     import('../lib/signStage').then(async ({ createPainter, compileLine }) => {
@@ -38,7 +41,7 @@ export default function SignCircle({ source, page, floating }) {
       else painter.dispose()
     }).catch(() => { if (alive) setFailed(true) })
     return () => { alive = false; painter?.dispose() }
-  }, [])
+  }, [hands])
 
   useEffect(() => {
     if (!stage) return
@@ -131,9 +134,8 @@ export default function SignCircle({ source, page, floating }) {
     setBig(!big)
   }
 
-  if (failed) return null
+  if (hands ? failed && !filmed : !filmed) return null
   return (
-    <>
     <div className={`sign-circle${big ? ' is-big' : ''}${floating ? ' is-floating' : ''} on-${page}`}>
       <div className="sc-face" onClick={tap} aria-hidden="true">
         <canvas ref={canvas} width="400" height="400" />
@@ -143,18 +145,16 @@ export default function SignCircle({ source, page, floating }) {
         {filmed || !now?.text || now.resting ? null : now.signed ? now.word
           : [...now.word].map((ch, i) => <span key={i} className={i === now.letter ? 'sc-on' : 'sc-off'}>{ch}</span>)}
       </span>
-      <button type="button" className="sc-label" onClick={tap} aria-expanded={big} title="American Sign Language">
-        {big ? 'Make smaller' : 'Sign language'}
+      <button type="button" className="sc-label" onClick={tap} aria-expanded={big} title={hands ? 'American Sign Language' : undefined}>
+        {big ? t('Make smaller') : t('Sign language')}
       </button>
       {(big || (floating && now?.text)) && (
         <div className="sc-panel">
           {floating && now?.text && <p>{now.text}</p>}
-          {big && <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>}
+          {big && <button type="button" onClick={() => setPaused(!paused)}>{paused ? t('Play') : t('Pause')}</button>}
           {big && source.lines && <button type="button" onClick={() => { setPaused(false); setRound(round + 1) }}>Again</button>}
         </div>
       )}
     </div>
-    {!floating && now?.text && <p className="sc-caption">{now.text}</p>}
-    </>
   )
 }
