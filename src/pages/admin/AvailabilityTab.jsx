@@ -17,13 +17,13 @@ export default function AvailabilityTab() {
   const loader = useCallback(async () => {
     const [avail, booked] = await Promise.all([
       admin.get(`/admin/availability?since=${days[0]}&until=${days[6]}`),
-      admin.get(`/admin/bookings?status=confirmed&since=${days[0]}&until=${days[6]}&limit=200`),
+      admin.get(`/admin/bookings?since=${days[0]}&until=${days[6]}&limit=200`),
     ])
     return {
       blocked: Object.fromEntries(avail.days.map((d) => [d.day, d.blocked_slots])),
       slots: avail.slots,
       openWeekdays: avail.open_weekdays, // Monday is 0
-      booked: new Set(booked.bookings.map((b) => `${b.booking_date}|${b.slot}`)),
+      booked: new Set(booked.bookings.filter((b) => b.status !== 'cancelled').map((b) => `${b.booking_date}|${b.slot}`)),
     }
   }, [days])
   const { data, loading, error, reload } = useAdminLoad(loader)
@@ -60,7 +60,7 @@ export default function AvailabilityTab() {
         <strong>{dayLabel(days[0])} - {dayLabel(days[6])}</strong>
         <button className="ad-btn" onClick={() => setOffset((o) => o + 1)}>Next week →</button>
       </div>
-      <p className="ad-muted">Readings are open on Tuesdays and Thursdays only. Click a time to block it (red) or open it again. Booked times (confirmed bookings) are shown in gold and are always unavailable. Times are Singapore time.</p>
+      <p className="ad-muted">Readings are open on Tuesdays and Thursdays only. Click a time to block it (red) or open it again. Booked times are shown in gold and close as soon as they are paid; cancelling the booking opens the time again. Times are Singapore time.</p>
 
       <Status loading={loading} error={error}>
         {data && (
