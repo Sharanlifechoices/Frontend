@@ -21,7 +21,9 @@ const REPEAT_AFTER = 8000
 const readingTime = (text) => 1.2 + text.split(' ').length * 0.32
 
 // hands: false on the other language pages, where only a real signer's film may show, never the ASL hands
-export default function SignCircle({ source, page, floating, hands = true }) {
+// floating: fixed on the screen. docked: on a phone, under the video instead of on it.
+export default function SignCircle({ source, page, floating, docked, hands = true }) {
+  const guides = Boolean(source.lines)
   const canvas = useRef(null)
   const [stage, setStage] = useState(null) // { compileLine, draw } once the hands are ready
   const [failed, setFailed] = useState(false)
@@ -124,7 +126,7 @@ export default function SignCircle({ source, page, floating, hands = true }) {
   }, [stage, source, paused, still, round])
 
   // The glowing ring around the place to tap or type
-  const to = floating ? now?.to : undefined
+  const to = guides ? now?.to : undefined
   const place = () => to && (source.doc ?? document).querySelector(to)
   useEffect(() => {
     const el = to && (source.doc ?? document).querySelector(to)
@@ -162,7 +164,7 @@ export default function SignCircle({ source, page, floating, hands = true }) {
 
   if (hands ? failed && !filmed : !filmed) return null
   return (
-    <div className={`sign-circle${big ? ' is-big' : ''}${floating ? ' is-floating' : ''} on-${page}`}>
+    <div className={`sign-circle${big ? ' is-big' : ''}${floating ? ' is-floating' : ''}${docked ? ' is-docked' : ''}${guides ? ' is-guiding' : ''} on-${page}`}>
       <div className="sc-face" onClick={tap} aria-hidden="true">
         <canvas ref={canvas} width="400" height="400" />
         {filmed && <video ref={signer} src={source.signer} muted playsInline preload="auto" onError={() => setNoFilm(true)} />}
@@ -175,10 +177,10 @@ export default function SignCircle({ source, page, floating, hands = true }) {
         {big ? t('Make smaller') : t('Sign language')}
         {!big && !filmed && <small>Test version</small>}
       </button>
-      {(big || (floating && now?.text)) && (
+      {(big || (guides && now?.text)) && (
         <div className="sc-panel">
-          {floating && now?.step && <b className="sc-step">{now.step}</b>}
-          {floating && now?.text && <p>{now.text}</p>}
+          {guides && now?.step && <b className="sc-step">{now.step}</b>}
+          {guides && now?.text && <p>{now.text}</p>}
           {to && <button type="button" className="sc-show" onClick={showPlace}>Show me</button>}
           {big && <button type="button" onClick={() => { if (still) setStill(false); else setPaused(!paused) }}>{paused || still ? t('Play') : t('Pause')}</button>}
           {big && source.lines && <button type="button" onClick={() => { setPaused(false); setRound(round + 1) }}>Again</button>}

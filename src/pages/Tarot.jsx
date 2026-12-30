@@ -15,6 +15,7 @@ const logo = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_
 
 // Your Houses 2027 (Sharan, 2026-12-29): Sharan Ji Baba's 16:9 video, one per language, made with our own
 // video tools (his real clip and voice). Files: public/tarot-video/houses-2027[.<lang>].mp4 + .jpg poster.
+const PHONE = '(max-width: 600px), (max-height: 500px)'
 const VIDEO_LANGS = ['zh', 'ja', 'es']
 const videoBase = `/tarot-video/houses-2027${VIDEO_LANGS.includes(LANG) ? `.${LANG}` : ''}`
 
@@ -72,6 +73,27 @@ export default function Tarot() {
   // The sign language circle follows the page (Sharan, 2026-12-30: "make them all play when they scroll accordingly"):
   // on the video while it is on screen, otherwise floating and signing the section in the middle of the screen.
   const page = useRef(null)
+  // On a phone the circle never covers the video: it sits under it (SignCircle.css has the same rule)
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches)
+  useEffect(() => {
+    const media = window.matchMedia(PHONE)
+    const change = () => setPhone(media.matches)
+    media.addEventListener('change', change)
+    return () => media.removeEventListener('change', change)
+  }, [])
+  useEffect(() => {
+    if (LANG !== 'en' || !phone) return
+    const el = page.current
+    const lift = () => {
+      const { top, bottom } = film.current.getBoundingClientRect()
+      const inWay = top < window.innerHeight && bottom > window.innerHeight / 2
+      el.style.setProperty('--film-lift', inWay ? `${Math.round(window.innerHeight - top + 8)}px` : '0px')
+    }
+    lift()
+    window.addEventListener('scroll', lift, { passive: true })
+    window.addEventListener('resize', lift)
+    return () => { window.removeEventListener('scroll', lift); window.removeEventListener('resize', lift) }
+  }, [phone])
   const [signs, setSigns] = useState(() => (LANG === 'en' ? { id: 'free', lines: tarotPageSigns.free }
     : { id: 'video', video: film, cues: houses2027Words[LANG], signer: houses2027Signers[LANG] }))
   useEffect(() => {
@@ -96,6 +118,7 @@ export default function Tarot() {
     events.forEach((e) => v.addEventListener(e, update))
     return () => { sections.disconnect(); video.disconnect(); events.forEach((e) => v.removeEventListener(e, update)) }
   }, [])
+  const docked = phone && (signs.id === 'video' || signs.id === 'start')
   return (
     <div className="tarot-page" ref={page}>
       <section className="tp-band" id="free">
@@ -119,7 +142,7 @@ export default function Tarot() {
           {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
               the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
           <div className="tp-hero-film">
-            <div className="tp-film-wrap has-words">
+            <div className={`tp-film-wrap has-words${LANG === 'en' ? ' has-circle' : ''}`}>
               <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
                 onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
                 onVolumeChange={(e) => { setMuted(e.currentTarget.muted); if (!e.currentTarget.muted) setNeedsSound(false) }}>
@@ -131,7 +154,7 @@ export default function Tarot() {
                 {needsSound ? <>🔊 {t('Tap for sound')}</> : muted ? <>🔊 {t('Sound on')}</> : <>🔇 {t('Mute')}</>}
               </button>
               <VideoWords video={film} cues={houses2027Words[LANG]} />
-              <SignCircle source={signs} page="tarot" floating={!signs.video} hands={LANG === 'en'} />
+              <SignCircle source={signs} page="tarot" floating={!signs.video && !docked} docked={docked} hands={LANG === 'en'} />
             </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
               <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
