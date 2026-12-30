@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LANG, t } from '../i18n'
 import { track } from '../lib/analytics'
+import SignCircle from '../components/SignCircle'
 import './Tarot.css'
 
 // The Tarot page (Sharan, 2026-12-20, from the claude.ai artifact "Tarot page - preview"): Free Vedic Tarot for a
@@ -33,6 +34,16 @@ const faqs = [
   ['What is the 12 Houses spread?', 'Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.'],
   ['Will you keep my details?', 'Only if you tick the box when you download your PDF. You can ask us to remove them at any time.'],
   ['Can tarot tell my future?', 'Here tarot is for reflection. It shows energies and possibilities; your choices shape your path.'],
+]
+
+// What the sign language circle signs on this page, English only for now: [shown, signed]
+const signLines = [
+  ['Hello. Welcome.', 'hello welcome'],
+  ['Free Vedic Tarot', 'free vedic tarot'],
+  ['Twelve cards, one for each house of your chart.', '12 cards 12 houses'],
+  ['You need only your first name and date of birth.', 'you need name birth date'],
+  ['Want to learn tarot yourself? See the course.', 'you want learn tarot see course'],
+  ['Thank you.', 'thankyou'],
 ]
 
 export default function Tarot() {
@@ -167,6 +178,7 @@ export default function Tarot() {
           <p className="tp-note">{t('Card pictures from the 1909 Rider-Waite deck and a Marseille deck printed by Lequart, Paris.')}</p>
         </div>
       </section>
+      {LANG === 'en' && <SignCircle lines={signLines} />}
     </div>
   )
 }
