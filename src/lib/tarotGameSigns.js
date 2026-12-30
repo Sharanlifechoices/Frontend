@@ -158,7 +158,7 @@ export function watchTarotGame(win, show) {
   // Scrolling: the part of the game that crosses the middle of the screen
   const parts = {
     setup: step,
-    sky: () => { if (!turned) say('sky', [['Your birth sky. Tap a sign or planet to learn about it.', 'see learn'], ...next()[1]]) },
+    sky: () => { if (!turned && !dealing) say('sky', [['Your birth sky. Tap a sign or planet to learn about it.', 'see learn'], ...next()[1]]) },
     actions: step,
     cards: () => { if (!card) step() }, // keep signing the card or reading that is open
   }
@@ -198,7 +198,7 @@ export function watchTarotGame(win, show) {
     timer = setTimeout(() => {
       const lines = cardLines(doc)
       const id = lines ? `card-${lines[0][0]}` : ''
-      if (id === card || Date.now() - readingAt < 1500) return
+      if (dealing || id === card || Date.now() - readingAt < 1500) return
       card = id
       if (id) say(id, [...lines, turned ? KEEP : TURN_MORE])
       else step()
