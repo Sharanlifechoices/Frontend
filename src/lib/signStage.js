@@ -6,12 +6,15 @@ import { TIMING, correctSpelling } from './signLetters'
 
 const signs = signLookup({ dominant: 'Right' })
 
-// One line of words, ready to draw, or null when it holds nothing that can be signed (letters A-Z and digits only)
+// One line of words, ready to draw, or null when it holds nothing to sign (letters A-Z and digits only). Words without a sign
+// are spelled letter by letter, so callers pass whole signs only (SIGNABLE_WORDS), plus a name
 export function compileLine(words) {
   const text = words.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '')
   if (!/[a-z0-9]/i.test(text)) return null
   const { clip, segments } = compileUtterance(text, { signs, timing: TIMING, maxSeconds: 90 })
-  return { clip, segments, views: segments.map((s) => viewFor(clip, s)) }
+  // The clip ends by dropping the hands out of sight; they stay up instead, so the circle is never empty
+  const holdAt = segments.at(-1).end
+  return { clip, segments, holdAt, views: segments.map((s) => viewFor(clip, s)) }
 }
 
 // Draws `line` at `time` seconds, easing the camera from word to word. Returns the word and letter shown.

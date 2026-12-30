@@ -105,7 +105,7 @@ export default function Tarot() {
           {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
               the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
           <div className="tp-hero-film">
-            <div className="tp-film-wrap">
+            <div className={`tp-film-wrap${LANG === 'en' ? ' tp-signed' : ''}`}>
               <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
                 onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
                 onVolumeChange={(e) => { if (!e.currentTarget.muted) setNeedsSound(false) }}>

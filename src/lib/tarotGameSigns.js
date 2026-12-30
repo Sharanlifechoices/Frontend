@@ -4,29 +4,37 @@
 // nothing the visitor types leaves the browser. It relies on the game's ids (#client, #dob, #p-card, #p-script ...):
 // check them when tools/build_vedic_tarot.py is run on a new version of the game.
 
+import { tarotCardSigns } from '../data/tarotCardSigns'
+
+// [what is shown in full beside the hands, whole signs for it]. Nothing is spelled except the visitor's first name.
 const FIELDS = {
-  client: [['Type your first name.', 'type your first name']],
-  dob: [['Type your date of birth: day, month, year.', 'type your birth date day month year']],
-  question: [['Type your question.', 'type your question']],
-  focus: [['Choose the area of life: love, work, money and more.', 'choose love work money']],
-  btime: [['Time of birth, if you know it.', 'birth time if you know']],
-  bplace: [['Place of birth, if you know it.', 'birth place if you know']],
-  twin: [['Are you a twin? Yes or no.', 'you twin yes no']],
-  reversals: [['Tick to allow reversed cards.', 'tick if you want reversed cards']],
-  dEmail: [['Type your email address.', 'type your email']],
+  client: [['Type your first name.', 'please you name']],
+  dob: [['Type your date of birth: day, month, year.', 'please']],
+  question: [['Type your question.', 'what you want know']],
+  focus: [['Choose the area of life: love, work, money and more.', 'what you want love work']],
+  btime: [['Time of birth, if you know it.', 'you know yes no']],
+  bplace: [['Place of birth, if you know it.', 'you know yes no']],
+  twin: [['Are you a twin? Yes or no.', 'you yes no']],
+  reversals: [['Tick to allow reversed cards.', 'you want yes no']],
+  dEmail: [['Type your email address.', 'please']],
   dConsent: [
-    ['Tick only if you agree to share these details with SharanJi Baba,', 'tick only if you agree to share your details with sharanji baba'],
-    ['and that My LifeChoices may email you about your tarot reading.', 'and my lifechoices may email you about your reading'],
+    ['Tick only if you agree to share these details with SharanJi Baba,', 'you yes no'],
+    ['and that My LifeChoices may email you about your tarot reading.', ''],
   ],
-  clarQ: [['Type your question.', 'type your question']],
+  clarQ: [['Type your question.', 'what you want know']],
 }
 
-const SHUFFLE = [['Press "Shuffle & deal".', 'press shuffle and deal']]
-const TURN = [['Tap each card to turn it, or press "Turn all cards".', 'tap card to turn or press turn all']]
+const SHUFFLE = [['Good. Now press "Shuffle & deal".', 'good finish']]
+const TURN = [['Tap each card to turn it, or press "Turn all cards".', 'you see']]
 
 const clean = (s) => (s || '').replace(/[“”"★]/g, '').replace(/&/g, 'and').replace(/\s+/g, ' ').trim()
 const sentences = (s) => clean(s).match(/[^.!?]+[.!?]*/g)?.map((x) => x.trim()).filter(Boolean) ?? []
-const both = (s) => [s, s] // shown and signed in full
+
+// The card's meaning, sentence by sentence; the hands sign the first one (data/tarotCardSigns.js)
+const signed = (card, texts) => {
+  const signs = tarotCardSigns[card.replace(/ \(?reversed\)?$/, '')]?.[/reversed/.test(card) ? 'reversed' : 'up'] ?? ''
+  return texts.map((text, i) => [text, i ? '' : signs])
+}
 
 // The meaning of a card inside the game's own words: "In your house of ... you have the Moon. <meaning> Here, in ..."
 const meaning = (say) => {
@@ -42,7 +50,7 @@ function cardLines(doc) {
   if (!name || !say) return null
   const [place, , area] = clean(box.querySelector('.posbox h3')?.textContent).split(' · ')
   const title = /^House/.test(place) && area ? `${place} ${area}` : place.replace(/^Your journey\s*/, '')
-  return [title, name, ...meaning(say)].filter(Boolean).map(both)
+  return [[title ? `${title}: ${name}.` : `${name}.`, 'see'], ...signed(name, meaning(say))]
 }
 
 // The whole reading, kept short enough to watch: the journey, the starred houses, the undercurrent and the closing
@@ -51,15 +59,16 @@ function readingLines(doc) {
   for (const article of doc.querySelectorAll('#p-script article:not(.glance)')) {
     const title = article.querySelector('h3')?.textContent || ''
     const say = article.querySelector('.say')?.textContent
-    if (/^Closing/.test(title)) lines.push(...sentences(say).map(both))
+    if (/^Closing/.test(title)) lines.push(...sentences(say).map((s) => [s, '']))
     else if (/^Your journey|★|undercurrent/.test(title)) {
       const [place, card] = clean(title).split(' — ')
-      lines.push(both(`${place.replace(/^Your journey · |^The /, '').replace(' · ', ' ')}: ${card}.`), ...meaning(say).slice(0, 1).map(both))
+      const where = place.replace(/^Your journey · /, '').replace(' · ', ' ')
+      lines.push(...signed(card, [`${where}: ${card}. ${meaning(say)[0] ?? ''}`]))
     }
   }
   if (!lines.length) return null
   const name = clean(doc.querySelector('#client')?.value)
-  return [[`Hello ${name}. Your reading.`, `hello ${name} your reading`], ...lines, ['Thank you.', 'thankyou']]
+  return [[`Hello ${name}. Your reading.`, `hello ${name}`], ...lines, ['Thank you.', 'thankyou']]
 }
 
 export function watchTarotGame(win, show) {
@@ -90,7 +99,7 @@ export function watchTarotGame(win, show) {
   // Scrolling: the part of the game that crosses the middle of the screen
   const parts = {
     setup: step,
-    sky: () => say('sky', [['Your birth sky: tap a sign or planet to learn about it.', 'your birth sky tap sign or planet to learn']]),
+    sky: () => say('sky', [['Your birth sky: tap a sign or planet to learn about it.', 'you see learn more']]),
     actions: step,
     cards: () => {
       if (card) return // keep signing the card or reading that is open

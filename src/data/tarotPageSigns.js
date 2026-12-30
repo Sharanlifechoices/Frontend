@@ -1,31 +1,31 @@
 // What the sign language circle signs as the visitor scrolls the English /tarot page: section id -> [shown, signed].
-// Short, in the page's own words. The video has its own words in houses2027Signs.js.
+// Short, in the page's own words, shown in full beside the hands. Whole signs only; the one word spelled is Sharan's name. The video has its own words in houses2027Signs.js.
 export const tarotPageSigns = {
   free: [
     ['Hello. Welcome.', 'hello welcome'],
-    ['Free Vedic Tarot with your birth chart.', 'free tarot with your birth chart'],
-    ['You need only your first name and date of birth.', 'you need only your name and birth date'],
+    ['Free Vedic Tarot with your birth chart.', 'you see learn'],
+    ['You need only your first name and date of birth.', 'please you name'],
   ],
   how: [
-    ['1. Your details: name, date of birth and your question.', '1 your name birth date question'],
-    ['2. Your birth sky.', '2 your birth sky'],
-    ['3. Deal your twelve cards.', '3 deal your 12 cards'],
-    ['4. Keep your reading as a PDF.', '4 keep your reading'],
+    ['1. Your details: name, date of birth and your question.', '1 you name'],
+    ['2. Your birth sky.', '2 you see'],
+    ['3. Deal your twelve cards.', '3'],
+    ['4. Keep your reading as a PDF.', '4 finish'],
   ],
   course: [
-    ['Loved your reading? Learn to read the cards yourself.', 'love your reading learn to read cards yourself'],
-    ['Three tarot books.', 'three tarot books'],
+    ['Loved your reading? Learn to read the cards yourself.', 'love learn more'],
+    ['Three tarot books.', 'three'],
   ],
   more: [
-    ['Personal reading, one to one with Sharan Ji Baba.', 'personal reading with sharan'],
-    ['Ask on WhatsApp.', 'ask on whatsapp'],
+    ['Personal reading, one to one with Sharan Ji Baba.', 'meet sharan'],
+    ['Ask on WhatsApp.', 'help you'],
   ],
   honest: [
-    ['Tarot here is for learning and reflection, not fixed fate.', 'tarot for learning not fixed fate'],
-    ['It does not replace medical, legal or financial advice.', 'not medical not legal not money advice'],
+    ['Tarot here is for learning and reflection, not fixed fate.', 'learn think'],
+    ['It does not replace medical, legal or financial advice.', 'no'],
   ],
   faq: [
-    ['Questions? Tap one to read the answer.', 'questions tap to read answer'],
+    ['Questions? Tap one to read the answer.', 'what you want know'],
     ['Thank you.', 'thankyou'],
   ],
 }
