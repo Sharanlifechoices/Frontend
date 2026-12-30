@@ -7,7 +7,7 @@ import './SignCircle.css'
 // video, then "make them all play when they scroll accordingly and its always there for their use". A test on the
 // English /tarot page and game. American Sign Language: known words are signed, the rest fingerspelled, in English
 // word order and without the face, so it is not full ASL: a Deaf signer must check it before it is offered as a
-// translation.
+// translation. Until then the button says "Test version".
 // source.id says what is on screen; a new id starts the new signing by itself.
 //   { id, video, cues }  the hands follow a video: they move, pause and jump with it (see data/houses2027Signs.js)
 //     + signer: the address of a real signer's film of the same length, shown instead of the drawn hands
@@ -173,6 +173,7 @@ export default function SignCircle({ source, page, floating, hands = true }) {
       </span>
       <button type="button" className="sc-label" onClick={tap} aria-expanded={big} title={hands ? 'American Sign Language' : undefined}>
         {big ? t('Make smaller') : t('Sign language')}
+        {!big && !filmed && <small>Test version</small>}
       </button>
       {(big || (floating && now?.text)) && (
         <div className="sc-panel">
