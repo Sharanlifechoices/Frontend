@@ -65,6 +65,13 @@ export default function BookingsTab() {
                 <p>{niceDate(b.booking_date)} · {b.slot} <span className="ad-muted">Singapore, your time</span></p>
                 {theirTime(b) && <p>{theirTime(b).day} · {theirTime(b).time} <span className="ad-muted">{theirTime(b).city}, their time</span></p>}
                 <p className="ad-muted">{b.email}{b.phone ? ` · ${b.phone}` : ''}</p>
+                {Object.keys(b.reading_details || {}).length > 0 && (
+                  <p>
+                    <span className="ad-muted">Reading for</span> {b.reading_details.name || b.name}<br />
+                    <span className="ad-muted">Born</span> {b.reading_details.birth_date ? niceDate(b.reading_details.birth_date) : 'date not given'}
+                    {' · '}{b.reading_details.birth_time || 'time not given'} · {b.reading_details.birth_place || 'place not given'}
+                  </p>
+                )}
                 <p className="ad-muted">Booked {when(b.created_at)}</p>
                 <div className="ad-card-actions">
                   {STATUSES.filter((s) => s !== b.status).map((s) => (
