@@ -16,7 +16,7 @@ export default function AskMira({ where }) {
 
   if (!url.startsWith('https://wa.me/')) return null
   return (
-    <p className="cm-muted cm-center">
+    <p className="cm-muted cm-center" style={{ marginTop: '0.9rem' }}>
       <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { location: `mira_${where}` })}>
         <FaWhatsapp aria-hidden="true" /> {t('Questions about your session? Ask Mira on WhatsApp')}
       </a>
