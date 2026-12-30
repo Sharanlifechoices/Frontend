@@ -4,7 +4,7 @@ import { FaTrash, FaRegCalendarAlt } from 'react-icons/fa'
 import { useAuth } from '../context/auth-context'
 import { useCart } from '../context/cart-context'
 import { checkoutCart, checkoutGuest } from '../lib/checkout'
-import { niceDate } from '../lib/dates'
+import { sessionTime } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { trackBeginCheckout, trackPurchase } from '../lib/analytics'
 import AddToCartButton from '../components/commerce/AddToCartButton'
@@ -119,7 +119,7 @@ function Receipt({ result }) {
                 {order.items.map((i, n) => (
                   <li key={`${i.item_id}-${n}`}>
                     <span>{i.title}{i.subtitle ? ` - ${i.subtitle}` : ''}
-                      {i.preferred_date && <em> · {niceDate(i.preferred_date)}, {i.preferred_time} SGT (to be confirmed)</em>}
+                      {i.preferred_date && <em> · {sessionTime(i.preferred_date, i.preferred_time)} (to be confirmed)</em>}
                     </span>
                     {i.pdf_url && <a href={i.pdf_url} target="_blank" rel="noopener noreferrer">Download PDF</a>}
                   </li>
@@ -251,7 +251,7 @@ export default function Cart() {
                     {item.subtitle && <span className="cm-muted">{item.subtitle}</span>}
                     {item.requires_schedule && (
                       <span className="cart-schedule">
-                        <FaRegCalendarAlt /> {item.preferred_date ? `${niceDate(item.preferred_date)}, ${item.preferred_time} SGT` : 'Choose a time'}
+                        <FaRegCalendarAlt /> {item.preferred_date ? sessionTime(item.preferred_date, item.preferred_time) : 'Choose a time'}
                         <button type="button" className="cm-link" onClick={() => setEditing(item)}>Change</button>
                       </span>
                     )}

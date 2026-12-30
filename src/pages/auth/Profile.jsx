@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { api } from '../../lib/api'
+import { sessionTime } from '../../lib/dates'
 import { formatMoney } from '../../lib/money'
 import { DateInput, Field, FormError, FormNotice } from '../../components/auth/AuthParts'
 import './Auth.css'
@@ -37,7 +38,7 @@ function Orders() {
             {o.items.map((i, n) => (
               <li key={`${i.item_id}-${n}`}>
                 {i.title}{i.subtitle ? ` - ${i.subtitle}` : ''}
-                {i.preferred_date && <span className="auth-hint"> · {niceDate(i.preferred_date)}, {i.preferred_time} SGT (to be confirmed)</span>}
+                {i.preferred_date && <span className="auth-hint"> · {sessionTime(i.preferred_date, i.preferred_time)} (to be confirmed)</span>}
                 {i.pdf_url && <> · <a href={i.pdf_url} target="_blank" rel="noopener noreferrer">Download PDF</a></>}
               </li>
             ))}

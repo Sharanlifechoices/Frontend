@@ -5,6 +5,7 @@
 // and if the confirmation call is lost the Razorpay webhook still settles the order server-side.
 import { getAttribution } from './attribution'
 import { api, ApiError } from './api'
+import { VISITOR_TZ } from './dates'
 
 const SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js'
 let scriptPromise = null
@@ -81,11 +82,12 @@ async function runCheckout(createOrder, { guest = false } = {}) {
   return verified ? { status: 'paid', order: verified } : { status: 'pending' }
 }
 
-export const checkoutCart = () => runCheckout(() => api.post('/checkout', { attribution: getAttribution() }))
+export const checkoutCart = () => runCheckout(() => api.post('/checkout', { attribution: getAttribution(), timezone: VISITOR_TZ }))
 /** Pay without an account: `buyer` is { email, full_name, phone }. The server looks up every price itself. */
 export const checkoutGuest = (buyer, items) => runCheckout(() => api.post('/checkout/guest', {
   ...buyer,
   items: items.map((i) => ({ item_id: i.item_id, preferred_date: i.preferred_date, preferred_time: i.preferred_time })),
   attribution: getAttribution(),
+  timezone: VISITOR_TZ,
 }, { auth: false }), { guest: true })
-export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', { ...body, attribution: getAttribution() }))
+export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', { ...body, attribution: getAttribution(), timezone: VISITOR_TZ }))

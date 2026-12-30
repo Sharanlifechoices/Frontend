@@ -5,10 +5,11 @@ import { useCart } from '../context/cart-context'
 import { catalogIdFor } from '../lib/catalog'
 import { formatMoney } from '../lib/money'
 import AddToCartButton from '../components/commerce/AddToCartButton'
+import BookLanguages from '../components/commerce/BookLanguages'
 import ComingSoon from './ComingSoon'
 import './BookDetail.css'
 import '../components/commerce/Commerce.css'
-import { LANG, t } from '../i18n'
+import { t } from '../i18n'
 
 export default function CourseDetail() {
   const { courseSlug } = useParams()
@@ -42,7 +43,7 @@ export default function CourseDetail() {
               {t(course.title)} - <span className="gradient-text">{t(course.subtitle)}</span>
             </h1>
             <p className="bd-description">{t(course.description)}</p>
-            {LANG !== 'en' && <p className="cm-muted">{t('These books are written in English.')}</p>}
+            <BookLanguages item={item} />
 
             <div className="cd-includes">
               <p className="cd-includes-title">{t('What’s included: 3 books in one download')}</p>
