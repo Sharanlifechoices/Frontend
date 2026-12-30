@@ -16,8 +16,8 @@
 .is-big .sc-face { width: 168px; height: 168px; }
 @media (max-width: 600px) {
   .sign-circle { right: 6px; top: 6px; }
-  .sc-face { width: 76px; height: 76px; }
-  .is-big .sc-face { width: 116px; height: 116px; }
+  .sc-face { width: 64px; height: 64px; }
+  .is-big .sc-face { width: 96px; height: 96px; }
   .sc-tag, .sc-label { font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-face { transition: none; } }
@@ -34,11 +34,30 @@
 .sc-panel button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 600px) {
   .sign-circle.is-floating { left: 10px; bottom: 10px; }
-  .sign-circle.is-floating.on-tarot { bottom: 66px; } /* clear of Book Your Session */
-  .sign-circle.is-floating.is-big.on-tarot { bottom: 116px; } /* and of the WhatsApp button */
   .is-floating .sc-panel { max-width: calc(100vw - 172px); padding: 8px 10px; }
   .is-floating.is-big .sc-panel { max-width: calc(100vw - 154px); }
   .is-floating .sc-panel p { font-size: 1rem; }
+}
+
+/* Phones, upright or on their side, on /tarot (Sharan, 2026-12-30: the circle covered Baba Ji): never on the video. It
+   sits in a row under it, beside his words, and grows downwards. --film-lift (Tarot.jsx) keeps the floating circle above
+   a video that is coming up from the bottom of the screen. */
+@media (max-width: 600px), (max-height: 500px) {
+  .sign-circle.is-floating.on-tarot { bottom: max(16px, var(--film-lift, 0px)); }
+  .on-tarot .sc-face { width: 64px; height: 64px; }
+  .on-tarot.is-big .sc-face { width: 96px; height: 96px; }
+  .has-words.has-circle { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto minmax(116px, auto); column-gap: 8px; padding-bottom: 0; }
+  .has-circle .tp-film { grid-column: 1 / -1; }
+  .has-circle .video-words { grid-area: 2 / 2; position: static; height: auto; align-self: center; }
+  .sign-circle.is-docked { grid-area: 2 / 1; position: static; margin-top: 8px; }
+  /* After the video: where to go next, in place of his words */
+  .is-docked.is-guiding { grid-column: 1 / -1; display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 8px; justify-items: center; align-items: start; align-content: start; }
+  .is-docked.is-guiding .sc-panel { grid-area: 1 / 2 / span 4; margin: 0; }
+  .has-circle:has(.is-docked.is-guiding) .video-words { visibility: hidden; }
+}
+@media (max-width: 600px) {
+  .sign-circle.is-floating.on-tarot { bottom: max(66px, var(--film-lift, 0px)); } /* clear of Book Your Session */
+  .sign-circle.is-floating.is-big.on-tarot { bottom: max(116px, var(--film-lift, 0px)); } /* and of the WhatsApp button */
 }
 
 /* The place to tap or type now (lib/tarotGameSigns.js gives the game in the frame the same look) */
