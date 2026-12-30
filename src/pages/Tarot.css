@@ -9,7 +9,7 @@
 .tp-band { padding: 64px 0; background: radial-gradient(circle at 20px 20px, rgba(230, 185, 61, 0.08) 0 3px, transparent 4px) 0 0 / 40px 40px,
   linear-gradient(160deg, rgba(26, 51, 146, 0.92), rgba(14, 31, 92, 0.94) 60%); }
 .tp-band.tp-alt { background: rgba(11, 24, 70, 0.95); }
-#free.tp-band { padding-top: 120px; }
+#free.tp-band { padding-top: 120px; z-index: 2; } /* above the later sections, so the floating sign language circle is not hidden behind them */
 .tp-in { max-width: 1240px; margin: 0 auto; padding: 0 max(3vw, 16px); display: flex; flex-direction: column; gap: 22px; }
 .tp-lead { font-size: 1.15rem; color: var(--tp-soft); max-width: 62ch; line-height: 1.6; }
 .tp-note { font-size: 0.88rem; color: var(--tp-soft); }
@@ -27,7 +27,8 @@
 .tp-logo-mini .tp-logo-cap { position: static; }
 .tp-logo-mini:hover .tp-logo-ring { transform: scale(1.06); }
 .tp-film-wrap { position: relative; width: 100%; }
-.tp-sound { position: absolute; top: 14px; right: 14px; z-index: 2; border: 0; border-radius: 22px; padding: 9px 16px; font: 600 0.95rem var(--font-body); color: #1a1240; background: var(--tp-gold); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); cursor: pointer; }
+.tp-film-tap { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.tp-sound { position: absolute; top: 14px; left: 14px; z-index: 2; border: 0; border-radius: 22px; padding: 9px 16px; font: 600 0.95rem var(--font-body); color: #1a1240; background: var(--tp-gold); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); cursor: pointer; }
 .tp-film { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #120b05; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
 .tp-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr); gap: 40px; align-items: center; }
 .tp-copy { display: flex; flex-direction: column; gap: 16px; }
@@ -81,3 +82,5 @@
 }
 @media (max-width: 560px) { .tp-steps { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .tp-logo-ring { animation: none; } }
+
+@media (max-width: 600px) { .tp-sound { top: 6px; left: 6px; padding: 4px 10px; font-size: 0.8rem; } } /* above the title in the video */

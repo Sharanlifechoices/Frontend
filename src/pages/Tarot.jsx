@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LANG, t } from '../i18n'
 import { track } from '../lib/analytics'
+import SignCircle from '../components/SignCircle'
+import VideoWords from '../components/VideoWords'
+import { houses2027Signers, houses2027Signs, houses2027Words } from '../data/houses2027Signs'
+import { tarotPageSigns } from '../data/tarotPageSigns'
 import './Tarot.css'
 
 // The Tarot page (Sharan, 2026-12-20, from the claude.ai artifact "Tarot page - preview"): Free Vedic Tarot for a
@@ -38,9 +42,11 @@ const faqs = [
 export default function Tarot() {
   // The video starts as soon as the page opens (Sharan, 2026-12-29: "it must start when they open, they can mute").
   // Browsers refuse sound before a visitor has touched the page, so if playing with sound is refused it plays
-  // muted and a "Tap for sound" button turns the sound on.
+  // muted, and the first tap or key press anywhere turns the sound on (Sharan, 2026-12-30: "i want the video to turn
+  // on and let the reader mute if they want when we open"). After that only the Mute button changes it.
   const film = useRef(null)
   const [needsSound, setNeedsSound] = useState(false)
+  const [muted, setMuted] = useState(false)
   useEffect(() => {
     const v = film.current
     if (!v) return
@@ -51,15 +57,47 @@ export default function Tarot() {
       v.play().catch(() => {})
     })
   }, [])
-  const soundOn = () => {
+  useEffect(() => {
+    if (!needsSound) return
+    const soundOn = () => {
+      // Some keys (Escape, Shift) do not count as a touch, and sound without one would stop the video
+      if (navigator.userActivation && !navigator.userActivation.isActive) return
+      film.current.muted = false
+      setNeedsSound(false)
+    }
+    const events = ['click', 'keydown']
+    events.forEach((e) => window.addEventListener(e, soundOn, true))
+    return () => events.forEach((e) => window.removeEventListener(e, soundOn, true))
+  }, [needsSound])
+  // The sign language circle follows the page (Sharan, 2026-12-30: "make them all play when they scroll accordingly"):
+  // on the video while it is on screen, otherwise floating and signing the section in the middle of the screen.
+  const page = useRef(null)
+  const [signs, setSigns] = useState(() => (LANG === 'en' ? { id: 'free', lines: tarotPageSigns.free }
+    : { id: 'video', video: film, cues: houses2027Words[LANG], signer: houses2027Signers[LANG] }))
+  useEffect(() => {
+    if (LANG !== 'en') return
+    let section = 'free'
+    let onVideo = false
+    const update = () => {
+      const v = film.current
+      const onFilm = onVideo && !v.ended
+      const id = onFilm ? 'video' : onVideo ? 'start' : section
+      setSigns((s) => (s.id === id ? s : onFilm ? { id, video: film, cues: houses2027Signs, signer: houses2027Signers.en } : { id, lines: tarotPageSigns[id] }))
+    }
+    const sections = new IntersectionObserver((entries) => {
+      const entry = entries.findLast((e) => e.isIntersecting)
+      if (entry) { section = entry.target.id; update() }
+    }, { rootMargin: '-45% 0px -45% 0px' })
+    page.current.querySelectorAll('section').forEach((el) => { if (tarotPageSigns[el.id]) sections.observe(el) })
+    const video = new IntersectionObserver(([e]) => { onVideo = e.intersectionRatio >= 0.5; update() }, { threshold: 0.5 })
     const v = film.current
-    if (!v) return
-    v.muted = false
-    setNeedsSound(false)
-    v.play().catch(() => {})
-  }
+    video.observe(v)
+    const events = ['ended', 'play', 'seeked'] // after the video: "Press Start my free reading"
+    events.forEach((e) => v.addEventListener(e, update))
+    return () => { sections.disconnect(); video.disconnect(); events.forEach((e) => v.removeEventListener(e, update)) }
+  }, [])
   return (
-    <div className="tarot-page">
+    <div className="tarot-page" ref={page}>
       <section className="tp-band" id="free">
         <div className="tp-in tp-hero">
           <div className="tp-copy">
@@ -81,13 +119,19 @@ export default function Tarot() {
           {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
               the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
           <div className="tp-hero-film">
-            <div className="tp-film-wrap">
+            <div className="tp-film-wrap has-words">
               <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
                 onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
-                onVolumeChange={(e) => { if (!e.currentTarget.muted) setNeedsSound(false) }}>
+                onVolumeChange={(e) => { setMuted(e.currentTarget.muted); if (!e.currentTarget.muted) setNeedsSound(false) }}>
                 <source src={`${videoBase}.mp4`} type="video/mp4" />
               </video>
-              {needsSound && <button type="button" className="tp-sound" onClick={soundOn}>🔊 {t('Tap for sound')}</button>}
+              {/* Until then it covers the picture, so that a tap there gives sound instead of pausing the video */}
+              {needsSound && <div className="tp-film-tap" aria-hidden="true" />}
+              <button type="button" className="tp-sound" onClick={() => { if (!needsSound) film.current.muted = !muted }}>
+                {needsSound ? <>🔊 {t('Tap for sound')}</> : muted ? <>🔊 {t('Sound on')}</> : <>🔇 {t('Mute')}</>}
+              </button>
+              <VideoWords video={film} cues={houses2027Words[LANG]} />
+              <SignCircle source={signs} page="tarot" floating={!signs.video} hands={LANG === 'en'} />
             </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
               <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
@@ -147,7 +191,7 @@ export default function Tarot() {
         </div>
       </section>
 
-      <section className="tp-band">
+      <section className="tp-band" id="honest">
         <div className="tp-in">
           <div className="tp-honest">
             <b>{t('The cards do not tell you what to think. They help you ask the right questions.')}</b><br />

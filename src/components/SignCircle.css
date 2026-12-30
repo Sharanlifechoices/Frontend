@@ -1,0 +1,45 @@
+/* Sign language circle (Sharan, 2026-12-30): two hands in the top-right corner of the video, the empty spot beside
+   Baba Ji; "Tap for sound" sits top left */
+.sign-circle { position: absolute; right: 12px; top: 12px; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+/* One plain dark colour behind the hands, so that every finger stands out */
+.sc-face { position: relative; box-sizing: border-box; flex: none; width: 108px; height: 108px; border-radius: 50%; border: 2px solid #e6b93d; overflow: hidden; cursor: pointer;
+  background: #0f2350; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); transition: width 0.2s, height 0.2s; }
+.sc-face canvas, .sc-face video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.sc-tag { margin-top: -12px; z-index: 1; padding: 1px 9px; border-radius: 10px; background: #0b1846; border: 1px solid #e6b93d; color: #f2cf63;
+  font: 700 0.8rem/1.5 var(--font-body); letter-spacing: 0.06em; white-space: nowrap; }
+.sc-tag:empty { visibility: hidden; height: 1.5em; }
+.sc-label { margin-top: 3px; min-height: 28px; padding: 0 11px; border: 0; border-radius: 14px; background: #e6b93d; color: #0b1846; font: 700 0.8rem var(--font-body); white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.sc-label small { display: block; margin: -2px 0 3px; font-size: 0.68rem; font-weight: 600; }
+.sc-label:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.sc-off { color: #c9d3f2; font-weight: 500; }
+.sc-on { color: #f2cf63; }
+.is-big .sc-face { width: 168px; height: 168px; }
+@media (max-width: 600px) {
+  .sign-circle { right: 6px; top: 6px; }
+  .sc-face { width: 76px; height: 76px; }
+  .is-big .sc-face { width: 116px; height: 116px; }
+  .sc-tag, .sc-label { font-size: 0.72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-face { transition: none; } }
+
+/* Off the video it stays on screen, bottom left (the site's floating buttons are on the right) */
+.sign-circle.is-floating { position: fixed; left: 16px; right: auto; top: auto; bottom: 16px; z-index: 5; }
+.sc-panel { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+/* The words stand to the right of the circle, always shown */
+.is-floating .sc-panel { position: absolute; left: calc(100% + 8px); bottom: 0; box-sizing: border-box; width: max-content; max-width: 300px; margin: 0; padding: 10px 14px; border: 1px solid #e6b93d; border-radius: 14px; background: #0b1846; }
+.sc-panel p { flex-basis: 100%; margin: 0; color: #fff; font: 600 1.05rem/1.35 var(--font-body); text-align: center; }
+.sc-panel button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #e6b93d; background: #0b1846; color: #f2cf63; font: 600 0.8rem var(--font-body); cursor: pointer; }
+.sc-panel .sc-show { background: #e6b93d; color: #0b1846; }
+.sc-step { flex-basis: 100%; color: #f2cf63; font: 700 0.8rem/1.2 var(--font-body); letter-spacing: 0.04em; text-align: center; }
+.sc-panel button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .sign-circle.is-floating { left: 10px; bottom: 10px; }
+  .sign-circle.is-floating.on-tarot { bottom: 66px; } /* clear of Book Your Session */
+  .sign-circle.is-floating.is-big.on-tarot { bottom: 116px; } /* and of the WhatsApp button */
+  .is-floating .sc-panel { max-width: calc(100vw - 172px); padding: 8px 10px; }
+  .is-floating.is-big .sc-panel { max-width: calc(100vw - 154px); }
+  .is-floating .sc-panel p { font-size: 1rem; }
+}
+
+/* The place to tap or type now (lib/tarotGameSigns.js gives the game in the frame the same look) */
+.sc-point { outline: 4px solid #ffd95a !important; outline-offset: 4px; box-shadow: 0 0 0 10px rgba(255, 217, 90, 0.35) !important; }

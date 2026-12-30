@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HiArrowLeft } from 'react-icons/hi'
 import { api } from '../lib/api'
 import { getAttribution } from '../lib/attribution'
 import { track } from '../lib/analytics'
 import { LANG, LANGUAGES, switchLanguage, t } from '../i18n'
+import SignCircle from '../components/SignCircle'
+import { watchTarotGame } from '../lib/tarotGameSigns'
 import './FreeReading.css'
 
 // "dd/mm/yyyy" from the game -> "yyyy-mm-dd" for the server (anything else is left out).
@@ -25,6 +27,15 @@ const intIn = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : un
 export default function FreeTarot() {
   const frame = useRef(null)
   const saved = useRef(new Set())
+  // Sign language circle (Sharan, 2026-12-30, English test): guides people through their details, then signs the reading
+  const [signs, setSigns] = useState(null)
+  const stopSigns = useRef(null)
+  useEffect(() => () => stopSigns.current?.(), [])
+  const onGameLoad = () => {
+    if (LANG !== 'en') return
+    stopSigns.current?.()
+    stopSigns.current = watchTarotGame(frame.current.contentWindow, setSigns)
+  }
 
   useEffect(() => {
     const onMessage = (ev) => {
@@ -85,7 +96,9 @@ export default function FreeTarot() {
         src={APP_LANGS.includes(LANG) ? `/tarot-app/index.${LANG}.html` : '/tarot-app/index.html'}
         title={t('Tarot with Baba Ji - your free Vedic Tarot reading')}
         allow="autoplay; clipboard-write"
+        onLoad={onGameLoad}
       />
+      {signs && <SignCircle source={signs} page="free_tarot" floating />}
     </div>
   )
 }
