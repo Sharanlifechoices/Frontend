@@ -5,16 +5,15 @@
   background: radial-gradient(circle at 50% 35%, #f4ead2, #b9c6ee); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); transition: width 0.2s, height 0.2s; }
 .sc-face canvas { display: block; width: 100%; height: 100%; }
 .sc-face:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.sc-paused { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(11, 24, 70, 0.55); color: #fff; font-size: 1.5rem; }
 .sc-tag { margin-top: -10px; z-index: 1; padding: 1px 9px; border-radius: 10px; background: #0b1846; border: 1px solid #e6b93d; color: #f2cf63;
   font: 700 0.75rem/1.5 var(--font-body); letter-spacing: 0.06em; white-space: nowrap; }
 .sc-off { color: #c9d3f2; font-weight: 500; }
 .sc-on { color: #f2cf63; }
-.is-open .sc-face { width: 112px; height: 112px; }
+.is-big .sc-face { width: 112px; height: 112px; }
 @media (max-width: 600px) {
   .sign-circle { right: 6px; top: 6px; }
   .sc-face { width: 52px; height: 52px; }
-  .is-open .sc-face { width: 76px; height: 76px; }
+  .is-big .sc-face { width: 76px; height: 76px; }
   .sc-tag { font-size: 0.68rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-face { transition: none; } }

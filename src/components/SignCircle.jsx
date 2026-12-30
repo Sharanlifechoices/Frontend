@@ -3,91 +3,87 @@ import { track } from '../lib/analytics'
 import './SignCircle.css'
 
 // Sign language circle (Sharan, 2026-12-30: "just a small circle with 2 hands doing the finger translations", then
-// "drop it in a smaller circle on my video area"), a test on the English /tarot page. American Sign Language: known
-// words are signed, the rest are fingerspelled, in English word order and without the face, so it is not full ASL:
-// a Deaf signer must check `lines` before it is offered as a translation. Place it inside a positioned box.
-// Each line: [what the page says, what the hands sign]. Tap to start, tap again to pause.
+// "drop it in a smaller circle on my video area"), a test on the English /tarot page. The hands follow the video:
+// they move, pause and jump with it, so the video's own controls are theirs too. A tap makes the circle bigger.
+// American Sign Language: known words are signed, the rest fingerspelled; key words only, in English word order and
+// without the face, so it is not full ASL: a Deaf signer must check the cues before it is offered as a translation.
+// Place it in the same positioned box as the video. cues: see data/houses2027Signs.js.
 const loadTools = () => Promise.all([import('@three-ws/sign-language'), import('../lib/signFigure')])
+const TIMING = { holdSeconds: 0.2, transitionSeconds: 0.12, leadSeconds: 0.1, tailSeconds: 0.15 }
 
-export default function SignCircle({ lines }) {
+export default function SignCircle({ video, cues }) {
   const canvas = useRef(null)
-  const clock = useRef(0) // seconds into the current line, kept while paused
-  const [tools, setTools] = useState(null)
   const [failed, setFailed] = useState(false)
-  const [open, setOpen] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [index, setIndex] = useState(0)
+  const [big, setBig] = useState(false)
   const [now, setNow] = useState(null) // { word, signed, letter } being signed
 
   useEffect(() => {
-    let alive = true
-    loadTools().then(([sign, figure]) => {
-      if (alive) setTools({ sign, figure, signs: sign.signLookup({ dominant: 'Right' }) })
-    }).catch(() => { if (alive) setFailed(true) })
-    return () => { alive = false }
-  }, [])
-
-  useEffect(() => {
-    if (!tools) return
-    const { clip, segments } = tools.sign.compileUtterance(lines[index][1], { signs: tools.signs })
-    const { poseAt, drawHands, viewFor } = tools.figure
-    const views = segments.map((s) => viewFor(clip, s))
+    const film = video.current
     let frame
-    let last
-    let shown = ''
-    let target = views.find(Boolean)
-    const view = { ...target }
-    // Closed, the hand rises into "hello" and stays there; visitors who prefer less motion just see the hello
-    const hello = segments[0].start + (segments[0].end - segments[0].start) * 0.55
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const draw = (stamp) => {
-      const step = last === undefined ? 0 : Math.min(0.1, (stamp - last) / 1000)
-      last = stamp
-      if (playing || !open) clock.current += step
-      const time = open ? Math.min(clock.current, clip.duration) : still ? hello : Math.min(clock.current, hello)
-      const at = segments.findIndex((s) => time >= s.start && time <= s.end)
-      const word = segments[at]
-      const letter = word?.letters ? word.letters.findLastIndex((l) => time >= l.start) : -1
-      target = views[at] ?? target
-      const ease = step ? Math.min(1, step * 8) : 1
-      for (const key of Object.keys(view)) view[key] += (target[key] - view[key]) * ease
-      drawHands(canvas.current, poseAt(clip, time), view)
-      const key = `${at}/${letter}`
-      if (word && key !== shown) {
-        shown = key
-        setNow({ word: word.word, signed: word.signed, letter })
+    let alive = true
+    let stop = () => {}
+    loadTools().then(([sign, figure]) => {
+      if (!alive || !film) return
+      const { poseAt, drawHands, viewFor } = figure
+      const signs = sign.signLookup({ dominant: 'Right' })
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const compiled = []
+      const compile = (i) => {
+        if (!compiled[i]) {
+          const { clip, segments } = sign.compileUtterance(cues[i][3], { signs, timing: TIMING })
+          // Speed up only when the sentence is shorter than its signs
+          const rate = Math.max(1, clip.duration / (cues[i][1] - cues[i][0]))
+          compiled[i] = { clip, segments, rate, views: segments.map((s) => viewFor(clip, s)) }
+        }
+        return compiled[i]
       }
-      if (open ? !playing : time >= hello) return
-      if (open && clock.current >= clip.duration + 0.4) {
-        clock.current = 0
-        if (index < lines.length - 1) setIndex(index + 1)
-        else { setPlaying(false); setOpen(false); setIndex(0) }
-        return
+      let view
+      let last
+      let shown
+      const draw = (stamp) => {
+        // Before the video starts (or for visitors who prefer less motion) the hand just shows "hello"
+        const idle = calm || (film.paused && film.currentTime === 0)
+        const at = idle ? 0 : Math.max(0, cues.findLastIndex((c) => film.currentTime >= c[0]))
+        const { clip, segments, rate, views } = compile(at)
+        const time = idle ? (segments[0].start + segments[0].end) / 2
+          : Math.min((film.currentTime - cues[at][0]) * rate, clip.duration)
+        const n = Math.max(0, segments.findLastIndex((s) => time >= s.start))
+        const target = views[n] ?? view ?? views.find(Boolean)
+        const ease = view && !film.paused ? Math.min(1, ((stamp - last) / 1000) * 10) : 1
+        last = stamp
+        view = Object.fromEntries(Object.entries(target).map(([k, v]) => [k, view ? view[k] + (v - view[k]) * ease : v]))
+        drawHands(canvas.current, poseAt(clip, time), view)
+        const word = segments[n]
+        const letter = word.letters ? word.letters.findLastIndex((l) => time >= l.start) : -1
+        const key = idle ? 'idle' : `${at}/${n}/${letter}`
+        if (key !== shown) {
+          shown = key
+          setNow(idle ? null : { word: word.word, signed: word.signed, letter })
+        }
+        if (!film.paused && !film.ended && !calm) frame = requestAnimationFrame(draw)
       }
-      frame = requestAnimationFrame(draw)
-    }
-    frame = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(frame)
-  }, [tools, lines, index, playing, open])
+      const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw) }
+      const events = ['play', 'pause', 'seeked', 'ended']
+      events.forEach((e) => film.addEventListener(e, redraw))
+      stop = () => events.forEach((e) => film.removeEventListener(e, redraw))
+      redraw()
+    }).catch(() => { if (alive) setFailed(true) })
+    return () => { alive = false; stop(); cancelAnimationFrame(frame) }
+  }, [video, cues])
 
   const tap = () => {
-    if (open) { setPlaying(!playing); return }
-    clock.current = 0
-    setOpen(true)
-    setPlaying(true)
-    track('sign_language_open', { page: 'tarot' })
+    if (!big) track('sign_language_open', { page: 'tarot' })
+    setBig(!big)
   }
 
   if (failed) return null
   return (
-    <div className={`sign-circle${open ? ' is-open' : ''}`}>
-      <button type="button" className="sc-face" onClick={tap}
-        aria-label={!open ? 'Watch this page in American Sign Language' : playing ? 'Pause signing' : 'Play signing'}>
+    <div className={`sign-circle${big ? ' is-big' : ''}`}>
+      <button type="button" className="sc-face" onClick={tap} aria-pressed={big} aria-label="Bigger American Sign Language hands">
         <canvas ref={canvas} width="360" height="360" aria-hidden="true" />
-        {open && !playing && <span className="sc-paused" aria-hidden="true">▶</span>}
       </button>
       <span className="sc-tag" aria-hidden="true">
-        {!open || !now ? 'ASL' : now.signed ? now.word
+        {!now ? 'ASL' : now.signed ? now.word
           : [...now.word].map((ch, i) => <span key={i} className={i === now.letter ? 'sc-on' : 'sc-off'}>{ch}</span>)}
       </span>
     </div>
