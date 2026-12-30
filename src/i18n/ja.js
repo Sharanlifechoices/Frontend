@@ -12,6 +12,7 @@ export default {
   "Thank you{name}! A receipt is on its way to your email, and Sharan’s team will confirm your session time.": "ありがとうございます{name}！領収書をメールでお送りしました。セッションの時間は Sharan のチームからご連絡いたします。",
   "We are finishing your booking and you will get an email shortly.": "ご予約の手続きを進めています。まもなくメールが届きます。",
   "View my bookings": "予約を確認する",
+  "Questions about your session? Ask Mira on WhatsApp": "ご予約についてのご質問は、WhatsAppでMiraにお尋ねください",
   "Booking as {name}. Choose a time that works for you.": "{name} 様のご予約です。ご都合のよい時間をお選びください。",
   "Service": "サービス",
   "Select a service": "サービスを選択",

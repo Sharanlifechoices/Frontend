@@ -14,6 +14,7 @@ export default {
   "Thank you{name}! A receipt is on its way to your email, and Sharan’s team will confirm your session time.": "谢谢您{name}！收据已发送到您的邮箱，Sharan 的团队会与您确认咨询时间。",
   "We are finishing your booking and you will get an email shortly.": "我们正在完成您的预约，您很快会收到一封电子邮件。",
   "View my bookings": "查看我的预约",
+  "Questions about your session? Ask Mira on WhatsApp": "对您的预约有疑问？在 WhatsApp 上询问 Mira",
   "Booking as {name}. Choose a time that works for you.": "预约人：{name}。请选择适合您的时间。",
   "Service": "服务",
   "Select a service": "选择服务",

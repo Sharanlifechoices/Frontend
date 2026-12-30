@@ -83,7 +83,7 @@ export default function PurchasesTab() {
                               </li>
                             ))}
                           </ul>
-                          <p className="ad-muted">Order {o.id}{o.razorpay_payment_id ? ` · Razorpay ${o.razorpay_payment_id}` : ''}{o.phone ? ` · ${o.phone}` : ''}{o.source === 'legacy' ? ' · migrated from the old site' : ''}</p>
+                          <p className="ad-muted">Order {o.id}{o.razorpay_payment_id ? ` · Razorpay ${o.razorpay_payment_id}` : ''}{o.phone ? ` · ${o.phone}` : ''}{o.source === 'legacy' ? ' · migrated from the old site' : ''}{o.source === 'whatsapp' ? ' · booked with Mira on WhatsApp' : ''}</p>
                           {o.status === 'paid' && <button className="ad-btn" onClick={() => resend(o.id)}>Resend confirmation email</button>}
                         </td>
                       </tr>

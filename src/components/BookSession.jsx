@@ -7,6 +7,7 @@ import { checkoutSession } from '../lib/checkout'
 import { addDays, BOOKING_WINDOW_DAYS, niceDate, sgtToday } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { useScrollLock } from '../hooks/useScrollLock'
+import AskMira from './commerce/AskMira'
 import TimeSlots from './commerce/TimeSlots'
 import './BookSession.css'
 import './commerce/Commerce.css'
@@ -101,6 +102,7 @@ export default function BookSession() {
                 <div className="cm-actions">
                   <Link to="/profile" className="btn-primary" onClick={close}><span>{t('View my bookings')}</span></Link>
                 </div>
+                <AskMira where="booked" />
               </div>
             ) : (
               <>
@@ -126,6 +128,7 @@ export default function BookSession() {
                   </button>
                   {date && time && <p className="cm-muted cm-center">{niceDate(date)}, {t('{time} Singapore time', { time })}</p>}
                 </form>
+                <AskMira where="booking" />
               </>
             )}
           </div>

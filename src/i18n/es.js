@@ -12,6 +12,7 @@ export default {
   "Thank you{name}! A receipt is on its way to your email, and Sharan’s team will confirm your session time.": "¡Gracias{name}! Te enviamos el recibo por correo, y el equipo de Sharan confirmará la hora de tu sesión.",
   "We are finishing your booking and you will get an email shortly.": "Estamos completando tu reserva y en breve recibirás un correo.",
   "View my bookings": "Ver mis reservas",
+  "Questions about your session? Ask Mira on WhatsApp": "¿Preguntas sobre tu sesión? Pregúntale a Mira por WhatsApp",
   "Booking as {name}. Choose a time that works for you.": "Reservando como {name}. Elige la hora que más te convenga.",
   "Service": "Servicio",
   "Select a service": "Elige un servicio",
