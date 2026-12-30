@@ -165,8 +165,8 @@ export function watchTarotGame(win, show) {
   const spots = [['.setup', 'setup'], ['#todaySky', 'sky'], ['.actions', 'actions'], ['.table', 'cards'], ['.tabs', 'cards']]
   const seen = new win.IntersectionObserver((entries) => {
     const entry = entries.findLast((e) => e.isIntersecting)
-    // While the reading is being signed, scrolling does not break it off
-    if (entry && current !== 'reading') parts[spots.find(([css]) => entry.target.matches(css))[1]]()
+    // While the reading is being signed, or the PDF form is open, scrolling does not break it off
+    if (entry && current !== 'reading' && $('detailsDlg').hidden) parts[spots.find(([css]) => entry.target.matches(css))[1]]()
   }, { root: doc, rootMargin: '-45% 0px -45% 0px' })
   spots.forEach(([css]) => { const el = doc.querySelector(css); if (el) seen.observe(el) })
 

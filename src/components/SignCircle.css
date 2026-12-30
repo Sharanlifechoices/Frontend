@@ -36,6 +36,8 @@
   .sign-circle.is-floating { left: 10px; bottom: 10px; }
   .is-floating .sc-panel { max-width: calc(100vw - 172px); padding: 8px 10px; }
   .is-floating.is-big .sc-panel { max-width: calc(100vw - 154px); }
+  .is-floating.on-free_tarot:not(.is-big) .sc-panel { max-width: calc(100vw - 130px); } /* no buttons on the right there */
+  .sc-tag { margin-top: -6px; }
   .is-floating .sc-panel p { font-size: 1rem; }
 }
 
