@@ -13,3 +13,7 @@ export const houses2027Signs = [
   [28.3, 30.9, 'For learning and reflection with love.', 'learn think love'],
   [31, 33.4, 'This is your Houses 2027.', ''],
 ]
+
+// A real Deaf signer's film of this video, once there is one: a square, silent MP4 of the same length (33.4 s) in
+// public/tarot-video/, for example '/tarot-video/houses-2027.asl.mp4'. It then replaces the drawn hands on the video.
+export const houses2027Signer = null

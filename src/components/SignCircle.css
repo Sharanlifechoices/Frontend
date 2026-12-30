@@ -1,20 +1,23 @@
 /* Sign language circle (Sharan, 2026-12-30): two hands in the top-right corner of the video, the empty spot beside
    Baba Ji; "Tap for sound" sits top left */
 .sign-circle { position: absolute; right: 12px; top: 12px; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-.sc-face { position: relative; flex: none; width: 96px; height: 96px; padding: 0; border-radius: 50%; border: 2px solid #e6b93d; overflow: hidden; cursor: pointer;
-  background: radial-gradient(circle at 50% 35%, #f4ead2, #b9c6ee); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); transition: width 0.2s, height 0.2s; }
-.sc-face canvas { display: block; width: 100%; height: 100%; }
-.sc-face:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.sc-tag { margin-top: -10px; z-index: 1; padding: 1px 9px; border-radius: 10px; background: #0b1846; border: 1px solid #e6b93d; color: #f2cf63;
-  font: 700 0.75rem/1.5 var(--font-body); letter-spacing: 0.06em; white-space: nowrap; }
+/* One plain dark colour behind the hands, so that every finger stands out */
+.sc-face { position: relative; box-sizing: border-box; flex: none; width: 116px; height: 116px; border-radius: 50%; border: 2px solid #e6b93d; overflow: hidden; cursor: pointer;
+  background: #0f2350; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); transition: width 0.2s, height 0.2s; }
+.sc-face canvas, .sc-face video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.sc-tag { margin-top: -12px; z-index: 1; padding: 1px 9px; border-radius: 10px; background: #0b1846; border: 1px solid #e6b93d; color: #f2cf63;
+  font: 700 0.8rem/1.5 var(--font-body); letter-spacing: 0.06em; white-space: nowrap; }
+.sc-tag:empty { visibility: hidden; height: 1.5em; }
+.sc-label { margin-top: 3px; min-height: 28px; padding: 0 11px; border: 0; border-radius: 14px; background: #e6b93d; color: #0b1846; font: 700 0.8rem var(--font-body); white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.sc-label:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .sc-off { color: #c9d3f2; font-weight: 500; }
 .sc-on { color: #f2cf63; }
-.is-big .sc-face { width: 136px; height: 136px; }
+.is-big .sc-face { width: 176px; height: 176px; }
 @media (max-width: 600px) {
   .sign-circle { right: 6px; top: 6px; }
-  .sc-face { width: 72px; height: 72px; }
-  .is-big .sc-face { width: 100px; height: 100px; }
-  .sc-tag { font-size: 0.68rem; }
+  .sc-face { width: 84px; height: 84px; }
+  .is-big .sc-face { width: 124px; height: 124px; }
+  .sc-tag, .sc-label { font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-face { transition: none; } }
 
@@ -31,7 +34,9 @@
 @media (max-width: 600px) {
   .sign-circle.is-floating { left: 10px; bottom: 10px; }
   .sign-circle.is-floating.on-tarot { bottom: 66px; } /* clear of Book Your Session */
-  .is-floating .sc-panel { max-width: min(250px, calc(100vw - 160px)); padding: 8px 10px; }
+  .sign-circle.is-floating.is-big.on-tarot { bottom: 116px; } /* and of the WhatsApp button */
+  .is-floating .sc-panel { max-width: calc(100vw - 172px); padding: 8px 10px; }
+  .is-floating.is-big .sc-panel { max-width: calc(100vw - 154px); }
   .is-floating .sc-panel p { font-size: 1rem; }
   .sc-caption { font-size: 1.02rem; }
 }

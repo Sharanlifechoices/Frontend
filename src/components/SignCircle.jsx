@@ -9,6 +9,7 @@ import './SignCircle.css'
 // translation.
 // source.id says what is on screen; a new id starts the new signing by itself.
 //   { id, video, cues }  the hands follow a video: they move, pause and jump with it (see data/houses2027Signs.js)
+//     + signer: the address of a real signer's film of the same length, shown instead of the drawn hands
 //   { id, lines }        the hands sign [[what is shown, what is signed], ...] once
 // The full meaning is always written in plain words beside the hands (under the video while he speaks). The hands use
 // whole signs only and spell nothing but names (Sharan, 2026-12-30); a line without a sign rests the hands and stays
@@ -22,6 +23,9 @@ export default function SignCircle({ source, page, floating }) {
   const [big, setBig] = useState(false)
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [round, setRound] = useState(0) // "Again"
+  const signer = useRef(null)
+  const [noFilm, setNoFilm] = useState(false) // a signer's film that would not load: back to the drawn hands
+  const filmed = source.signer && !noFilm
   const [now, setNow] = useState(null) // { text, word, signed, letter }
   const place = useRef({ key: '', line: 0, time: 0 }) // where the lines are, kept while paused
 
@@ -66,7 +70,8 @@ export default function SignCircle({ source, page, floating }) {
       const [start, end, text] = source.cues[i]
       const { hands, resting } = handsFor(i)
       const { clip, segments, holdAt } = hands
-      if (paused || (film.paused && film.currentTime === 0)) return ['', hands, segments[0].end / 2, false, false]
+      if (film.paused && film.currentTime === 0) return ['', hands, segments[0].end / 2, false, false]
+      if (paused) return [text, hands, segments[0].end / 2, !film.paused && !film.ended, true]
       // Speed up only when the sentence is shorter than its signs
       const rate = Math.max(1, clip.duration / (end - start))
       const time = resting ? holdAt : Math.min((film.currentTime - start) * rate, holdAt)
@@ -103,6 +108,23 @@ export default function SignCircle({ source, page, floating }) {
     return () => { cancelAnimationFrame(frame); events.forEach((e) => film.removeEventListener(e, redraw)) }
   }, [stage, source, paused, round])
 
+  // The signer's film keeps time with the main video
+  useEffect(() => {
+    const film = source.video?.current
+    const own = signer.current
+    if (!filmed || !film || !own) return
+    const follow = () => {
+      if (Math.abs(own.currentTime - film.currentTime) > 0.2) own.currentTime = film.currentTime
+      own.playbackRate = film.playbackRate
+      if (paused || film.paused || film.ended) own.pause()
+      else own.play().catch(() => {})
+    }
+    const events = ['play', 'pause', 'seeked', 'ended', 'ratechange', 'timeupdate']
+    events.forEach((e) => film.addEventListener(e, follow))
+    follow()
+    return () => events.forEach((e) => film.removeEventListener(e, follow))
+  }, [source, filmed, paused])
+
   // Counted only when a visitor makes it bigger, not when it starts by itself (the Numbers page uses this event name)
   const tap = () => {
     if (!big) track('sign_language_play', { page })
@@ -113,13 +135,17 @@ export default function SignCircle({ source, page, floating }) {
   return (
     <>
     <div className={`sign-circle${big ? ' is-big' : ''}${floating ? ' is-floating' : ''} on-${page}`}>
-      <button type="button" className="sc-face" onClick={tap} aria-expanded={big} aria-label="American Sign Language hands, bigger">
-        <canvas ref={canvas} width="360" height="360" aria-hidden="true" />
-      </button>
+      <div className="sc-face" onClick={tap} aria-hidden="true">
+        <canvas ref={canvas} width="400" height="400" />
+        {filmed && <video ref={signer} src={source.signer} muted playsInline preload="auto" onError={() => setNoFilm(true)} />}
+      </div>
       <span className="sc-tag" aria-hidden="true">
-        {!now?.text || now.resting ? 'ASL' : now.signed ? now.word
+        {filmed || !now?.text || now.resting ? null : now.signed ? now.word
           : [...now.word].map((ch, i) => <span key={i} className={i === now.letter ? 'sc-on' : 'sc-off'}>{ch}</span>)}
       </span>
+      <button type="button" className="sc-label" onClick={tap} aria-expanded={big} title="American Sign Language">
+        {big ? 'Make smaller' : 'Sign language'}
+      </button>
       {(big || (floating && now?.text)) && (
         <div className="sc-panel">
           {floating && now?.text && <p>{now.text}</p>}

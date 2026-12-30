@@ -94,7 +94,7 @@ async function loadHand(loader, side, scene) {
   const group = new Group()
   group.add(mesh)
   Object.values(joints).forEach((b) => group.add(b))
-  const cloth = new MeshStandardMaterial({ color: '#16296f', roughness: 0.9 })
+  const cloth = new MeshStandardMaterial({ color: '#ece6da', roughness: 0.9 })
   const sleeve = new Mesh(new CylinderGeometry(0.043, 0.036, 0.3, 40).translate(0, 0.15, 0), cloth) // y runs to the elbow
   const cuff = new Mesh(new TorusGeometry(0.036, 0.0045, 14, 48).rotateX(Math.PI / 2), new MeshStandardMaterial({ color: '#e6b93d', roughness: 0.35, metalness: 0.6 }))
   sleeve.castShadow = sleeve.receiveShadow = cuff.castShadow = true
@@ -156,7 +156,7 @@ export async function createHands3d(canvas) {
     key.shadow.bias = -0.0004
     key.shadow.normalBias = 0.0015
     Object.assign(key.shadow.camera, { left: -0.35, right: 0.35, top: 0.35, bottom: -0.35, near: 0.1, far: 3 })
-    const rim = new DirectionalLight('#9fb6ff', 0.9)
+    const rim = new DirectionalLight('#cfe0ff', 2.2) // a bright edge that lifts the fingers off the dark circle
     scene.add(key, key.target, rim, rim.target)
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
     const loader = new GLTFLoader()

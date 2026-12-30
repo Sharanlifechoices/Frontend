@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { LANG, t } from '../i18n'
 import { track } from '../lib/analytics'
 import SignCircle from '../components/SignCircle'
-import { houses2027Signs } from '../data/houses2027Signs'
+import { houses2027Signer, houses2027Signs } from '../data/houses2027Signs'
 import { tarotPageSigns } from '../data/tarotPageSigns'
 import './Tarot.css'
 
@@ -41,9 +41,11 @@ const faqs = [
 export default function Tarot() {
   // The video starts as soon as the page opens (Sharan, 2026-12-29: "it must start when they open, they can mute").
   // Browsers refuse sound before a visitor has touched the page, so if playing with sound is refused it plays
-  // muted and a "Tap for sound" button turns the sound on.
+  // muted, and the first tap or key press anywhere turns the sound on (Sharan, 2026-12-30: "i want the video to turn
+  // on and let the reader mute if they want when we open"). After that only the Mute button changes it.
   const film = useRef(null)
   const [needsSound, setNeedsSound] = useState(false)
+  const [muted, setMuted] = useState(false)
   useEffect(() => {
     const v = film.current
     if (!v) return
@@ -54,13 +56,18 @@ export default function Tarot() {
       v.play().catch(() => {})
     })
   }, [])
-  const soundOn = () => {
-    const v = film.current
-    if (!v) return
-    v.muted = false
-    setNeedsSound(false)
-    v.play().catch(() => {})
-  }
+  useEffect(() => {
+    if (!needsSound) return
+    const soundOn = () => {
+      // Some keys (Escape, Shift) do not count as a touch, and sound without one would stop the video
+      if (navigator.userActivation && !navigator.userActivation.isActive) return
+      film.current.muted = false
+      setNeedsSound(false)
+    }
+    const events = ['click', 'keydown']
+    events.forEach((e) => window.addEventListener(e, soundOn, true))
+    return () => events.forEach((e) => window.removeEventListener(e, soundOn, true))
+  }, [needsSound])
   // The sign language circle follows the page (Sharan, 2026-12-30: "make them all play when they scroll accordingly"):
   // on the video while it is on screen, otherwise floating and signing the section in the middle of the screen.
   const page = useRef(null)
@@ -71,7 +78,7 @@ export default function Tarot() {
     let onVideo = false
     const update = () => {
       const id = onVideo ? 'video' : section
-      setSigns((s) => (s.id === id ? s : onVideo ? { id, video: film, cues: houses2027Signs } : { id, lines: tarotPageSigns[id] }))
+      setSigns((s) => (s.id === id ? s : onVideo ? { id, video: film, cues: houses2027Signs, signer: houses2027Signer } : { id, lines: tarotPageSigns[id] }))
     }
     const sections = new IntersectionObserver((entries) => {
       const entry = entries.findLast((e) => e.isIntersecting)
@@ -108,10 +115,14 @@ export default function Tarot() {
             <div className={`tp-film-wrap${LANG === 'en' ? ' tp-signed' : ''}`}>
               <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
                 onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
-                onVolumeChange={(e) => { if (!e.currentTarget.muted) setNeedsSound(false) }}>
+                onVolumeChange={(e) => { setMuted(e.currentTarget.muted); if (!e.currentTarget.muted) setNeedsSound(false) }}>
                 <source src={`${videoBase}.mp4`} type="video/mp4" />
               </video>
-              {needsSound && <button type="button" className="tp-sound" onClick={soundOn}>🔊 {t('Tap for sound')}</button>}
+              {/* Until then it covers the picture, so that a tap there gives sound instead of pausing the video */}
+              {needsSound && <div className="tp-film-tap" aria-hidden="true" />}
+              <button type="button" className="tp-sound" onClick={() => { if (!needsSound) film.current.muted = !muted }}>
+                {needsSound ? <>🔊 {t('Tap for sound')}</> : muted ? <>🔊 {t('Sound on')}</> : <>🔇 {t('Mute')}</>}
+              </button>
               {LANG === 'en' && <SignCircle source={signs} page="tarot" floating={!signs.video} />}
             </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>

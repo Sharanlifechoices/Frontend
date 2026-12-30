@@ -6,7 +6,7 @@ import { Pose, fingerTip } from '@three-ws/sign-language'
 const DIGITS = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']
 const SKIN = '#e0a878'
 const EDGE = '#4a2412'
-const SLEEVE = '#13286e'
+const SLEEVE = '#ece6da'
 const SIDES = ['Left', 'Right']
 export const RAISED = 1.2 // metres: a hand below this is resting, not signing
 
