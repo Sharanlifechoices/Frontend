@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { admin, adminLogin, adminSession } from '../lib/adminApi'
 import './Admin.css'
 import './admin/AdminTabs.css'
+import './admin/Pastel.css'
 
 // Admin panel. Sign-in: website email + password, then a 6-digit code emailed to that address; the backend
 // returns a personal admin token (sent as X-Admin-Token) and checks the person's role on every call.
@@ -149,6 +150,9 @@ function Login({ onSuccess }) {
   )
 }
 
+// The analytics and customer tabs have their own light look (admin/Pastel.css); the rest stay dark.
+const PASTEL = ['insights', 'people']
+
 export default function Admin() {
   const [authed, setAuthed] = useState(() => adminSession.has())
   // ?tab=enquiries (used by the "new retreat enquiry" email) opens that tab after sign-in.
@@ -175,7 +179,7 @@ export default function Admin() {
   if (!authed) return <Login onSuccess={() => setAuthed(true)} />
 
   return (
-    <div className="admin-panel">
+    <div className={`admin-panel ${PASTEL.includes(tab) ? 'admin-pastel' : ''}`}>
       <header className="admin-header">
         <div>
           <span className="admin-brand">My LifeChoices</span>
