@@ -21,6 +21,10 @@ export default {
   "Preferred Time": "ご希望の時間",
   "All times are in Singapore Time (SGT, UTC+8)": "時間はすべてシンガポール時間（SGT、UTC+8）です",
   "Choose a date first.": "まず日付をお選びください。",
+  "No times are open on this day. Readings are on Tuesdays and Thursdays, Singapore time.": "この日に空いている時間はありません。リーディングはシンガポール時間の火曜日と木曜日に行っています。",
+  "The top time is Singapore (Sharan’s time). Your own time in {city} is under it.": "上の時間はシンガポール時間（Sharanの時間）、下は{city}での現地時間です。",
+  "Your time: {day}, {time} ({city})": "現地時間：{day} {time}（{city}）",
+  "{time} Singapore time": "シンガポール時間 {time}",
   "Checking availability…": "空き状況を確認しています…",
   "Opening payment…": "お支払い画面を開いています…",
   "Pay {amount} & Confirm": "{amount} を支払って確定",
@@ -695,4 +699,6 @@ export default {
   "What is the 12 Houses spread?": "12ハウスのスプレッドとは？",
   "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "12枚のカードを4列に並べ、ヴェーダ・チャートの各ハウスに1枚ずつ対応させます。星印のハウスが質問に答え、選んだハウスに2枚の補足カードを置くことができ、山札のいちばん下のカードが隠れた流れを示します。",
   "Tap for sound": "タップして音声をオン",
+  'Mute': 'ミュート',
+  'Sound on': '音声オン',
 }

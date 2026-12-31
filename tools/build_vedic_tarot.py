@@ -44,6 +44,25 @@ TWIN_NOTE = ("Twins share a birth date, but the time of birth sets each twin apa
 
 TITLE = "Free Vedic Tarot - My LifeChoices"
 
+PHONE_CSS = """/* Phones (Sharan, 2026-12-30: "check thru the version for mobile phone view"): nothing wider than the screen, buttons big
+   enough for a finger, and 16px date and text boxes, because an iPhone zooms in on smaller ones */
+.wrap,.sky{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px){
+ button.small{min-height:36px}
+ .sky .sky-ctrl label{flex:1 1 100%!important;display:grid!important;gap:4px}
+ .sky .sky-ctrl input{font-size:16px;min-height:40px;width:100%}
+}
+@media (max-width:600px){ .dlg{place-items:start center;overflow-y:auto} } /* the PDF form scrolls on short screens */
+@media (max-width:360px){
+ .wrap{padding-inline:12px}
+ h1{font-size:1.75rem}
+ .actions button{max-width:100%}
+ .bottomslot .num{left:-2em;right:-1em}
+}
+</style>
+
+<div class="wrap">"""
+
 # Code added for the website (plain ES2019, runs before vh.js).
 SITE_JS = r"""
 // ---------- website (my-lifechoices.com/free-tarot) ----------
@@ -100,6 +119,8 @@ VH_PATCHES = [
      """<input id="btz" inputmode="decimal" placeholder="8" aria-label="Hours from UTC"></span></div>
     <div class="field bxf"><label for="twin">Are you a twin? <i>(optional)</i></label><select id="twin"><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></div>`);
   document.getElementById('twin').addEventListener('change',()=>{ document.getElementById('twinNote').hidden=document.getElementById('twin').value!=='yes'; });"""),
+    # phones
+    ("</style>\n\n<div class=\"wrap\">", PHONE_CSS),
     # a reading has started (number 1-9 only)
     ("$('shuffleBtn').disabled=true; buildGrid(); linkGrid();",
      "$('shuffleBtn').disabled=true; buildGrid(); linkGrid(); { const nb=numbersFor(who.dob); toParent({type:'reading_start', number:nb?nb.dnr:null}); }"),

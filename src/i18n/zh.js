@@ -23,6 +23,10 @@ export default {
   "Preferred Time": "首选时间",
   "All times are in Singapore Time (SGT, UTC+8)": "所有时间均为新加坡时间（SGT，UTC+8）",
   "Choose a date first.": "请先选择日期。",
+  "No times are open on this day. Readings are on Tuesdays and Thursdays, Singapore time.": "这一天没有可预约的时间。解读安排在新加坡时间每周二和周四。",
+  "The top time is Singapore (Sharan’s time). Your own time in {city} is under it.": "上方为新加坡时间（Sharan 的时间），下方为您所在地（{city}）的时间。",
+  "Your time: {day}, {time} ({city})": "您的当地时间：{day} {time}（{city}）",
+  "{time} Singapore time": "新加坡时间 {time}",
   "Checking availability…": "正在查询空档…",
   "Opening payment…": "正在打开付款页面…",
   "Pay {amount} & Confirm": "支付 {amount} 并确认",
@@ -695,4 +699,6 @@ export default {
   "What is the 12 Houses spread?": "什么是十二宫牌阵？",
   "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "十二张牌排成四行，对应您吠陀星盘的每一宫。带星号的宫位回答您的问题，两张澄清牌可以落在您选择的宫位上，牌堆最底下的一张显示隐藏的暗流。",
   "Tap for sound": "点击开启声音",
+  'Mute': '静音',
+  'Sound on': '打开声音',
 }

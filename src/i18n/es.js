@@ -21,6 +21,10 @@ export default {
   "Preferred Time": "Hora preferida",
   "All times are in Singapore Time (SGT, UTC+8)": "Todas las horas son de Singapur (SGT, UTC+8)",
   "Choose a date first.": "Primero elige una fecha.",
+  "No times are open on this day. Readings are on Tuesdays and Thursdays, Singapore time.": "No hay horarios disponibles este día. Las lecturas son los martes y jueves, hora de Singapur.",
+  "The top time is Singapore (Sharan’s time). Your own time in {city} is under it.": "La hora de arriba es la de Singapur (la de Sharan). Debajo está tu hora local en {city}.",
+  "Your time: {day}, {time} ({city})": "Tu hora: {day}, {time} ({city})",
+  "{time} Singapore time": "{time}, hora de Singapur",
   "Checking availability…": "Consultando disponibilidad…",
   "Opening payment…": "Abriendo el pago…",
   "Pay {amount} & Confirm": "Pagar {amount} y confirmar",
@@ -695,4 +699,6 @@ export default {
   "What is the 12 Houses spread?": "¿Qué es la tirada de las 12 Casas?",
   "Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.": "Doce cartas en cuatro filas, una para cada casa de tu carta védica. Las casas con estrella responden a tu pregunta, dos cartas aclaratorias pueden caer sobre las casas que elijas, y la carta del fondo del mazo muestra la corriente oculta.",
   "Tap for sound": "Toca para activar el sonido",
+  'Mute': 'Silenciar',
+  'Sound on': 'Activar sonido',
 }
