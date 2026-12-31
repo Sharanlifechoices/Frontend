@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './VideoWords.css'
 
-// What is being said in a video, written in full under it (Sharan, 2026-12-30, for Deaf visitors). The box around the
+// What is being said in a video, written in full under it (2026-12-30). The box around the
 // video keeps room for it (.has-words). cues: [start, end, words] in seconds.
 export default function VideoWords({ video, cues }) {
   const [text, setText] = useState('')

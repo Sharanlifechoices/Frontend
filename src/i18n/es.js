@@ -701,8 +701,4 @@ export default {
   "Tap for sound": "Toca para activar el sonido",
   'Mute': 'Silenciar',
   'Sound on': 'Activar sonido',
-  'Sign language': 'Lengua de signos',
-  'Make smaller': 'Hacer más pequeño',
-  'Play': 'Reproducir',
-  'Pause': 'Pausa',
 }
