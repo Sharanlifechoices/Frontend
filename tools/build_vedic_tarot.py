@@ -52,7 +52,7 @@ PHONE_CSS = """/* Phones (Sharan, 2026-12-30: "check thru the version for mobile
  .sky .sky-ctrl label{flex:1 1 100%!important;display:grid!important;gap:4px}
  .sky .sky-ctrl input{font-size:16px;min-height:40px;width:100%}
 }
-@media (max-width:600px){ .dlg{place-items:start center;overflow-y:auto;padding-bottom:170px} } /* room to scroll clear of the signing circle */
+@media (max-width:600px){ .dlg{place-items:start center;overflow-y:auto} } /* the PDF form scrolls on short screens */
 @media (max-width:360px){
  .wrap{padding-inline:12px}
  h1{font-size:1.75rem}
