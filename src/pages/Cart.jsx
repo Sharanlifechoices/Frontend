@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { FaTrash, FaRegCalendarAlt } from 'react-icons/fa'
 import { useAuth } from '../context/auth-context'
 import { useCart } from '../context/cart-context'
-import { checkoutCart } from '../lib/checkout'
+import { checkoutCart, checkoutGuest } from '../lib/checkout'
 import { sessionTime } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { trackBeginCheckout, trackPurchase } from '../lib/analytics'
 import AddToCartButton from '../components/commerce/AddToCartButton'
 import ReminderChoice from '../components/commerce/ReminderChoice'
 import ScheduleModal from '../components/commerce/ScheduleModal'
+import { Field } from '../components/auth/AuthParts'
 import '../components/commerce/Commerce.css'
+import './auth/Auth.css'
 import './Cart.css'
 import { t, tNodes } from '../i18n'
 
@@ -70,8 +72,41 @@ function MailHint({ sentTo, searchFor = t(BOOK_MAIL_SEARCH), from = BOOK_MAIL_FR
   )
 }
 
+const EMAIL_RE = /^\S+@\S+\.\S+$/
+const PHONE_RE = /^\+?[0-9][0-9 ()-]{6,19}$/
+
+function guestErrors({ email, full_name: name, phone }, needsName) {
+  const errors = {}
+  if (!EMAIL_RE.test(email.trim())) errors.email = t('Enter a valid email address.')
+  if (needsName && name.trim().length < 2) errors.full_name = t('Please enter your name.')
+  if (needsName && phone.trim() && !PHONE_RE.test(phone.trim())) errors.phone = t('Enter a valid phone number (7-20 digits, may start with +).')
+  return errors
+}
+
+/** Paying without an account. Books need only an email; a session also needs a name. */
+function GuestDetails({ guest, onEdit, errors, needsName, hasDownload, disabled }) {
+  const bind = (key) => ({ value: guest[key], disabled, onChange: (e) => onEdit(key, e.target.value) })
+  return (
+    <div className="cart-guest">
+      <Field label={t('Your email')} error={errors.email} hint={hasDownload ? t('Your download links and receipt go to this address.') : t('Your receipt goes to this address.')}>
+        {(id) => <input id={id} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="you@example.com" {...bind('email')} />}
+      </Field>
+      {needsName && (
+        <>
+          <Field label={t('Your name')} error={errors.full_name} hint={t('So we know who the session is for.')}>
+            {(id) => <input id={id} type="text" autoComplete="name" maxLength={80} {...bind('full_name')} />}
+          </Field>
+          <Field label={t('WhatsApp or phone (optional)')} error={errors.phone}>
+            {(id) => <input id={id} type="tel" autoComplete="tel" maxLength={20} {...bind('phone')} />}
+          </Field>
+        </>
+      )}
+    </div>
+  )
+}
+
 function Receipt({ result }) {
-  const { status, order } = result
+  const { status, order, guest } = result
   const mail = order?.confirmation_email
   const hasBook = order?.items.some((i) => i.pdf_url)
   return (
@@ -99,13 +134,19 @@ function Receipt({ result }) {
           ) : (
             <>
               <h1>{t('Payment received')}</h1>
-              <p>{tNodes('We could not confirm it with our server just now, but your payment went through. We are finishing your order and you will get an email shortly. You can also check {link} in a few minutes.', { link: <Link to="/profile">{t('your purchases')}</Link> })}</p>
+              <p>
+                {guest
+                  ? tNodes('We could not confirm it with our server just now, but your payment went through. We are finishing your order and you will get an email shortly at {email}. Please do not pay again.', { email: <strong>{guest.email}</strong> })
+                  : tNodes('We could not confirm it with our server just now, but your payment went through. We are finishing your order and you will get an email shortly. You can also check {link} in a few minutes.', { link: <Link to="/profile">{t('your purchases')}</Link> })}
+              </p>
               <MailHint />
-
             </>
           )}
+          {guest && <p className="cm-muted">{t('Want your purchases kept in one place? Create an account with this same email and they will be waiting there.')}</p>}
           <div className="cm-actions">
-            <Link to="/profile" className="btn-primary"><span>{t('View my purchases')}</span></Link>
+            {guest
+              ? <Link to="/signup" state={{ from: '/profile', email: guest.email, name: guest.full_name }} className="btn-primary"><span>{t('Create my account')}</span></Link>
+              : <Link to="/profile" className="btn-primary"><span>{t('View my purchases')}</span></Link>}
             <Link to="/books" className="btn-outline"><span>{t('Keep browsing')}</span></Link>
           </div>
         </div>
@@ -115,9 +156,8 @@ function Receipt({ result }) {
 }
 
 export default function Cart() {
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const { items, total_minor: total, currency, notice, dismissNotice, removeItem, updateSchedule, refresh, recommendations } = useCart()
+  const { user, ready } = useAuth()
+  const { items, total_minor: total, currency, notice, dismissNotice, removeItem, clearPurchased, updateSchedule, refresh, recommendations } = useCart()
   const [recs, setRecs] = useState([])
   const [editing, setEditing] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -125,13 +165,20 @@ export default function Cart() {
   const [rowError, setRowError] = useState('')
   const [result, setResult] = useState(null)
   const [reminder, setReminder] = useState('') // WhatsApp number, '' for none, null while it is incomplete
-  const hasSession = items.some((i) => i.requires_schedule)
+  const [guest, setGuest] = useState({ email: '', full_name: '', phone: '' })
+  const [fieldErrors, setFieldErrors] = useState({})
+  const needsName = items.some((i) => i.requires_schedule)
 
   useEffect(() => {
     let alive = true
     recommendations().then((r) => alive && setRecs(r)).catch(() => {})
     return () => { alive = false }
   }, [recommendations])
+
+  const editGuest = (key, value) => {
+    setGuest((g) => ({ ...g, [key]: value }))
+    setFieldErrors((errors) => ({ ...errors, [key]: undefined }))
+  }
 
   const remove = async (id) => {
     setRowError('')
@@ -151,26 +198,31 @@ export default function Cart() {
     }
   }
 
-  const pay = async () => {
-    if (!user) {
-      navigate('/login', { state: { from: '/cart' } })
-      return
-    }
+  const pay = async (e) => {
+    e.preventDefault()
+    if (busy || !ready) return
+    // Only what is on screen is sent: a name typed for a session that was then removed stays here.
+    const buyer = user ? null : { email: guest.email.trim(), full_name: needsName ? guest.full_name.trim() : '', phone: needsName ? guest.phone.trim() : '' }
+    const found = buyer ? guestErrors(guest, needsName) : {}
+    setFieldErrors(found)
+    if (Object.keys(found).length) return
     setBusy(true)
     setError('')
     trackBeginCheckout(items, total, currency)
     try {
-      const outcome = await checkoutCart(hasSession ? reminder : '')
+      const outcome = await (buyer ? checkoutGuest(buyer, items, needsName ? reminder : '') : checkoutCart(needsName ? reminder : ''))
       if (outcome.status === 'dismissed') {
         setError(outcome.error ? t('Payment was not completed: {error}', { error: outcome.error }) : t('Payment was not completed. Your cart is unchanged.'))
       } else {
         trackPurchase({ order: outcome.order, items, totalMinor: total, currency })
-        setResult(outcome)
+        setResult({ ...outcome, guest: buyer })
+        if (buyer) clearPurchased(items.map((i) => i.id))
         refresh().catch(() => {})
       }
-    } catch (e) {
-      setError(e.paymentId ? t('We could not verify your payment (reference {ref}). If you were charged, please contact us with this reference.', { ref: e.paymentId }) : e.message)
-      if (e.status === 400 || e.status === 409) refresh().catch(() => {})
+    } catch (err) {
+      if (err.status === 422 && err.fieldErrors) setFieldErrors(err.fieldErrors)
+      setError(err.paymentId ? t('We could not verify your payment (reference {ref}). If you were charged, please contact us with this reference.', { ref: err.paymentId }) : err.message)
+      if (err.status === 400 || err.status === 409) refresh().catch(() => {})
     } finally {
       setBusy(false)
     }
@@ -220,16 +272,22 @@ export default function Cart() {
             </ul>
             {rowError && <p className="cm-error" role="alert">{rowError}</p>}
 
-            <div className="cart-summary">
+            <form className="cart-summary" onSubmit={pay} noValidate>
               <p className="cart-total-line"><span>{t('Total')}</span><strong>{formatMoney(total, currency)}</strong></p>
-              {!user && <p className="cm-muted">{t('Sign in or create a free account to check out. Your cart is saved and will be waiting for you.')}</p>}
+              {ready && !user && (
+                <GuestDetails
+                  guest={guest} onEdit={editGuest} errors={fieldErrors} needsName={needsName} disabled={busy}
+                  hasDownload={items.some((i) => i.type === 'book' || i.type === 'course')}
+                />
+              )}
               {error && <p className="cm-error" role="alert">{error}</p>}
-              {user && hasSession && <ReminderChoice onChange={setReminder} />}
-              <button type="button" className="btn-primary cart-pay" onClick={pay} disabled={busy || (hasSession && reminder === null)}>
-                <span>{busy ? t('Please wait…') : user ? t('Pay {amount}', { amount: formatMoney(total, currency) }) : t('Sign in to check out')}</span>
+              {ready && needsName && <ReminderChoice suggested={guest.phone} onChange={setReminder} />}
+              <button type="submit" className="btn-primary cart-pay" disabled={busy || !ready || (needsName && reminder === null)}>
+                <span>{busy ? t('Please wait…') : t('Pay {amount}', { amount: formatMoney(total, currency) })}</span>
               </button>
               <p className="cm-muted cart-secure">{t('Payments are processed securely by Razorpay.')}</p>
-            </div>
+              {ready && !user && <p className="cm-muted cart-secure">{t('No account needed. Already have one?')}{' '}<Link to="/login" state={{ from: '/cart' }} className="cm-link">{t('Sign in')}</Link></p>}
+            </form>
           </>
         )}
 

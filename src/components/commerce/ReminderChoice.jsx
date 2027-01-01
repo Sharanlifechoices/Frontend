@@ -5,8 +5,9 @@ import { fullWhatsApp } from '../../lib/whatsappNumber'
 import { useMira } from '../../lib/useMira'
 
 /** Tick box for the WhatsApp reminder before a session. WhatsApp asks for this agreement, so it is never ticked for them.
- *  Hidden while reminders are off on the server. Calls onChange with the number, '' for no reminder, or null while the number is unusable. */
-export default function ReminderChoice({ onChange }) {
+ *  Hidden while reminders are off on the server. Calls onChange with the number, '' for no reminder, or null while the number is unusable.
+ *  `suggested` is a number they already typed on the page, filled in when they tick the box. */
+export default function ReminderChoice({ onChange, suggested = '' }) {
   const { user } = useAuth()
   const { reminders } = useMira()
   const [wanted, setWanted] = useState(false)
@@ -22,7 +23,7 @@ export default function ReminderChoice({ onChange }) {
   return (
     <div className="cm-reminder">
       <label>
-        <input type="checkbox" checked={wanted} onChange={(e) => update(e.target.checked, phone)} />
+        <input type="checkbox" checked={wanted} onChange={(e) => update(e.target.checked, phone || suggested)} />
         <span>{t('Send me a WhatsApp reminder from My LifeChoices one hour before my session.')}</span>
       </label>
       {wanted && (
