@@ -5,6 +5,7 @@
 // and if the confirmation call is lost the Razorpay webhook still settles the order server-side.
 import { getAttribution } from './attribution'
 import { api, ApiError } from './api'
+import { LANG } from '../i18n'
 import { VISITOR_TZ } from './dates'
 
 const SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js'
@@ -87,6 +88,7 @@ export const checkoutCart = () => runCheckout(() => api.post('/checkout', { attr
 export const checkoutGuest = (buyer, items) => runCheckout(() => api.post('/checkout/guest', {
   ...buyer,
   items: items.map((i) => ({ item_id: i.item_id, preferred_date: i.preferred_date, preferred_time: i.preferred_time })),
+  lang: LANG,
   attribution: getAttribution(),
   timezone: VISITOR_TZ,
 }, { auth: false }), { guest: true })
