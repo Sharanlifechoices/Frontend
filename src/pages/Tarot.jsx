@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LANG, t } from '../i18n'
 import { track } from '../lib/analytics'
+import VideoWords from '../components/VideoWords'
+import { houses2027Words } from '../data/houses2027Words'
 import './Tarot.css'
 
 // The Tarot page (Sharan, 2026-12-20, from the claude.ai artifact "Tarot page - preview"): Free Vedic Tarot for a
@@ -38,9 +40,11 @@ const faqs = [
 export default function Tarot() {
   // The video starts as soon as the page opens (Sharan, 2026-12-29: "it must start when they open, they can mute").
   // Browsers refuse sound before a visitor has touched the page, so if playing with sound is refused it plays
-  // muted and a "Tap for sound" button turns the sound on.
+  // muted, and the first tap or key press anywhere turns the sound on (Sharan, 2026-12-30: "i want the video to turn
+  // on and let the reader mute if they want when we open"). After that only the Mute button changes it.
   const film = useRef(null)
   const [needsSound, setNeedsSound] = useState(false)
+  const [muted, setMuted] = useState(false)
   useEffect(() => {
     const v = film.current
     if (!v) return
@@ -51,13 +55,18 @@ export default function Tarot() {
       v.play().catch(() => {})
     })
   }, [])
-  const soundOn = () => {
-    const v = film.current
-    if (!v) return
-    v.muted = false
-    setNeedsSound(false)
-    v.play().catch(() => {})
-  }
+  useEffect(() => {
+    if (!needsSound) return
+    const soundOn = () => {
+      // Some keys (Escape, Shift) do not count as a touch, and sound without one would stop the video
+      if (navigator.userActivation && !navigator.userActivation.isActive) return
+      film.current.muted = false
+      setNeedsSound(false)
+    }
+    const events = ['click', 'keydown']
+    events.forEach((e) => window.addEventListener(e, soundOn, true))
+    return () => events.forEach((e) => window.removeEventListener(e, soundOn, true))
+  }, [needsSound])
   return (
     <div className="tarot-page">
       <section className="tp-band" id="free">
@@ -81,13 +90,18 @@ export default function Tarot() {
           {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
               the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
           <div className="tp-hero-film">
-            <div className="tp-film-wrap">
+            <div className="tp-film-wrap has-words">
               <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
                 onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
-                onVolumeChange={(e) => { if (!e.currentTarget.muted) setNeedsSound(false) }}>
+                onVolumeChange={(e) => { setMuted(e.currentTarget.muted); if (!e.currentTarget.muted) setNeedsSound(false) }}>
                 <source src={`${videoBase}.mp4`} type="video/mp4" />
               </video>
-              {needsSound && <button type="button" className="tp-sound" onClick={soundOn}>🔊 {t('Tap for sound')}</button>}
+              {/* Until then it covers the picture, so that a tap there gives sound instead of pausing the video */}
+              {needsSound && <div className="tp-film-tap" aria-hidden="true" />}
+              <button type="button" className="tp-sound" onClick={() => { if (!needsSound) film.current.muted = !muted }}>
+                {needsSound ? <>🔊 {t('Tap for sound')}</> : muted ? <>🔊 {t('Sound on')}</> : <>🔇 {t('Mute')}</>}
+              </button>
+              <VideoWords video={film} cues={houses2027Words[LANG]} />
             </div>
             <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
               <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
