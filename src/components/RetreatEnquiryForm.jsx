@@ -4,7 +4,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../context/auth-context'
 import { track } from '../lib/analytics'
 import './RetreatEnquiryForm.css'
-import { t } from '../i18n'
+import { LANG, t } from '../i18n'
 
 // Retreat enquiry form. Saves to the CRM (POST /retreat-enquiries); the server emails the guest a thank-you
 // and tells the team. Wording rule: no prices, dates or policies here beyond what the page already shows.
@@ -47,7 +47,7 @@ export default function RetreatEnquiryForm() {
     if (Object.keys(found).length) return
     setBusy(true)
     try {
-      await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null, attribution: getAttribution() }, { auth: false })
+      await api.post('/retreat-enquiries', { ...form, guests: Number(form.guests) || null, lang: LANG, attribution: getAttribution() }, { auth: false })
       track('generate_lead', { form: 'retreat_enquiry' })
       if (form.marketing_consent) track('newsletter_signup', { method: 'retreat_enquiry' })
       setDone(true)

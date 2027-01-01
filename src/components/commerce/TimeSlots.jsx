@@ -1,11 +1,11 @@
-import { CURRENT, t } from '../../i18n'
-import { localSlot, VISITOR_TZ } from '../../lib/dates'
+import { t } from '../../i18n'
+import { localSlot } from '../../lib/dates'
 import { useAvailability } from '../../lib/useAvailability'
 
 /** The label and slot buttons for one date: Singapore time, with the visitor's own time under it when it differs. */
 export default function TimeSlots({ label, date, time, onPick }) {
   const { slots, loading, error } = useAvailability(date)
-  const mine = (slot) => localSlot(date, slot, VISITOR_TZ, CURRENT.code === 'en' ? 'en-GB' : CURRENT.html)
+  const mine = (slot) => localSlot(date, slot)
   const city = slots.length ? mine(slots[0].time)?.city : ''
   const chosen = time && mine(time)
 

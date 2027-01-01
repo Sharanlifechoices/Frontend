@@ -1,3 +1,4 @@
+// Labels are shown with t().
 // Mirrors the server policy (app/core/passwords.py). The server is the real gate; this gives live feedback.
 const SPECIALS = '!@#$%^&*()_+-=[]{};\':"\\|,.<>/?`~'
 

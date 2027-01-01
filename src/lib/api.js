@@ -1,3 +1,5 @@
+import { t, tServer } from '../i18n'
+
 // Thin fetch wrapper for the My LifeChoices API.
 // - Access token lives in memory only; the refresh token is kept in localStorage.
 // - A 401 triggers one silent refresh (single-flight) and a retry of the original request.
@@ -30,16 +32,16 @@ export class ApiError extends Error {
   }
 
   static messageFrom(status, detail) {
-    if (typeof detail === 'string') return detail
-    if (Array.isArray(detail) && detail.length) return detail[0].msg || 'Please check the form and try again.'
-    if (detail && typeof detail === 'object' && detail.message) return detail.message
-    return status ? `Something went wrong (${status}). Please try again.` : 'Could not reach the server. Check your connection and try again.'
+    if (typeof detail === 'string') return tServer(detail)
+    if (Array.isArray(detail) && detail.length) return tServer(detail[0].msg) || t('Please check the form and try again.')
+    if (detail && typeof detail === 'object' && detail.message) return tServer(detail.message)
+    return status ? t('Something went wrong ({status}). Please try again.', { status }) : t('Could not reach the server. Check your connection and try again.')
   }
 
   /** { fieldName: message } built from FastAPI validation errors. */
   get fieldErrors() {
     if (!Array.isArray(this.detail)) return {}
-    return Object.fromEntries(this.detail.filter((e) => e.loc).map((e) => [e.loc[e.loc.length - 1], e.msg]))
+    return Object.fromEntries(this.detail.filter((e) => e.loc).map((e) => [e.loc[e.loc.length - 1], tServer(e.msg)]))
   }
 }
 

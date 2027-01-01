@@ -4,6 +4,7 @@ import { useAuth } from '../../context/auth-context'
 import { passwordFailures } from '../../lib/password'
 import { AuthCard, Field, FormError, FormNotice, PasswordInput, PasswordRules } from '../../components/auth/AuthParts'
 import './Auth.css'
+import { t } from '../../i18n'
 
 export default function ResetPassword() {
   const { resetPassword, forgotPassword } = useAuth()
@@ -14,7 +15,7 @@ export default function ResetPassword() {
   const [password, setPassword] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState(`We've sent a 6-digit code to ${state?.email || 'your email'}.`)
+  const [notice, setNotice] = useState(() => t('We’ve sent a 6-digit code to {email}.', { email: state?.email || t('your email') }))
   const [busy, setBusy] = useState(false)
   const [cooldown, setCooldown] = useState(60)
 
@@ -43,22 +44,22 @@ export default function ResetPassword() {
     setError('')
     try {
       await forgotPassword(email.trim())
-      setNotice('A new code is on its way.')
+      setNotice(t('A new code is on its way.'))
       setCooldown(60)
     } catch (err) {
-      const wait = /(\d+)s/.exec(err.message)
+      const wait = /(\d+)s/.exec(err.detail)
       if (err.status === 429 && wait) setCooldown(Number(wait[1]))
       setError(err.message)
     }
   }
 
   return (
-    <AuthCard title="Set a new password" subtitle="Enter the 6-digit code from your email and choose a new password." footer={<Link to="/login">Back to sign in</Link>}>
+    <AuthCard title={t('Set a new password')} subtitle={t('Enter the 6-digit code from your email and choose a new password.')} footer={<Link to="/login">{t('Back to sign in')}</Link>}>
       <form onSubmit={submit} noValidate>
-        <Field label="Email">
+        <Field label={t('Email')}>
           {(id) => <input id={id} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />}
         </Field>
-        <Field label="Verification code">
+        <Field label={t('Verification code')}>
           {(id) => (
             <input
               id={id} className="auth-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="••••••"
@@ -66,19 +67,19 @@ export default function ResetPassword() {
             />
           )}
         </Field>
-        <Field label="New password">
+        <Field label={t('New password')}>
           {(id) => <PasswordInput id={id} value={password} onChange={setPassword} autoComplete="new-password" />}
         </Field>
         <PasswordRules password={password} submitted={submitted} />
         <FormNotice>{notice}</FormNotice>
         <FormError>{error}</FormError>
         <button type="submit" className="btn-primary auth-submit" disabled={busy || !email || code.length !== 6}>
-          <span>{busy ? 'Updating…' : 'Update password'}</span>
+          <span>{busy ? t('Updating…') : t('Update password')}</span>
         </button>
       </form>
       <p className="auth-aside">
         <button type="button" className="auth-link-btn inline" onClick={resend} disabled={cooldown > 0 || !email}>
-          {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
+          {cooldown > 0 ? t('Resend code in {n}s', { n: cooldown }) : t('Resend code')}
         </button>
       </p>
     </AuthCard>

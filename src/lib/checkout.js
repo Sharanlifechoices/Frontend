@@ -5,7 +5,7 @@
 // and if the confirmation call is lost the Razorpay webhook still settles the order server-side.
 import { getAttribution } from './attribution'
 import { api, ApiError } from './api'
-import { LANG } from '../i18n'
+import { LANG, t } from '../i18n'
 import { VISITOR_TZ } from './dates'
 
 const SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js'
@@ -21,7 +21,7 @@ export function loadRazorpay() {
       script.onload = () => resolve(window.Razorpay)
       script.onerror = () => {
         scriptPromise = null
-        reject(new Error('Could not load the payment window. Check your connection and try again.'))
+        reject(new Error(t('Could not load the payment window. Check your connection and try again.')))
       }
       document.head.appendChild(script)
     })
@@ -83,7 +83,7 @@ async function runCheckout(createOrder, { guest = false } = {}) {
   return verified ? { status: 'paid', order: verified } : { status: 'pending' }
 }
 
-export const checkoutCart = () => runCheckout(() => api.post('/checkout', { attribution: getAttribution(), timezone: VISITOR_TZ }))
+export const checkoutCart = () => runCheckout(() => api.post('/checkout', { lang: LANG, attribution: getAttribution(), timezone: VISITOR_TZ }))
 /** Pay without an account: `buyer` is { email, full_name, phone }. The server looks up every price itself. */
 export const checkoutGuest = (buyer, items) => runCheckout(() => api.post('/checkout/guest', {
   ...buyer,
@@ -92,4 +92,4 @@ export const checkoutGuest = (buyer, items) => runCheckout(() => api.post('/chec
   attribution: getAttribution(),
   timezone: VISITOR_TZ,
 }, { auth: false }), { guest: true })
-export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', { ...body, attribution: getAttribution(), timezone: VISITOR_TZ }))
+export const checkoutSession = (body) => runCheckout(() => api.post('/checkout/session', { ...body, lang: LANG, attribution: getAttribution(), timezone: VISITOR_TZ }))
