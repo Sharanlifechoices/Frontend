@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { AuthCard, Field, FormError, FormNotice, PasswordInput } from '../../components/auth/AuthParts'
 import './Auth.css'
+import { t } from '../../i18n'
 
 export default function Login() {
   const { user, login, resendOtp } = useAuth()
@@ -28,9 +29,9 @@ export default function Login() {
     } catch (err) {
       if (err.status === 403 && err.detail === 'email_not_verified') {
         setUnverified(true)
-        setError('Please verify your email before signing in.')
+        setError(t('Please verify your email before signing in.'))
       } else {
-        setError(err.status === 401 ? 'Incorrect email or password.' : err.message)
+        setError(err.status === 401 ? t('Incorrect email or password.') : err.message)
       }
     } finally {
       setBusy(false)
@@ -47,26 +48,26 @@ export default function Login() {
 
   return (
     <AuthCard
-      title="Welcome back"
-      subtitle="Sign in to book sessions and buy books."
-      footer={<>New here? <Link to="/signup" state={{ from }}>Create an account</Link></>}
+      title={t('Welcome back')}
+      subtitle={t('Sign in to book sessions and buy books.')}
+      footer={<>{t('New here?')} <Link to="/signup" state={{ from }}>{t('Create an account')}</Link></>}
     >
-      <FormNotice>{state?.justVerified && 'Email verified. Sign in to continue.'}</FormNotice>
-      <FormNotice>{state?.resetDone && 'Password updated. Sign in with your new password.'}</FormNotice>
+      <FormNotice>{state?.justVerified && t('Email verified. Sign in to continue.')}</FormNotice>
+      <FormNotice>{state?.resetDone && t('Password updated. Sign in with your new password.')}</FormNotice>
       <form onSubmit={submit} noValidate>
-        <Field label="Email">
+        <Field label={t('Email')}>
           {(id) => <input id={id} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />}
         </Field>
-        <Field label="Password">
+        <Field label={t('Password')}>
           {(id) => <PasswordInput id={id} value={password} onChange={setPassword} autoComplete="current-password" />}
         </Field>
         <FormError>{error}</FormError>
-        {unverified && <button type="button" className="auth-link-btn" onClick={sendNewCode} disabled={busy}>Send me a new code</button>}
+        {unverified && <button type="button" className="auth-link-btn" onClick={sendNewCode} disabled={busy}>{t('Send me a new code')}</button>}
         <button type="submit" className="btn-primary auth-submit" disabled={busy || !email || !password}>
-          <span>{busy ? 'Signing in…' : 'Sign in'}</span>
+          <span>{busy ? t('Signing in…') : t('Sign in')}</span>
         </button>
       </form>
-      <p className="auth-aside"><Link to="/forgot-password" state={{ email }}>Forgot your password?</Link></p>
+      <p className="auth-aside"><Link to="/forgot-password" state={{ email }}>{t('Forgot your password?')}</Link></p>
     </AuthCard>
   )
 }

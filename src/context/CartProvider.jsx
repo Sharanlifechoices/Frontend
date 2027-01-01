@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '../lib/api'
 import { getCatalog } from '../lib/catalog'
+import { t, tServer } from '../i18n'
 import { useAuth } from './auth-context'
 import { CartContext } from './cart-context'
 
@@ -55,7 +56,7 @@ export function CartProvider({ children }) {
           if (!alive) return
           setGuestLines([])
           setServerCart(merged)
-          if (merged.skipped?.length) setNotice(`${merged.skipped.length} item(s) from your earlier cart could not be added: ${merged.skipped.map((s) => s.reason).join('; ')}`)
+          if (merged.skipped?.length) setNotice(t('{n} item(s) from your earlier cart could not be added: {reasons}', { n: merged.skipped.length, reasons: merged.skipped.map((s) => tServer(s.reason)).join('; ') }))
         } else {
           const cart = await api.get('/cart')
           if (alive) setServerCart(cart)
@@ -90,7 +91,7 @@ export function CartProvider({ children }) {
       return { guest: false }
     }
     const item = catalog?.byId[itemId]
-    if (item?.requires_schedule && !(schedule.date && schedule.time)) throw new Error('Please choose a preferred date and time for this session.')
+    if (item?.requires_schedule && !(schedule.date && schedule.time)) throw new Error(t('Please choose a preferred date and time for this session.'))
     const line = { item_id: itemId, preferred_date: schedule.date || null, preferred_time: schedule.time || null }
     setGuestLines((prev) => {
       const next = prev.some((l) => lineKey(l) === lineKey(line)) ? prev : [...prev, line]

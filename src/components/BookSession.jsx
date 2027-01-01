@@ -116,7 +116,7 @@ export default function BookSession() {
                     <label>{t('Service')}</label>
                     <select required value={serviceId} onChange={(e) => setServiceId(e.target.value)} disabled={!catalog}>
                       <option value="">{catalog ? t('Select a service') : t('Loading…')}</option>
-                      {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+                      {services.map((s) => <option key={s.id} value={s.id}>{t(s.title)}</option>)}
                     </select>
                   </div>
                   <div className="form-group">
@@ -129,7 +129,7 @@ export default function BookSession() {
                   <button type="submit" className="btn-primary book-submit" disabled={!service || !time || busy || reminder === null}>
                     <span>{busy ? t('Opening payment…') : service ? t('Pay {amount} & Confirm', { amount: formatMoney(service.price_minor, service.currency) }) : t('Choose a service')}</span>
                   </button>
-                  {date && time && <p className="cm-muted cm-center">{niceDate(date)}, {t('{time} Singapore time', { time })}</p>}
+                  {date && time && <p className="cm-muted cm-center">{t('{day}, {time} Singapore time', { day: niceDate(date), time })}</p>}
                 </form>
                 <AskMira where="booking" />
               </>

@@ -43,7 +43,7 @@ export default function FreeTarot() {
         const d = lead.details || {}
         api.post('/contact-leads', {
           name: lead.name, email: lead.email, dob: isoDob(lead.dob),
-          contact_consent: true, marketing_consent: false, form: 'tarot_app',
+          contact_consent: true, marketing_consent: false, lang: LANG, form: 'tarot_app',
           tarot: {
             number: intIn(d.number, 1, 9), birth_card: intIn(d.birth_card, 0, 21),
             question: String(d.question || '').slice(0, 200),
