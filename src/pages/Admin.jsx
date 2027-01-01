@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { admin, adminLogin, adminSession } from '../lib/adminApi'
 import './Admin.css'
 import './admin/AdminTabs.css'
+import './admin/Pastel.css'
 
 // Admin panel. Sign-in: website email + password, then a 6-digit code emailed to that address; the backend
 // returns a personal admin token (sent as X-Admin-Token) and checks the person's role on every call.
@@ -9,10 +10,12 @@ import './admin/AdminTabs.css'
 // Reached only via the /secretadmin pathname check in App.jsx (no navbar/footer chrome).
 const InsightsTab = lazy(() => import('./admin/InsightsTab'))
 const ContactLeadsTab = lazy(() => import('./admin/ContactLeadsTab'))
+const PeopleTab = lazy(() => import('./admin/PeopleTab'))
 const AvailabilityTab = lazy(() => import('./admin/AvailabilityTab'))
 const BookingsTab = lazy(() => import('./admin/BookingsTab'))
 const EnquiriesTab = lazy(() => import('./admin/EnquiriesTab'))
 const PurchasesTab = lazy(() => import('./admin/PurchasesTab'))
+const BookLanguagesTab = lazy(() => import('./admin/BookLanguagesTab'))
 const UsersTab = lazy(() => import('./admin/UsersTab'))
 const GalleryTab = lazy(() => import('./admin/GalleryTab'))
 const NewsletterTab = lazy(() => import('./admin/NewsletterTab'))
@@ -20,11 +23,13 @@ const TeamTab = lazy(() => import('./admin/TeamTab'))
 
 const TABS = [
   { id: 'insights', label: '📊 Insights' },
+  { id: 'people', label: '🧭 People' },
   { id: 'availability', label: '📅 Availability' },
   { id: 'bookings', label: '📋 Bookings' },
   { id: 'enquiries', label: '📨 Retreat enquiries' },
   { id: 'leads', label: '💬 Contact Us leads' },
   { id: 'purchases', label: '🧾 Purchases' },
+  { id: 'languages', label: '🌏 Book languages' },
   { id: 'users', label: '👥 Users' },
   { id: 'gallery', label: '🖼️ Gallery' },
   { id: 'retreats', label: '🏔️ Retreat photos' },
@@ -145,6 +150,9 @@ function Login({ onSuccess }) {
   )
 }
 
+// The analytics and customer tabs have their own light look (admin/Pastel.css); the rest stay dark.
+const PASTEL = ['insights', 'people']
+
 export default function Admin() {
   const [authed, setAuthed] = useState(() => adminSession.has())
   // ?tab=enquiries (used by the "new retreat enquiry" email) opens that tab after sign-in.
@@ -171,7 +179,7 @@ export default function Admin() {
   if (!authed) return <Login onSuccess={() => setAuthed(true)} />
 
   return (
-    <div className="admin-panel">
+    <div className={`admin-panel ${PASTEL.includes(tab) ? 'admin-pastel' : ''}`}>
       <header className="admin-header">
         <div>
           <span className="admin-brand">My LifeChoices</span>
@@ -200,11 +208,13 @@ export default function Admin() {
       <div className="admin-content">
         <Suspense fallback={<p className="ad-muted ad-center">Loading…</p>}>
           {tab === 'insights' && <InsightsTab openTab={setTab} />}
+          {tab === 'people' && <PeopleTab />}
           {tab === 'leads' && <ContactLeadsTab />}
           {tab === 'availability' && <AvailabilityTab />}
           {tab === 'bookings' && <BookingsTab />}
           {tab === 'enquiries' && <EnquiriesTab />}
           {tab === 'purchases' && <PurchasesTab />}
+          {tab === 'languages' && <BookLanguagesTab />}
           {tab === 'users' && <UsersTab />}
           {tab === 'gallery' && <GalleryTab key="gallery" kind="gallery" />}
           {tab === 'retreats' && <GalleryTab key="retreat" kind="retreat" />}

@@ -54,6 +54,7 @@ h3{font-size:1.15rem}
 #matrix{width:100%;max-width:400px;display:block;margin:0 auto}
 .ball{transition:opacity .4s}
 .float{animation:fl 6s ease-in-out infinite}
+.baba-speaking .float{animation-play-state:paused}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.float,.pulse{animation:none!important}}
 .dim{opacity:.28}
@@ -803,7 +804,8 @@ function cosmosFrame(now){
     const want=p.z>0?front:back;if(it.g.parentNode!==want)want.appendChild(it.g)}
   return true;
 }
-function cosmosLoop(now){COS.raf=0;if(document.hidden||cosmosFrame(now))COS.raf=requestAnimationFrame(cosmosLoop)}
+function babaSpeaking(){const v=document.getElementById("vid");return !!v&&!v.paused&&!v.ended}
+function cosmosLoop(now){COS.raf=0;const wait=babaSpeaking()&&now-(COS.last||0)<155;if(!wait)COS.last=now;if(document.hidden||wait||cosmosFrame(now))COS.raf=requestAnimationFrame(cosmosLoop)}
 
 /* ---------- reading chapters ---------- */
 let G=null,NAME="",CH=[],cur=0;
@@ -994,7 +996,7 @@ document.getElementById("micBtn").onclick=()=>{
 const BABA_DIR=(/\/numbersayso\//.test(location.pathname)||/(^|\.)my-lifechoices\.com$|vercel\.app$/.test(location.hostname))?"/baba/":"baba/";
 const BABA_PL={1:"the Sun",2:"the Moon",3:"Jupiter",4:"Rahu",5:"Mercury",6:"Venus",7:"Ketu",8:"Saturn",9:"Mars"};
 const BABA_AR={1:"Idealistic Innovator",2:"Pragmatic Negotiator",3:"Realistic Taskmaster",4:"Idealistic Strategist",5:"Pragmatic Architect",6:"Realistic Protector",7:"Idealistic Spiritualist",8:"Pragmatic Commander",9:"Realistic Creator"};
-let BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
+let BABA_NEXT=null,BABA_ON=false,BABA_AFTER=null,BABA_CUES=[],BABA_OK=true;const BABA_CC={};
 function babaCues(name){if(!BABA_CC[name])BABA_CC[name]=fetch(BABA_DIR+name+".json").then(r=>r.ok?r.json():[]).catch(()=>[]);return BABA_CC[name]}
 function babaRest(){const v=document.getElementById("vid");v.poster=BABA_DIR+"poster.jpg";v.src=BABA_DIR+"welcome.mp4";v.preload="metadata"}
 /* Sharan, 2026-12-11: Baba speaks to the number of the birth date being read (the central number R, e.g. 20/10/1966 = 7, Ketu). */
@@ -1005,25 +1007,36 @@ function stopBaba(runAfter){
   const v=document.getElementById("vid");BABA_ON=false;BABA_CUES=[];document.getElementById("babaSkip").hidden=true;v.onended=null;try{v.pause()}catch(e){}babaRest();
   const f=BABA_AFTER;BABA_AFTER=null;if(runAfter&&f)f();
 }
-function playBaba(after){
+function playBaba(after,running){
   const t=babaNum();if(!t||!BABA_OK){if(after)after();return}
   hush();STATE="idle";updBtn();
   const v=document.getElementById("vid"),list=["welcome","day"+t.n,"sky-closing"];let i=0;
   document.getElementById("babaNote").textContent=babaLine(t);
   setCaption("Number "+t.n+", "+BABA_PL[t.n]+", the "+BABA_AR[t.n]+". Here is Sharan Ji Baba's message for you.");
   BABA_ON=true;BABA_AFTER=after||null;document.getElementById("babaSkip").hidden=false;
-  const next=()=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});v.src=BABA_DIR+c+".mp4";v.play().catch(()=>{})};
-  v.onended=next;next();
+  const next=(running)=>{if(!BABA_ON)return;if(i>=list.length){stopBaba(true);return}const c=list[i++];BABA_CUES=[];babaCues(c).then(q=>{if(BABA_ON)BABA_CUES=q});const url=n=>BABA_DIR+n+".mp4";if(running!==true)v.src=url(c);v.play().catch(()=>{});if(i<list.length){const u=url(list[i]),ahead=()=>{if(BABA_ON&&!v.src.endsWith(u)){BABA_NEXT=document.createElement("video");BABA_NEXT.preload="auto";BABA_NEXT.muted=true;BABA_NEXT.src=u}};if(v.readyState>3)ahead();else v.addEventListener("canplaythrough",ahead,{once:true})}};
+  v.onended=next;next(running);
 }
 (function(){
   const v=document.getElementById("vid"),bar=document.getElementById("babaBar"),t=babaNum();
   v.addEventListener("error",()=>{if(v.error&&!v.currentSrc.startsWith("blob:")){BABA_OK=false;BABA_ON=false;v.style.display="none";bar.classList.add("hide");document.getElementById("avatar").style.display="block";const f=BABA_AFTER;BABA_AFTER=null;if(f)f()}},true);
-  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){v.pause();playBaba(null)}});
+  v.addEventListener("play",()=>{if(!BABA_ON&&BABA_OK&&!v.currentSrc.startsWith("blob:")){playBaba(null,true)}});
+  ["play","pause","ended","emptied"].forEach(e=>v.addEventListener(e,()=>document.body.classList.toggle("baba-speaking",babaSpeaking())));
   v.addEventListener("timeupdate",()=>{if(!BABA_ON||!BABA_CUES.length)return;const x=v.currentTime,q=BABA_CUES.find(c=>x>=c[0]&&x<c[1]);if(q&&document.getElementById("caption").textContent!==q[2])setCaption(q[2])});
   document.getElementById("babaSkip").hidden=true;babaRest();v.style.display="block";document.getElementById("avatar").style.display="none";
   bar.classList.remove("hide");if(t)document.getElementById("babaNote").textContent=babaLine(t);
 })();
 document.getElementById("babaSkip").onclick=()=>stopBaba(true);
+/* Sharan, 2026-12-29: Baba Ji starts as soon as the page opens (tools/numbersayso_autoplay.py). */
+function babaAutoplay(){const v=document.getElementById("vid");if(!v||BABA_ON)return;
+  const on=()=>{v.muted=false;const b=document.getElementById("babaSound");if(b)b.remove();document.removeEventListener("pointerdown",on,true);document.removeEventListener("keydown",on,true)};
+  v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});
+    if(document.getElementById("babaSound"))return;const b=document.createElement("button");b.id="babaSound";b.type="button";
+    b.textContent="\u{1F50A} Tap for sound";b.onclick=on;
+    b.style.cssText="position:absolute;top:10px;right:10px;z-index:5;border:0;border-radius:20px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:#1a1240;background:#f2b93b;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer";
+    const p=v.parentElement;if(getComputedStyle(p).position==="static")p.style.position="relative";p.appendChild(b);
+    document.addEventListener("pointerdown",on,true);document.addEventListener("keydown",on,true)})}
+if(document.readyState==="complete")setTimeout(babaAutoplay,400);else addEventListener("load",()=>setTimeout(babaAutoplay,400));
 
 /* ---------- intro video slot ---------- */
 document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById("vid");v.src=URL.createObjectURL(f);v.style.display="block";document.getElementById("avatar").style.display="none";v.play().catch(()=>{})};
@@ -1036,6 +1049,7 @@ document.getElementById("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)
   const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
   const motes=Array.from({length:40},()=>({a:Math.random()*6.28,r:150+Math.random()*120,s:.001+Math.random()*.003,z:1+Math.random()*2.5}));
   function frame(t){
+    if(cv.style.display==="none"){setTimeout(()=>requestAnimationFrame(frame),500);return}
     x.clearRect(0,0,W,H);
     const g=x.createRadialGradient(W/2,H/2,20,W/2,H/2,W/2);g.addColorStop(0,"#2a2f6b");g.addColorStop(1,"#0d0f24");x.fillStyle=g;x.fillRect(0,0,W,H);
     const amp=speaking?1:0,beat=speaking?(Math.sin(t/110)+1)/2:0;

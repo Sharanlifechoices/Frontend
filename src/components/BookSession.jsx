@@ -6,8 +6,8 @@ import { useCart } from '../context/cart-context'
 import { checkoutSession } from '../lib/checkout'
 import { addDays, BOOKING_WINDOW_DAYS, niceDate, sgtToday } from '../lib/dates'
 import { formatMoney } from '../lib/money'
-import { useAvailability } from '../lib/useAvailability'
 import { useScrollLock } from '../hooks/useScrollLock'
+import TimeSlots from './commerce/TimeSlots'
 import './BookSession.css'
 import './commerce/Commerce.css'
 import { t } from '../i18n'
@@ -29,7 +29,6 @@ export default function BookSession() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
-  const { slots, loading, error: slotsError } = useAvailability(date)
   const min = sgtToday()
   const max = addDays(min, BOOKING_WINDOW_DAYS)
   const services = catalog?.items.filter((i) => i.type === 'service' && i.price_minor != null) ?? []
@@ -77,8 +76,6 @@ export default function BookSession() {
     }
   }
 
-  const chosenIsOpen = slots.find((s) => s.time === time)?.available
-
   return (
     <>
       <button className="book-session-fab" onClick={open} aria-label={t('Book your session')}>
@@ -115,38 +112,19 @@ export default function BookSession() {
                     <label>{t('Service')}</label>
                     <select required value={serviceId} onChange={(e) => setServiceId(e.target.value)} disabled={!catalog}>
                       <option value="">{catalog ? t('Select a service') : t('Loading…')}</option>
-                      {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+                      {services.map((s) => <option key={s.id} value={s.id}>{t(s.title)}</option>)}
                     </select>
                   </div>
                   <div className="form-group">
                     <label>{t('Preferred Date')} <span className="cm-muted">{t('(within {n} days)', { n: BOOKING_WINDOW_DAYS })}</span></label>
                     <input type="date" required min={min} max={max} value={date} onChange={(e) => pickDate(e.target.value)} />
                   </div>
-                  <div className="form-group">
-                    <label>
-                      {t('Preferred Time')}
-                      <span className="cm-muted cm-block">{t('All times are in Singapore Time (SGT, UTC+8)')}</span>
-                    </label>
-                    <div className="time-slots">
-                      {!date ? <p className="cm-muted">{t('Choose a date first.')}</p>
-                        : loading ? <p className="cm-muted">{t('Checking availability…')}</p>
-                          : slotsError ? <p className="cm-error">{slotsError}</p>
-                            : slots.map((s) => (
-                              <button
-                                type="button" key={s.time} disabled={!s.available}
-                                className={`time-slot ${time === s.time ? 'selected' : ''} ${s.available ? '' : 'unavailable'}`}
-                                onClick={() => setTime(s.time)}
-                              >
-                                {s.time}
-                              </button>
-                            ))}
-                    </div>
-                  </div>
+                  <TimeSlots label={t('Preferred Time')} date={date} time={time} onPick={setTime} />
                   {error && <p className="cm-error" role="alert">{error}</p>}
-                  <button type="submit" className="btn-primary book-submit" disabled={!service || !time || !chosenIsOpen || busy}>
+                  <button type="submit" className="btn-primary book-submit" disabled={!service || !time || busy}>
                     <span>{busy ? t('Opening payment…') : service ? t('Pay {amount} & Confirm', { amount: formatMoney(service.price_minor, service.currency) }) : t('Choose a service')}</span>
                   </button>
-                  {date && time && <p className="cm-muted cm-center">{niceDate(date)}, {time} SGT</p>}
+                  {date && time && <p className="cm-muted cm-center">{t('{day}, {time} Singapore time', { day: niceDate(date), time })}</p>}
                 </form>
               </>
             )}

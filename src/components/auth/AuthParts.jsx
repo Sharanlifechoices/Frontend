@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { HiCalendar, HiEye, HiEyeOff } from 'react-icons/hi'
 import { formatDobText, isoToDobText, parseDobText } from '../../lib/dates'
 import { PASSWORD_RULES } from '../../lib/password'
+import { t } from '../../i18n'
 
 export function AuthCard({ title, subtitle, children, footer }) {
   return (
@@ -35,7 +36,7 @@ export function PasswordInput({ id, value, onChange, autoComplete, placeholder }
         id={id} type={shown ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)}
         autoComplete={autoComplete} placeholder={placeholder} maxLength={128}
       />
-      <button type="button" onClick={() => setShown((s) => !s)} aria-label={shown ? 'Hide password' : 'Show password'}>
+      <button type="button" onClick={() => setShown((s) => !s)} aria-label={shown ? t('Hide password') : t('Show password')}>
         {shown ? <HiEyeOff /> : <HiEye />}
       </button>
     </div>
@@ -46,12 +47,12 @@ export function PasswordInput({ id, value, onChange, autoComplete, placeholder }
 export function PasswordRules({ password, submitted }) {
   const active = password.length > 0 || submitted
   return (
-    <ul className="pw-rules" aria-label="Password requirements">
+    <ul className="pw-rules" aria-label={t('Password requirements')}>
       {PASSWORD_RULES.map((rule) => {
         const ok = rule.test(password)
         return (
           <li key={rule.id} className={ok ? 'ok' : active ? 'bad' : ''}>
-            <span aria-hidden="true">{ok ? '✓' : active ? '✗' : '•'}</span> {rule.label}
+            <span aria-hidden="true">{ok ? '✓' : active ? '✗' : '•'}</span> {t(rule.label)}
           </li>
         )
       })}
@@ -91,10 +92,10 @@ export function DateInput({ id, value, onChange, max, min, autoComplete, classNa
     <div className="auth-date-wrap">
       <input
         id={id} type="text" inputMode="numeric" value={text} onChange={type} maxLength={10}
-        placeholder="DD/MM/YYYY" autoComplete={autoComplete} className={className} style={style}
+        placeholder={t('DD/MM/YYYY')} autoComplete={autoComplete} className={className} style={style}
         onKeyDown={onEnter ? (e) => { if (e.key === 'Enter') onEnter() } : undefined}
       />
-      <button type="button" className="auth-date-btn" onClick={openCalendar} aria-label="Open calendar">
+      <button type="button" className="auth-date-btn" onClick={openCalendar} aria-label={t('Open calendar')}>
         <HiCalendar aria-hidden="true" />
       </button>
       <input

@@ -5,10 +5,11 @@ import { useCart } from '../context/cart-context'
 import { formatMoney } from '../lib/money'
 import { catalogIdFor } from '../lib/catalog'
 import AddToCartButton from '../components/commerce/AddToCartButton'
+import BookLanguages from '../components/commerce/BookLanguages'
 import ComingSoon from './ComingSoon'
 import './BookDetail.css'
 import '../components/commerce/Commerce.css'
-import { LANG, t } from '../i18n'
+import { t } from '../i18n'
 
 export default function BookDetail() {
   const { bookId } = useParams()
@@ -43,7 +44,7 @@ export default function BookDetail() {
               {t(book.title)} - <span className="gradient-text">{t(book.subtitle)}</span>
             </h1>
             <p className="bd-description">{t(book.description)}</p>
-            {LANG !== 'en' && <p className="cm-muted">{t('This book is written in English.')}</p>}
+            <BookLanguages item={item} englishOnly="This book is written in English." />
 
             <div className="bd-buy">
               <span className="bd-price">{item ? formatMoney(item.price_minor, item.currency) : ' '}</span>

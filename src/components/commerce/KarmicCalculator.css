@@ -1,0 +1,70 @@
+/* The calculator's answer: number, the visitor's book and the shelves below */
+.kc-result {
+  margin-top: 32px;
+  padding: 28px 22px;
+  border-radius: 16px;
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+}
+
+.kc-kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.kc-number {
+  margin: 0 0 20px;
+  font-size: clamp(3.5rem, 10vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #f0cc73;
+}
+
+.kc-book {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  text-align: left;
+}
+
+.kc-cover img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.kc-book-text h3 {
+  margin: 6px 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.kc-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.kc-more {
+  margin-top: 28px;
+}
+
+.kc-shelves {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+[id^='shelf-'] {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 480px) {
+  .kc-result { padding: 24px 14px; }
+  .kc-book { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .kc-cover { width: 170px; margin: 0 auto; }
+}

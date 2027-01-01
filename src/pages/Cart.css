@@ -106,6 +106,14 @@
   color: var(--accent-gold-light);
 }
 
+.cart-guest {
+  text-align: left;
+}
+
+.cart-guest .auth-field:last-child {
+  margin-bottom: 4px;
+}
+
 .cart-pay {
   width: 100%;
   justify-content: center;

@@ -1,5 +1,9 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { t } from '../i18n'
+import { LANG, t } from '../i18n'
+import { track } from '../lib/analytics'
+import VideoWords from '../components/VideoWords'
+import { houses2027Words } from '../data/houses2027Words'
 import './Tarot.css'
 
 // The Tarot page (Sharan, 2026-12-20, from the claude.ai artifact "Tarot page - preview"): Free Vedic Tarot for a
@@ -7,11 +11,16 @@ import './Tarot.css'
 // this page) opens /free-tarot, the Free Vedic Tarot 12 Houses game (public/tarot-app/, tools/build_vedic_tarot.py).
 const logo = 'https://res.cloudinary.com/dbb5nj0ht/image/upload/f_auto,q_auto,w_400,c_limit/v1781609743/site/brand/logo.png'
 
+// Your Houses 2027 (Sharan, 2026-12-29): Sharan Ji Baba's 16:9 video, one per language, made with our own
+// video tools (his real clip and voice). Files: public/tarot-video/houses-2027[.<lang>].mp4 + .jpg poster.
+const VIDEO_LANGS = ['zh', 'ja', 'es']
+const videoBase = `/tarot-video/houses-2027${VIDEO_LANGS.includes(LANG) ? `.${LANG}` : ''}`
+
 const steps = [
   ['1. Your details', 'Your first name, date of birth and your question. Add your birth time and place if you know them.'],
-  ['2. Baba Ji reads your stars', 'Your NumberSaySo number, your birth card and the planets for today, with a welcome from Baba Ji.'],
-  ['3. Pick your ten cards', 'Hold your question, shuffle and pick ten cards with your own hand for the Celtic Cross. Turn them one by one.'],
-  ['4. Keep your reading', 'Baba Ji gathers the cards, your numbers and your stars into one story. Download it as a PDF to keep.'],
+  ['2. Your birth sky', 'Your NumberSaySo number, your birth chart and the planets in it now.'],
+  ['3. Deal your twelve cards', 'Hold your question, shuffle and deal twelve cards into your twelve houses, then turn them all. The starred houses answer your question.'],
+  ['4. Keep your reading', 'The story gathers your cards, your houses, your numbers and your stars into one reading. Download it as a PDF to keep.'],
 ]
 
 const books = [
@@ -23,12 +32,41 @@ const books = [
 const faqs = [
   ['Is the reading really free?', 'Yes, for a limited period. Enter your details, pick and turn your cards and download your reading as a PDF.'],
   ['What do I need?', 'Your first name and date of birth. Your birth time and place are optional and make the planets more exact.'],
-  ['What is the Celtic Cross?', 'A classic ten-card spread: where you stand, what crosses you, where you come from, where it is leading, and the energies around you.'],
+  ['What is the 12 Houses spread?', 'Twelve cards in four rows, one for each house of your Vedic chart. The starred houses answer your question, two clarifying cards can drop onto the houses you choose, and the bottom of the deck shows the hidden undercurrent.'],
   ['Will you keep my details?', 'Only if you tick the box when you download your PDF. You can ask us to remove them at any time.'],
   ['Can tarot tell my future?', 'Here tarot is for reflection. It shows energies and possibilities; your choices shape your path.'],
 ]
 
 export default function Tarot() {
+  // The video starts as soon as the page opens (Sharan, 2026-12-29: "it must start when they open, they can mute").
+  // Browsers refuse sound before a visitor has touched the page, so if playing with sound is refused it plays
+  // muted, and the first tap or key press anywhere turns the sound on (Sharan, 2026-12-30: "i want the video to turn
+  // on and let the reader mute if they want when we open"). After that only the Mute button changes it.
+  const film = useRef(null)
+  const [needsSound, setNeedsSound] = useState(false)
+  const [muted, setMuted] = useState(false)
+  useEffect(() => {
+    const v = film.current
+    if (!v) return
+    v.muted = false
+    v.play().catch(() => {
+      v.muted = true
+      setNeedsSound(true)
+      v.play().catch(() => {})
+    })
+  }, [])
+  useEffect(() => {
+    if (!needsSound) return
+    const soundOn = () => {
+      // Some keys (Escape, Shift) do not count as a touch, and sound without one would stop the video
+      if (navigator.userActivation && !navigator.userActivation.isActive) return
+      film.current.muted = false
+      setNeedsSound(false)
+    }
+    const events = ['click', 'keydown']
+    events.forEach((e) => window.addEventListener(e, soundOn, true))
+    return () => events.forEach((e) => window.removeEventListener(e, soundOn, true))
+  }, [needsSound])
   return (
     <div className="tarot-page">
       <section className="tp-band" id="free">
@@ -36,11 +74,11 @@ export default function Tarot() {
           <div className="tp-copy">
             <span className="tp-tag">{t('Free for a limited period')}</span>
             <h1>{t('Free Vedic Tarot')}</h1>
-            <p className="tp-lead">{t('Tarot with Baba Ji: ten cards in the Celtic Cross, read through your NumberSaySo numbers, your birth card and the planets for today. With Sharan Ji Baba.')}</p>
+            <p className="tp-lead">{t('The 12 Houses Vedic Tarot: twelve cards in four rows, one for each house of your Vedic chart, read through your own birth sky and your NumberSaySo numbers. With Sharan Ji Baba.')}</p>
             <ul className="tp-ticks">
-              <li>{t("Baba Ji's welcome and your stars for today")}</li>
-              <li>{t('You shuffle and pick your own ten cards')}</li>
-              <li>{t("Baba Ji's story of your whole reading")}</li>
+              <li>{t("Your birth chart and the planets in it now")}</li>
+              <li>{t('You shuffle and deal your own twelve cards')}</li>
+              <li>{t("The story of your whole reading")}</li>
               <li>{t('Your reading as a PDF to keep')}</li>
             </ul>
             <div className="tp-row">
@@ -49,16 +87,27 @@ export default function Tarot() {
             </div>
             <p className="tp-note">{t('You need only your first name and date of birth.')}</p>
           </div>
-          {/* Sharan's logo is the doorway to the game, as on the Numerology page */}
-          <Link to="/free-tarot" className="tp-logo-door" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
-            <span className="tp-fan" aria-hidden="true">
-              <img src="/tarot-app/cards/10_Wheel_of_Fortune.jpg" alt="" loading="lazy" />
-              <img src="/tarot-app/cards/19_Sun.jpg" alt="" loading="lazy" />
-              <img src="/tarot-app/cards/17_Star.jpg" alt="" loading="lazy" />
-            </span>
-            <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
-            <span className="tp-logo-cap">{t('Tap the logo to begin')}</span>
-          </Link>
+          {/* Your Houses 2027 video on the right of the first screen (Sharan, 2026-12-29: "put right hand side for
+              the video, squeeze our portion to the left"); his logo stays the doorway to the game, just below it. */}
+          <div className="tp-hero-film">
+            <div className="tp-film-wrap has-words">
+              <video ref={film} className="tp-film" controls playsInline autoPlay preload="auto" poster={`${videoBase}.jpg`}
+                onPlay={() => track('tarot_video_play', { video: 'houses_2027', lang: LANG })}
+                onVolumeChange={(e) => { setMuted(e.currentTarget.muted); if (!e.currentTarget.muted) setNeedsSound(false) }}>
+                <source src={`${videoBase}.mp4`} type="video/mp4" />
+              </video>
+              {/* Until then it covers the picture, so that a tap there gives sound instead of pausing the video */}
+              {needsSound && <div className="tp-film-tap" aria-hidden="true" />}
+              <button type="button" className="tp-sound" onClick={() => { if (!needsSound) film.current.muted = !muted }}>
+                {needsSound ? <>🔊 {t('Tap for sound')}</> : muted ? <>🔊 {t('Sound on')}</> : <>🔇 {t('Mute')}</>}
+              </button>
+              <VideoWords video={film} cues={houses2027Words[LANG]} />
+            </div>
+            <Link to="/free-tarot" className="tp-logo-mini" aria-label={t('Tap the logo to start your free Vedic Tarot reading')}>
+              <span className="tp-logo-ring"><img src={logo} alt="My LifeChoices" /></span>
+              <span className="tp-logo-cap">{t('Tap the logo to begin')}</span>
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -4,7 +4,7 @@ import { admin } from '../../lib/adminApi'
 import { niceDate } from '../../lib/dates'
 import { formatMoney } from '../../lib/money'
 import { passwordFailures } from '../../lib/password'
-import { Badge, Status } from './shared'
+import { Badge, NumberTag, Status } from './shared'
 import { STATUS_TONE, useAdminLoad, when } from './utils'
 
 const PAGE = 50
@@ -138,7 +138,7 @@ export default function UsersTab() {
                 <tbody>
                   {data.users.map((u) => (
                     <tr key={u.user_id} className={`ad-clickable ${selected === u.user_id ? 'ad-row-edited' : ''}`} onClick={() => setSelected(u.user_id)}>
-                      <td><strong>{u.full_name || '-'}</strong></td>
+                      <td><strong><NumberTag number={u.number} /> {u.full_name || '-'}</strong></td>
                       <td>{u.email}</td>
                       <td>{u.phone || '-'}</td>
                       <td>{when(u.created_at)}</td>

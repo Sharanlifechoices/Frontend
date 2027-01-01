@@ -74,9 +74,9 @@ export default function About() {
                 purpose through ancient wisdom and modern energy work.`)}
               </p>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: '1.05rem', margin: 0 }}>
-                I've led men, navigated high-stakes assignments, trained in intelligence, terrain,
+                {t(`I've led men, navigated high-stakes assignments, trained in intelligence, terrain,
                 team efforts, timing and strategy. Experienced over a decade-long career in personal
-                protection as well as a prudent master in close-combat readiness, a big brother to all.
+                protection as well as a prudent master in close-combat readiness, a big brother to all.`)}{' '}
                 {t('However, years of intensity, sacrifice and discipline led to a pivotal question:')}{' '}
                 <em style={{ color: 'var(--accent-gold)' }}>{t('What now?')}</em>
               </p>

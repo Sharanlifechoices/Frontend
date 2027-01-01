@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { formatMoney } from '../../lib/money'
 import AddToCartButton from './AddToCartButton'
+import BookLanguages from './BookLanguages'
 import './Commerce.css'
 import { t } from '../../i18n'
 
@@ -20,6 +21,7 @@ export default function ProductCard({ to, cover, label, title, subtitle, item, c
         {label && <span className="book-card-label">{label}</span>}
         <h3>{title}</h3>
         {subtitle && <p className="book-card-sub">{subtitle}</p>}
+        {item?.languages?.length > 1 && <BookLanguages item={item} />}
         <p className="book-card-price">{item && !comingSoon ? formatMoney(item.price_minor, item.currency) : ' '}</p>
         <div className="book-card-actions">
           {comingSoon ? (

@@ -107,10 +107,10 @@ export default function NumerologyFinder({ heading = null, style }) {
                 <iframe key={vid.src} src={vid.src} title={t('Your NumberSaySo video')}
                   allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
               ) : (
-                <video key={vid.src} ref={video} src={vid.src} poster="/baba/poster.jpg" controls playsInline />
+                <video key={vid.src} ref={video} src={vid.src} poster="/baba/poster.jpg" controls playsInline autoPlay />
               )
             ) : (
-              <iframe src={`https://www.youtube-nocookie.com/embed/${introVideoId}?playsinline=1&rel=0`}
+              <iframe src={`https://www.youtube-nocookie.com/embed/${introVideoId}?autoplay=1&mute=1&playsinline=1&rel=0`}
                 title={t('NumberSaySo books')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             )}
           </div>
