@@ -8,6 +8,7 @@ import { sessionTime } from '../lib/dates'
 import { formatMoney } from '../lib/money'
 import { trackBeginCheckout, trackPurchase } from '../lib/analytics'
 import AddToCartButton from '../components/commerce/AddToCartButton'
+import ReminderChoice from '../components/commerce/ReminderChoice'
 import ScheduleModal from '../components/commerce/ScheduleModal'
 import { Field } from '../components/auth/AuthParts'
 import '../components/commerce/Commerce.css'
@@ -163,6 +164,7 @@ export default function Cart() {
   const [error, setError] = useState('')
   const [rowError, setRowError] = useState('')
   const [result, setResult] = useState(null)
+  const [reminder, setReminder] = useState('') // WhatsApp number, '' for none, null while it is incomplete
   const [guest, setGuest] = useState({ email: '', full_name: '', phone: '' })
   const [fieldErrors, setFieldErrors] = useState({})
   const needsName = items.some((i) => i.requires_schedule)
@@ -208,7 +210,7 @@ export default function Cart() {
     setError('')
     trackBeginCheckout(items, total, currency)
     try {
-      const outcome = await (buyer ? checkoutGuest(buyer, items) : checkoutCart())
+      const outcome = await (buyer ? checkoutGuest(buyer, items, needsName ? reminder : '') : checkoutCart(needsName ? reminder : ''))
       if (outcome.status === 'dismissed') {
         setError(outcome.error ? t('Payment was not completed: {error}', { error: outcome.error }) : t('Payment was not completed. Your cart is unchanged.'))
       } else {
@@ -279,7 +281,8 @@ export default function Cart() {
                 />
               )}
               {error && <p className="cm-error" role="alert">{error}</p>}
-              <button type="submit" className="btn-primary cart-pay" disabled={busy || !ready}>
+              {ready && needsName && <ReminderChoice suggested={guest.phone} onChange={setReminder} />}
+              <button type="submit" className="btn-primary cart-pay" disabled={busy || !ready || (needsName && reminder === null)}>
                 <span>{busy ? t('Please wait…') : t('Pay {amount}', { amount: formatMoney(total, currency) })}</span>
               </button>
               <p className="cm-muted cart-secure">{t('Payments are processed securely by Razorpay.')}</p>

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { FaTimes } from 'react-icons/fa'
 import { useScrollLock } from '../../hooks/useScrollLock'
 import { addDays, BOOKING_WINDOW_DAYS, sgtToday } from '../../lib/dates'
+import AskMira from './AskMira'
 import TimeSlots from './TimeSlots'
 import '../BookSession.css'
 import './Commerce.css'
@@ -43,6 +44,7 @@ export default function ScheduleModal({ title, initial, confirmLabel = t('Confir
         >
           <span>{busy ? t('Please wait…') : confirmLabel}</span>
         </button>
+        <AskMira where="cart_booking" />
       </div>
     </div>,
     document.body,

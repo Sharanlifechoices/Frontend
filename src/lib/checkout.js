@@ -83,10 +83,12 @@ async function runCheckout(createOrder, { guest = false } = {}) {
   return verified ? { status: 'paid', order: verified } : { status: 'pending' }
 }
 
-export const checkoutCart = () => runCheckout(() => api.post('/checkout', { lang: LANG, attribution: getAttribution(), timezone: VISITOR_TZ }))
+// reminder_phone: the WhatsApp number of a buyer who ticked the reminder box, else ''
+export const checkoutCart = (reminderPhone = '') => runCheckout(() => api.post('/checkout', { reminder_phone: reminderPhone, lang: LANG, attribution: getAttribution(), timezone: VISITOR_TZ }))
 /** Pay without an account: `buyer` is { email, full_name, phone }. The server looks up every price itself. */
-export const checkoutGuest = (buyer, items) => runCheckout(() => api.post('/checkout/guest', {
+export const checkoutGuest = (buyer, items, reminderPhone = '') => runCheckout(() => api.post('/checkout/guest', {
   ...buyer,
+  reminder_phone: reminderPhone,
   items: items.map((i) => ({ item_id: i.item_id, preferred_date: i.preferred_date, preferred_time: i.preferred_time })),
   lang: LANG,
   attribution: getAttribution(),
