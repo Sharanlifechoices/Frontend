@@ -44,7 +44,7 @@ export default function FreeReading() {
         api.post('/contact-leads', {
           name: lead.name, email: lead.email, phone: lead.phone, dob: lead.dob,
           contact_consent: true, marketing_consent: !!lead.marketing_consent,
-          form: 'numbersayso_app', details: lead.details, attribution: getAttribution(),
+          lang: LANG, form: 'numbersayso_app', details: lead.details, attribution: getAttribution(),
         }, { auth: false }).catch(() => saved.current.delete(key))
         track('generate_lead', { form: action === 'deep_reading' ? 'numbersayso_deeper' : 'numbersayso_app' })
         if (lead.marketing_consent) track('newsletter_signup', { method: 'numbersayso_app' })

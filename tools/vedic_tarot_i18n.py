@@ -295,3 +295,14 @@ for _c in ("zh", "ja"):
 
 LANGS["zh"]["pre_patches"].append(("`Tarot reading${name?' for '+name:''}  -  ${date}`", "`塔罗解读${name?' - '+name:''}  -  ${date}`"))
 LANGS["ja"]["pre_patches"].append(("`Tarot reading${name?' for '+name:''}  -  ${date}`", "`タロットリーディング${name?' - '+name+'さん':''}  -  ${date}`"))
+
+# The birth place list: "Other place" and the line of boxes it opens (markup inside a script template).
+for _c, (_place, _coords) in {
+    "zh": ("其他地点…", "纬度 · 经度 · 与 UTC 相差小时数"),
+    "ja": ("その他の場所…", "緯度 · 経度 · UTC との時差（時間）"),
+    "es": ("Otro lugar…", "Latitud · longitud · horas respecto a UTC"),
+}.items():
+    LANGS[_c].setdefault("patches", []).extend([
+        ('<option value="other">Other place…</option>', f'<option value="other">{_place}</option>'),
+        ('<label>Latitude · longitude · hours from UTC</label>', f'<label>{_coords}</label>'),
+    ])
