@@ -39,6 +39,7 @@ const Cart = lazy(() => import('./pages/Cart'))
 const FreeReading = lazy(() => import('./pages/FreeReading'))
 const FreeTarot = lazy(() => import('./pages/FreeTarot'))
 const Tarot = lazy(() => import('./pages/Tarot'))
+const SoulmateSketch = lazy(() => import('./pages/SoulmateSketch'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -107,6 +108,7 @@ export default function App() {
             <Route path="/shop" element={<Shop />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/wiztec" element={<WizTec />} />
+            <Route path="/soulmate-sketch" element={<SoulmateSketch />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />

@@ -14,6 +14,7 @@ const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/numerology', label: 'Numerology' },
   { path: '/tarot', label: 'Tarot' },
+  { path: '/soulmate-sketch', label: 'Soulmate Sketch' },
   // { path: '/biogeometry', label: 'BioGeometry' }, // TODO: re-enable when BioGeometry is back
   { path: '/meditation-breathwork', label: 'Meditation & Yogic Breathwork' },
   { path: '/chakra-reading', label: 'Chakra Reading' },
