@@ -4,6 +4,7 @@ import { useAuth } from '../../context/auth-context'
 import { AuthCard, Field, FormError, FormNotice } from '../../components/auth/AuthParts'
 import { track } from '../../lib/analytics'
 import './Auth.css'
+import { t, tNodes } from '../../i18n'
 
 export default function VerifyOtp() {
   const { user, verifyOtp, resendOtp } = useAuth()
@@ -46,10 +47,10 @@ export default function VerifyOtp() {
     setNotice('')
     try {
       await resendOtp(email)
-      setNotice('A new code is on its way.')
+      setNotice(t('A new code is on its way.'))
       setCooldown(60)
     } catch (err) {
-      const wait = /(\d+)s/.exec(err.message)
+      const wait = /(\d+)s/.exec(err.detail)
       if (err.status === 429 && wait) setCooldown(Number(wait[1]))
       setError(err.message)
     }
@@ -57,12 +58,12 @@ export default function VerifyOtp() {
 
   return (
     <AuthCard
-      title="Check your email"
-      subtitle={<>We sent a 6-digit code to <strong>{email}</strong>. It expires in 10 minutes.</>}
-      footer={<>Wrong email? <Link to="/signup" state={{ from }}>Start again</Link></>}
+      title={t('Check your email')}
+      subtitle={tNodes('We sent a 6-digit code to {email}. It expires in 10 minutes.', { email: <strong>{email}</strong> })}
+      footer={<>{t('Wrong email?')} <Link to="/signup" state={{ from }}>{t('Start again')}</Link></>}
     >
       <form onSubmit={submit} noValidate>
-        <Field label="Verification code">
+        <Field label={t('Verification code')}>
           {(id) => (
             <input
               id={id} className="auth-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="••••••"
@@ -73,13 +74,13 @@ export default function VerifyOtp() {
         <FormNotice>{notice}</FormNotice>
         <FormError>{error}</FormError>
         <button type="submit" className="btn-primary auth-submit" disabled={busy || code.length !== 6}>
-          <span>{busy ? 'Verifying…' : 'Verify email'}</span>
+          <span>{busy ? t('Verifying…') : t('Verify email')}</span>
         </button>
       </form>
       <p className="auth-aside">
-        Didn’t get it?{' '}
+        {t('Didn’t get it?')}{' '}
         <button type="button" className="auth-link-btn inline" onClick={resend} disabled={cooldown > 0}>
-          {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
+          {cooldown > 0 ? t('Resend code in {n}s', { n: cooldown }) : t('Resend code')}
         </button>
       </p>
     </AuthCard>

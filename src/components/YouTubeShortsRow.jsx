@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { FaChevronLeft, FaChevronRight, FaPlay } from 'react-icons/fa'
 import './YouTubeShortsRow.css'
+import { t } from '../i18n'
 
 const VIDEO_ID = /^[\w-]{11}$/
 
@@ -40,7 +41,7 @@ export default function YouTubeShortsRow({ ids }) {
               />
             ) : brokenThumbs[id] ? (
               <a className="shorts-fallback" href={`https://www.youtube.com/shorts/${id}`} target="_blank" rel="noopener noreferrer">
-                <FaPlay /> Watch on YouTube
+                <FaPlay /> {t('Watch on YouTube')}
               </a>
             ) : (
               <button type="button" className="shorts-thumb" onClick={() => setPlaying(id)} aria-label={`Play short ${index + 1} of ${videos.length}`}>

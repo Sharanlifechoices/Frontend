@@ -1,3 +1,5 @@
+import { DATE_LOCALE, t } from '../i18n'
+
 // Booking dates are Singapore dates (the server validates against Asia/Singapore).
 export function sgtToday() {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' }) // YYYY-MM-DD
@@ -33,7 +35,7 @@ export function isoToDobText(iso) {
 }
 
 export function niceDate(iso) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+  return new Date(`${iso}T00:00:00`).toLocaleDateString(DATE_LOCALE, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 // Browsers still report these cities by their old names.
@@ -53,7 +55,7 @@ export const VISITOR_TZ = (() => {
  * A Singapore slot ('2027-01-05', '1:00 AM') on another clock: { day: 'Mon 4 Jan', time: '5:00 PM', city: 'London' }.
  * Null when the time zone is unknown or its clock matches Singapore's.
  */
-export function localSlot(iso, slot, tz = VISITOR_TZ, locale = 'en-GB') {
+export function localSlot(iso, slot, tz = VISITOR_TZ, locale = DATE_LOCALE) {
   const m = /^(\d+):(\d\d) (AM|PM)$/.exec(slot || '')
   if (!iso || !m || !tz) return null
   const hour = (m[1] % 12) + (m[3] === 'PM' ? 12 : 0)
@@ -72,5 +74,6 @@ export function localSlot(iso, slot, tz = VISITOR_TZ, locale = 'en-GB') {
 /** 'Tue, 5 Jan 2027, 1:00 AM Singapore time (your time: Mon 4 Jan, 5:00 PM)' */
 export function sessionTime(iso, slot) {
   const mine = localSlot(iso, slot)
-  return `${niceDate(iso)}, ${slot} Singapore time${mine ? ` (your time: ${mine.day}, ${mine.time})` : ''}`
+  return t('{day}, {time} Singapore time', { day: niceDate(iso), time: slot })
+    + (mine ? ` ${t('(your time: {day}, {time})', mine)}` : '')
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getAttribution } from '../lib/attribution'
 import { api, session } from '../lib/api'
+import { LANG } from '../i18n'
 import { AuthContext } from './auth-context'
 
 export function AuthProvider({ children }) {
@@ -42,16 +43,16 @@ export function AuthProvider({ children }) {
   }, [])
 
   const signup = useCallback(async (form) => {
-    const res = await api.post('/auth/signup', { ...form, attribution: getAttribution() }, { auth: false })
+    const res = await api.post('/auth/signup', { ...form, lang: LANG, attribution: getAttribution() }, { auth: false })
     pendingRef.current = { email: form.email.trim().toLowerCase(), password: form.password }
     return res
   }, [])
 
-  const resendOtp = useCallback((email) => api.post('/auth/resend-otp', { email }, { auth: false }), [])
+  const resendOtp = useCallback((email) => api.post('/auth/resend-otp', { email, lang: LANG }, { auth: false }), [])
 
   /** Verifies the code, then signs in automatically if we still hold the signup password. */
   const verifyOtp = useCallback(async (email, code) => {
-    await api.post('/auth/verify-otp', { email, code }, { auth: false })
+    await api.post('/auth/verify-otp', { email, code, lang: LANG }, { auth: false })
     const pending = pendingRef.current
     pendingRef.current = null
     if (pending && pending.email === email.trim().toLowerCase()) {
@@ -65,7 +66,7 @@ export function AuthProvider({ children }) {
     return { loggedIn: false }
   }, [login])
 
-  const forgotPassword = useCallback((email) => api.post('/auth/forgot-password', { email }, { auth: false }), [])
+  const forgotPassword = useCallback((email) => api.post('/auth/forgot-password', { email, lang: LANG }, { auth: false }), [])
   const resetPassword = useCallback(
     (email, code, newPassword) => api.post('/auth/reset-password', { email, code, new_password: newPassword }, { auth: false }),
     [],
