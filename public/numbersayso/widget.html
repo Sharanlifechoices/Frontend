@@ -577,7 +577,7 @@ function firstWords(t,n){const w=String(t).replace(/\s+/g," ").split(" ");return
 function bookSec(key,open){
   const B=BOOKS[G&&G.R];if(!B)return '<p class="note">Opening your book…</p>';const c=B[key];if(!c)return "";
   const body=c.teach||c.story;
-  return `<details class="book"${open?" open":""}><summary>From your book · ${esc(c.title)}</summary>${c.teach&&c.story?`<p class="story">${esc(firstWords(c.story,60))}</p>`:""}${fmt(body)}<p><a class="btn" target="_top" href="/books/${G.R}" onclick="lcPost('buy_book',{number:G.R})">Get my book</a></p></details>`;
+  return `<details class="book"${open?" open":""}><summary>From your book · ${esc(c.title)}</summary>${c.teach&&c.story?`<p class="story">${esc(firstWords(c.story,60))}</p>`:""}${fmt(body)}<p><a class="btn" target="_top" href="/books/${G.R}" onclick="lcPost('buy_book',{number:G.R})">Read the full chapter in my book</a></p></details>`;
 }
 function bookSpeak(key,n=170){const B=BOOKS[G&&G.R];if(!B||!B[key])return "";return " From your book: "+firstWords((B[key].teach||B[key].story).replace(/•/g,""),n)}
 async function loadBook(r){
